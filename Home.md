@@ -13,3 +13,17 @@ Are you having a problem with the integration?  Submit a [Bug Report](https://gi
 Do you have an idea for a new feature that could be added to the integration?  Submit a [Feature Request](https://github.com/thlucas1/homeassistantcomponent_spotifyplus/issues/new?assignees=&labels=Feature%2BRequest&projects=&template=feature_request.yml) to get your idea into the queue. I receive a notification when a new request is opened, and will do my best to turn your idea into the latest and greatest feature.
 
 Thanks for checking out the wiki - make it a great day!
+
+test1
+[[/images/SpotifyRecentlyPlayed.jpg]]  
+[[/images/SpotifyRecentlyPlayed.png]]  
+
+test2
+[/images/SpotifyRecentlyPlayed.jpg]  
+[/images/SpotifyRecentlyPlayed.png]  
+
+test3
+[](/images/SpotifyRecentlyPlayed.jpg)
+
+test 4
+[imagelink text](/images/SpotifyRecentlyPlayed.jpg)
