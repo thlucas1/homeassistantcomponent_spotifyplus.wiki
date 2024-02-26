@@ -7,7 +7,7 @@ The following library index node content is supported:
 - [SoundTouch Recently Played](#soundtouch-recently-played)
 
 ### How it Looks
-![image](/images/MediaBrowser_Index.png)
+<img src="images/MediaBrowser_Index.png?v_DATE">
 
 ### Requirements
 A Spotify Premium account is required to control a Spotify Connect media player(s).  
