@@ -1,13 +1,8 @@
 Welcome to the SpotifyPlus custom component integration for Home Assistant wiki.
 
 Here are a few helpful links to get you started:
-<<<<<<< HEAD
-* [Installation Instructions](https://github.com/thlucas1/homeassistantcomponent_spotifyplus/wiki/Installation-Instructions.md)
-* [Media Library Browser](https://github.com/thlucas1/homeassistantcomponent_spotifyplus/wiki/Media-Library-Browser.md)
-=======
 * [Installation Instructions](./Installation-Instructions)
 * [Media Library Browser](./Media-Library-Browser)
->>>>>>> 0fc01e920a81a8f53544b4b4f457439d04c61490
 * [Advanced Logging using SmartInspect](./SmartInspect-Logging-Configuration)
 
 To the right, you will find a complete menu of helpful pages that contain more information about the integration.
