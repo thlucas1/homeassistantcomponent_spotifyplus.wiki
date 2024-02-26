@@ -119,11 +119,11 @@ This will allow you to select a media item for play on the device by tapping on 
 ### How it Looks
 _Podcasts Index Page_  
 
-<img src="images/MediaLibrary_Podcasts_01Index.png?v_DATE">
+<img src="images/MediaBrowser_Podcasts_01Index.png?v_DATE">
 
 _Podcasts Episode Page_  
 
-<img src="images/MediaLibrary_Podcasts_02Episodes.png?v_DATE">
+<img src="images/MediaBrowser_Podcasts_02Episodes.png?v_DATE">
 
 ### How it Works
 The list of items is queried from the Spotify Web API using the [GetShowFavorites](https://spotifywebapipython.readthedocs.io/en/latest/spotifywebapipython/spotifyclient.html#SpotifyClient.GetShowFavorites) method, and returned to the media browser for display.  Cover art images (if any) are in the form of url links, supplied by the music service for each item.
@@ -140,7 +140,7 @@ This will allow you to select a media item for play on the device by tapping on 
 ### How it Looks
 _Top Artists Index Page_
 
-<img src="images/MediaLibrary_TopArtists_01Index.png?v_DATE">
+<img src="images/MediaBrowser_TopArtists_01Index.png?v_DATE">
 
 _Top Artist Albums Page_  
 
@@ -154,7 +154,45 @@ _Top Artist Album Tracks Page_
 The list of items is queried from the Spotify Web API using the [GetUsersTopArtists](https://spotifywebapipython.readthedocs.io/en/latest/spotifywebapipython/spotifyclient.html#SpotifyClient.GetUsersTopArtists) method, and returned to the media browser for display.  Cover art images (if any) are in the form of url links, supplied by the music service for each item.
 
 ### Customized Icon
-A custom icon (or logo) can be displayed for this library index entry by adding the image to the `\config\www\images\` location with a filename of `spotifyplus_medialib_artists.png`.  The specified image will be displayed in the HA media browser index page.  A stock icon will be displayed if a custom image is not found for an index entry.
+A custom icon (or logo) can be displayed for this library index entry by adding the image to the `\config\www\images\` location with a filename of `spotifyplus_medialib_top_artists.png`.  The specified image will be displayed in the HA media browser index page.  A stock icon will be displayed if a custom image is not found for an index entry.
+
+
+## Top Tracks
+Displays the Spotify user's top tracks based on calculated affinity.
+
+This will allow you to select a media item for play on the device by tapping on the `play` overlay icon of the media item.
+
+### How it Looks
+_Top Tracks Index Page_  
+
+<img src="images/MediaBrowser_TopTracks_01Index.png?v_DATE">
+
+### How it Works
+The list of items is queried from the Spotify Web API using the [GetUsersTopTracks](https://spotifywebapipython.readthedocs.io/en/latest/spotifywebapipython/spotifyclient.html#SpotifyClient.GetUsersTopTracks) method, and returned to the media browser for display.  Cover art images (if any) are in the form of url links, supplied by the music service for each item.
+
+### Customized Icon
+A custom icon (or logo) can be displayed for this library index entry by adding the image to the `\config\www\images\` location with a filename of `spotifyplus_medialib_top_tracks.png`.  The specified image will be displayed in the HA media browser index page.  A stock icon will be displayed if a custom image is not found for an index entry.
+
+
+## Featured Playlists
+Displays a list of Spotify featured playlists (shown, for example, on a Spotify player's 'Browse' tab).
+
+This will allow you to select a media item for play on the device by tapping on the `play` overlay icon of the media item.  You can also display the contents of the playlist by tappping on the media item image outside of the `play` overlay icon.
+
+### How it Looks
+_Playlist Index Page_
+
+<img src="images/MediaBrowser_FeaturedPlaylists_01Index.png?v_DATE">
+
+_Playlist Detail Page_  
+
+<img src="images/MediaBrowser_FeaturedPlaylists_02Tracks.png?v_DATE">
+
+### How it Works
+The list of items is queried from the Spotify Web API using the [GetFeaturedPlaylists](https://spotifywebapipython.readthedocs.io/en/latest/spotifywebapipython/spotifyclient.html#SpotifyClient.GetFeaturedPlaylists) method, and returned to the media browser for display.  Cover art images (if any) are in the form of url links, supplied by the music service for each item.
+
+### Customized Icon
+A custom icon (or logo) can be displayed for this library index entry by adding the image to the `\config\www\images\` location with a filename of `spotifyplus_medialib_featured_playlists.png`.  The specified image will be displayed in the HA media browser index page.  A stock icon will be displayed if a custom image is not found for an index entry.
 
 
 ## Recently Played
