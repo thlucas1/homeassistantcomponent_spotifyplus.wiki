@@ -195,6 +195,76 @@ The list of items is queried from the Spotify Web API using the [GetFeaturedPlay
 A custom icon (or logo) can be displayed for this library index entry by adding the image to the `\config\www\images\` location with a filename of `spotifyplus_medialib_featured_playlists.png`.  The specified image will be displayed in the HA media browser index page.  A stock icon will be displayed if a custom image is not found for an index entry.
 
 
+## New Releases
+Displays new album releases featured in Spotify.
+
+This will allow you to select a media item for play on the device by tapping on the `play` overlay icon of the media item.  You can also display the album's tracks by tappping on the media item image outside of the `play` overlay icon.
+
+### How it Looks
+_New Releases Index Page_
+
+<img src="images/MediaBrowser_NewReleases_01Index.png?v_DATE">
+
+_New Releases Tracks Page_  
+
+<img src="images/MediaBrowser_NewReleases_02Tracks.png?v_DATE">
+
+### How it Works
+The list of items is queried from the Spotify Web API using the [GetAlbumNewReleases](https://spotifywebapipython.readthedocs.io/en/latest/spotifywebapipython/spotifyclient.html#SpotifyClient.GetAlbumNewReleases) method, and returned to the media browser for display.  Cover art images (if any) are in the form of url links, supplied by the music service for each item.
+
+### Customized Icon
+A custom icon (or logo) can be displayed for this library index entry by adding the image to the `\config\www\images\` location with a filename of `spotifyplus_medialib_new_releases.png`.  The specified image will be displayed in the HA media browser index page.  A stock icon will be displayed if a custom image is not found for an index entry.
+
+
+## Categories
+Displays a list of Spotify categories (aka genres), and subsequent playlists tagged with a particular category.
+
+This will allow you to select a category to display playlists that have been tagged with that category.  It will then allow you to select a media item for play on the device by tapping on the `play` overlay icon of the media item.  You can also display the playlist's tracks by tappping on the media item image outside of the `play` overlay icon.
+
+### How it Looks
+_Category Index Page_
+
+<img src="images/MediaBrowser_Categories_01Index.png?v_DATE">
+
+_Category Playlists Page_  
+
+<img src="images/MediaBrowser_Categories_02Playlists.png?v_DATE">
+
+_Category Playlist Tracks Page_  
+
+<img src="images/MediaBrowser_Categories_03PlaylistTracks.png?v_DATE">
+
+### How it Works
+The list of items is queried from the Spotify Web API using the [GetBrowseCategorys](https://spotifywebapipython.readthedocs.io/en/latest/spotifywebapipython/spotifyclient.html#SpotifyClient.GetBrowseCategorys) method, and returned to the media browser for display.  Cover art images (if any) are in the form of url links, supplied by the music service for each item.
+
+The category playlist of items is queried from the Spotify Web API using the [GetCategoryPlaylists](https://spotifywebapipython.readthedocs.io/en/latest/spotifywebapipython/spotifyclient.html#SpotifyClient.GetCategoryPlaylists) method, and returned to the media browser for display.  Cover art images (if any) are in the form of url links, supplied by the music service for each item.
+The playlists for the category is qu
+
+### Customized Icon
+A custom icon (or logo) can be displayed for this library index entry by adding the image to the `\config\www\images\` location with a filename of `spotifyplus_medialib_categories.png`.  The specified image will be displayed in the HA media browser index page.  A stock icon will be displayed if a custom image is not found for an index entry.
+
+
+## Made For You
+Displays the "Made For You" category playlists, which are created by the Spotify AI engine for the user based on their listening habits.
+
+This will allow you to select a media item for play on the device by tapping on the `play` overlay icon of the media item.  You can also display the contents of the playlist by tappping on the media item image outside of the `play` overlay icon.
+
+### How it Looks
+_Made For You Playlist Index Page_
+
+<img src="images/MediaBrowser_MadeForYou_01Index.png?v_DATE">
+
+_Made For You Playlist Tracks Page_  
+
+<img src="images/MediaBrowser_MadeForYou_02PlaylistTracks.png?v_DATE">
+
+### How it Works
+The list of items is queried from the Spotify Web API using the [GetCategoryPlaylists](https://spotifywebapipython.readthedocs.io/en/latest/spotifywebapipython/spotifyclient.html#SpotifyClient.GetCategoryPlaylists) method, and returned to the media browser for display.  Cover art images (if any) are in the form of url links, supplied by the music service for each item.
+
+### Customized Icon
+A custom icon (or logo) can be displayed for this library index entry by adding the image to the `\config\www\images\` location with a filename of `spotifyplus_medialib_made_for_you.png`.  The specified image will be displayed in the HA media browser index page.  A stock icon will be displayed if a custom image is not found for an index entry.
+
+
 ## Recently Played
 Displays the current Spotify Player recently played list for a given device. 
 
