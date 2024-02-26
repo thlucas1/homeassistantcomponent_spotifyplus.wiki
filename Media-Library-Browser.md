@@ -16,7 +16,7 @@ The following library index node content is supported:
 - [Recently Played](#recently-played)
 
 ### How it Looks
-<img src="images/MediaBrowser_Index.png?v_DATE">
+<img src="images/MediaBrowser/Spotify_Index.png?v_DATE">
 
 ### Requirements
 A Spotify Premium account is required to control a Spotify Connect media player(s).  
@@ -35,11 +35,11 @@ This will allow you to select a media item for play on the device by tapping on 
 ### How it Looks
 _Playlist Index Page_
 
-<img src="images/MediaBrowser_Playlist_01Index.png?v_DATE">
+<img src="images/MediaBrowser/Spotify_Playlist_01Index.png?v_DATE">
 
 _Playlist Detail Page_  
 
-<img src="images/MediaBrowser_Playlist_02Detail.png?v_DATE">
+<img src="images/MediaBrowser/Spotify_Playlist_02Detail.png?v_DATE">
 
 ### How it Works
 The list of items is queried from the Spotify Web API using the [GetPlaylistFavorites](https://spotifywebapipython.readthedocs.io/en/latest/spotifywebapipython/spotifyclient.html#SpotifyClient.GetPlaylistFavorites) method, and returned to the media browser for display.  Cover art images (if any) are in the form of url links, supplied by the music service for each item.
@@ -56,15 +56,15 @@ This will allow you to select a media item for play on the device by tapping on 
 ### How it Looks
 _Artist Index Page_
 
-<img src="images/MediaBrowser_Artist_01Index.png?v_DATE">
+<img src="images/MediaBrowser/Spotify_Artist_01Index.png?v_DATE">
 
 _Artist Albums Page_  
 
-<img src="images/MediaBrowser_Artist_02Albums.png?v_DATE">
+<img src="images/MediaBrowser/Spotify_Artist_02Albums.png?v_DATE">
 
 _Artist Album Tracks Page_  
 
-<img src="images/MediaBrowser_Artist_03AlbumTracks.png?v_DATE">
+<img src="images/MediaBrowser/Spotify_Artist_03AlbumTracks.png?v_DATE">
 
 ### How it Works
 The list of items is queried from the Spotify Web API using the [GetArtistsFollowed](https://spotifywebapipython.readthedocs.io/en/latest/spotifywebapipython/spotifyclient.html#SpotifyClient.GetArtistsFollowed) method, and returned to the media browser for display.  Cover art images (if any) are in the form of url links, supplied by the music service for each item.
@@ -81,11 +81,11 @@ This will allow you to select a media item for play on the device by tapping on 
 ### How it Looks
 _Album Index Page_
 
-<img src="images/MediaBrowser_Albums_01Index.png?v_DATE">
+<img src="images/MediaBrowser/Spotify_Albums_01Index.png?v_DATE">
 
 _Album Tracks Page_  
 
-<img src="images/MediaBrowser_Albums_02Tracks.png?v_DATE">
+<img src="images/MediaBrowser/Spotify_Albums_02Tracks.png?v_DATE">
 
 ### How it Works
 The list of items is queried from the Spotify Web API using the [GetAlbumFavorites](https://spotifywebapipython.readthedocs.io/en/latest/spotifywebapipython/spotifyclient.html#SpotifyClient.GetAlbumFavorites) method, and returned to the media browser for display.  Cover art images (if any) are in the form of url links, supplied by the music service for each item.
@@ -102,7 +102,7 @@ This will allow you to select a media item for play on the device by tapping on 
 ### How it Looks
 _Tracks Index Page_  
 
-<img src="images/MediaBrowser_Tracks_01Index.png?v_DATE">
+<img src="images/MediaBrowser/Spotify_Tracks_01Index.png?v_DATE">
 
 ### How it Works
 The list of items is queried from the Spotify Web API using the [GetTrackFavorites](https://spotifywebapipython.readthedocs.io/en/latest/spotifywebapipython/spotifyclient.html#SpotifyClient.GetTrackFavorites) method, and returned to the media browser for display.  Cover art images (if any) are in the form of url links, supplied by the music service for each item.
@@ -119,11 +119,11 @@ This will allow you to select a media item for play on the device by tapping on 
 ### How it Looks
 _Podcasts Index Page_  
 
-<img src="images/MediaBrowser_Podcasts_01Index.png?v_DATE">
+<img src="images/MediaBrowser/Spotify_Podcasts_01Index.png?v_DATE">
 
 _Podcasts Episode Page_  
 
-<img src="images/MediaBrowser_Podcasts_02Episodes.png?v_DATE">
+<img src="images/MediaBrowser/Spotify_Podcasts_02Episodes.png?v_DATE">
 
 ### How it Works
 The list of items is queried from the Spotify Web API using the [GetShowFavorites](https://spotifywebapipython.readthedocs.io/en/latest/spotifywebapipython/spotifyclient.html#SpotifyClient.GetShowFavorites) method, and returned to the media browser for display.  Cover art images (if any) are in the form of url links, supplied by the music service for each item.
@@ -140,15 +140,15 @@ This will allow you to select a media item for play on the device by tapping on 
 ### How it Looks
 _Top Artists Index Page_
 
-<img src="images/MediaBrowser_TopArtists_01Index.png?v_DATE">
+<img src="images/MediaBrowser/Spotify_TopArtists_01Index.png?v_DATE">
 
 _Top Artist Albums Page_  
 
-<img src="images/MediaBrowser_Artist_02Albums.png?v_DATE">
+<img src="images/MediaBrowser/Spotify_Artist_02Albums.png?v_DATE">
 
 _Top Artist Album Tracks Page_  
 
-<img src="images/MediaBrowser_Artist_03AlbumTracks.png?v_DATE">
+<img src="images/MediaBrowser/Spotify_Artist_03AlbumTracks.png?v_DATE">
 
 ### How it Works
 The list of items is queried from the Spotify Web API using the [GetUsersTopArtists](https://spotifywebapipython.readthedocs.io/en/latest/spotifywebapipython/spotifyclient.html#SpotifyClient.GetUsersTopArtists) method, and returned to the media browser for display.  Cover art images (if any) are in the form of url links, supplied by the music service for each item.
@@ -165,7 +165,7 @@ This will allow you to select a media item for play on the device by tapping on 
 ### How it Looks
 _Top Tracks Index Page_  
 
-<img src="images/MediaBrowser_TopTracks_01Index.png?v_DATE">
+<img src="images/MediaBrowser/Spotify_TopTracks_01Index.png?v_DATE">
 
 ### How it Works
 The list of items is queried from the Spotify Web API using the [GetUsersTopTracks](https://spotifywebapipython.readthedocs.io/en/latest/spotifywebapipython/spotifyclient.html#SpotifyClient.GetUsersTopTracks) method, and returned to the media browser for display.  Cover art images (if any) are in the form of url links, supplied by the music service for each item.
@@ -182,11 +182,11 @@ This will allow you to select a media item for play on the device by tapping on 
 ### How it Looks
 _Playlist Index Page_
 
-<img src="images/MediaBrowser_FeaturedPlaylists_01Index.png?v_DATE">
+<img src="images/MediaBrowser/Spotify_FeaturedPlaylists_01Index.png?v_DATE">
 
 _Playlist Detail Page_  
 
-<img src="images/MediaBrowser_FeaturedPlaylists_02Tracks.png?v_DATE">
+<img src="images/MediaBrowser/Spotify_FeaturedPlaylists_02Tracks.png?v_DATE">
 
 ### How it Works
 The list of items is queried from the Spotify Web API using the [GetFeaturedPlaylists](https://spotifywebapipython.readthedocs.io/en/latest/spotifywebapipython/spotifyclient.html#SpotifyClient.GetFeaturedPlaylists) method, and returned to the media browser for display.  Cover art images (if any) are in the form of url links, supplied by the music service for each item.
@@ -203,11 +203,11 @@ This will allow you to select a media item for play on the device by tapping on 
 ### How it Looks
 _New Releases Index Page_
 
-<img src="images/MediaBrowser_NewReleases_01Index.png?v_DATE">
+<img src="images/MediaBrowser/Spotify_NewReleases_01Index.png?v_DATE">
 
 _New Releases Tracks Page_  
 
-<img src="images/MediaBrowser_NewReleases_02Tracks.png?v_DATE">
+<img src="images/MediaBrowser/Spotify_NewReleases_02Tracks.png?v_DATE">
 
 ### How it Works
 The list of items is queried from the Spotify Web API using the [GetAlbumNewReleases](https://spotifywebapipython.readthedocs.io/en/latest/spotifywebapipython/spotifyclient.html#SpotifyClient.GetAlbumNewReleases) method, and returned to the media browser for display.  Cover art images (if any) are in the form of url links, supplied by the music service for each item.
@@ -224,15 +224,15 @@ This will allow you to select a category to display playlists that have been tag
 ### How it Looks
 _Category Index Page_
 
-<img src="images/MediaBrowser_Categories_01Index.png?v_DATE">
+<img src="images/MediaBrowser/Spotify_Categories_01Index.png?v_DATE">
 
 _Category Playlists Page_  
 
-<img src="images/MediaBrowser_Categories_02Playlists.png?v_DATE">
+<img src="images/MediaBrowser/Spotify_Categories_02Playlists.png?v_DATE">
 
 _Category Playlist Tracks Page_  
 
-<img src="images/MediaBrowser_Categories_03PlaylistTracks.png?v_DATE">
+<img src="images/MediaBrowser/Spotify_Categories_03PlaylistTracks.png?v_DATE">
 
 ### How it Works
 The list of items is queried from the Spotify Web API using the [GetBrowseCategorys](https://spotifywebapipython.readthedocs.io/en/latest/spotifywebapipython/spotifyclient.html#SpotifyClient.GetBrowseCategorys) method, and returned to the media browser for display.  Cover art images (if any) are in the form of url links, supplied by the music service for each item.
@@ -252,11 +252,11 @@ This will allow you to select a media item for play on the device by tapping on 
 ### How it Looks
 _Made For You Playlist Index Page_
 
-<img src="images/MediaBrowser_MadeForYou_01Index.png?v_DATE">
+<img src="images/MediaBrowser/Spotify_MadeForYou_01Index.png?v_DATE">
 
 _Made For You Playlist Tracks Page_  
 
-<img src="images/MediaBrowser_MadeForYou_02PlaylistTracks.png?v_DATE">
+<img src="images/MediaBrowser/Spotify_MadeForYou_02PlaylistTracks.png?v_DATE">
 
 ### How it Works
 The list of items is queried from the Spotify Web API using the [GetCategoryPlaylists](https://spotifywebapipython.readthedocs.io/en/latest/spotifywebapipython/spotifyclient.html#SpotifyClient.GetCategoryPlaylists) method, and returned to the media browser for display.  Cover art images (if any) are in the form of url links, supplied by the music service for each item.
@@ -271,7 +271,7 @@ Displays the current Spotify Player recently played list for a given device.
 This will allow you to select a media item for play on the device by tapping on the `play` overlay icon of the media item.
 
 ### How it Looks
-<img src="images/MediaBrowser_RecentlyPlayed_01Index.png?v_DATE">
+<img src="images/MediaBrowser/Spotify_RecentlyPlayed_01Index.png?v_DATE">
 
 ### How it Works
 The list of recently played items is queried from the Spotify Web API, and returned to the media browser for display.  Cover art images (if any) are in the form of url links, supplied by the music service for each item.
