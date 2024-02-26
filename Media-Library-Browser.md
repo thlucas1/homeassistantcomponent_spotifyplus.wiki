@@ -28,7 +28,7 @@ A custom icon (or logo) can be displayed for each library index item by adding t
 
 
 ## Playlists
-Displays the playlists owned or followed by the current Spotify user.
+Displays the playlists owned or followed by the Spotify user.
 
 This will allow you to select a media item for play on the device by tapping on the `play` overlay icon of the media item.  You can also display the contents of the playlist by tappping on the media item image outside of the `play` overlay icon.
 
@@ -42,28 +42,53 @@ _Playlist Detail Page_
 <img src="images/MediaBrowser_Playlist_02Detail.png?v_DATE">
 
 ### How it Works
-The list of items is queried from the Spotify Web API using the GetPlaylistFavorites method, and returned to the media browser for display.  Cover art images (if any) are in the form of url links, supplied by the music service for each item.
+The list of items is queried from the Spotify Web API using the [GetPlaylistFavorites](https://spotifywebapipython.readthedocs.io/en/latest/spotifywebapipython/spotifyclient.html#SpotifyClient.GetPlaylistFavorites) method, and returned to the media browser for display.  Cover art images (if any) are in the form of url links, supplied by the music service for each item.
 
 ### Customized Icon
 A custom icon (or logo) can be displayed for this library index entry by adding the image to the `\config\www\images\` location with a filename of `spotifyplus_medialib_recently_played.png`.  The specified image will be displayed in the HA media browser index page.  A stock icon will be displayed if a custom image is not found for an index entry.
 
 
 ## Artists
-Displays the user's followed artists.
+Displays the Spotify user's followed artists.
 
 This will allow you to select a media item for play on the device by tapping on the `play` overlay icon of the media item.  You can also display the artist's albums by tappping on the media item image outside of the `play` overlay icon.
 
 ### How it Looks
-_Playlist Summary Page_
+_Artist Summary Page_
 
-![image](/images/MediaBrowser_Playlist_Summary.png) 
+<img src="images/MediaBrowser_Playlist_02Detail.png?v_DATE">
 
-_Playlist Detail Page_  
+_Artist Albums Page_  
 
-![image](/images/MediaBrowser_Playlist_Detail.png)
+<img src="images/MediaBrowser_Artist_02Albums.png?v_DATE">
+
+_Artist Album Tracks Page_  
+
+<img src="images/MediaBrowser_Artist_03AlbumTracks.png?v_DATE">
 
 ### How it Works
-The list of items is queried from the Spotify Web API using the GetPlaylistFavorites method, and returned to the media browser for display.  Cover art images (if any) are in the form of url links, supplied by the music service for each item.
+The list of items is queried from the Spotify Web API using the [GetArtistsFollowed](https://spotifywebapipython.readthedocs.io/en/latest/spotifywebapipython/spotifyclient.html#SpotifyClient.GetArtistsFollowed) method, and returned to the media browser for display.  Cover art images (if any) are in the form of url links, supplied by the music service for each item.
+
+### Customized Icon
+A custom icon (or logo) can be displayed for this library index entry by adding the image to the `\config\www\images\` location with a filename of `spotifyplus_medialib_recently_played.png`.  The specified image will be displayed in the HA media browser index page.  A stock icon will be displayed if a custom image is not found for an index entry.
+
+
+## Albums
+Displays the Spotify user's album favorites.
+
+This will allow you to select a media item for play on the device by tapping on the `play` overlay icon of the media item.  You can also display the album's tracks by tappping on the media item image outside of the `play` overlay icon.
+
+### How it Looks
+_Album Summary Page_
+
+<img src="images/MediaBrowser_Albums_01Summary.png?v_DATE">
+
+_Album Tracks Page_  
+
+<img src="images/MediaBrowser_Albums_02Tracks.png?v_DATE">
+
+### How it Works
+The list of items is queried from the Spotify Web API using the [GetArtistsFollowed](https://spotifywebapipython.readthedocs.io/en/latest/spotifywebapipython/spotifyclient.html#SpotifyClient.GetArtistsFollowed) method, and returned to the media browser for display.  Cover art images (if any) are in the form of url links, supplied by the music service for each item.
 
 ### Customized Icon
 A custom icon (or logo) can be displayed for this library index entry by adding the image to the `\config\www\images\` location with a filename of `spotifyplus_medialib_recently_played.png`.  The specified image will be displayed in the HA media browser index page.  A stock icon will be displayed if a custom image is not found for an index entry.
@@ -75,7 +100,7 @@ Displays the current Spotify Player recently played list for a given device.
 This will allow you to select a media item for play on the device by tapping on the `play` overlay icon of the media item.
 
 ### How it Looks
-![image](/images/MediaBrowser_RecentlyPlayed.png)
+<img src="images/MediaBrowser_RecentlyPlayed.png?v_DATE">
 
 ### How it Works
 The list of recently played items is queried from the Spotify Web API, and returned to the media browser for display.  Cover art images (if any) are in the form of url links, supplied by the music service for each item.
