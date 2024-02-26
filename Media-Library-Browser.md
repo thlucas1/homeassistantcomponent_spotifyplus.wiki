@@ -244,7 +244,7 @@ The playlists for the category is qu
 A custom icon (or logo) can be displayed for this library index entry by adding the image to the `\config\www\images\` location with a filename of `spotifyplus_medialib_categories.png`.  The specified image will be displayed in the HA media browser index page.  A stock icon will be displayed if a custom image is not found for an index entry.
 
 
-## Made For You
+## Made For You Playlists
 Displays the "Made For You" category playlists, which are created by the Spotify AI engine for the user based on their listening habits.
 
 This will allow you to select a media item for play on the device by tapping on the `play` overlay icon of the media item.  You can also display the contents of the playlist by tappping on the media item image outside of the `play` overlay icon.
