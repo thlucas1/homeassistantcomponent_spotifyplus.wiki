@@ -1,13 +1,46 @@
 # Spotify Developer Application Configuration
-Prior to configuring the SpotifyPlus integration, we need to make sure that it has the necessary authorization and permissions to access your Spotify user-account(s) that will be used in Home Assistant.  
 
-To do this, we must create an Application in the Spotify Developer Portal.  This application will contain Client ID and Client Secret values, which will be used by Home Assistant OAuth2 security to grant access to the SpotifyPlus integration for access of Spotify resources on your behalf.
+This integration utilizes the Spotify Web API services to control the Spotify Connect player, as well as access information on behalf of your Spotify user account(s).  Spotify (not the integration) secures access to its Web API services using the OAuth 2.0 authorization standard.  
 
-You may proceed to the [SpotifyPlus Integration Configuration](#spotifyplus-integration-configuration) section if you have already created a Spotify Developer Application, and have your Client ID and Client Secret values.
+## OAuth2 Authorization Protocol
 
-Otherwise, use the following steps to create a Spotify Developer Application.
+For those already familiar with OAuth 2.0 and how it works, you can probably skip this section.  If you're not familiar with OAuth2, then read on.
 
-## Step 1 - Create a Spotify User Account
+OAuth 2.0 (or OAuth2), which stands for “Open Authorization”, is a standard designed to allow a website or application to access resources hosted by other applications on behalf of a user.  OAuth2 provides consented access and restricts actions of what the client application can perform on resources on behalf of the user, without ever sharing the user's logon credentials.
+
+The OAuth2 protocol provides a way for resource owners to provide a client application with secure delegated access to server resources.  It specifies a process for resource owners to authorize third-party access to their server resources without providing credentials.  OAuth2 essentially allows access tokens to be issued to third-party clients by an authorization server, with the approval of the resource owner (you).  The third party client then uses the access token to access the protected resources hosted by the resource server.
+
+In the case of Home Assistant and our integration, the following can be used when interpreting the OAuth2 authorization flow explained below:
+
+- Client: the Home Assistant OAuth2 Authorization Provider.
+- Resource: the Spotify data accessed - a users playlist, media player commands, etc.
+- Consumer: the SpotifyPlus integration accessing the Resource.
+
+The Spotify Web API supports the OAuth2 `Authorization Code` authorization flow type.  More information on Authorization Flows can be found on the [Spotify Developer Documentation, Authorization](https://developer.spotify.com/documentation/web-api/concepts/authorization) page.
+
+The following lists the basic authorization flow that is performed when accessing Spotify resources.
+
+In the case of our integration, all but the last of the following steps will happen when the integration is installed to Home Assistant and a new Application Credential is defined by using the "Add Service" link.
+
+- The user shows intent.  Basically, it means any access to a restricted resource that requires them to sign in.  It signifies the user's intent to initiate the OAuth2 process to grant access to their data.  
+
+- The user gets permission.  Here, the client prepares an OAuth2 request and directs the user to the OAuth2 authorization server. The server will show a consent screen, listing the kinds of data the client wants to access and what actions it wants to perform.
+
+- The user is redirected to the service provider.  The user is redirected to the authorization server's UI (a web page) where they must log in with their credentials and approve the permissions requested by the client.
+
+- The user gives permission.  Once the user has authenticated, they give consent for the permissions requested.  This is done by clicking on the “Agree” button on the authorization server's UI.
+
+- The consumer obtains an access token.  After successful authentication and approval, the user is redirected back to the client with an authorization code. The client then exchanges this code for an access token by making a server-to-server request.
+
+- The consumer accesses the protected resource.  Finally, the client uses the acquired access token to access the protected resources hosted by the resource server. Depending on the OAuth2 flow, this token can be short-lived and optionally refreshed.
+
+Again, all of the above happens without Home Assistant having to store your Spotify username and password.  Theat's the beauty of OAuth2.
+
+## Pre-Installation Requirements
+
+The following steps need to be completed prior to installing the integration.
+
+### Step 1 - Create a Spotify User Account(s)
 
 An active Spotify account is required.  If you don't have a Spotify user account, then hop out to the Spotify web-site and [create an account](https://www.spotify.com/us/signup?forward_url=https%3A%2F%2Fopen.spotify.com%2F).
 
@@ -15,19 +48,32 @@ A premium-level account is recommended, as Spotify limits playback operations (e
 
 A free-level membership will also work, but you will only be able to browse media and retrieve player playback status with it (no player control, no playing of media content from Home Assistant).
 
-## Step 2 - Create Spotify Developer Application
+### Step 2 - Create Spotify Developer Application(s)
 
-This step will create a new Spotify Developer Application for your Spotify user-account.  This will need to be done for each Spotify user-account that you wish to access from the Home Assistant SpotifyPlus integration, regardless of membership level (premium or free).
+In order for our integration to access Spotify user resources, we must define a Spotify Developer Application in the Spotify Developer Portal.  An Application provides the Client ID and Client Secret needed by the Home Assistant OAuth2 Authorization Provider to request an access token.  The access token will be created when we define the Application Credentials in Home Assistant.  
 
-A - Go to the [Spotify for Developers portal](https://developer.spotify.com/) and log in using your Spotify credentials.  The login button is located toward the upper-right of the screen.  Once you are logged in, go to the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard).  The dashboard (see Figure 2a) is where you can create apps, control the API credentials bound to the app, or just get some nice app usage statistics.  
+NOTE - This will need to be done for each Spotify user-account that you wish to access from the Home Assistant SpotifyPlus integration, regardless of membership level (premium or free).
+
+You may proceed to [Step 3 - XXXX](#spotifyplus-integration-configuration) if you have already created a Spotify Developer Application(s), and have your Client ID / Client Secret values.
+
+Otherwise, use the following steps to create a Spotify Developer Application(s).
+
+#### Step 2a - Spotify Developer Portal Login
+
+Go to the [Spotify for Developers portal](https://developer.spotify.com/) and log in using your Spotify credentials.  The login button is located toward the upper-right of the screen.  Once you are logged in, go to the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard).  The dashboard (see Figure 2a) is where you can create apps, control the API credentials bound to the app, or just get some nice app usage statistics.  
 
 _Figure 2a - Spotify Developer Dashboard_  
 <img src="images/DeviceConfig/SpotifyApp_01DeveloperDashboard.png?v_DATE">
   
-B - Click on the `Create App` button to start the application create process (see Figure 2b). 
+#### Step 2b - Create Application
 
-Use the following details for the input fields on the form - note that it is VERY IMPORTANT that you get the `Redirect URI` correct, as it is case-sensitive and must match exactly what is specified below:
-* App name: `Home Assistant Spotify Plus Integration`
+Click on the `Create App` button to start the application create process (see Figure 2b). 
+
+Use the following details for the input fields on the form.
+
+NOTE - it is VERY IMPORTANT that you get the `Redirect URI` correct, as it is case-sensitive and must match exactly what is specified below!
+
+- App name: `Home Assistant Spotify Plus Integration`
 - App description: `Home Assistant integration that allows Spotify content to be played for a Premium user account.`
 - Website: `https://www.home-assistant.io/`
 - Redirect URI: `https://my.home-assistant.io/redirect/oauth`
@@ -40,7 +86,9 @@ _Figure 2b - Spotify Developer Create App_
 
 Now that the application has been created, we can look at the settings to retrieve the client id and client secret values.
 
-C - Click on the `Settings` button to view the application details form (see Figure 2c).  
+#### Step 2c - Get Client ID / Secret Values
+
+Click on the `Settings` button to view the application details form (see Figure 2c).  
 
 _Figure 2c - Spotify Developer App Details Form_  
 <img src="images/DeviceConfig/SpotifyApp_03AppClientID.png?v_DATE">
@@ -49,73 +97,87 @@ You will need to click on the `View Client Secret` link in order to view the sec
 
 Copy down the Client ID and the Client Secret values, and store them in a safe place.  We will be entering these values into Home Assistant in a later step.  In our example, the client id is `95576e7c24e94c2d839068aa1b2e7f5e`, and the client secret is `28e0224edc8c4419b9adb6feddf33ca6`.  Note that you cannot use OUR example values, as they have been deleted by the time this document is published.
 
-Your new application contains your Client ID and Client Secret needed to authorize the SpotifyPlus integration to use Spotify resources via Home Assistant
+Your new application contains your Client ID and Client Secret needed to authorize the SpotifyPlus integration to use Spotify resources via Home Assistant.
 
-We are now ready to configure the SpotifyPlus integration.
+NOTE - The above steps will need to be done for each Spotify user-account that you wish to access from the Home Assistant SpotifyPlus integration, regardless of membership level (premium or free).
 
+We are now ready to configure the Home Assistant Application Credential for the integration.
 
-# SpotifyPlus Integration Configuration
+### Step 3 - Home Assistant Application Credential(s)
 
-There are currently no configuration options for the SpotifyPlus integration itself, though that may change in the future.  There are OAuth2 application credentials that need to be defined though, which require the Client ID and Client Secret values from your previously defined Spotify Application(s).  
+We are now ready to add Home Assistant Application Credentials for each of the Spotify Developer Applications that were created in [Step 2](#step-2---create-spotify-developer-applications).
 
-Application Credentials are Spotify user specific - authorization and access cannot be shared amongst multiple Spotify users.  You will need to configure credentials for each Spotify user that you wish to access Spotify resources for via the integration.  
+Go to the [Application Credentials](http://homeassistant.local:8123/config/application_credentials) page to list any existing OAuth2 application credentials, as well as define new ones.  This is located under Settings \ Devices & Services \ Application Credentials (have to click the 3 dots menu in the upper right corner).
 
-See the [Spotify Developer Application Configuration](#spotify-developer-application-configuration) section above if you need to create Client ID and Client Secret values for a Spotify User.
+#### Step 3a - Add Application Credential(s)
 
-A premium-level account is recommended, as Spotify limits playback operations (e.g. play, pause, adjust volume, skip to the next track, etc) to premium-level accounts.  You will need a premium-level membership if you want to control the Spotify Connect player from Home Assistant.  Note that the premium-level membership does require a monthly service fee.
+Click the `Add Application Credentials` button to add a new credential.
 
-A free-level membership will also work, but you will only be able to browse media and retrieve player playback status with it (no player control, no playing of media content from Home Assistant).
-
-## Define Application Credentials
-
-Go to the [Application Credentials](http://homeassistant.local:8123/config/application_credentials) page to define OAuth2 application credentials to Home Assistant for a Spotify user.   This is located under Settings \ Devices & Services \ Application Credentials (have to click the 3 dots menu in the upper right corner).
-
-Click on `Add Application Credentials` button to add a new credential.
-
-<img src="images/DeviceConfig/AppCredentials_Add.png?v_DATE">
-
-Fill in the Credential Form fields:
+Fill in the Credential Form fields (see Figure 3a):
 - Integration: `SpotifyPlus` (select from dropdown list).
 - Name: Enter a name for the credential.  I would suggest using "Spotify FIRST LAST" for this value, with FIRST being the Spotify user first name and LAST being the Spotify user last name (e.g. "Spotify John Smith").
 - OAuth client ID: The Client ID value for the Spotify User.
 - OAuth client secret: The Client Secret value for the Spotify User.
-- click `Add` to add the credentials.
+- click `Add` to add the credential.
 
-We are now ready to add the SpotifyPlus integration service for the user.
+_Figure 3a - Home Assistant Application Credentials Form_  
+<img src="images/DeviceConfig/AppCredentials_Add.png?v_DATE">
 
-## Add SpotifyPlus Integration Service
+For multiple Spotify User support, repeat the above step for each of the Spotify Developer Applications that you created.
 
-Go to the [SpotifyPlus Integration Details](http://homeassistant:8123/config/integrations/integration/spotifyplus) page to add a service for a Spotify user account.
+We are now ready to add the SpotifyPlus integration.
+
+## SpotifyPlus Integration Install
+
+Use the following steps to install and configure the integration.
+
+### Step 4a - Integration Install
+
+Go to the [Integrations Dashboard](http://homeassistant.local:8123/config/integrations/dashboard) page to add the integration.  This is located under Settings \ Devices & Services.  Click on the `Add Integration` button to start the process.
+
+Or, if you have already added the integration and want to add another Spotify user, go to the [SpotifyPlus Integration Details](http://homeassistant:8123/config/integrations/integration/spotifyplus) page and use the `ADD SERVICE` button.
 <img src="images/DeviceConfig/AddService.png?v_DATE">  
 
-Perform the following steps to add the integration:
-- Click the `ADD SERVICE` button to add a new SpotifyPlus service.  
+### Step 4b - Select Application Credential
 
-  The `Select SpotifyPlus OAuth Credential` form is displayed:  
+The OAuth Application Credential selection form (see Figure 4b) should be displayed at this point.  This will allow you to select the Application Credential that was defined earlier for the Spotify user you wish to add access for.
 
-  <img src="images/DeviceConfig/AddService_01AppCredentialSelect.png?v_DATE">  
-- Check the button next to the Application Credential item that was previously defined.
-Click `Submit` to start the Spotify authorization process.
+Check the button next to the Application Credential item that was previously defined, and click `Submit` to start the Spotify authorization process.
 
-  Home Assistant OAuth2 security will now open a secure browser window to the Spotify authorization web-site, prompting you for your Spotify login credentials:  
+_Figure 4b - Select SpotifyPlus OAuth Credential Form_  
+<img src="images/DeviceConfig/AddService_01AppCredentialSelect.png?v_DATE">  
 
-- Enter your Spotify username and password credentials.  
+### Step 4c - Spotify Login
 
-  <img src="images/DeviceConfig/AddService_02SpotifyLogin.png?v_DATE">  
+Home Assistant OAuth2 security will now open a secure browser window to the Spotify authorization web-site (see Figure 4c), prompting you for your Spotify login credentials (see Figure 4c).  
 
-  Note that the Spotify login prompt may be bypassed if you have logged into Spotify before and are using cached credentials.  If that is the case, you will see the Authorize Form instead.  If this happens, MAKE SURE that the Spotify user display name is the same Spotify account that you entered Application Credentials for!
+Enter your Spotify username and password credentials.  
 
-- Click on `Agree` to allow Home Assistant to access Spotify resources on your behalf.  
+_Figure 4c - Spotify Login Form_  
+<img src="images/DeviceConfig/AddService_02SpotifyLogin.png?v_DATE">  
 
+  Note that the Spotify login prompt may be bypassed if you have logged into Spotify before and are using cached credentials.  If that is the case, you will see the Authorization Form instead.  If this happens, MAKE SURE that the Spotify user display name is the same Spotify account that you entered Application Credentials for!
+
+### Step 4d - Spotify Authorization
+
+Click on `Agree` on the Spotify Authorization Access Form (see Figure 4d) to allow Home Assistant to access Spotify resources on your behalf.  
+
+_Figure 4d - Spotify Authorization Access Form_  
   <img src="images/DeviceConfig/AddService_03SpotifyAccessApprove.png?v_DATE">  
   <img src="images/DeviceConfig/AddService_04SpotifyAccessApprove02.png?v_DATE">  
 
-- Click on `Link Account` to allow Home Assistant to link the OAuth2 Application Credential to Spotify.  
+### Step 4e - Home Assistant Link Account
 
-  <img src="images/DeviceConfig/AddService_05HALinkAccount.png?v_DATE">  
+Click on `Link Account` (see Figure 4e) to allow Home Assistant to link the OAuth2 Application Credential to Spotify.  
 
-- Verify the Success result and click on `FINISH` to complete the setup for this user.
+_Figure 4e - Home Assistant Link Account Form_  
+<img src="images/DeviceConfig/AddService_05HALinkAccount.png?v_DATE">  
 
-  <img src="images/DeviceConfig/AddService_06Success.png?v_DATE">  
+### Step 4f - Verify Results
 
-Repeat the [Add SpotifyPlus Integration Service](#add-spotifyplus-integration-service) steps for each Spotify user account that needs to be added.
+Verify the result (see Figure 4f) and click on `FINISH` to complete the setup for this user if the addition was successful.
+
+_Figure 4f - Integration Added Form_  
+<img src="images/DeviceConfig/AddService_06Success.png?v_DATE">  
+
+Repeat the [SpotifyPlus Integration Install](#spotifyplus-integration-install) steps for each Spotify user account that needs to be added.
