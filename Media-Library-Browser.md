@@ -6,7 +6,7 @@ The following library index node content is supported:
 - [Artists](#artists)
 - [Albums](#albums)
 - [Tracks](#tracks)
-- [Poscasts](#podcasts)
+- [Podcasts](#podcasts)
 - [Top Artists](#top-artists)
 - [Top Tracks](#top-tracks)
 - [Featured Playlists](#featured-playlists)
