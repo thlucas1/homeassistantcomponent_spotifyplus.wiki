@@ -1,6 +1,23 @@
 # Spotify Developer Application Configuration
 
-This integration utilizes the Spotify Web API services to control the Spotify Connect player, as well as access information on behalf of your Spotify user account(s).  Spotify (not the integration) secures access to its Web API services using the OAuth 2.0 authorization standard.  
+This integration utilizes the Spotify Web API services to control the Spotify Connect player, as well as access information on behalf of your Spotify user account(s).  Spotify secures access to its Web API services using the OAuth 2.0 authorization standard, so there are some pre-requisites to complete before installing the integration to Home Assistant.
+
+This page is fairly lengthy, so use the following index to get to where you want to be:
+* [OAuth2 Authorization Protocol](#oauth2-authorization-protocol)
+* [Pre-Installation Requirements](#pre-installation-requirements)
+  * [Create Spotify User Account(s)](#step-1---create-a-spotify-user-accounts)
+  * [Create Spotify Developer App(s)](#step-2---create-spotify-developer-applications)
+* [Home Assistant Applicatoin Credentials](#step-3---home-assistant-application-credentials)
+  * [Add Application Credentials](#step-3a---add-application-credentials)
+* [SpotifyPlus Integration Install](#spotifyplus-integration-install)
+  * [Integration Install](#step-4a---integration-install)
+  * [Select Application Credential](#step-4b---select-application-credential)
+  * [Spotify Login](#step-4c---spotify-login)
+  * [Spotify Authorization](#step-4d---spotify-authorization)
+  * [Home Assistant Link Account](#step-4e---home-assistant-link-account)
+  * [Verify Results](#step-4f---verify-results)
+
+Or continue reading for detailed information on how things work pertaining to the installation process.
 
 ## OAuth2 Authorization Protocol
 
