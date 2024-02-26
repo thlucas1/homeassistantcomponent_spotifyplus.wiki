@@ -16,6 +16,9 @@ This page is fairly lengthy, so use the following index to get to where you want
   * [Spotify Authorization](#step-4d---spotify-authorization)
   * [Home Assistant Link Account](#step-4e---home-assistant-link-account)
   * [Verify Results](#step-4f---verify-results)
+* [SpotifyPlus Integration Remove](#spotifyplus-integration-remove)
+  * [Remove Integration](#step-5a---remove-integration)
+  * [Remove Application Credential](#step-5b---remove-application-credential)
 
 Or continue reading for detailed information on how things work pertaining to the installation process.
 
@@ -23,7 +26,7 @@ Or continue reading for detailed information on how things work pertaining to th
 
 For those already familiar with OAuth 2.0 and how it works, you can probably skip this section.  If you're not familiar with OAuth2, then read on.
 
-OAuth 2.0 (or OAuth2), which stands for “Open Authorization”, is a standard designed to allow a website or application to access resources hosted by other applications on behalf of a user.  OAuth2 provides consented access and restricts actions of what the client application can perform on resources on behalf of the user, without ever sharing the user's logon credentials.
+OAuth 2.0 (or OAuth2), which stands for “Open Authorization”, is a standard designed to allow an application to access resources hosted by other applications on behalf of a user.  OAuth2 provides consented access and restricts actions of what the client application can perform on resources on behalf of the user, without ever sharing the user's logon credentials.
 
 The OAuth2 protocol provides a way for resource owners to provide a client application with secure delegated access to server resources.  It specifies a process for resource owners to authorize third-party access to their server resources without providing credentials.  OAuth2 essentially allows access tokens to be issued to third-party clients by an authorization server, with the approval of the resource owner (you).  The third party client then uses the access token to access the protected resources hosted by the resource server.
 
@@ -33,7 +36,7 @@ In the case of Home Assistant and our integration, the following can be used whe
 - Resource: the Spotify data accessed - a users playlist, media player commands, etc.
 - Consumer: the SpotifyPlus integration accessing the Resource.
 
-The Spotify Web API supports the OAuth2 `Authorization Code` authorization flow type.  More information on Authorization Flows can be found on the [Spotify Developer Documentation, Authorization](https://developer.spotify.com/documentation/web-api/concepts/authorization) page.
+The Spotify Web API supports the OAuth2 `Authorization Code` authorization flow type.  More information on Spotify Authorization Flows can be found on the [Spotify Developer Documentation, Authorization](https://developer.spotify.com/documentation/web-api/concepts/authorization) page.
 
 The following lists the basic authorization flow that is performed when accessing Spotify resources.
 
@@ -71,7 +74,7 @@ In order for our integration to access Spotify user resources, we must define a 
 
 NOTE - This will need to be done for each Spotify user-account that you wish to access from the Home Assistant SpotifyPlus integration, regardless of membership level (premium or free).
 
-You may proceed to [Step 3 - XXXX](#spotifyplus-integration-configuration) if you have already created a Spotify Developer Application(s), and have your Client ID / Client Secret values.
+You may proceed to [Step 3 - Home Assistant Application Credential(s)](#step-3---home-assistant-application-credentials) if you have already created a Spotify Developer Application(s), and have your Client ID / Client Secret values.
 
 Otherwise, use the following steps to create a Spotify Developer Application(s).
 
@@ -80,7 +83,7 @@ Otherwise, use the following steps to create a Spotify Developer Application(s).
 Go to the [Spotify for Developers portal](https://developer.spotify.com/) and log in using your Spotify credentials.  The login button is located toward the upper-right of the screen.  Once you are logged in, go to the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard).  The dashboard (see Figure 2a) is where you can create apps, control the API credentials bound to the app, or just get some nice app usage statistics.  
 
 _Figure 2a - Spotify Developer Dashboard_  
-<img src="images/DeviceConfig/SpotifyApp_01DeveloperDashboard.png?v_DATE">
+<img src="images/DeviceConfig/SpotifyApp_01DeveloperDashboard.png?v01_20240225">
   
 #### Step 2b - Create Application
 
@@ -99,7 +102,7 @@ NOTE - it is VERY IMPORTANT that you get the `Redirect URI` correct, as it is ca
 - Click the `Save` button to save the application.
 
 _Figure 2b - Spotify Developer Create App_  
-<img src="images/DeviceConfig/SpotifyApp_02CreateApplication.png?v_DATE">
+<img src="images/DeviceConfig/SpotifyApp_02CreateApplication.png?v01_20240225">
 
 Now that the application has been created, we can look at the settings to retrieve the client id and client secret values.
 
@@ -108,7 +111,7 @@ Now that the application has been created, we can look at the settings to retrie
 Click on the `Settings` button to view the application details form (see Figure 2c).  
 
 _Figure 2c - Spotify Developer App Details Form_  
-<img src="images/DeviceConfig/SpotifyApp_03AppClientID.png?v_DATE">
+<img src="images/DeviceConfig/SpotifyApp_03AppClientID.png?v01_20240225">
 
 You will need to click on the `View Client Secret` link in order to view the secret.  
 
@@ -138,7 +141,7 @@ Fill in the Credential Form fields (see Figure 3a):
 - click `Add` to add the credential.
 
 _Figure 3a - Home Assistant Application Credentials Form_  
-<img src="images/DeviceConfig/AppCredentials_Add.png?v_DATE">
+<img src="images/DeviceConfig/AppCredentials_Add.png?v01_20240225">
 
 For multiple Spotify User support, repeat the above step for each of the Spotify Developer Applications that you created.
 
@@ -153,7 +156,7 @@ Use the following steps to install and configure the integration.
 Go to the [Integrations Dashboard](http://homeassistant.local:8123/config/integrations/dashboard) page to add the integration.  This is located under Settings \ Devices & Services.  Click on the `Add Integration` button to start the process.
 
 Or, if you have already added the integration and want to add another Spotify user, go to the [SpotifyPlus Integration Details](http://homeassistant:8123/config/integrations/integration/spotifyplus) page and use the `ADD SERVICE` button.
-<img src="images/DeviceConfig/AddService.png?v_DATE">  
+<img src="images/DeviceConfig/AddService.png?v01_20240225">  
 
 ### Step 4b - Select Application Credential
 
@@ -162,7 +165,7 @@ The OAuth Application Credential selection form (see Figure 4b) should be displa
 Check the button next to the Application Credential item that was previously defined, and click `Submit` to start the Spotify authorization process.
 
 _Figure 4b - Select SpotifyPlus OAuth Credential Form_  
-<img src="images/DeviceConfig/AddService_01AppCredentialSelect.png?v_DATE">  
+<img src="images/DeviceConfig/AddService_01AppCredentialSelect.png?v01_20240225">  
 
 ### Step 4c - Spotify Login
 
@@ -171,7 +174,7 @@ Home Assistant OAuth2 security will now open a secure browser window to the Spot
 Enter your Spotify username and password credentials.  
 
 _Figure 4c - Spotify Login Form_  
-<img src="images/DeviceConfig/AddService_02SpotifyLogin.png?v_DATE">  
+<img src="images/DeviceConfig/AddService_02SpotifyLogin.png?v01_20240225">  
 
   Note that the Spotify login prompt may be bypassed if you have logged into Spotify before and are using cached credentials.  If that is the case, you will see the Authorization Form instead.  If this happens, MAKE SURE that the Spotify user display name is the same Spotify account that you entered Application Credentials for!
 
@@ -180,21 +183,47 @@ _Figure 4c - Spotify Login Form_
 Click on `Agree` on the Spotify Authorization Access Form (see Figure 4d) to allow Home Assistant to access Spotify resources on your behalf.  
 
 _Figure 4d - Spotify Authorization Access Form_  
-  <img src="images/DeviceConfig/AddService_03SpotifyAccessApprove.png?v_DATE">  
-  <img src="images/DeviceConfig/AddService_04SpotifyAccessApprove02.png?v_DATE">  
+  <img src="images/DeviceConfig/AddService_03SpotifyAccessApprove.png?v01_20240225">  
+  <img src="images/DeviceConfig/AddService_04SpotifyAccessApprove02.png?v01_20240225">  
 
 ### Step 4e - Home Assistant Link Account
 
 Click on `Link Account` (see Figure 4e) to allow Home Assistant to link the OAuth2 Application Credential to Spotify.  
 
 _Figure 4e - Home Assistant Link Account Form_  
-<img src="images/DeviceConfig/AddService_05HALinkAccount.png?v_DATE">  
+<img src="images/DeviceConfig/AddService_05HALinkAccount.png?v01_20240225">  
 
 ### Step 4f - Verify Results
 
 Verify the result (see Figure 4f) and click on `FINISH` to complete the setup for this user if the addition was successful.
 
 _Figure 4f - Integration Added Form_  
-<img src="images/DeviceConfig/AddService_06Success.png?v_DATE">  
+<img src="images/DeviceConfig/AddService_06Success.png?v01_20240225">  
 
 Repeat the [SpotifyPlus Integration Install](#spotifyplus-integration-install) steps for each Spotify user account that needs to be added.
+
+## SpotifyPlus Integration Remove
+
+Use the following steps to remove the integration.
+
+### Step 5a - Remove Integration
+
+Go to the [SpotifyPlus Integration Dashboard](http://homeassistant:8123/config/integrations/integration/spotifyplus) page to remove the integration.  This is located under Settings \ Devices & Services \ Spotify Plus.
+
+From the Integration Summary Form (see Figure 5a), click the 3 dots menu next to the service that you want to remove and select the `Delete` menu item.  A confirmation dialog box will be displayed - just click `DELETE` to confirm the action.
+
+_Figure 5a - Integration Remove Confirm Form_  
+<img src="images/DeviceConfig/RemoveService_01Integration.png?v01_20240225">   
+
+_Figure 5a2 - Integration Remove Confirm Form_  
+<img src="images/DeviceConfig/RemoveService_02Confirm.png?v01_20240225">  
+
+### Step 5b - Remove Application Credential
+
+Home Assistant will also prompt you (see Figure 5b) to remove the Application Credentials associated with the integration.  You can either keep the Application Credentials or delete them.  
+
+I would suggest keeping them if you are going to re-install the integration later, which will save you the process of re-entering them again later.  If you choose to keep them, but decide later that you don't need them, they can still be removed via the [Application Credentials](http://homeassistant.local:8123/config/application_credentials) page.
+
+_Figure 5b - Application Credential Remove Confirm Form_  
+<img src="images/DeviceConfig/RemoveService_03ApplicationCredentials.png?v01_20240225">  
+
