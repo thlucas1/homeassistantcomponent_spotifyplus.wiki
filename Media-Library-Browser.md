@@ -2,9 +2,18 @@ Media Library Browsing support was enabled with the 1.0.1 release version of the
 
 The following library index node content is supported:
 
-- [Pandora Stations](#pandora-stations)
-- [SoundTouch Presets](#soundtouch-presets)
-- [SoundTouch Recently Played](#soundtouch-recently-played)
+- [Playlists](#playlists)
+- [Artists](#artists)
+- [Albums](#albums)
+- [Tracks](#tracks)
+- [Poscasts](#podcasts)
+- [Top Artists](#top-artists)
+- [Top Tracks](#top-tracks)
+- [Featured Playlists](#featured-playlists)
+- [New Releases](#new-releases)
+- [Categories](#categories)
+- [Made For You Playlists](#made-for-you-playlists)
+- [Recently Played](#recently-played)
 
 ### How it Looks
 <img src="images/MediaBrowser_Index.png?v_DATE">
@@ -21,7 +30,28 @@ A custom icon (or logo) can be displayed for each library index item by adding t
 ## Playlists
 Displays the playlists owned or followed by the current Spotify user.
 
-This will allow you to select a playlist item for play on the device by tapping on the `play` overlay icon of a playlist.  You can also display the contents of the playlist by tappping on the playlist image outside of the `play` overlay icon.
+This will allow you to select a media item for play on the device by tapping on the `play` overlay icon of the media item.  You can also display the contents of the playlist by tappping on the media item image outside of the `play` overlay icon.
+
+### How it Looks
+_Playlist Summary Page_
+
+<img src="images/MediaBrowser_Playlist_01Summary.png?v_DATE">
+
+_Playlist Detail Page_  
+
+<img src="images/MediaBrowser_Playlist_02Detail.png?v_DATE">
+
+### How it Works
+The list of items is queried from the Spotify Web API using the GetPlaylistFavorites method, and returned to the media browser for display.  Cover art images (if any) are in the form of url links, supplied by the music service for each item.
+
+### Customized Icon
+A custom icon (or logo) can be displayed for this library index entry by adding the image to the `\config\www\images\` location with a filename of `spotifyplus_medialib_recently_played.png`.  The specified image will be displayed in the HA media browser index page.  A stock icon will be displayed if a custom image is not found for an index entry.
+
+
+## Artists
+Displays the user's followed artists.
+
+This will allow you to select a media item for play on the device by tapping on the `play` overlay icon of the media item.  You can also display the artist's albums by tappping on the media item image outside of the `play` overlay icon.
 
 ### How it Looks
 _Playlist Summary Page_
@@ -42,7 +72,7 @@ A custom icon (or logo) can be displayed for this library index entry by adding 
 ## Recently Played
 Displays the current Spotify Player recently played list for a given device. 
 
-This will allow you to select a recently played item for play on the device by tapping on the selected content item.  
+This will allow you to select a media item for play on the device by tapping on the `play` overlay icon of the media item.
 
 ### How it Looks
 ![image](/images/MediaBrowser_RecentlyPlayed.png)
