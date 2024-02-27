@@ -4,6 +4,7 @@ Here are a few helpful links to get you started:
 * [Installation Instructions](./Installation-Instructions)
 * [Services Provided by the Integration](./Services-Provided)
 * [Media Library Browser](./Media-Library-Browser)
+* [Device Configuration Options](./Device-Configuration-Options)
 * [Advanced Logging using SmartInspect](./SmartInspect-Logging-Configuration)
 
 To the right, you will find a complete menu of helpful pages that contain more information about the integration.
