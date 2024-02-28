@@ -76,3 +76,5 @@ user_profile:
 result:
   ... <data truncated for brevity - same results as Spotify Web API returns>
 ```
+
+TODO - Still working on documenting these services - stay tuned!
