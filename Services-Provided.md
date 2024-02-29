@@ -364,6 +364,42 @@ result:
 ```
 
 
+# Get Player Devices
+Get information about a user's available Spotify Connect player devices.  Some device models are not supported and will not be listed in the API response.
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
+- `refresh` - True to return real-time information from the spotify web api and update the cache; otherwise, False to just return the cached values.
+
+#### Example YAML
+```
+service: spotifyplus.get_player_devices
+data:
+  entity_id: media_player.spotifyplus_todd_l
+  refresh: true
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A list of `Device` objects that contain the device details, sorted by name.
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result:
+  ... <data truncated for brevity - same results as Spotify Web API returns>
+```
+
+
 # Get Player Queue Info
 Get the list of objects that make up the user's playback queue.
 
