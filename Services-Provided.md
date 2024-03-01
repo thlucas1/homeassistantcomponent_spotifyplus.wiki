@@ -895,7 +895,7 @@ All parameters are required unless otherwise noted.
 service: spotifyplus.search_audiobooks
 data:
   entity_id: media_player.spotifyplus_todd_l
-  criteria: The Sword of Shannara
+  criteria: The Elfstones of Shannara
   include_external: audio
   limit_total: 2
 ```
