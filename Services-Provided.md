@@ -789,6 +789,178 @@ result:
 ```
 
 
+# Search Albums
+Get Spotify catalog information about Albums that match a keyword string. 
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
+- `criteria` - The criteria to search for (e.g. "Daily Mix"). Example: "Daily Mix"
+- `limit` - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
+- `offset` - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
+- `market` - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
+- `include_external` - If 'audio' is specified it signals that the client can play externally hosted audio content, and marks the content as playable in the response. By default externally hosted audio content is marked as unplayable in the response.  Allowed values are 'audio'.  Example: "audio"
+- `limit_total` - The maximum number of items to return for the request.  If specified, this argument overrides the limit and offset argument values and paging is automatically used to retrieve all available items up to the specified limit total.
+  
+#### Example YAML
+```
+service: spotifyplus.search_albums
+data:
+  entity_id: media_player.spotifyplus_todd_l
+  criteria: Welcome to the New
+  include_external: audio
+  limit_total: 2
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A `AlbumPageSimplified` object of matching results.  
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result:
+  ... <data truncated for brevity - same results as Spotify Web API returns>
+```
+
+
+# Search Artists
+Get Spotify catalog information about Artists that match a keyword string. 
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
+- `criteria` - The criteria to search for (e.g. "Daily Mix"). Example: "Daily Mix"
+- `limit` - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
+- `offset` - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
+- `market` - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
+- `include_external` - If 'audio' is specified it signals that the client can play externally hosted audio content, and marks the content as playable in the response. By default externally hosted audio content is marked as unplayable in the response.  Allowed values are 'audio'.  Example: "audio"
+- `limit_total` - The maximum number of items to return for the request.  If specified, this argument overrides the limit and offset argument values and paging is automatically used to retrieve all available items up to the specified limit total.
+  
+#### Example YAML
+```
+service: spotifyplus.search_artists
+data:
+  entity_id: media_player.spotifyplus_todd_l
+  criteria: MercyMe
+  include_external: audio
+  limit_total: 2
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A `ArtistPage` object of matching results.  
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result:
+  ... <data truncated for brevity - same results as Spotify Web API returns>
+```
+
+
+# Search Audiobooks
+Get Spotify catalog information about Audiobooks that match a keyword string. 
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
+- `criteria` - The criteria to search for (e.g. "Daily Mix"). Example: "Daily Mix"
+- `limit` - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
+- `offset` - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
+- `market` - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
+- `include_external` - If 'audio' is specified it signals that the client can play externally hosted audio content, and marks the content as playable in the response. By default externally hosted audio content is marked as unplayable in the response.  Allowed values are 'audio'.  Example: "audio"
+- `limit_total` - The maximum number of items to return for the request.  If specified, this argument overrides the limit and offset argument values and paging is automatically used to retrieve all available items up to the specified limit total.
+  
+#### Example YAML
+```
+service: spotifyplus.search_audiobooks
+data:
+  entity_id: media_player.spotifyplus_todd_l
+  criteria: The Sword of Shannara
+  include_external: audio
+  limit_total: 2
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A `AudiobookPageSimplified` object of matching results.  
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result:
+  ... <data truncated for brevity - same results as Spotify Web API returns>
+```
+
+
+# Search Episodes
+Get Spotify catalog information about Episodes that match a keyword string. 
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
+- `criteria` - The criteria to search for (e.g. "Daily Mix"). Example: "Daily Mix"
+- `limit` - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
+- `offset` - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
+- `market` - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
+- `include_external` - If 'audio' is specified it signals that the client can play externally hosted audio content, and marks the content as playable in the response. By default externally hosted audio content is marked as unplayable in the response.  Allowed values are 'audio'.  Example: "audio"
+- `limit_total` - The maximum number of items to return for the request.  If specified, this argument overrides the limit and offset argument values and paging is automatically used to retrieve all available items up to the specified limit total.
+  
+#### Example YAML
+```
+service: spotifyplus.search_episodes
+data:
+  entity_id: media_player.spotifyplus_todd_l
+  criteria: Armchair Anonymous
+  include_external: audio
+  limit_total: 2
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A `EpisodePageSimplified` object of matching results.  
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result:
+  ... <data truncated for brevity - same results as Spotify Web API returns>
+```
+
+
 # Search Playlists
 Get Spotify catalog information about Playlists that match a keyword string. 
 
@@ -803,7 +975,6 @@ All parameters are required unless otherwise noted.
 - `market` - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
 - `include_external` - If 'audio' is specified it signals that the client can play externally hosted audio content, and marks the content as playable in the response. By default externally hosted audio content is marked as unplayable in the response.  Allowed values are 'audio'.  Example: "audio"
 - `limit_total` - The maximum number of items to return for the request.  If specified, this argument overrides the limit and offset argument values and paging is automatically used to retrieve all available items up to the specified limit total.
-- `spotify_owned_only` - True to return only found items that are owned by spotify (e.g. content generated for you by the spotify AI engine); otherwise, False to return all found items.  Default is False.
   
 #### Example YAML
 ```
@@ -831,3 +1002,90 @@ user_profile:
 result:
   ... <data truncated for brevity - same results as Spotify Web API returns>
 ```
+
+# Search Shows
+Get Spotify catalog information about Shows that match a keyword string. 
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
+- `criteria` - The criteria to search for (e.g. "Daily Mix"). Example: "Daily Mix"
+- `limit` - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
+- `offset` - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
+- `market` - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
+- `include_external` - If 'audio' is specified it signals that the client can play externally hosted audio content, and marks the content as playable in the response. By default externally hosted audio content is marked as unplayable in the response.  Allowed values are 'audio'.  Example: "audio"
+- `limit_total` - The maximum number of items to return for the request.  If specified, this argument overrides the limit and offset argument values and paging is automatically used to retrieve all available items up to the specified limit total.
+  
+#### Example YAML
+```
+service: spotifyplus.search_shows
+data:
+  entity_id: media_player.spotifyplus_todd_l
+  criteria: Dax Shepard
+  include_external: audio
+  limit_total: 2
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A `ShowPageSimplified` object of matching results.  
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result:
+  ... <data truncated for brevity - same results as Spotify Web API returns>
+```
+
+
+# Search Tracks
+Get Spotify catalog information about Tracks that match a keyword string. 
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
+- `criteria` - The criteria to search for (e.g. "Daily Mix"). Example: "Daily Mix"
+- `limit` - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
+- `offset` - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
+- `market` - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
+- `include_external` - If 'audio' is specified it signals that the client can play externally hosted audio content, and marks the content as playable in the response. By default externally hosted audio content is marked as unplayable in the response.  Allowed values are 'audio'.  Example: "audio"
+- `limit_total` - The maximum number of items to return for the request.  If specified, this argument overrides the limit and offset argument values and paging is automatically used to retrieve all available items up to the specified limit total.
+  
+#### Example YAML
+```
+service: spotifyplus.search_tracks
+data:
+  entity_id: media_player.spotifyplus_todd_l
+  criteria: Dear Younger Me
+  include_external: audio
+  limit_total: 2
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A `TrackPage` object of matching results.  
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result:
+  ... <data truncated for brevity - same results as Spotify Web API returns>
+```
+
+
