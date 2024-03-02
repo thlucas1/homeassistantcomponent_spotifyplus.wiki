@@ -47,7 +47,7 @@ All parameters are required unless otherwise noted.
 ```
 service: spotifyplus.get_album
 data:
-  entity_id: media_player.spotifyplus_todd_l
+  entity_id: media_player.spotifyplus_john_s
   album_id: 6vc9OTcyd3hyzabCmsdnwE
 ```
 
@@ -87,7 +87,7 @@ All parameters are required unless otherwise noted.
 ```
 service: spotifyplus.get_album_favorites
 data:
-  entity_id: media_player.spotifyplus_todd_l
+  entity_id: media_player.spotifyplus_john_s
   limit_total: 100
 ```
 
@@ -127,7 +127,7 @@ All parameters are required unless otherwise noted.
 ```
 service: spotifyplus.get_album_new_releases
 data:
-  entity_id: media_player.spotifyplus_todd_l
+  entity_id: media_player.spotifyplus_john_s
   limit_total: 100
 ```
 
@@ -164,7 +164,7 @@ All parameters are required unless otherwise noted.
 ```
 service: spotifyplus.get_artist
 data:
-  entity_id: media_player.spotifyplus_todd_l
+  entity_id: media_player.spotifyplus_john_s
   artist_id: 6APm8EjxOHSYM5B4i3vT3q
 ```
 
@@ -206,7 +206,7 @@ All parameters are required unless otherwise noted.
 ```
 service: spotifyplus.get_artist_albums
 data:
-  entity_id: media_player.spotifyplus_todd_l
+  entity_id: media_player.spotifyplus_john_s
   artist_id: 6APm8EjxOHSYM5B4i3vT3q
   include_groups: album
   limit_total: 100
@@ -248,7 +248,7 @@ All parameters are required unless otherwise noted.
 ```
 service: spotifyplus.get_artists_followed
 data:
-  entity_id: media_player.spotifyplus_todd_l
+  entity_id: media_player.spotifyplus_john_s
   after: 6APm8EjxOHSYM5B4i3vT3q
   limit_total: 100
 ```
@@ -288,7 +288,7 @@ All parameters are required unless otherwise noted.
 ```
 service: spotifyplus.get_browse_categorys_list
 data:
-  entity_id: media_player.spotifyplus_todd_l
+  entity_id: media_player.spotifyplus_john_s
 ```
 
 #### Example Response
@@ -328,7 +328,7 @@ All parameters are required unless otherwise noted.
 ```
 service: spotifyplus.get_category_playlists
 data:
-  entity_id: media_player.spotifyplus_todd_l
+  entity_id: media_player.spotifyplus_john_s
   category_id: dinner
   limit_total: 100
 ```
@@ -373,7 +373,7 @@ All parameters are required unless otherwise noted.
 ```
 service: spotifyplus.get_featured_playlists
 data:
-  entity_id: media_player.spotifyplus_todd_l
+  entity_id: media_player.spotifyplus_john_s
   limit_total: 100
 ```
 
@@ -410,7 +410,7 @@ All parameters are required unless otherwise noted.
 ```
 service: spotifyplus.get_player_devices
 data:
-  entity_id: media_player.spotifyplus_todd_l
+  entity_id: media_player.spotifyplus_john_s
   refresh: true
 ```
 
@@ -445,7 +445,7 @@ All parameters are required unless otherwise noted.
 ```
 service: spotifyplus.get_player_queue_info
 data:
-  entity_id: media_player.spotifyplus_todd_l
+  entity_id: media_player.spotifyplus_john_s
 ```
 
 #### Example Response
@@ -483,7 +483,7 @@ All parameters are required unless otherwise noted.
 ```
 service: spotifyplus.get_player_recent_tracks
 data:
-  entity_id: media_player.spotifyplus_todd_l
+  entity_id: media_player.spotifyplus_john_s
   after: 1706218456821
   limit_total: 50
 ```
@@ -523,7 +523,7 @@ All parameters are required unless otherwise noted.
 ```
 service: spotifyplus.get_playlist
 data:
-  entity_id: media_player.spotifyplus_todd_l
+  entity_id: media_player.spotifyplus_john_s
   playlist_id: 5v5ETK9WFXAnGQ3MRubKuE
   fields: >-
     description,id,name,public,snapshot_id,type,uri,tracks(limit,next,offset,previous,total,items(track(id,name,track_number,type,uri,album(id,images,name,total_tracks,type,uri,artists(id,name,type,uri)))))
@@ -564,7 +564,7 @@ All parameters are required unless otherwise noted.
 ```
 service: spotifyplus.get_playlist_favorites
 data:
-  entity_id: media_player.spotifyplus_todd_l
+  entity_id: media_player.spotifyplus_john_s
   limit_total: 100
 ```
 
@@ -601,7 +601,7 @@ All parameters are required unless otherwise noted.
 ```
 service: spotifyplus.get_show
 data:
-  entity_id: media_player.spotifyplus_todd_l
+  entity_id: media_player.spotifyplus_john_s
   show_id: 5CfCWKI5pZ28U0uOzXkDHe
 ```
 
@@ -641,7 +641,7 @@ All parameters are required unless otherwise noted.
 ```
 service: spotifyplus.get_show_episodes
 data:
-  entity_id: media_player.spotifyplus_todd_l
+  entity_id: media_player.spotifyplus_john_s
   show_id: 6kAsbP8pxwaU2kPibKTuHE
   limit_total: 20
 ```
@@ -680,7 +680,7 @@ All parameters are required unless otherwise noted.
 ```
 service: spotifyplus.get_show_favorites
 data:
-  entity_id: media_player.spotifyplus_todd_l
+  entity_id: media_player.spotifyplus_john_s
   limit_total: 100
 ```
 
@@ -719,7 +719,7 @@ All parameters are required unless otherwise noted.
 ```
 service: spotifyplus.get_track_favorites
 data:
-  entity_id: media_player.spotifyplus_todd_l
+  entity_id: media_player.spotifyplus_john_s
   limit_total: 100
 ```
 
@@ -758,7 +758,7 @@ All parameters are required unless otherwise noted.
 ```
 service: spotifyplus.get_users_top_artists
 data:
-  entity_id: media_player.spotifyplus_todd_l
+  entity_id: media_player.spotifyplus_john_s
   time_range: long_term
   limit_total: 20
 ```
@@ -798,7 +798,7 @@ All parameters are required unless otherwise noted.
 ```
 service: spotifyplus.get_users_top_tracks
 data:
-  entity_id: media_player.spotifyplus_todd_l
+  entity_id: media_player.spotifyplus_john_s
   time_range: long_term
   limit_total: 20
 ```
@@ -840,7 +840,7 @@ Play the specified album, starting at the first track (zero offset).
 ```
 service: spotifyplus.player_media_play_context
 data:
-  entity_id: media_player.spotifyplus_todd_l
+  entity_id: media_player.spotifyplus_john_s
   context_uri: spotify:album:6vc9OTcyd3hyzabCmsdnwE
   offset_position: 0
 ```
@@ -848,7 +848,7 @@ Play the specified album, starting at the fourth track (zero offset).
 ```
 service: spotifyplus.player_media_play_context
 data:
-  entity_id: media_player.spotifyplus_todd_l
+  entity_id: media_player.spotifyplus_john_s
   context_uri: spotify:album:6vc9OTcyd3hyzabCmsdnwE
   offset_position: 3
 ```
@@ -856,7 +856,7 @@ Play the specified playlist, starting at the specified track URI.
 ```
 service: spotifyplus.player_media_play_context
 data:
-  entity_id: media_player.spotifyplus_todd_l
+  entity_id: media_player.spotifyplus_john_s
   context_uri: spotify:playlist:6M8n0Sp9895BXEE0MbGPde
   offset_uri: spotify:track:6zb0RH9FmYB8Ronad1uK02
 ```
@@ -864,7 +864,7 @@ Play the specified playlist, starting at the first track at the 50 second seek p
 ```
 service: spotifyplus.player_media_play_context
 data:
-  entity_id: media_player.spotifyplus_todd_l
+  entity_id: media_player.spotifyplus_john_s
   context_uri: spotify:playlist:6M8n0Sp9895BXEE0MbGPde
   position_ms: 50000
 ```
@@ -887,14 +887,14 @@ Play the specified tracks.
 ```
 service: spotifyplus.player_media_play_tracks
 data:
-  entity_id: media_player.spotifyplus_todd_l
+  entity_id: media_player.spotifyplus_john_s
   uris: spotify:track:6zd8T1PBe9JFHmuVnurdRp,spotify:track:1kWUud3vY5ij5r62zxpTRy
 ```
 Play the specified tracks, starting at the 50 second seek position.
 ```
 service: spotifyplus.player_media_play_tracks
 data:
-  entity_id: media_player.spotifyplus_todd_l
+  entity_id: media_player.spotifyplus_john_s
   uris: spotify:track:6zd8T1PBe9JFHmuVnurdRp,spotify:track:1kWUud3vY5ij5r62zxpTRy
   position_ms: 50000
 ```
@@ -914,7 +914,7 @@ Transfer playback from the "Bose ST10-1" device to the "Bose ST-300" device.
 ```
 service: spotifyplus.player_transfer_playback
 data:
-  entity_id: media_player.spotifyplus_todd_l           # Bose ST-10 device
+  entity_id: media_player.spotifyplus_john_s           # Bose ST-10 device
   device_id: 6f66ef4fbf687bbba393d8c38599aad484b30901  # Bose ST-300 device id
   play: True
 ```
@@ -939,7 +939,7 @@ All parameters are required unless otherwise noted.
 ```
 service: spotifyplus.search_albums
 data:
-  entity_id: media_player.spotifyplus_todd_l
+  entity_id: media_player.spotifyplus_john_s
   criteria: Welcome to the New
   include_external: audio
   limit_total: 2
@@ -982,7 +982,7 @@ All parameters are required unless otherwise noted.
 ```
 service: spotifyplus.search_artists
 data:
-  entity_id: media_player.spotifyplus_todd_l
+  entity_id: media_player.spotifyplus_john_s
   criteria: MercyMe
   include_external: audio
   limit_total: 2
@@ -1025,7 +1025,7 @@ All parameters are required unless otherwise noted.
 ```
 service: spotifyplus.search_audiobooks
 data:
-  entity_id: media_player.spotifyplus_todd_l
+  entity_id: media_player.spotifyplus_john_s
   criteria: The Elfstones of Shannara
   include_external: audio
   limit_total: 2
@@ -1068,7 +1068,7 @@ All parameters are required unless otherwise noted.
 ```
 service: spotifyplus.search_episodes
 data:
-  entity_id: media_player.spotifyplus_todd_l
+  entity_id: media_player.spotifyplus_john_s
   criteria: Armchair Anonymous
   include_external: audio
   limit_total: 2
@@ -1111,7 +1111,7 @@ All parameters are required unless otherwise noted.
 ```
 service: spotifyplus.search_playlists
 data:
-  entity_id: media_player.spotifyplus_todd_l
+  entity_id: media_player.spotifyplus_john_s
   criteria: Daily Mix
   include_external: audio
   limit_total: 2
@@ -1153,7 +1153,7 @@ All parameters are required unless otherwise noted.
 ```
 service: spotifyplus.search_shows
 data:
-  entity_id: media_player.spotifyplus_todd_l
+  entity_id: media_player.spotifyplus_john_s
   criteria: Dax Shepard
   include_external: audio
   limit_total: 2
@@ -1196,7 +1196,7 @@ All parameters are required unless otherwise noted.
 ```
 service: spotifyplus.search_tracks
 data:
-  entity_id: media_player.spotifyplus_todd_l
+  entity_id: media_player.spotifyplus_john_s
   criteria: Dear Younger Me
   include_external: audio
   limit_total: 2
