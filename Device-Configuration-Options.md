@@ -9,14 +9,15 @@ This page is fairly lengthy, so use the following index to get to where you want
   * [Create Spotify Developer App(s)](#step-2---create-spotify-developer-applications)
 * [Home Assistant Applicatoin Credentials](#step-3---home-assistant-application-credentials)
   * [Add Application Credentials](#step-3a---add-application-credentials)
-* [SpotifyPlus Integration Install](#spotifyplus-integration-install)
+* [Integration Install](#integration-install)
   * [Integration Install](#step-4a---integration-install)
   * [Select Application Credential](#step-4b---select-application-credential)
   * [Spotify Login](#step-4c---spotify-login)
   * [Spotify Authorization](#step-4d---spotify-authorization)
   * [Home Assistant Link Account](#step-4e---home-assistant-link-account)
   * [Verify Results](#step-4f---verify-results)
-* [SpotifyPlus Integration Remove](#spotifyplus-integration-remove)
+* [Integration Options](#integration-options)
+* [Integration Remove](#integration-remove)
   * [Remove Integration](#step-5a---remove-integration)
   * [Remove Application Credential](#step-5b---remove-application-credential)
 
@@ -147,7 +148,7 @@ For multiple Spotify User support, repeat the above step for each of the Spotify
 
 We are now ready to add the SpotifyPlus integration.
 
-## SpotifyPlus Integration Install
+## Integration Install
 
 Use the following steps to install and configure the integration.
 
@@ -202,7 +203,8 @@ _Figure 4f - Integration Added Form_
 
 Repeat the [SpotifyPlus Integration Install](#spotifyplus-integration-install) steps for each Spotify user account that needs to be added.
 
-## SpotifyPlus Integration Remove
+
+## Integration Remove
 
 Use the following steps to remove the integration.
 
@@ -226,4 +228,29 @@ I would suggest keeping them if you are going to re-install the integration late
 
 _Figure 5b - Application Credential Remove Confirm Form_  
 <img src="images/DeviceConfig/RemoveService_03ApplicationCredentials.png?v01_20240225">  
+
+
+## Integration Options
+
+The SpotifyPlus Service Options Form (Figure 6) allows you to customize various aspects of the integration.  Adjust the settings to your taste.  Click the `Save` button once you are finished to save your changes, or the `X` button at the top right to cancel without saving.
+
+_Figure 6 - SpotifyPlus Service Options Form_  
+
+<img src="images/DeviceConfig/ServiceOptions_01Main.png?v01_20240225">   
+
+The following fields are available for this form:
+
+### Default Player Device ID
+This option controls what Spotify Connect Player device is used to play content when there is no active device, or when the default device is selected.  It contains a list of Spotify Connect Player devices that are active when the options form is opened.  Select an item from the dropdown list to set the default player for the specified integration.  
+
+If no selection is made, then the previously active player will be used.  If no player is active, then the player command will probably fail as there will be no active device.
+
+It should be noted that sometimes device id's change in the Spotify device list.  This is especially true for web and mobile based players - the id's will change every time you open a new web page to the Spotify player.  This is why you should avoid setting a web or mobile player device as the default.  This is controlled by Spotify, and cannot be avoided.  
+
+Sometimes device id's are static - in the case of Bose SoundTouch for example, the Spotify player device id remains the same, even between power cycling.
+
+_Figure 6a - Default Device ID Selection_  
+
+<img src="images/DeviceConfig/ServiceOptions_02DefaultDevice.png?v01_20240225">  
+
 
