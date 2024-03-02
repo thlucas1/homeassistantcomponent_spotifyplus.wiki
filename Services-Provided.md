@@ -1,4 +1,37 @@
-The following custom services are provided by this integration:
+The following custom services are provided by this integration.
+
+# Index
+* [Get Album](#get-album)
+* [Get Album Favorites](#get-album-favorites)
+* [Get Album New Releases](#get-album-new-releases)
+* [Get Artist](#get-artist)
+* [Get Artists Albums](#get-artist-albums)
+* [Get Artists Followed](#get-artists-followed)
+* [Get Browse Categories](#get-browse-categories)
+* [Get Category Playlists](#get-category-playlists)
+* [Get Featured Playlists](#get-featured-playlists)
+* [Get Player Devices](#get-player-devices)
+* [Get Player Queue Info](#get-player-queue-info)
+* [Get Player Recent Tracks](#get-player-recent-tracks)
+* [Get Playlist](#get-playlist)
+* [Get Playlist Favorites](#get-playlist-favorites)
+* [Get Show](#get-show)
+* [Get Show Episodes](#get-show-episodes)
+* [Get Show Favorites](#get-show-favorites)
+* [Get Track Favorites](#get-track-favorites)
+* [Get Users Top Artists](#get-users-top-artists)
+* [Get Users Top Tracks](#get-users-top-tracks)
+* [Player Media Play Context](#player-media-play-context)
+* [Player Media Play Tracks](#player-media-play-tracks)
+* [Player Transfer Playback](#player-transfer-playback)
+* [Search Albums](#search-albums)
+* [Search Artists](#search-artists)
+* [Search Audiobooks](#search-audiobooks)
+* [Search Episodes](#search-episodes)
+* [Search Playlists](#search-playlists)
+* [Search Shows](#search-shows)
+* [Search Tracks](#search-tracks)
+* [Search ]()
 
 # Get Album
 Get Spotify catalog information for a single album.
@@ -786,6 +819,105 @@ user_profile:
   uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
 result:
   ... <data truncated for brevity - same results as Spotify Web API returns>
+```
+
+
+# Player Media Play Context
+Start playing one or more tracks of the specified context on a Spotify Connect device.
+
+Valid contexts are albums, artists & playlists - Audiobooks and Shows (aka podcasts) are currently not supported (Spotify Web API limitation).
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `context_uri` - Spotify URI of the context to play.  Valid contexts are albums, artists & playlists.  Example: "spotify:album:6vc9OTcyd3hyzabCmsdnwE"  
+- `offset_uri` - Indicates from what Uri in the context playback should start.  Only available when contextUri corresponds to an artist, album or playlist.  The offsetPosition argument will be used if this value is null.  Example: "spotify:track:1301WleyT98MSxVHPZCA6M"  
+- `offset_position` - Indicates from what position in the context playback should start.  The value is zero-based, and can't be negative.  Only available when contextUri corresponds to an album or playlist.  Example: 3
+- `position_ms` - The position (in milliseconds) to seek to; must be a positive number.  Passing in a position that is greater than the length of the track will cause the player to start playing the next track.  Example: 0
+- `device_id` - The id of the device this command is targeting.  If not supplied, the user's currently active device is the target.  If no device is active, then the SpotifyPlus default device is activated.
+  
+#### Example YAML
+Play the specified album, starting at the first track (zero offset).  
+```
+service: spotifyplus.player_media_play_context
+data:
+  entity_id: media_player.spotifyplus_todd_l
+  context_uri: spotify:album:6vc9OTcyd3hyzabCmsdnwE
+  offset_position: 0
+```
+Play the specified album, starting at the fourth track (zero offset).  
+```
+service: spotifyplus.player_media_play_context
+data:
+  entity_id: media_player.spotifyplus_todd_l
+  context_uri: spotify:album:6vc9OTcyd3hyzabCmsdnwE
+  offset_position: 3
+```
+Play the specified playlist, starting at the specified track URI.  
+```
+service: spotifyplus.player_media_play_context
+data:
+  entity_id: media_player.spotifyplus_todd_l
+  context_uri: spotify:playlist:6M8n0Sp9895BXEE0MbGPde
+  offset_uri: spotify:track:6zb0RH9FmYB8Ronad1uK02
+```
+Play the specified playlist, starting at the first track at the 50 second seek position.
+```
+service: spotifyplus.player_media_play_context
+data:
+  entity_id: media_player.spotifyplus_todd_l
+  context_uri: spotify:playlist:6M8n0Sp9895BXEE0MbGPde
+  position_ms: 50000
+```
+
+
+# Player Media Play Tracks
+Start playing one or more tracks on a Spotify Connect device.
+
+Valid contexts are albums, artists & playlists - Audiobooks and Shows (aka podcasts) are currently not supported (Spotify Web API limitation).
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `uris` - A list of Spotify track URIs to play; can be track or episode URIs.  Example: "spotify:track:4iV5W9uYEdYUVa79Axb7Rh,spotify:episode:512ojhOuo1ktJprKbVcKyQ". 
+- `position_ms` - The position (in milliseconds) to seek to; must be a positive number.  Passing in a position that is greater than the length of the track will cause the player to start playing the next track.  Example: 0
+- `device_id` - The id of the device this command is targeting.  If not supplied, the user's currently active device is the target.  If no device is active, then the SpotifyPlus default device is activated.
+  
+#### Example YAML
+Play the specified tracks.
+```
+service: spotifyplus.player_media_play_tracks
+data:
+  entity_id: media_player.spotifyplus_todd_l
+  uris: spotify:track:6zd8T1PBe9JFHmuVnurdRp,spotify:track:1kWUud3vY5ij5r62zxpTRy
+```
+Play the specified tracks, starting at the 50 second seek position.
+```
+service: spotifyplus.player_media_play_tracks
+data:
+  entity_id: media_player.spotifyplus_todd_l
+  uris: spotify:track:6zd8T1PBe9JFHmuVnurdRp,spotify:track:1kWUud3vY5ij5r62zxpTRy
+  position_ms: 50000
+```
+
+
+# Player Transfer Playback
+Transfer playback to a new Spotify Connect device and optionally begin playback.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `device_id` - The id of the device on which playback should be started/transferred.  If no device is specified, then the SpotifyPlus default device is activated.
+- `play` - True (default) to start playback on the new device; otherise, False to keep the current playback state on the existing device.
+  
+#### Example YAML
+Transfer playback from the "Bose ST10-1" device to the "Bose ST-300" device.
+```
+service: spotifyplus.player_transfer_playback
+data:
+  entity_id: media_player.spotifyplus_todd_l           # Bose ST-10 device
+  device_id: 6f66ef4fbf687bbba393d8c38599aad484b30901  # Bose ST-300 device id
+  play: True
 ```
 
 
