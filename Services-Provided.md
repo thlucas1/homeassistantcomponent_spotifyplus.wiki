@@ -31,7 +31,6 @@ The following custom services are provided by this integration.
 * [Search Playlists](#search-playlists)
 * [Search Shows](#search-shows)
 * [Search Tracks](#search-tracks)
-* [Search ]()
 
 # Get Album
 Get Spotify catalog information for a single album.
