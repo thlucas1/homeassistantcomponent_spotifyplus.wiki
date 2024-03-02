@@ -833,7 +833,7 @@ All parameters are required unless otherwise noted.
 - `offset_uri` - Indicates from what Uri in the context playback should start.  Only available when contextUri corresponds to an artist, album or playlist.  The offsetPosition argument will be used if this value is null.  Example: "spotify:track:1301WleyT98MSxVHPZCA6M"  
 - `offset_position` - Indicates from what position in the context playback should start.  The value is zero-based, and can't be negative.  Only available when contextUri corresponds to an album or playlist.  Example: 3
 - `position_ms` - The position (in milliseconds) to seek to; must be a positive number.  Passing in a position that is greater than the length of the track will cause the player to start playing the next track.  Example: 0
-- `device_id` - The id of the device this command is targeting.  If not supplied, the user's currently active device is the target.  If no device is active, then the SpotifyPlus default device is activated.
+- `device_id` - The id of the device this command is targeting.  If not supplied, the user's currently active device is the target.  If no device is active (or an "*" is specified), then the SpotifyPlus default device is activated.
   
 #### Example YAML
 Play the specified album, starting at the first track (zero offset).  
@@ -880,7 +880,7 @@ All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
 - `uris` - A list of Spotify track URIs to play; can be track or episode URIs.  Example: "spotify:track:4iV5W9uYEdYUVa79Axb7Rh,spotify:episode:512ojhOuo1ktJprKbVcKyQ". 
 - `position_ms` - The position (in milliseconds) to seek to; must be a positive number.  Passing in a position that is greater than the length of the track will cause the player to start playing the next track.  Example: 0
-- `device_id` - The id of the device this command is targeting.  If not supplied, the user's currently active device is the target.  If no device is active, then the SpotifyPlus default device is activated.
+- `device_id` - The id of the device this command is targeting.  If not supplied, the user's currently active device is the target.  If no device is active (or an "*" is specified), then the SpotifyPlus default device is activated.
   
 #### Example YAML
 Play the specified tracks.
