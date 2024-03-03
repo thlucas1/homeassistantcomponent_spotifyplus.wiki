@@ -836,15 +836,16 @@ All parameters are required unless otherwise noted.
 - `device_id` - The id of the device this command is targeting.  If not supplied, the user's currently active device is the target.  If no device is active (or an "*" is specified), then the SpotifyPlus default device is activated.
   
 #### Example YAML
-Play the specified album, starting at the first track (zero offset).  
+Play the specified album, starting at the first track (zero offset) on the SpotifyPlus default device. 
 ```
 service: spotifyplus.player_media_play_context
 data:
   entity_id: media_player.spotifyplus_john_s
   context_uri: spotify:album:6vc9OTcyd3hyzabCmsdnwE
   offset_position: 0
+  device_id: "*"
 ```
-Play the specified album, starting at the fourth track (zero offset).  
+Play the specified album, starting at the fourth track (zero offset).
 ```
 service: spotifyplus.player_media_play_context
 data:
@@ -868,7 +869,14 @@ data:
   context_uri: spotify:playlist:6M8n0Sp9895BXEE0MbGPde
   position_ms: 50000
 ```
-
+Play the specified show (aka. podcast) on the SpotifyPlus default device.
+```
+service: spotifyplus.player_media_play_context
+data:
+  context_uri: spotify:show:3IM0lmZxpFAY7CwMuv9H4g
+  entity_id: media_player.spotifyplus_todd_l
+  device_id: "*"
+```
 
 # Player Media Play Tracks
 Start playing one or more tracks on a Spotify Connect device.
