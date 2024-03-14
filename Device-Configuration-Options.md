@@ -7,7 +7,7 @@ This page is fairly lengthy, so use the following index to get to where you want
 * [Pre-Installation Requirements](#pre-installation-requirements)
   * [Create Spotify User Account(s)](#step-1---create-a-spotify-user-accounts)
   * [Create Spotify Developer App(s)](#step-2---create-spotify-developer-applications)
-* [Home Assistant Applicatoin Credentials](#step-3---home-assistant-application-credentials)
+* [Home Assistant Application Credentials](#step-3---home-assistant-application-credentials)
   * [Add Application Credentials](#step-3a---add-application-credentials)
 * [Integration Install](#integration-install)
   * [Integration Install](#step-4a---integration-install)
