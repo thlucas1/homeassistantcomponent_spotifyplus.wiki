@@ -928,6 +928,60 @@ data:
 ```
 
 
+# Playlist Items Add
+Add one or more items to a user's playlist.  Items are added in the order they are listed in the `uris` argument.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `playlist_id` - The Spotify ID of the playlist (e.g. 5AC9ZXA7nJ7oGWO911FuDG).
+- `uris` - A comma-separated list of Spotify URIs to add; can be track or episode URIs (e.g. spotify:track:4iV5W9uYEdYUVa79Axb7Rh).  A maximum of 100 items can be added in one request.  If nothing is specified, then the track (or episode) uri currently playing is used.
+- `position` - The position to insert the items, a zero-based index.  For example, to insert the items in the first position use a value of zero; to insert the items in the third position use 2.  Use -1 to append the items to the end of the playlist.
+  
+#### Example YAML
+Add specified track to the beginning of the playlist.
+```
+service: spotifyplus.playlist_items_add
+data:
+  entity_id: media_player.spotifyplus_todd_l
+  playlist_id: 4yptcTKnXjCu3V92tVVafS
+  uris: spotify:track:0NL83oUQmHLErXLOuvhgNX
+  position: 0
+```
+Insert the specified track in the 3rd position of the playlist.
+```
+service: spotifyplus.playlist_items_add
+data:
+  entity_id: media_player.spotifyplus_todd_l
+  playlist_id: 4yptcTKnXjCu3V92tVVafS
+  uris: spotify:track:0NL83oUQmHLErXLOuvhgNX
+  position: 2
+```
+Add specified track to the end of the playlist.
+```
+service: spotifyplus.playlist_items_add
+data:
+  entity_id: media_player.spotifyplus_todd_l
+  playlist_id: 4yptcTKnXjCu3V92tVVafS
+  uris: spotify:track:0NL83oUQmHLErXLOuvhgNX
+```
+Add currently playing track to the end of the playlist.
+```
+service: spotifyplus.playlist_items_add
+data:
+  entity_id: media_player.spotifyplus_todd_l
+  playlist_id: 4yptcTKnXjCu3V92tVVafS
+```
+Add currently playing track to the beginning of the playlist.
+```
+service: spotifyplus.playlist_items_add
+data:
+  entity_id: media_player.spotifyplus_todd_l
+  playlist_id: 4yptcTKnXjCu3V92tVVafS
+  position: 0
+```
+
+
 # Search Albums
 Get Spotify catalog information about Albums that match a keyword string. 
 
