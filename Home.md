@@ -5,6 +5,7 @@ Here are a few helpful links to get you started:
 * [Services Provided by the Integration](./Services-Provided)
 * [Media Player Service Enhancements](./Media-Player-Service-Enhancements)
 * [Media Library Browser](./Media-Library-Browser)
+* [UI Dashboards](./UI-Dashboards)
 * [Device Configuration Options](./Device-Configuration-Options)
 * [Advanced Logging using SmartInspect](./SmartInspect-Logging-Configuration)
 
