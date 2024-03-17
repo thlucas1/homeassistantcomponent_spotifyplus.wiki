@@ -60,7 +60,7 @@ Add the following YAML to a dashboard of your choice.
 
 You will need to make the following changes to the yaml:
 - change `media_player.YOUR_SPOTIFYPLUS_PLAYER_ENTITY_ID` to your SpotifyPlus player entity_id (e.g. `media_player.spotifyplus_username`)
-- change `SPOTIFY_PLAYLIST_ID` to your Spotify playlist id.  Note that this is an ID value (e.g. `4yptcTKnXjCu3V92tVVafS`) and not a URI (e.g. `spotify:playlist:4yptcTKnXjCu3V92tVVafS`) value.
+- change `SPOTIFY_PLAYLIST_ID` to your Spotify playlist id.  Note that this is an ID value (e.g. `4yptcTKnXjCu3V92tVVafS`) and not a URI value (e.g. `spotify:playlist:4yptcTKnXjCu3V92tVVafS`).
 
 ```
 type: entities
