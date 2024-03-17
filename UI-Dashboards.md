@@ -42,7 +42,7 @@ entities:
 
 
 ## Add Track To Playlist
-Configuration using the [Mini Media Player](https://github.com/kalkih/mini-media-player) custom card by kalkih that adds a button to add the currently playing track to a specified Spotify playlist.
+Configuration using the [Mini Media Player](https://github.com/kalkih/mini-media-player) custom card (by kalkih) that defines a shortcut button to add the currently playing track to a specified Spotify playlist.
 
 Note that there is no feedback that the track was added to the playlist; however, a popup message is displayed if an error occurs while calling the `spotifyplus.playlist_items_add` service.
 
@@ -60,7 +60,7 @@ Add the following YAML to a dashboard of your choice.
 
 You will need to make the following changes to the yaml:
 - change `media_player.YOUR_SPOTIFYPLUS_PLAYER_ENTITY_ID` to your SpotifyPlus player entity_id (e.g. `media_player.spotifyplus_username`)
-- change `SPOTIFY_PLAYLIST_ID` to your Spotify playlist id (e.g. `4yptcTKnXjCu3V92tVVafS`)
+- change `SPOTIFY_PLAYLIST_ID` to your Spotify playlist id.  Note that this is an ID value (e.g. `4yptcTKnXjCu3V92tVVafS`) and not a URI (e.g. `spotify:playlist:4yptcTKnXjCu3V92tVVafS`) value.
 
 ```
 type: entities
