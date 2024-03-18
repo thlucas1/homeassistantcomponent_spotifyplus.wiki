@@ -24,6 +24,9 @@ The following custom services are provided by this integration.
 * [Player Media Play Context](#player-media-play-context)
 * [Player Media Play Tracks](#player-media-play-tracks)
 * [Player Transfer Playback](#player-transfer-playback)
+* [Playlist Cover Image Add](#playlist-cover-image-add)
+* [Playlist Create](#playlist-create)
+* [Playlist Items Add](#playlist-items-add)
 * [Search Albums](#search-albums)
 * [Search Artists](#search-artists)
 * [Search Audiobooks](#search-audiobooks)
@@ -873,8 +876,8 @@ Play the specified show (aka. podcast) on the SpotifyPlus default device.
 ```
 service: spotifyplus.player_media_play_context
 data:
+  entity_id: media_player.spotifyplus_john_s
   context_uri: spotify:show:3IM0lmZxpFAY7CwMuv9H4g
-  entity_id: media_player.spotifyplus_todd_l
   device_id: "*"
 ```
 
@@ -928,6 +931,90 @@ data:
 ```
 
 
+# Playlist Cover Image Add
+Replace the image used to represent a specific playlist.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `playlist_id` - The Spotify ID of the playlist (e.g. 2hFfHs68giBGT4eMVnqVPt).
+- `image_path` - The fully-qualified path of the image to be uploaded (e.g. `www/images/spotify_playlist_default_image.png`).  The image must be in PNG or JPEG format, and cannot exceed 256KB in Base64 encoded size.
+  
+#### Example YAML
+```
+service: spotifyplus.playlist_cover_image_add
+data:
+  entity_id: media_player.spotifyplus_john_s
+  playlist_id: 2hFfHs68giBGT4eMVnqVPt
+  image_path: www/images/spotify_playlist_default_image.png
+```
+
+
+# Playlist Create
+Create an empty playlist for a Spotify user.  The playlist will remain empty until you add tracks.
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
+- `user_id` (optional) - The user's Spotify user ID (e.g. 32k99y2kg5lnn3mxhtmd2bpdkjfu).  Omit this argument to use the Spotify User ID of the player entity_id.
+- `name` - The name for the new playlist (e.g. `My New Playlist`).  This name does not need to be unique; a user may have several playlists with the same name.
+- `description` - The playlist description, as displayed in Spotify Clients and in the Web API.
+- `public` - If true, the playlist will be public; if false, it will be private.
+- `collaborative` - If true, the playlist will be collaborative (other users can modify it).  To create a collaborative playlist you must also set the `public` argument to false.
+  
+#### Example YAML
+```
+service: spotifyplus.playlist_create
+data:
+  entity_id: media_player.spotifyplus_john_s
+  name: My New Playlist
+  description: A Playlist created by the SpotifyPlus integration
+  public: false
+  collaborative: false
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A `Playlist` object that contains result details.
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result:
+  collaborative: false
+  description: A Playlist created by the SpotifyPlus integration
+  external_urls:
+    spotify: https://open.spotify.com/playlist/4ug187aPQTkPhD6Apa8d07
+  href: https://api.spotify.com/v1/playlists/4ug187aPQTkPhD6Apa8d07
+  id: 4ug187aPQTkPhD6Apa8d07
+  images: []
+  name: My New Playlist
+  public: true
+  snapshotId: MjgsZDYxNDczOGYyOTc0OTYyMmNiYTc4M2YwOGQ4ODIzMTkwODMwNTQ4Yw==
+  tracks:
+    href: https://api.spotify.com/v1/playlists/4ug187aPQTkPhD6Apa8d07/tracks
+    limit: 100
+    next: null
+    offset: 0
+    previous: null
+    total: 0
+    items: []
+  type: playlist
+  uri: spotify:playlist:4ug187aPQTkPhD6Apa8d07
+  followers:
+    href: null
+    total: 0
+```
+
+
 # Playlist Items Add
 Add one or more items to a user's playlist.  Items are added in the order they are listed in the `uris` argument.
 
@@ -943,7 +1030,7 @@ Add specified track to the beginning of the playlist.
 ```
 service: spotifyplus.playlist_items_add
 data:
-  entity_id: media_player.spotifyplus_todd_l
+  entity_id: media_player.spotifyplus_john_s
   playlist_id: 4yptcTKnXjCu3V92tVVafS
   uris: spotify:track:0NL83oUQmHLErXLOuvhgNX
   position: 0
@@ -952,7 +1039,7 @@ Insert the specified track in the 3rd position of the playlist.
 ```
 service: spotifyplus.playlist_items_add
 data:
-  entity_id: media_player.spotifyplus_todd_l
+  entity_id: media_player.spotifyplus_john_s
   playlist_id: 4yptcTKnXjCu3V92tVVafS
   uris: spotify:track:0NL83oUQmHLErXLOuvhgNX
   position: 2
@@ -961,7 +1048,7 @@ Add specified track to the end of the playlist.
 ```
 service: spotifyplus.playlist_items_add
 data:
-  entity_id: media_player.spotifyplus_todd_l
+  entity_id: media_player.spotifyplus_john_s
   playlist_id: 4yptcTKnXjCu3V92tVVafS
   uris: spotify:track:0NL83oUQmHLErXLOuvhgNX
 ```
@@ -969,14 +1056,14 @@ Add currently playing track to the end of the playlist.
 ```
 service: spotifyplus.playlist_items_add
 data:
-  entity_id: media_player.spotifyplus_todd_l
+  entity_id: media_player.spotifyplus_john_s
   playlist_id: 4yptcTKnXjCu3V92tVVafS
 ```
 Add currently playing track to the beginning of the playlist.
 ```
 service: spotifyplus.playlist_items_add
 data:
-  entity_id: media_player.spotifyplus_todd_l
+  entity_id: media_player.spotifyplus_john_s
   playlist_id: 4yptcTKnXjCu3V92tVVafS
   position: 0
 ```
