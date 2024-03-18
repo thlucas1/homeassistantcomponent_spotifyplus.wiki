@@ -27,6 +27,8 @@ The following custom services are provided by this integration.
 * [Playlist Cover Image Add](#playlist-cover-image-add)
 * [Playlist Create](#playlist-create)
 * [Playlist Items Add](#playlist-items-add)
+* [Playlist Items Clear](#playlist-items-clear)
+* [Playlist Items Remove](#playlist-items-remove)
 * [Search Albums](#search-albums)
 * [Search Artists](#search-artists)
 * [Search Audiobooks](#search-audiobooks)
@@ -1066,6 +1068,51 @@ data:
   entity_id: media_player.spotifyplus_john_s
   playlist_id: 4yptcTKnXjCu3V92tVVafS
   position: 0
+```
+
+
+# Playlist Items Clear
+Removes (clears) all items from a user's playlist.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `playlist_id` - The Spotify ID of the playlist (e.g. 5AC9ZXA7nJ7oGWO911FuDG).
+  
+#### Example YAML
+```
+service: spotifyplus.playlist_items_clear
+data:
+  entity_id: media_player.spotifyplus_john_s
+  playlist_id: 2hFfHs68giBGT4eMVnqVPt
+```
+
+
+# Playlist Items Remove
+Remove one or more items from a user's playlist.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `playlist_id` - The Spotify ID of the playlist (e.g. 5AC9ZXA7nJ7oGWO911FuDG).
+- `uris` - A comma-separated list of Spotify URIs to remove; can be track or episode URIs (e.g. spotify:track:0NL83oUQmHLErXLOuvhgNX).  A maximum of 100 items can be specified in one request.  If nothing is specified, then the track (or episode) uri currently playing is used.
+- `snapshot_id` (optional) - 
+  
+#### Example YAML
+Remove specified tracks from the playlist.
+```
+service: spotifyplus.playlist_items_remove
+data:
+  entity_id: media_player.spotifyplus_john_s
+  playlist_id: 4yptcTKnXjCu3V92tVVafS
+  uris: spotify:track:0NL83oUQmHLErXLOuvhgNX,spotify:track:1HynOdAoMmGmkZOzafy492
+```
+Remove currently playing track from the playlist.
+```
+service: spotifyplus.playlist_items_remove
+data:
+  entity_id: media_player.spotifyplus_john_s
+  playlist_id: 4yptcTKnXjCu3V92tVVafS
 ```
 
 
