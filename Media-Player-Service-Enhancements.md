@@ -23,7 +23,7 @@ There is still the 30 second SCAN_INTERVAL used to poll for Spotify Connect play
 
 The integration supports limited enqueue functions via the `play_media` service.  
 
-It's been my experience that the [Spotify.com Queue](https://open.spotify.com/queue) display does not reflect the same contents as a call to the [Spotify Web API Get Users Queue](https://developer.spotify.com/documentation/web-api/reference/get-queue) endpoint!  
+It's been my experience that the [Spotify.com Queue](https://open.spotify.com/queue) display does not reflect the same contents as a call to the [Spotify Web API Get Users Queue](https://developer.spotify.com/documentation/web-api/reference/get-queue) endpoint.  Something to be aware of when you are trying to troubleshoot Player Queue issues.
 
 The following enqueue commands are supported.
 
