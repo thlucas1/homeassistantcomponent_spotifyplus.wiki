@@ -86,7 +86,7 @@ All parameters are required unless otherwise noted.
 - `limit` - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
 - `offset` - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
 - `market` - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
-- `limit_total` - The maximum number of items to return for the request.  If specified, this argument overrides the limit and offset argument values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `limit_total` - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
 
 #### Example YAML
 ```
@@ -126,7 +126,7 @@ All parameters are required unless otherwise noted.
 - `limit` - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
 - `offset` - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
 - `country` - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
-- `limit_total` - The maximum number of items to return for the request.  If specified, this argument overrides the limit and offset argument values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `limit_total` - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
 
 #### Example YAML
 ```
@@ -205,7 +205,7 @@ All parameters are required unless otherwise noted.
 - `limit` - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
 - `offset` - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
 - `market` - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
-- `limit_total` - The maximum number of items to return for the request.  If specified, this argument overrides the limit and offset argument values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `limit_total` - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
 
 #### Example YAML
 ```
@@ -247,7 +247,7 @@ All parameters are required unless otherwise noted.
 - `after` - The last artist ID retrieved from the previous request, or null for the first request.
       example: "6APm8EjxOHSYM5B4i3vT3q"  
 - `limit` - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
-- `limit_total` - The maximum number of items to return for the request.  If specified, this argument overrides the limit and offset argument values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `limit_total` - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
 
 #### Example YAML
 ```
@@ -327,7 +327,7 @@ All parameters are required unless otherwise noted.
 - `limit` - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
 - `offset` - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
 - `country` - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
-- `limit_total` - The maximum number of items to return for the request.  If specified, this argument overrides the limit and offset argument values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `limit_total` - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
 
 #### Example YAML
 ```
@@ -372,7 +372,7 @@ All parameters are required unless otherwise noted.
 - `country` - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
 - `locale` - The desired language, consisting of a lowercase ISO 639-1 language code and an uppercase ISO 3166-1 alpha-2 country code, joined by an underscore.  For example `es_MX`, meaning `Spanish (Mexico)`.  Provide this parameter if you want the results returned in a particular language (where available).  Note that if locale is not supplied, or if the specified language is not available, all strings will be returned in the Spotify default language (American English).
 - `timestamp` - A timestamp in ISO 8601 format (yyyy-MM-ddTHH:mm:ss). Use this parameter to specify the user's local time to get results tailored for that specific date and time in the day. If not provided, the response defaults to the current UTC time.
-- `limit_total` - The maximum number of items to return for the request.  If specified, this argument overrides the limit and offset argument values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `limit_total` - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
 
 #### Example YAML
 ```
@@ -482,7 +482,7 @@ All parameters are required unless otherwise noted.
 - `limit` - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
 - `after` - Returns all items after (but not including) this cursor position, which is a Unix timestamp in milliseconds.  If `after` is specified, `before` must not be specified.  Use with limit to get the next set of items.  Default is `0` (the first item).  Example: 1706218456821
 - `before` - Returns all items before (but not including) this cursor position, which is a Unix timestamp in milliseconds.  If `before` is specified, `after` must not be specified.  Use with limit to get the next set of items.  Default is `0` (the first item).  Example: 1706218467821
-- `limit_total` - The maximum number of items to return for the request.  If specified, this argument overrides the limit and after / before argument values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `limit_total` - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and after / before parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
 
 #### Example YAML
 ```
@@ -563,7 +563,7 @@ All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
 - `limit` - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
 - `offset` - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
-- `limit_total` - The maximum number of items to return for the request.  If specified, this argument overrides the limit and offset argument values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `limit_total` - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
 
 #### Example YAML
 ```
@@ -640,7 +640,7 @@ All parameters are required unless otherwise noted.
 - `limit` - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
 - `offset` - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
 - `market` - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
-- `limit_total` - The maximum number of items to return for the request.  If specified, this argument overrides the limit and offset argument values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `limit_total` - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
 
 #### Example YAML
 ```
@@ -679,7 +679,7 @@ All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
 - `limit` - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
 - `offset` - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
-- `limit_total` - The maximum number of items to return for the request.  If specified, this argument overrides the limit and offset argument values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `limit_total` - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
 
 #### Example YAML
 ```
@@ -718,7 +718,7 @@ All parameters are required unless otherwise noted.
 - `limit` - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
 - `offset` - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
 - `market` - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
-- `limit_total` - The maximum number of items to return for the request.  If specified, this argument overrides the limit and offset argument values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `limit_total` - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
 
 #### Example YAML
 ```
@@ -757,7 +757,7 @@ All parameters are required unless otherwise noted.
 - `time_range` - Over what time frame the affinities are computed. Valid values are `long_term` (calculated from several years of data and including all new data as it becomes available), `medium_term` (approximately last 6 months), and `short_term` (approximately last 4 weeks).  Example: "long_term"
 - `limit` - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
 - `offset` - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
-- `limit_total` - The maximum number of items to return for the request.  If specified, this argument overrides the limit and offset argument values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `limit_total` - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
 
 #### Example YAML
 ```
@@ -797,7 +797,7 @@ All parameters are required unless otherwise noted.
 - `time_range` - Over what time frame the affinities are computed. Valid values are `long_term` (calculated from several years of data and including all new data as it becomes available), `medium_term` (approximately last 6 months), and `short_term` (approximately last 4 weeks).  Example: "long_term"
 - `limit` - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
 - `offset` - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
-- `limit_total` - The maximum number of items to return for the request.  If specified, this argument overrides the limit and offset argument values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `limit_total` - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
 
 #### Example YAML
 ```
@@ -835,7 +835,7 @@ Valid contexts are albums, artists & playlists - Audiobooks and Shows (aka podca
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
 - `context_uri` - Spotify URI of the context to play.  Valid contexts are albums, artists & playlists.  Example: "spotify:album:6vc9OTcyd3hyzabCmsdnwE"  
-- `offset_uri` - Indicates from what Uri in the context playback should start.  Only available when contextUri corresponds to an artist, album or playlist.  The offsetPosition argument will be used if this value is null.  Example: "spotify:track:1301WleyT98MSxVHPZCA6M"  
+- `offset_uri` - Indicates from what Uri in the context playback should start.  Only available when contextUri corresponds to an artist, album or playlist.  The offsetPosition parameter will be used if this value is null.  Example: "spotify:track:1301WleyT98MSxVHPZCA6M"  
 - `offset_position` - Indicates from what position in the context playback should start.  The value is zero-based, and can't be negative.  Only available when contextUri corresponds to an album or playlist.  Example: 3
 - `position_ms` - The position (in milliseconds) to seek to; must be a positive number.  Passing in a position that is greater than the length of the track will cause the player to start playing the next track.  Example: 0
 - `device_id` - The id of the device this command is targeting.  If not supplied, the user's currently active device is the target.  If no device is active (or an "*" is specified), then the SpotifyPlus default device is activated.
@@ -960,11 +960,11 @@ This service will return service response data.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
-- `user_id` (optional) - The user's Spotify user ID (e.g. 32k99y2kg5lnn3mxhtmd2bpdkjfu).  Omit this argument to use the Spotify User ID of the player entity_id.
+- `user_id` (optional) - The user's Spotify user ID (e.g. 32k99y2kg5lnn3mxhtmd2bpdkjfu).  Omit this parameter to use the Spotify User ID of the player entity_id.
 - `name` - The name for the new playlist (e.g. `My New Playlist`).  This name does not need to be unique; a user may have several playlists with the same name.
 - `description` - The playlist description, as displayed in Spotify Clients and in the Web API.
 - `public` - If true, the playlist will be public; if false, it will be private.
-- `collaborative` - If true, the playlist will be collaborative (other users can modify it).  To create a collaborative playlist you must also set the `public` argument to false.
+- `collaborative` - If true, the playlist will be collaborative (other users can modify it).  To create a collaborative playlist you must also set the `public` parameter to false.
   
 #### Example YAML
 ```
@@ -1018,13 +1018,13 @@ result:
 
 
 # Playlist Items Add
-Add one or more items to a user's playlist.  Items are added in the order they are listed in the `uris` argument.
+Add one or more items to a user's playlist.  Items are added in the order they are listed in the `uris` parameter.
 
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
 - `playlist_id` - The Spotify ID of the playlist (e.g. 5AC9ZXA7nJ7oGWO911FuDG).
-- `uris` - A comma-separated list of Spotify URIs to add; can be track or episode URIs (e.g. spotify:track:4iV5W9uYEdYUVa79Axb7Rh).  A maximum of 100 items can be added in one request.  If nothing is specified, then the track (or episode) uri currently playing is used.
+- `uris` - A comma-separated list of Spotify URIs to add; can be track or episode URIs (e.g. spotify:track:4iV5W9uYEdYUVa79Axb7Rh).  A maximum of 100 items can be specified in one request.  If nothing is specified, then the track (or episode) uri currently playing is used.
 - `position` - The position to insert the items, a zero-based index.  For example, to insert the items in the first position use a value of zero; to insert the items in the third position use 2.  Use -1 to append the items to the end of the playlist.
   
 #### Example YAML
@@ -1096,7 +1096,7 @@ All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
 - `playlist_id` - The Spotify ID of the playlist (e.g. 5AC9ZXA7nJ7oGWO911FuDG).
 - `uris` - A comma-separated list of Spotify URIs to remove; can be track or episode URIs (e.g. spotify:track:0NL83oUQmHLErXLOuvhgNX).  A maximum of 100 items can be specified in one request.  If nothing is specified, then the track (or episode) uri currently playing is used.
-- `snapshot_id` (optional) - 
+- `snapshot_id` (optional) - The playlist's snapshot ID against which you want to make the changes (e.g. `MzgsMWVkNDY3MTQ5YjVjYWE0MzAyNjkyZWMyOThjNjE3YWMwOTY0ZmJjYg==`).  The API will validate that the specified items exist and make the changes, even if more recent changes have been made to the playlist.  If parameter is omitted, the current playlist is updated.
   
 #### Example YAML
 Remove specified tracks from the playlist.
@@ -1129,7 +1129,7 @@ All parameters are required unless otherwise noted.
 - `offset` - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
 - `market` - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
 - `include_external` - If 'audio' is specified it signals that the client can play externally hosted audio content, and marks the content as playable in the response. By default externally hosted audio content is marked as unplayable in the response.  Allowed values are 'audio'.  Example: "audio"
-- `limit_total` - The maximum number of items to return for the request.  If specified, this argument overrides the limit and offset argument values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `limit_total` - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
   
 #### Example YAML
 ```
@@ -1172,7 +1172,7 @@ All parameters are required unless otherwise noted.
 - `offset` - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
 - `market` - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
 - `include_external` - If 'audio' is specified it signals that the client can play externally hosted audio content, and marks the content as playable in the response. By default externally hosted audio content is marked as unplayable in the response.  Allowed values are 'audio'.  Example: "audio"
-- `limit_total` - The maximum number of items to return for the request.  If specified, this argument overrides the limit and offset argument values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `limit_total` - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
   
 #### Example YAML
 ```
@@ -1215,7 +1215,7 @@ All parameters are required unless otherwise noted.
 - `offset` - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
 - `market` - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
 - `include_external` - If 'audio' is specified it signals that the client can play externally hosted audio content, and marks the content as playable in the response. By default externally hosted audio content is marked as unplayable in the response.  Allowed values are 'audio'.  Example: "audio"
-- `limit_total` - The maximum number of items to return for the request.  If specified, this argument overrides the limit and offset argument values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `limit_total` - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
   
 #### Example YAML
 ```
@@ -1258,7 +1258,7 @@ All parameters are required unless otherwise noted.
 - `offset` - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
 - `market` - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
 - `include_external` - If 'audio' is specified it signals that the client can play externally hosted audio content, and marks the content as playable in the response. By default externally hosted audio content is marked as unplayable in the response.  Allowed values are 'audio'.  Example: "audio"
-- `limit_total` - The maximum number of items to return for the request.  If specified, this argument overrides the limit and offset argument values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `limit_total` - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
   
 #### Example YAML
 ```
@@ -1301,7 +1301,7 @@ All parameters are required unless otherwise noted.
 - `offset` - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
 - `market` - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
 - `include_external` - If 'audio' is specified it signals that the client can play externally hosted audio content, and marks the content as playable in the response. By default externally hosted audio content is marked as unplayable in the response.  Allowed values are 'audio'.  Example: "audio"
-- `limit_total` - The maximum number of items to return for the request.  If specified, this argument overrides the limit and offset argument values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `limit_total` - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
   
 #### Example YAML
 ```
@@ -1343,7 +1343,7 @@ All parameters are required unless otherwise noted.
 - `offset` - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
 - `market` - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
 - `include_external` - If 'audio' is specified it signals that the client can play externally hosted audio content, and marks the content as playable in the response. By default externally hosted audio content is marked as unplayable in the response.  Allowed values are 'audio'.  Example: "audio"
-- `limit_total` - The maximum number of items to return for the request.  If specified, this argument overrides the limit and offset argument values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `limit_total` - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
   
 #### Example YAML
 ```
@@ -1386,7 +1386,7 @@ All parameters are required unless otherwise noted.
 - `offset` - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
 - `market` - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
 - `include_external` - If 'audio' is specified it signals that the client can play externally hosted audio content, and marks the content as playable in the response. By default externally hosted audio content is marked as unplayable in the response.  Allowed values are 'audio'.  Example: "audio"
-- `limit_total` - The maximum number of items to return for the request.  If specified, this argument overrides the limit and offset argument values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `limit_total` - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
   
 #### Example YAML
 ```
