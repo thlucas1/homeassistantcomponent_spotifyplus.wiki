@@ -2,8 +2,8 @@ The following dashboards are useful to me in my environment, so I thought I woul
 
 # Index
 * [Mini Media Player](#mini-media-player)
-* [Add Track to Playlist](#add-track-to-playlist)
-* []()
+  * [Add Track to Favorites](#add-track-to-favorites)
+  * [Add Track to Playlist](#add-track-to-playlist)
 * [Standard Media Player](#standard-media-player)
 
 
@@ -45,6 +45,64 @@ entities:
       shuffle: false
       source: false
       volume: false
+```
+
+
+## Add Track To Favorites
+Configuration using the [Mini Media Player](https://github.com/kalkih/mini-media-player) custom card (by kalkih) that defines shortcut buttons to add / remove the currently playing track to your Spotify user favorite tracks list.  
+
+This only works for track and episode items being played.
+
+Note that there is no feedback that the track was added to the favorites; however, a popup message is displayed if an error occurs while calling the underlying service.
+
+Check out the [Using the Card page](https://github.com/kalkih/mini-media-player?tab=readme-ov-file#using-the-card) section for details on how to modify the look and feel of the player UI.
+
+### How it Looks
+<img src="images/UIDashboards/MiniMediaPlayer_AddTrackFavorite.png?v01_20240319">   
+
+### Requirements
+The following are required in order to use this dashboard:
+- [Mini Media Player Custom Card](https://github.com/kalkih/mini-media-player) is used to display the player UI.  Install it via HACS using the [Install Instructions](https://github.com/kalkih/mini-media-player?tab=readme-ov-file#installation).
+
+### Lovelace UI Card Definition
+Add the following YAML to a dashboard of your choice.  
+
+You will need to make the following changes to the yaml:
+- change `media_player.YOUR_SPOTIFYPLUS_PLAYER_ENTITY_ID` to your SpotifyPlus player entity_id (e.g. `media_player.spotifyplus_username`)
+
+```
+type: entities
+title: Mini Media Player - SpotifyPlus
+entities:
+  - type: custom:mini-media-player
+    entity: media_player.YOUR_SPOTIFYPLUS_PLAYER_ENTITY_ID
+    artwork: full-cover
+    artwork_border: true
+    power_color: true
+    show_source: true
+    group: false
+    source: full
+    info: long
+    hide:
+      power: true
+      repeat: false
+      runtime: false
+      shuffle: false
+      source: false
+      volume: false
+    shortcuts:
+      columns: 2
+      buttons:
+        - name: Add Favorite
+          type: service
+          id: spotifyplus.save_track_favorites
+          data:
+            entity_id: media_player.YOUR_SPOTIFYPLUS_PLAYER_ENTITY_ID
+        - name: Remove Favorite
+          type: service
+          id: spotifyplus.remove_track_favorites
+          data:
+            entity_id: media_player.YOUR_SPOTIFYPLUS_PLAYER_ENTITY_ID
 ```
 
 
@@ -98,62 +156,6 @@ entities:
           data:
             entity_id: media_player.YOUR_SPOTIFYPLUS_PLAYER_ENTITY_ID
             playlist_id: SPOTIFY_PLAYLIST_ID
-```
-
-
-## Add Track To Favorites
-Configuration using the [Mini Media Player](https://github.com/kalkih/mini-media-player) custom card (by kalkih) that defines shortcut buttons to add / remove the currently playing track to your Spotify user favorite tracks list.
-
-Note that there is no feedback that the track was added to the favorites; however, a popup message is displayed if an error occurs while calling the underlying service.
-
-Check out the [Using the Card page](https://github.com/kalkih/mini-media-player?tab=readme-ov-file#using-the-card) section for details on how to modify the look and feel of the player UI.
-
-### How it Looks
-<img src="images/UIDashboards/MiniMediaPlayer_AddTrackFavorite.png?v01_20240319">   
-
-### Requirements
-The following are required in order to use this dashboard:
-- [Mini Media Player Custom Card](https://github.com/kalkih/mini-media-player) is used to display the player UI.  Install it via HACS using the [Install Instructions](https://github.com/kalkih/mini-media-player?tab=readme-ov-file#installation).
-
-### Lovelace UI Card Definition
-Add the following YAML to a dashboard of your choice.  
-
-You will need to make the following changes to the yaml:
-- change `media_player.YOUR_SPOTIFYPLUS_PLAYER_ENTITY_ID` to your SpotifyPlus player entity_id (e.g. `media_player.spotifyplus_username`)
-
-```
-type: entities
-title: Mini Media Player - SpotifyPlus
-entities:
-  - type: custom:mini-media-player
-    entity: media_player.YOUR_SPOTIFYPLUS_PLAYER_ENTITY_ID
-    artwork: full-cover
-    artwork_border: true
-    power_color: true
-    show_source: true
-    group: false
-    source: full
-    info: long
-    hide:
-      power: true
-      repeat: false
-      runtime: false
-      shuffle: false
-      source: false
-      volume: false
-    shortcuts:
-      columns: 2
-      buttons:
-        - name: Add Favorite
-          type: service
-          id: spotifyplus.save_track_favorites
-          data:
-            entity_id: media_player.YOUR_SPOTIFYPLUS_PLAYER_ENTITY_ID
-        - name: Remove Favorite
-          type: service
-          id: spotifyplus.remove_track_favorites
-          data:
-            entity_id: media_player.YOUR_SPOTIFYPLUS_PLAYER_ENTITY_ID
 ```
 
 
