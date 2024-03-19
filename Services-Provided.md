@@ -24,6 +24,7 @@ The following custom services are provided by this integration.
 * [Player Media Play Context](#player-media-play-context)
 * [Player Media Play Tracks](#player-media-play-tracks)
 * [Player Transfer Playback](#player-transfer-playback)
+* [Playlist Change](#playlist-change)
 * [Playlist Cover Image Add](#playlist-cover-image-add)
 * [Playlist Create](#playlist-create)
 * [Playlist Items Add](#playlist-items-add)
@@ -930,6 +931,32 @@ data:
   entity_id: media_player.spotifyplus_john_s           # Bose ST-10 device
   device_id: 6f66ef4fbf687bbba393d8c38599aad484b30901  # Bose ST-300 device id
   play: True
+```
+
+
+# Playlist Change
+Change a playlists details (name, description, and public / private state).
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
+- `playlist_id` - The Spotify ID of the playlist (e.g. `5AC9ZXA7nJ7oGWO911FuDG`).
+- `name` - The updated name for the playlist (e.g. `My Updated Playlist`).  This name does not need to be unique; a user may have several playlists with the same name.
+- `description` - The playlist description, as displayed in Spotify Clients and in the Web API.
+- `public` - If true, the playlist will be public; if false, it will be private.
+- `collaborative` - If true, the playlist will be collaborative (other users can modify it).  To create a collaborative playlist you must also set the `public` parameter to false.
+  
+#### Example YAML
+```
+service: spotifyplus.playlist_change
+data:
+  entity_id: media_player.spotifyplus_john_s
+  playlist_id: 4ug187aPQTkPhD6Apa8d07
+  name: My Updated Playlist
+  description: A Playlist updated by the SpotifyPlus integration
+  public: false
+  collaborative: false
+
 ```
 
 
