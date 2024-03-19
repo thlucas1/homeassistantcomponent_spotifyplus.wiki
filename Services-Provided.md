@@ -30,6 +30,8 @@ The following custom services are provided by this integration.
 * [Playlist Items Add](#playlist-items-add)
 * [Playlist Items Clear](#playlist-items-clear)
 * [Playlist Items Remove](#playlist-items-remove)
+* [Save Track Favorites](#save-track-favorites)
+* [Remove Track Favorites](#remove-track-favorites)
 * [Search Albums](#search-albums)
 * [Search Artists](#search-artists)
 * [Search Audiobooks](#search-audiobooks)
@@ -1140,6 +1142,54 @@ service: spotifyplus.playlist_items_remove
 data:
   entity_id: media_player.spotifyplus_john_s
   playlist_id: 4yptcTKnXjCu3V92tVVafS
+```
+
+
+# Remove Track Favorites
+Remove one or more tracks from the current user's 'Your Library'.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `ids` (optional) - A comma-separated list of Spotify track id's (e.g. `1kWUud3vY5ij5r62zxpTRy,4eoYKv2kDwJS7gRGh5q6SK`).  A maximum of 50 id's may be specified.  If omitted, the currently playing context uri id value is used.
+  
+#### Example YAML
+Remove specified tracks from current user favorites.
+```
+service: spotifyplus.remove_track_favorites
+data:
+  entity_id: media_player.spotifyplus_john_s
+  ids: 0NL83oUQmHLErXLOuvhgNX,1HynOdAoMmGmkZOzafy492
+```
+Remove currently playing track from current user favorites.
+```
+service: spotifyplus.remove_track_favorites
+data:
+  entity_id: media_player.spotifyplus_john_s
+```
+
+
+# Save Track Favorites
+Save one or more tracks to the current user's 'Your Library'.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `ids` (optional) - A comma-separated list of Spotify track id's (e.g. `1kWUud3vY5ij5r62zxpTRy,4eoYKv2kDwJS7gRGh5q6SK`).  A maximum of 50 id's may be specified.  If omitted, the currently playing context uri id value is used.
+  
+#### Example YAML
+Save specified tracks to current user favorites.
+```
+service: spotifyplus.save_track_favorites
+data:
+  entity_id: media_player.spotifyplus_john_s
+  ids: 0NL83oUQmHLErXLOuvhgNX,1HynOdAoMmGmkZOzafy492
+```
+Save currently playing track to current user favorites.
+```
+service: spotifyplus.save_track_favorites
+data:
+  entity_id: media_player.spotifyplus_john_s
 ```
 
 
