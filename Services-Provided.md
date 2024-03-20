@@ -976,6 +976,7 @@ All parameters are required unless otherwise noted.
 - `description` - The playlist description, as displayed in Spotify Clients and in the Web API.
 - `public` - If true, the playlist will be public; if false, it will be private.
 - `collaborative` - If true, the playlist will be collaborative (other users can modify it).  To create a collaborative playlist you must also set the `public` parameter to false.
+- `image_path` (optional) - The fully-qualified path of the image to be uploaded (e.g. `www/images/spotify_playlist_default_image.png`).  The image must be in PNG or JPEG format, and cannot exceed 256KB in Base64 encoded size.  Omit this parameter if you do not wish to update the existing playlist image.
   
 #### Example YAML
 ```
@@ -987,7 +988,7 @@ data:
   description: A Playlist updated by the SpotifyPlus integration
   public: false
   collaborative: false
-
+  image_path: www/images/spotify_playlist_default_image.png
 ```
 
 
@@ -1023,6 +1024,7 @@ All parameters are required unless otherwise noted.
 - `description` - The playlist description, as displayed in Spotify Clients and in the Web API.
 - `public` - If true, the playlist will be public; if false, it will be private.
 - `collaborative` - If true, the playlist will be collaborative (other users can modify it).  To create a collaborative playlist you must also set the `public` parameter to false.
+- `image_path` (optional) - The fully-qualified path of the image to be uploaded (e.g. `www/images/spotify_playlist_default_image.png`).  The image must be in PNG or JPEG format, and cannot exceed 256KB in Base64 encoded size.  Omit this parameter if you do not wish to add a playlist image.
   
 #### Example YAML
 ```
@@ -1033,6 +1035,7 @@ data:
   description: A Playlist created by the SpotifyPlus integration
   public: false
   collaborative: false
+  image_path: www/images/spotify_playlist_default_image.png
 ```
 
 #### Example Response
