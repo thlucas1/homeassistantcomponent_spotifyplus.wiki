@@ -1,6 +1,7 @@
 The following custom services are provided by this integration.
 
 # Index
+* [Follow Artists](#follow-artists)
 * [Get Album](#get-album)
 * [Get Album Favorites](#get-album-favorites)
 * [Get Album New Releases](#get-album-new-releases)
@@ -30,7 +31,9 @@ The following custom services are provided by this integration.
 * [Playlist Items Add](#playlist-items-add)
 * [Playlist Items Clear](#playlist-items-clear)
 * [Playlist Items Remove](#playlist-items-remove)
+* [Save Album Favorites](#save-album-favorites)
 * [Save Track Favorites](#save-track-favorites)
+* [Remove Album Favorites](#remove-album-favorites)
 * [Remove Track Favorites](#remove-track-favorites)
 * [Search Albums](#search-albums)
 * [Search Artists](#search-artists)
@@ -39,6 +42,32 @@ The following custom services are provided by this integration.
 * [Search Playlists](#search-playlists)
 * [Search Shows](#search-shows)
 * [Search Tracks](#search-tracks)
+* [Unfollow Artists](#unfollow-artists)
+
+
+# Follow Artists
+Add the current user as a follower of one or more artists.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `ids` (optional) - A comma-separated list of Spotify artist id's (e.g. `2CIMQHirSU0MQqyYHq0eOx,1IQ2e1buppatiN1bxUVkrk`).  A maximum of 50 id's may be specified.  If omitted, the currently playing track artist uri id value is used.
+  
+#### Example YAML
+Follow the specified artists.
+```
+service: spotifyplus.follow_artists
+data:
+  entity_id: media_player.spotifyplus_john_s
+  ids: 2CIMQHirSU0MQqyYHq0eOx,1IQ2e1buppatiN1bxUVkrk
+```
+Follow the currently playing track artist.
+```
+service: spotifyplus.follow_artists
+data:
+  entity_id: media_player.spotifyplus_john_s
+```
+
 
 # Get Album
 Get Spotify catalog information for a single album.
@@ -1145,6 +1174,30 @@ data:
 ```
 
 
+# Remove Album Favorites
+Remove one or more albums from the current user's 'Your Library'.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `ids` (optional) - A comma-separated list of Spotify album id's (e.g. `6vc9OTcyd3hyzabCmsdnwE,382ObEPsp2rxGrnsizN5TX`).  A maximum of 50 id's may be specified.  If omitted, the currently playing track album uri id value is used.
+  
+#### Example YAML
+Remove specified albums to current user favorites.
+```
+service: spotifyplus.remove_album_favorites
+data:
+  entity_id: media_player.spotifyplus_john_s
+  ids: 6vc9OTcyd3hyzabCmsdnwE,382ObEPsp2rxGrnsizN5TX
+```
+Remove currently playing track album to current user favorites.
+```
+service: spotifyplus.remove_album_favorites
+data:
+  entity_id: media_player.spotifyplus_john_s
+```
+
+
 # Remove Track Favorites
 Remove one or more tracks from the current user's 'Your Library'.
 
@@ -1164,6 +1217,30 @@ data:
 Remove currently playing track from current user favorites.
 ```
 service: spotifyplus.remove_track_favorites
+data:
+  entity_id: media_player.spotifyplus_john_s
+```
+
+
+# Save Album Favorites
+Save one or more albums to the current user's 'Your Library'.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `ids` (optional) - A comma-separated list of Spotify album id's (e.g. `6vc9OTcyd3hyzabCmsdnwE,382ObEPsp2rxGrnsizN5TX`).  A maximum of 50 id's may be specified.  If omitted, the currently playing track album uri id value is used.
+  
+#### Example YAML
+Save specified albums to current user favorites.
+```
+service: spotifyplus.save_album_favorites
+data:
+  entity_id: media_player.spotifyplus_john_s
+  ids: 6vc9OTcyd3hyzabCmsdnwE,382ObEPsp2rxGrnsizN5TX
+```
+Save currently playing track album to current user favorites.
+```
+service: spotifyplus.save_album_favorites
 data:
   entity_id: media_player.spotifyplus_john_s
 ```
@@ -1492,4 +1569,27 @@ result:
   ... <data truncated for brevity - same results as Spotify Web API returns>
 ```
 
+
+# Unfollow Artists
+Remove the current user as a follower of one or more artists.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `ids` (optional) - A comma-separated list of Spotify artist id's (e.g. `2CIMQHirSU0MQqyYHq0eOx,1IQ2e1buppatiN1bxUVkrk`).  A maximum of 50 id's may be specified.  If omitted, the currently playing track artist uri id value is used.
+  
+#### Example YAML
+Unfollow the specified artists.
+```
+service: spotifyplus.unfollow_artists
+data:
+  entity_id: media_player.spotifyplus_john_s
+  ids: 2CIMQHirSU0MQqyYHq0eOx,1IQ2e1buppatiN1bxUVkrk
+```
+Unfollow the currently playing track artist.
+```
+service: spotifyplus.unfollow_artists
+data:
+  entity_id: media_player.spotifyplus_john_s
+```
 
