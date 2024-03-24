@@ -14,7 +14,7 @@ The integration uses the [SpotifyWebApiPython library](https://github.com/thluca
 
 ## Player Status
 
-With the release of v1.0.11, player status changes are detected in near real-time.  
+With the release of v1.0.11, player status changes are detected in near real-time IF changes are mde via the Home Assistant.  
 
 This was accomplished by changing the integration SCAN_INTERVAL from 30 seconds to 1 second, but also adding logic to the `update` method to only call the spotifywebapiPython `SpotifyClient.GetPlayerNowPlaying` at selected intervals.  Those intervals are:
 - call every 30 seconds if no user or track change activity.
@@ -24,6 +24,7 @@ This was accomplished by changing the integration SCAN_INTERVAL from 30 seconds 
 
 This logic adds a few more calls to the Spotify Web API, but not many.  It's not perfect, but the acceptable trade-off is near real-time updates of Spotify Connect Player status.
 
+Note that changes will be detected within 30 seconds by the HA state machine if status changes are driven by events outside of HA.  For example, if you advance to the next track from the Spotify Web player, it will not show the change in HA for up to 30 seconds.  This is a limitation of the Spotify Web API, in that Spotify does not offer a websockets API that informs clients of Spotify Connect Player status and relies on client polling.
 
 ## Play Media (Enqueue)
 
