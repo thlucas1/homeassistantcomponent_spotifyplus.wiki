@@ -2,6 +2,8 @@ The following custom services are provided by this integration.
 
 # Index
 * [Follow Artists](#follow-artists)
+* [Follow Playlist](#follow-playlist)
+* [Follow Users](#follow-users)
 * [Get Album](#get-album)
 * [Get Album Favorites](#get-album-favorites)
 * [Get Album New Releases](#get-album-new-releases)
@@ -43,6 +45,8 @@ The following custom services are provided by this integration.
 * [Search Shows](#search-shows)
 * [Search Tracks](#search-tracks)
 * [Unfollow Artists](#unfollow-artists)
+* [Unfollow Playlist](#unfollow-playlist)
+* [Unfollow Users](#unfollow-users)
 
 
 # Follow Artists
@@ -66,6 +70,44 @@ Follow the currently playing track artist.
 service: spotifyplus.follow_artists
 data:
   entity_id: media_player.spotifyplus_john_s
+```
+
+
+# Follow Playlist
+Add the current user as a follower of a playlist.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `playlist_id` - The Spotify ID of the playlist (e.g. `3cEYpjA9oz9GiPac4AsH4n`).
+- `public` (optional) - If true the playlist will be included in user's public playlists, if false it will remain private.  Default is `True`.
+  
+#### Example YAML
+Follow the specified playlist.
+```
+service: spotifyplus.follow_playlist
+data:
+  entity_id: media_player.spotifyplus_john_s
+  playlist_id: 3cEYpjA9oz9GiPac4AsH4n
+  public: true
+```
+
+
+# Follow Users
+Add the current user as a follower of one or more users.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `ids` - A comma-separated list of the Spotify user IDs (e.g. `smedjan,3758dfdsfjk435hjk6k79lm0n3c4`).  A maximum of 50 IDs can be sent in one request.
+  
+#### Example YAML
+Follow the specified users.
+```
+service: spotifyplus.follow_users
+data:
+  entity_id: media_player.spotifyplus_john_s
+  ids: smedjan,3758dfdsfjk435hjk6k79lm0n3c4
 ```
 
 
@@ -1596,3 +1638,38 @@ data:
   entity_id: media_player.spotifyplus_john_s
 ```
 
+
+# Unfollow Playlist
+Remove the current user as a follower of a playlist.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `playlist_id` - The Spotify ID of the playlist (e.g. `3cEYpjA9oz9GiPac4AsH4n`).  
+  
+#### Example YAML
+Unfollow the specified playlist.
+```
+service: spotifyplus.unfollow_playlist
+data:
+  entity_id: media_player.spotifyplus_john_s
+  playlist_id: 3cEYpjA9oz9GiPac4AsH4n
+```
+
+
+# Unfollow Users
+Remove the current user as a follower of one or more users.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `ids` - A comma-separated list of Spotify user IDs (e.g. `smedjan,3758dfdsfjk435hjk6k79lm0n3c4`).  A maximum of 50 IDs can be sent in one request.
+  
+#### Example YAML
+Unfollow the specified users.
+```
+service: spotifyplus.unfollow_users
+data:
+  entity_id: media_player.spotifyplus_john_s
+  ids: smedjan,3758dfdsfjk435hjk6k79lm0n3c4
+```
