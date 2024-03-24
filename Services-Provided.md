@@ -79,17 +79,25 @@ Add the current user as a follower of a playlist.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
-- `playlist_id` - The Spotify ID of the playlist (e.g. `3cEYpjA9oz9GiPac4AsH4n`).
+- `playlist_id` - The Spotify ID of the playlist (e.g. `37i9dQZF1E39vTG3GurFPW`).
 - `public` (optional) - If true the playlist will be included in user's public playlists, if false it will remain private.  Default is `True`.
   
 #### Example YAML
-Follow the specified playlist.
+Follow the specified playlist (public).
 ```
 service: spotifyplus.follow_playlist
 data:
   entity_id: media_player.spotifyplus_john_s
-  playlist_id: 3cEYpjA9oz9GiPac4AsH4n
+  playlist_id: 37i9dQZF1E39vTG3GurFPW
   public: true
+```
+Follow the specified playlist (private).
+```
+service: spotifyplus.follow_playlist
+data:
+  entity_id: media_player.spotifyplus_john_s
+  playlist_id: 37i9dQZF1E39DIjrju3A9t
+  public: false
 ```
 
 
@@ -1645,7 +1653,7 @@ Remove the current user as a follower of a playlist.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
-- `playlist_id` - The Spotify ID of the playlist (e.g. `3cEYpjA9oz9GiPac4AsH4n`).  
+- `playlist_id` - The Spotify ID of the playlist (e.g. `37i9dQZF1E39vTG3GurFPW`).  
   
 #### Example YAML
 Unfollow the specified playlist.
@@ -1653,7 +1661,7 @@ Unfollow the specified playlist.
 service: spotifyplus.unfollow_playlist
 data:
   entity_id: media_player.spotifyplus_john_s
-  playlist_id: 3cEYpjA9oz9GiPac4AsH4n
+  playlist_id: 37i9dQZF1E39vTG3GurFPW
 ```
 
 
