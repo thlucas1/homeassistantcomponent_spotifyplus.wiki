@@ -14,9 +14,15 @@ The integration uses the [SpotifyWebApiPython library](https://github.com/thluca
 
 ## Player Status
 
-The integration is more responsive to player state changes.  For example, when you press the stop or play icon the icon switches immediately.  
+With the release of v1.0.11, player status changes are detected in near real-time.  
 
-There is still the 30 second SCAN_INTERVAL used to poll for Spotify Connect player status updates, but changes have been made to the underlying methods to update the HA UI when the change happens.  This only affects player status changes that are made by the user (e.g. play, resume, etc) and not changes that are made by Spotify (e.g. player plays next song, with cover art change).
+This was accomplished by changing the integration SCAN_INTERVAL from 30 seconds to 1 second, but also adding logic to the `update` method to only call the spotifywebapiPython `SpotifyClient.GetPlayerNowPlaying` at selected intervals.  Those intervals are:
+- call every 30 seconds if no user or track change activity.
+- call if a player command is issued: `set_volume_level`, `media_play`, `media_pause`, `media_previous_track`, `media_next_track`, `media_seek`, `play_media`, `select_source`, `set_shuffle`, and `set_repeat`.
+- call every 5 seconds after a player command is issued.  This allows for extra time it may take for the Spotify Connect Player to update it's status after the command is processed.
+- call if the nowplaying track position has less than 5 seconds remaining.  This is accomplished by subtracting the nowplaying DurationMS value (e.g. length of the track) from the nowPlaying track ProgressMS (e.g. current position of the track) value.
+
+This logic adds a few more calls to the Spotify Web API, but not many.  It's not perfect, but the acceptable trade-off is near real-time updates of Spotify Connect Player status.
 
 
 ## Play Media (Enqueue)
