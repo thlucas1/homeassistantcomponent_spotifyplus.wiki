@@ -172,7 +172,7 @@ Check out the [Using the Card page](https://github.com/kalkih/mini-media-player?
 The following are required in order to use this dashboard:
 - [Mini Media Player Custom Card](https://github.com/kalkih/mini-media-player) is used to display the player UI.  Install it via HACS using the [Install Instructions](https://github.com/kalkih/mini-media-player?tab=readme-ov-file#installation).
 - [Browser_Mod 2 Custom Card](https://github.com/thomasloven/hass-browser_mod/blob/master/README.md) is used to navigate to the media library.  Install it via HACS using the [Install Instructions](https://github.com/thomasloven/hass-browser_mod/blob/master/README.md#installation-instructions).
-- Ensure you have configured your browser(s) in the Browser Mod control settings.
+- Ensure you have configured your browser(s) in the Browser Mod configuration settings.
 - Ensure you have popups enabled in your browser of choice for the Home Assistant site.  Failure to allow popups for the HA site will result in nothing happening when you click a button shortcut.
 
 ### Lovelace UI Card Definition
@@ -180,6 +180,7 @@ Add the following YAML to a dashboard of your choice.
 
 You will need to make the following changes to the yaml:
 - change `media_player.YOUR_SPOTIFYPLUS_PLAYER_ENTITY_ID` to your SpotifyPlus player entity_id (e.g. `media_player.spotifyplus_username`)
+- change `http://homeassistant.local:8123` to your Home Assistant UI url prefix (if needed).
 
 ```
 type: entities
@@ -211,7 +212,7 @@ entities:
             entity_id: media_player.YOUR_SPOTIFYPLUS_PLAYER_ENTITY_ID
             device_id: THIS
             path: >-
-              http://homeassistantvm:8123/media-browser/media_player.YOUR_SPOTIFYPLUS_PLAYER_ENTITY_ID/spotify_user_playlists%2Cspotify_user_playlists
+              http://homeassistant.local:8123/media-browser/media_player.YOUR_SPOTIFYPLUS_PLAYER_ENTITY_ID/spotify_user_playlists%2Cspotify_user_playlists
         - name: Artists
           type: service
           id: browser_mod.navigate
@@ -219,7 +220,7 @@ entities:
             entity_id: media_player.YOUR_SPOTIFYPLUS_PLAYER_ENTITY_ID
             device_id: THIS
             path: >-
-              http://homeassistantvm:8123/media-browser/media_player.YOUR_SPOTIFYPLUS_PLAYER_ENTITY_ID/spotify_user_followed_artists%2Cspotify_user_followed_artists
+              http://homeassistant.local:8123/media-browser/media_player.YOUR_SPOTIFYPLUS_PLAYER_ENTITY_ID/spotify_user_followed_artists%2Cspotify_user_followed_artists
         - name: Albums
           type: service
           id: browser_mod.navigate
@@ -227,7 +228,7 @@ entities:
             entity_id: media_player.YOUR_SPOTIFYPLUS_PLAYER_ENTITY_ID
             device_id: THIS
             path: >-
-              http://homeassistantvm:8123/media-browser/media_player.YOUR_SPOTIFYPLUS_PLAYER_ENTITY_ID/spotify_user_saved_albums%2Cspotify_user_saved_albums
+              http://homeassistant.local:8123/media-browser/media_player.YOUR_SPOTIFYPLUS_PLAYER_ENTITY_ID/spotify_user_saved_albums%2Cspotify_user_saved_albums
         - name: Tracks
           type: service
           id: browser_mod.navigate
@@ -235,7 +236,7 @@ entities:
             entity_id: media_player.YOUR_SPOTIFYPLUS_PLAYER_ENTITY_ID
             device_id: THIS
             path: >-
-              http://homeassistantvm:8123/media-browser/media_player.YOUR_SPOTIFYPLUS_PLAYER_ENTITY_ID/spotify_user_saved_tracks%2Cspotify_user_saved_tracks
+              http://homeassistant.local:8123/media-browser/media_player.YOUR_SPOTIFYPLUS_PLAYER_ENTITY_ID/spotify_user_saved_tracks%2Cspotify_user_saved_tracks
         - name: Browse All Media
           type: service
           id: browser_mod.navigate
@@ -243,7 +244,7 @@ entities:
             entity_id: media_player.YOUR_SPOTIFYPLUS_PLAYER_ENTITY_ID
             device_id: THIS
             path: >-
-              http://homeassistantvm:8123/media-browser/media_player.YOUR_SPOTIFYPLUS_PLAYER_ENTITY_ID
+              http://homeassistant.local:8123/media-browser/media_player.YOUR_SPOTIFYPLUS_PLAYER_ENTITY_ID
 ```
 
 
