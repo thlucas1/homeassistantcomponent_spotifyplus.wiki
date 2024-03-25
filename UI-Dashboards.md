@@ -4,6 +4,7 @@ The following dashboards are useful to me in my environment, so I thought I woul
 * [Mini Media Player](#mini-media-player)
   * [Add Track to Favorites](#add-track-to-favorites)
   * [Add Track to Playlist](#add-track-to-playlist)
+  * [Browse Media Library](#browse-media-library)
 * [Standard Media Player](#standard-media-player)
 
 
@@ -156,6 +157,93 @@ entities:
           data:
             entity_id: media_player.YOUR_SPOTIFYPLUS_PLAYER_ENTITY_ID
             playlist_id: SPOTIFY_PLAYLIST_ID
+```
+
+
+## Browse Media Library
+Configuration using the [Mini Media Player](https://github.com/kalkih/mini-media-player) custom card (by kalkih) that defines shortcut buttons to display the Media Library Browser for a specified media player that support media browsing.  In this example, five buttons are defined that take you directly to the specified Spotify content: Playlists, Followed Artists, Favorite Albums, Favorite Tracks, and the root Spotify media Library node.
+
+Check out the [Using the Card page](https://github.com/kalkih/mini-media-player?tab=readme-ov-file#using-the-card) section for details on how to modify the look and feel of the player UI.
+
+### How it Looks
+<img src="images/UIDashboards/MiniMediaPlayer_BrowseMediaLibrary.png?v01_20240324">   
+
+### Requirements
+The following are required in order to use this dashboard:
+- [Mini Media Player Custom Card](https://github.com/kalkih/mini-media-player) is used to display the player UI.  Install it via HACS using the [Install Instructions](https://github.com/kalkih/mini-media-player?tab=readme-ov-file#installation).
+- [Browser_Mod 2 Custom Card](https://github.com/thomasloven/hass-browser_mod/blob/master/README.md) is used to navigate to the media library.  Install it via HACS using the [Install Instructions](https://github.com/thomasloven/hass-browser_mod/blob/master/README.md#installation-instructions).
+- Ensure you have configured your browser(s) in the Browser Mod control settings.
+- Ensure you have popups enabled in your browser of choice for the Home Assistant site.  Failure to allow popups for the HA site will result in nothing happening when you click a button shortcut.
+
+### Lovelace UI Card Definition
+Add the following YAML to a dashboard of your choice.  
+
+You will need to make the following changes to the yaml:
+- change `media_player.YOUR_SPOTIFYPLUS_PLAYER_ENTITY_ID` to your SpotifyPlus player entity_id (e.g. `media_player.spotifyplus_username`)
+
+```
+type: entities
+title: Mini Media Player - SpotifyPlus
+entities:
+  - type: custom:mini-media-player
+    entity: media_player.YOUR_SPOTIFYPLUS_PLAYER_ENTITY_ID
+    artwork: full-cover
+    artwork_border: true
+    power_color: true
+    show_source: true
+    group: false
+    source: full
+    info: long
+    hide:
+      power: true
+      repeat: false
+      runtime: false
+      shuffle: false
+      source: false
+      volume: false
+    shortcuts:
+      columns: 4
+      buttons:
+        - name: Playlists
+          type: service
+          id: browser_mod.navigate
+          data:
+            entity_id: media_player.YOUR_SPOTIFYPLUS_PLAYER_ENTITY_ID
+            device_id: THIS
+            path: >-
+              http://homeassistantvm:8123/media-browser/media_player.YOUR_SPOTIFYPLUS_PLAYER_ENTITY_ID/spotify_user_playlists%2Cspotify_user_playlists
+        - name: Artists
+          type: service
+          id: browser_mod.navigate
+          data:
+            entity_id: media_player.YOUR_SPOTIFYPLUS_PLAYER_ENTITY_ID
+            device_id: THIS
+            path: >-
+              http://homeassistantvm:8123/media-browser/media_player.YOUR_SPOTIFYPLUS_PLAYER_ENTITY_ID/spotify_user_followed_artists%2Cspotify_user_followed_artists
+        - name: Albums
+          type: service
+          id: browser_mod.navigate
+          data:
+            entity_id: media_player.YOUR_SPOTIFYPLUS_PLAYER_ENTITY_ID
+            device_id: THIS
+            path: >-
+              http://homeassistantvm:8123/media-browser/media_player.YOUR_SPOTIFYPLUS_PLAYER_ENTITY_ID/spotify_user_saved_albums%2Cspotify_user_saved_albums
+        - name: Tracks
+          type: service
+          id: browser_mod.navigate
+          data:
+            entity_id: media_player.YOUR_SPOTIFYPLUS_PLAYER_ENTITY_ID
+            device_id: THIS
+            path: >-
+              http://homeassistantvm:8123/media-browser/media_player.YOUR_SPOTIFYPLUS_PLAYER_ENTITY_ID/spotify_user_saved_tracks%2Cspotify_user_saved_tracks
+        - name: Browse All Media
+          type: service
+          id: browser_mod.navigate
+          data:
+            entity_id: media_player.YOUR_SPOTIFYPLUS_PLAYER_ENTITY_ID
+            device_id: THIS
+            path: >-
+              http://homeassistantvm:8123/media-browser/media_player.YOUR_SPOTIFYPLUS_PLAYER_ENTITY_ID
 ```
 
 
