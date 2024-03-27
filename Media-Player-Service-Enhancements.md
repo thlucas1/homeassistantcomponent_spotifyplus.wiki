@@ -2,7 +2,8 @@ The following enhancements were made to built-in services that are supported by 
 
 - [SpotifyWebApiPython Library](#spotifywebapipython-library)
 - [Player Status](#player_status)
-- [play_media](#play-media-enqueue)
+- [play_media (enqueue support)](#play-media-enqueue)
+- [Power On / Off](#power-on--off)
 
 The integration also supports a number of custom services.  Check out the [Services Provided](./Services-Provided) wiki document for a complete list.
 
@@ -85,3 +86,9 @@ The following enqueue commands are supported.
   target:
     entity_id: media_player.spotifyplus_john_s
   ```
+
+## Turn On / Off
+
+With the release of v1.0.12, the player supports the `turn_on` and `turn_off` services.
+
+TODO documentation
