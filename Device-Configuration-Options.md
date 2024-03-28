@@ -238,7 +238,7 @@ The SpotifyPlus Service Options Form (Figure 6) allows you to customize various 
 
 _Figure 6 - SpotifyPlus Service Options Form_  
 
-<img src="images/DeviceConfig/ServiceOptions_01Main.png?v01_20240225">   
+<img src="images/DeviceConfig/ServiceOptions_01Main.png?v01_20240327">   
 
 The following fields are available for this form:
 
@@ -255,4 +255,53 @@ _Figure 6a - Default Device ID Selection_
 
 <img src="images/DeviceConfig/ServiceOptions_02DefaultDevice.png?v01_20240225">  
 
+### Turn On Script
+This option allows you to specify a script that will be executed when a `turn_on` service request is made to power on the integration.  The script can be used to prepare the audio output device(s) (e.g. speaker, AV receiver, etc) for playing Spotify Connect Player content.  For example, you could have a script that performs the following actions:
+- turn on AV receiver.
+- switch AV receiver input to AUX 1.
+- call SpotCast to "wake-up" a Google ChromeCast device.
+- issue a call to service `spotifyplus.player_transfer_playback` to transfer Spotify Player playback to the Google ChromeCast device.
 
+The script is executed syncronously, which means the integration will wait until the script ends before proceeding with other power-related events.  Any changes to the script take effect immediately - you do not need to restart HA for script changes.
+
+The script configuration option is optional - you don't have to select a script.  If your audio equipment does not require any preparation steps to play output then leave the option blank.
+
+#### Turn On Script Example - Bose SoundTouch Speaker
+I use the following to prepare my Bose SoundTouch speaker for playing Spotify content.
+```
+alias: SpotifyPlus Todd L - Turn On
+sequence:
+  - service: spotifyplus.player_transfer_playback
+    data:
+      entity_id: media_player.spotifyplus_john_s
+      device_id: "*"
+      play: true
+    enabled: true
+    alias: >-
+      Transfer Spotify Playback to Bose SoundTouch device.
+mode: single
+icon: mdi:power
+```
+
+### Turn Off Script
+This option allows you to specify a script that will be executed when a `turn_off` service request is made to power off the integration.  The script can be used to shut down the audio output device(s) (e.g. speaker, AV receiver, etc) after playing Spotify Connect Player content.  For example, you could have a script that performs the following actions:
+- turn off AV receiver.
+- turn off Google ChromeCast device.
+
+The script is executed syncronously, which means the integration will wait until the script ends before proceeding with other power-related events.  Any changes to the script take effect immediately - you do not need to restart HA for script changes.
+
+The script configuration option is optional - you don't have to select a script.  If your audio equipment does not require any shutdown steps after playing output then leave the option blank.
+
+#### Turn Off Script Example - Bose SoundTouch Speaker
+I use the following to power down Bose SoundTouch speaker after playing Spotify content.
+```
+alias: SpotifyPlus Todd L - Turn Off
+sequence:
+  - service: media_player.turn_off
+    target:
+      entity_id:
+        - media_player.bose_st10_1
+    data: {}
+mode: single
+icon: mdi:power
+```

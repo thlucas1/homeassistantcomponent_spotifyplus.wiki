@@ -2,6 +2,7 @@ The following enhancements were made to built-in services that are supported by 
 
 - [SpotifyWebApiPython Library](#spotifywebapipython-library)
 - [Player Status](#player_status)
+- [Player Idling](#player-idling)
 - [play_media (enqueue support)](#play-media-enqueue)
 - [Turn On / Off](#turn-on--off)
 
@@ -25,7 +26,16 @@ This was accomplished by changing the integration SCAN_INTERVAL from 30 seconds 
 
 This logic adds a few more calls to the Spotify Web API, but not many.  It's not perfect, but the acceptable trade-off is near real-time updates of Spotify Connect Player status.
 
-Note that changes are NOT detected in near real-time if controlling the Spotify Connect Player from another non-HA service (e.g. Spotify Web App, Spotify Mobile App, etc).  In this case, changes will be detected within 30 seconds by the HA state machine.  For example, if you advance to the next track from the Spotify Web player, it will not show the change in HA for up to 30 seconds.  This is a limitation of the Spotify Web API, in that Spotify does not offer a websockets API that informs clients of Spotify Connect Player status and relies on client polling.
+Note that changes are NOT detected in near real-time if controlling the Spotify Connect Player from another non-HA device (e.g. Spotify Web App, Spotify Mobile App, etc).  In this case, changes will be detected within 30 seconds by the HA state machine.  For example, if you advance to the next track from the Spotify Web player, it will not show the change in HA for up to 30 seconds.  This is a limitation of the Spotify Web API, in that Spotify does not offer a websockets API that informs clients of Spotify Connect Player status and relies on client polling.
+
+## Player Idling
+
+If the integration is paused, the Spotify Connect Player service drops the connection to the player after about 10 minutes of inactivity.  You will notice this, as the media information disappears (e.g. album / artist / track title, covert art image, etc) in the HA UI.
+
+The integration will detect this scenario, and automatically issue a Spotify Web API Transfer Playback command to the default device to re-establish the connection to the Spotify Connect Player service when you resume play.  This will also restore the media information (e.g. album / artist / track title, covert art image, etc).  Note that it re-establishes the connection to the default device associated with the integration instance, so if you selected a different source for playback it will no longer be playing on that device.  This is not a problem if you only have one device that you play Spotify content on.
+
+Play should resume from where you left off, but to be honest I am not sure if that is always the case as it is controlled by the Spotify Connect Player service.  Play was successfully resumed in all tests I have performed with my SoundTouch speaker devices.
+
 
 ## Play Media (Enqueue)
 
@@ -87,8 +97,11 @@ The following enqueue commands are supported.
     entity_id: media_player.spotifyplus_john_s
   ```
 
+
 ## Turn On / Off
 
-With the release of v1.0.12, the player supports the `turn_on` and `turn_off` services.
+With the release of v1.0.12, the player supports the `turn_on` and `turn_off` media player services.  Please refer to the [Device Configuration Options - Integration Options](/Device-Configuration-Options#integration-options) wiki page for instructions on how to configure the power behavior.
 
-TODO documentation
+When powering on the integration, a Spotify Player Transfer Playback command is issued to take control of the Spotify Connect Player for the Spotify user account associated with the integration.  You can transfer control to another recognized Spotify Connect Device via the media player source list selection.
+
+Spotify content can also be played via the HA media browser.  The selected content will be played on the Spotify Connect Device that is selected in the media player source list.  If the integration is powered off, then it will be powered on and the default device selected automatically.
