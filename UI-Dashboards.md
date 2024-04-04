@@ -5,6 +5,7 @@ The following dashboards are useful to me in my environment, so I thought I woul
   * [Add Track to Favorites](#add-track-to-favorites)
   * [Add Track to Playlist](#add-track-to-playlist)
   * [Browse Media Library](#browse-media-library)
+* [Sonos Card Media Player](#sonos-card-media-player)
 * [Standard Media Player](#standard-media-player)
 
 
@@ -245,6 +246,78 @@ entities:
             device_id: THIS
             path: >-
               http://homeassistant.local:8123/media-browser/media_player.YOUR_SPOTIFYPLUS_PLAYER_ENTITY_ID
+```
+
+
+## Sonos Card Media Player
+Configuration using the [Sonos Card Media Player](https://github.com/punxaphil/custom-sonos-card) custom card by punxaphil.
+
+Check out the [Configuration](https://github.com/punxaphil/custom-sonos-card?tab=readme-ov-file#configuration) section for details on how to modify the look and feel of the player UI.
+
+Note that I have only tested this card with my SpotifyPlus integration, which is a NOT Sonos player.  I do not own any Sonos gear as of yet, as I spent all my money on Bose SoundTouch gear instead.  
+
+### How it Looks
+<img src="images/UIDashboards/Sonos CardMediaPlayer.png?v01_20240404">   
+
+### Requirements
+The following are required in order to use this dashboard:
+- [Sonos Custom Card](https://github.com/kalkih/mini-media-player) is used to display the player UI.  Install it via HACS using the [Install Instructions](https://github.com/punxaphil/custom-sonos-card?tab=readme-ov-file#sonos-card-for-home-assistants-dashboard-ui).
+- [Card Mod 3](https://github.com/thomasloven/lovelace-card-mod?tab=readme-ov-file#card-mod-3) is used to customize the look and feel of the Sonos Card.  This is optional, but highly recommended.
+
+### Lovelace UI Card Definition
+Add the following YAML to a dashboard of your choice.  
+
+You will need to make the following changes to the yaml:
+- change `media_player.YOUR_SPOTIFYPLUS_PLAYER_ENTITY_ID` to your SpotifyPlus player entity_id (e.g. `media_player.spotifyplus_username`)
+
+```
+type: custom:sonos-card
+sections:
+  - player
+entities:
+  - media_player.YOUR_SPOTIFYPLUS_PLAYER_ENTITY_ID
+showVolumeUpAndDownButtons: true
+showNonSonosPlayers: true
+showAudioInputFormat: true
+artworkAsBackground: true
+card_mod:
+  debug: false
+  style:
+    .: ''
+    sonos-player$: |
+      .controls {
+        background-color: rgba(var(--rgb-card-background-color), 0.4) !important;
+      }
+    sonos-player$ sonos-player-controls$: |
+      .icons * {    
+        --mdc-icon-button-size: 3rem !important;
+        --mdc-icon-size: 2rem !important;
+      } 
+      ha-icon-button {
+        display: none !important;
+      }
+    sonos-player$ sonos-player-controls$ sonos-ha-player$ more-info-content$ more-info-media_player$: |
+      ha-icon-button[action="shuffle_set"] {
+        display: none !important;
+      }
+      ha-icon-button[action="media_previous_track"] {
+        display: inline !important;
+      }
+    sonos-player$ sonos-player-controls$ sonos-ha-player+sonos-ha-player+sonos-ha-player$ more-info-content$ more-info-media_player$: |
+      ha-icon-button[action="repeat_set"] {
+        display: none !important;
+      }
+      ha-icon-button[action="media_next_track"] {
+        display: inline !important;
+      }
+    sonos-player$ sonos-player-controls$ sonos-volume$: |
+      ha-control-slider {
+        height: 14px !important;
+      } 
+      ha-icon-button {
+        --mdc-icon-button-size: 2rem !important;
+        --mdc-icon-size: 1.5rem !important;
+      }      
 ```
 
 
