@@ -25,6 +25,7 @@ The following custom services are provided by this integration.
 * [Get Users Top Artists](#get-users-top-artists)
 * [Get Users Top Tracks](#get-users-top-tracks)
 * [Player Media Play Context](#player-media-play-context)
+* [Player Media Play Track Favorites](#player-media-play-track-favorites)
 * [Player Media Play Tracks](#player-media-play-tracks)
 * [Player Transfer Playback](#player-transfer-playback)
 * [Playlist Change](#playlist-change)
@@ -964,6 +965,30 @@ data:
   context_uri: spotify:show:3IM0lmZxpFAY7CwMuv9H4g
   device_id: "*"
 ```
+
+# Player Media Play Track Favorites
+Start playing track favorites on a Spotify Connect device.
+
+This service simply calls the `GetTrackFavorites` method to retrieve the current users favorite tracks (200 max), then calls the `PlayerMediaPlayTracks` method to play them.  The desired shuffle mode is also set before tracks are played.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `device_id` (optional) - The id of the device this command is targeting.  If not supplied, the user's currently active device is the target.  If no device is active (or an "*" is specified), then the SpotifyPlus default device is activated.
+- `shuffle` (optional) - True to set player shuffle mode to on; otherwise, False for no shuffle.  Default is True.
+- `delay` (optional) - Time delay (in seconds) to wait AFTER issuing the command to the player.  This delay will give the spotify web api time to process the change before another command is issued.  Default is 0.50; value range is 0 - 10.
+  
+#### Example YAML
+Play the specified tracks.
+```
+service: spotifyplus.player_media_play_track_favorites
+data:
+  entity_id: media_player.spotifyplus_john_s
+  device_id: "*"
+  shuffle: true
+  delay: 0.50
+```
+
 
 # Player Media Play Tracks
 Start playing one or more tracks on a Spotify Connect device.
