@@ -261,7 +261,7 @@ Note that I have only tested this card with my SpotifyPlus integration, which is
 
 ### Requirements
 The following are required in order to use this dashboard:
-- [Sonos Custom Card](https://github.com/kalkih/mini-media-player) is used to display the player UI.  Install it via HACS using the [Install Instructions](https://github.com/punxaphil/custom-sonos-card?tab=readme-ov-file#sonos-card-for-home-assistants-dashboard-ui).
+- [Sonos Custom Card](https://github.com/punxaphil/custom-sonos-card) is used to display the player UI.  Install it via HACS using the [Install Instructions](https://github.com/punxaphil/custom-sonos-card?tab=readme-ov-file#sonos-card-for-home-assistants-dashboard-ui).
 - [Card Mod 3](https://github.com/thomasloven/lovelace-card-mod?tab=readme-ov-file#card-mod-3) is used to customize the look and feel of the Sonos Card.  This is optional, but highly recommended.
 
 ### Lovelace UI Card Definition
