@@ -320,6 +320,98 @@ card_mod:
       }      
 ```
 
+### Sonos Card Customizations
+The Sonos Card can be customized by adjusting various `card_mod` settings.  Note that the [Card Mod Custom component](https://github.com/thomasloven/lovelace-card-mod?tab=readme-ov-file#card-mod-3) must be installed for card_mod to take effect.
+
+- #### Sonos Card Customized Info Area  
+  This is the informational area (at the top of the player) that contains song title, track progress bar, etc.  
+
+  Use the `sonos-player$` \ `sonos-player-header` selector to style this area.
+  
+  __Background Color / Transparency__
+
+  Adjust the `background-color` CSS style attribute.  The `--rgb-card-background-color` value is a CSS variable that can be overridden with whatever background color you want.  The last argument (e.g. `0.4` in the example below) controls transparency, with the range of 0.0 (transparent) to 1.0 (solid).  
+  ```
+  sonos-player$: |
+    sonos-player-header {
+      background-color: rgba(var(--rgb-card-background-color), 0.4) !important;
+    }
+  ```
+
+- #### Sonos Card Customized Playback Control Area  
+  This is the playback control area (at the bottom of the player) that contains playback controls (pause, resume, next / prev track, repeat, shuffle, volume up / down buttons) as well as the volume slider and mute control.  
+
+  Use the `sonos-player$` \ `.controls` selector to style this area.
+  
+  __Background Color / Transparency__  
+  Adjust the `background-color` CSS style attribute.  The `--rgb-card-background-color` value is a CSS variable that can be overridden with whatever background color you want.  The last argument (e.g. `0.4` in the example below) controls transparency, with the range of 0.0 (transparent) to 1.0 (solid).  
+  ```
+  sonos-player$: |
+    .controls {
+      background-color: rgba(var(--rgb-card-background-color), 0.4) !important;
+    }
+  ```
+  
+  __Volume Step Down Button__  
+  Use the `sonos-player$ sonos-player-controls$` \ `ha-icon-button` selector to style this area.
+  Adjust the `display` CSS style attribute to show (`inline`) or hide (`none`) the button.  
+  ```
+    sonos-player$ sonos-player-controls$: |
+      ha-icon-button {
+        display: none !important;
+      }
+  ```
+
+  __Volume Step Up Button__  
+  Use the `sonos-player$ sonos-player-controls$` \ `ha-icon-button+ha-icon-button` selector to style this area.
+  Adjust the `display` CSS style attribute to show (`inline`) or hide (`none`) the button.  
+  ```
+    sonos-player$ sonos-player-controls$: |
+      ha-icon-button+ha-icon-button {
+        display: none !important;
+      }
+  ```
+
+  __Shuffle Button__  
+  Use the `sonos-player$ sonos-player-controls$ sonos-ha-player$ more-info-content$ more-info-media_player$` \ `ha-icon-button[action="shuffle_set"]` selector to style this area.
+  Adjust the `display` CSS style attribute to show (`inline`) or hide (`none`) the button.  
+  ```
+    sonos-player$ sonos-player-controls$ sonos-ha-player$ more-info-content$ more-info-media_player$: |
+      ha-icon-button[action="shuffle_set"] {
+        display: none !important;
+      }
+  ```
+
+  __Previous Track Button__  
+  Use the `sonos-player$ sonos-player-controls$ sonos-ha-player$ more-info-content$ more-info-media_player$` \ `ha-icon-button[action="media_previous_track"]` selector to style this area.
+  Adjust the `display` CSS style attribute to show (`inline`) or hide (`none`) the button.  
+  ```
+    sonos-player$ sonos-player-controls$ sonos-ha-player$ more-info-content$ more-info-media_player$: |
+      ha-icon-button[action="media_previous_track"] {
+        display: none !important;
+      }
+  ```
+
+  __Next Track Button__  
+  Use the `sonos-player$ sonos-player-controls$ sonos-ha-player+sonos-ha-player+sonos-ha-player$ more-info-content$ more-info-media_player$` \ `ha-icon-button[action="media_next_track"]` selector to style this area.
+  Adjust the `display` CSS style attribute to show (`inline`) or hide (`none`) the button.  
+  ```
+    sonos-player$ sonos-player-controls$ sonos-ha-player+sonos-ha-player+sonos-ha-player$ more-info-content$ more-info-media_player$: |
+      ha-icon-button[action="media_next_track"] {
+        display: none !important;
+      }
+  ```
+
+  __Repeat Button__  
+  Use the `sonos-player$ sonos-player-controls$ sonos-ha-player+sonos-ha-player+sonos-ha-player$ more-info-content$ more-info-media_player$` \ `ha-icon-button[action="media_next_track"]` selector to style this area.
+  Adjust the `display` CSS style attribute to show (`inline`) or hide (`none`) the button.  
+  ```
+    sonos-player$ sonos-player-controls$ sonos-ha-player+sonos-ha-player+sonos-ha-player$ more-info-content$ more-info-media_player$: |
+      ha-icon-button[action="repeat_set"] {
+        display: none !important;
+      }
+  ```
+
 
 ## Standard Media Player
 Configuration using the [Standard HA Media Player](https://www.home-assistant.io/integrations/media_player).
