@@ -6,6 +6,9 @@ The following dashboards are useful to me in my environment, so I thought I woul
   * [Add Track to Playlist](#add-track-to-playlist)
   * [Browse Media Library](#browse-media-library)
 * [Sonos Card Media Player](#sonos-card-media-player)
+  * [Sonos Card Customizations](#sonos-card-customizations)
+    * [Info Area](#sonos-card-customized-info-area)
+    * [Playback Controls Area](#sonos-card-customized-playback-control-area)
 * [Standard Media Player](#standard-media-player)
 
 
