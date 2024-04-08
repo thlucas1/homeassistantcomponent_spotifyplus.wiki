@@ -8,6 +8,25 @@ The following enhancements were made to built-in services that are supported by 
 
 The integration also supports a number of custom services.  Check out the [Services Provided](./Services-Provided) wiki document for a complete list.
 
+The following HA media player standard features are supported by this integration:
+- BROWSE_MEDIA
+- MEDIA_ENQUEUE
+- NEXT_TRACK
+- PAUSE
+- PLAY
+- PLAY_MEDIA
+- PREVIOUS_TRACK
+- REPEAT_SET
+- SEEK
+- SELECT_SOUND_MODE
+- SELECT_SOURCE
+- SHUFFLE_SET
+- TURN_OFF
+- TURN_ON
+- VOLUME_MUTE
+- VOLUME_SET
+- VOLUME_STEP
+
 
 ## SpotifyWebApiPython Library
 
