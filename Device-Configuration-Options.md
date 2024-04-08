@@ -243,13 +243,16 @@ _Figure 6 - SpotifyPlus Service Options Form_
 The following fields are available for this form:
 
 ### Default Player Device ID
-This option controls what Spotify Connect Player device is used to play content when there is no active device, or when the default device is selected.  It contains a list of Spotify Connect Player devices that are active when the options form is opened.  Select an item from the dropdown list to set the default player for the specified integration.  
+This option controls what Spotify Connect Player device is used to play content when there is no active device, or when the default player device id is selected.  It contains the Spotify Connect Device Name and ID of the player that will be used for Spotify Web API calls to player specific functions (e.g. play, pause, transfer playback, etc).  A dropdown list of currently active Spotify Connect device id's (gathered when the options form is opened) are displayed to select an entry from.  If you don't see your desired device id in the list, then start playing some Spotify content on the device of choice, and close / re-open the configuration options; the desired device should then be present.  Select an item from the dropdown list to set the default player for the specified integration.  If no selection is made, then the previously active player will be used.  If no player is active, then the player command will probably fail as there will be no active device.  
 
-If no selection is made, then the previously active player will be used.  If no player is active, then the player command will probably fail as there will be no active device.
+__Static Device ID's__  
+Some Spotify Connect capable devices retain the same device id for the life of the device (e.g. static / does not change).  For example, the Bose SoundTouch line of speakers utilize the same Spotify Connect Player device id, even between power cycles.  Static device id's are the best choice when assigning a default player device id.  
 
-It should be noted that sometimes device id's change in the Spotify device list.  This is especially true for web and mobile based players - the id's will change every time you open a new web page to the Spotify player.  This is why you should avoid setting a web or mobile player device as the default.  This is controlled by Spotify, and cannot be avoided.  
+__Dynamic Device ID's__  
+Some Spotify Connect capable devices retain the device id for the life of the session (e.g. dynamic / will change frequently).  For example, web and mobile based players as well as Google Cast devices will create a new device id when establishing a new session to Spotify Connect.  This is why dynamic device id's are not a good choice when assigning a default player device id - they will not exist when you need them.
 
-Sometimes device id's are static - in the case of Bose SoundTouch for example, the Spotify player device id remains the same, even between power cycling.
+__Disappearing Device ID's__  
+Regardless of whether you have a dynamic or static device id, the device id WILL disappear from the Spotify Web API available device list once the session or application has been shut down or a period of inactivity has passed (e.g. approximately 10 minutes).  In this case, you need a way of "waking up" the device so that it is re-discovered by the Spotify Web API as an available device.  You can utilize the SpoytifyPlus [Turn On Script](#turn-on-script) configuration option to accomplish this.
 
 _Figure 6a - Default Device ID Selection_  
 
@@ -259,12 +262,12 @@ _Figure 6a - Default Device ID Selection_
 This option allows you to specify a script that will be executed when a `turn_on` service request is made to power on the integration.  The script can be used to prepare the audio output device(s) (e.g. speaker, AV receiver, etc) for playing Spotify Connect Player content.  For example, you could have a script that performs the following actions:
 - turn on AV receiver.
 - switch AV receiver input to AUX 1.
-- call SpotCast to "wake-up" a Google ChromeCast device.
-- issue a call to service `spotifyplus.player_transfer_playback` to transfer Spotify Player playback to the Google ChromeCast device.
+- issue a `media_player.select_source` service call to activate a source on the device (e.g. force the device to be re-discovered by the Spotify Web API as an available device).
+- issue a call to service `spotifyplus.player_transfer_playback` to transfer Spotify Player playback to the device.
 
 The script is executed syncronously, which means the integration will wait until the script ends before proceeding with other power-related events.  Any changes to the script take effect immediately - you do not need to restart HA for script changes.
 
-The script configuration option is optional - you don't have to select a script.  If your audio equipment does not require any preparation steps to play output then leave the option blank.
+The script configuration option is optional - you don't have to select a script.  If your device or audio equipment does not require any preparation steps to play output then leave the option blank.
 
 #### Turn On Script Example - Bose SoundTouch Speaker
 I use the following to prepare my Bose SoundTouch speaker for playing Spotify content.
@@ -286,7 +289,7 @@ icon: mdi:power
 ### Turn Off Script
 This option allows you to specify a script that will be executed when a `turn_off` service request is made to power off the integration.  The script can be used to shut down the audio output device(s) (e.g. speaker, AV receiver, etc) after playing Spotify Connect Player content.  For example, you could have a script that performs the following actions:
 - turn off AV receiver.
-- turn off Google ChromeCast device.
+- turn off speaker device.
 
 The script is executed syncronously, which means the integration will wait until the script ends before proceeding with other power-related events.  Any changes to the script take effect immediately - you do not need to restart HA for script changes.
 
