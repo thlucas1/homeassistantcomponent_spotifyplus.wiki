@@ -124,7 +124,7 @@ The following are some examples of playing various Spotify content.
   ```
   service: media_player.play_media
   data:
-    entity_id: media_player.spotifyplus_todd_l
+    entity_id: media_player.spotifyplus_john_s
     media_content_type: album
     media_content_id: spotify:album:0LhYYU14RU6IPQ9vVMu3Yk
   ```
@@ -133,7 +133,7 @@ The following are some examples of playing various Spotify content.
   ```
   service: media_player.play_media
   data:
-    entity_id: media_player.spotifyplus_todd_l
+    entity_id: media_player.spotifyplus_john_s
     media_content_type: artist
     media_content_id: spotify:artist:6kFLnclYFc3gzpNt13wim5
   ```
@@ -142,7 +142,7 @@ The following are some examples of playing various Spotify content.
   ```
   service: media_player.play_media
   data:
-    entity_id: media_player.spotifyplus_todd_l
+    entity_id: media_player.spotifyplus_john_s
     media_content_type: playlist
     media_content_id: spotify:playlist:5v5ETK9WFXAnGQ3MRubKuE
   ```
@@ -151,7 +151,7 @@ The following are some examples of playing various Spotify content.
   ```
   service: media_player.play_media
   data:
-    entity_id: media_player.spotifyplus_todd_l
+    entity_id: media_player.spotifyplus_john_s
     media_content_type: track
     media_content_id: spotify:track:6zd8T1PBe9JFHmuVnurdRp
   ```
@@ -160,7 +160,7 @@ The following are some examples of playing various Spotify content.
   ```
   service: media_player.play_media
   data:
-    entity_id: media_player.spotifyplus_todd_l
+    entity_id: media_player.spotifyplus_john_s
     media_content_type: show
     media_content_id: spotify:show:6kAsbP8pxwaU2kPibKTuHE
   ```
@@ -169,7 +169,7 @@ The following are some examples of playing various Spotify content.
   ```
   service: media_player.play_media
   data:
-    entity_id: media_player.spotifyplus_todd_l
+    entity_id: media_player.spotifyplus_john_s
     media_content_type: episode
     media_content_id: spotify:episode:5h12bQsaYWkWP1ZBm05x6k
   ```
