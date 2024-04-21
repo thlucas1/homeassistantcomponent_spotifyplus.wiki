@@ -6,6 +6,7 @@ The following enhancements were made to built-in services that are supported by 
 - [Play Media (Enqueue Support)](#play-media-enqueue)
   - [Play By Content Type](#play-media-content-types)
 - [turn_on / turn_off](#turn-on--off)
+- [State Custom Variables](#state-custom-variables)
 
 The integration also supports a number of custom services.  Check out the [Services Provided](./Services-Provided) wiki document for a complete list.
 
@@ -182,3 +183,20 @@ With the release of v1.0.12, the player supports the `turn_on` and `turn_off` me
 When powering on the integration, a Spotify Player Transfer Playback command is issued to take control of the Spotify Connect Player for the Spotify user account associated with the integration.  You can transfer control to another recognized Spotify Connect Device via the media player source list selection.
 
 Spotify content can also be played via the HA media browser.  The selected content will be played on the Spotify Connect Device that is selected in the media player source list.  If the integration is powered off, then it will be powered on and the default device selected automatically.
+
+
+## State Custom Variables
+
+The following custom state variables have been added (see [_Figure 1_](#state-enhancement-screenshot) below):
+
+- `spotifyplus_device_id`: Device ID
+  contains the Spotify Connect Player device id if one is active; otherwise `no_device`.
+- `spotifyplus_device_name`: true / false
+  contains the Spotify Connect Player device name if one is active; otherwise `no_device`.  This _normally_ matches the `source` state attribute value, but can be different when the player is not playing active content.
+
+## State Enhancement Screenshot
+
+_Figure 1 - Developer Tools, State Display_  
+Unique values are hi-lited out for privacy.
+
+<img src="images/MediaPlayerServices/state_enhancement.png?v01_20240421">   
