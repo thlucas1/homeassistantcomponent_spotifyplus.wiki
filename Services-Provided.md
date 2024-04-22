@@ -1021,16 +1021,16 @@ data:
 
 
 # Player Transfer Playback
-Transfer playback to a new Spotify Connect device and optionally begin playback.
+Transfer playback to a new Spotify Connect Player device and optionally begin playback.
 
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
-- `device_id` - The id or name of the device on which playback should be started/transferred.  If no device is specified, then the SpotifyPlus default device is activated.
+- `device_id` - The id or name of the Spotify Connect Player device on which playback should be started/transferred.  If no device is specified, then the SpotifyPlus default device is activated.
 - `play` - True (default) to start playback on the new device; otherise, False to keep the current playback state on the existing device.
   
 #### Example YAML
-Transfer playback from the "Bose ST10-1" device to the "Bose ST-300" device id.
+Transfer playback to the "Bose-ST300" Spotify Connect Player device id.
 ```
 service: spotifyplus.player_transfer_playback
 data:
@@ -1038,7 +1038,7 @@ data:
   device_id: 6f66ef4fbf687bbba393d8c38599aad484b30901  # Bose-ST300 device id
   play: true
 ```
-Transfer playback from the "Bose ST10-1" device to the "Bose-ST300" device name.
+Transfer playback to the "Bose-ST300" Spotify Connect Player device name.
 ```
 service: spotifyplus.player_transfer_playback
 data:
