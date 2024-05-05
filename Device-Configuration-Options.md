@@ -200,6 +200,8 @@ Click on `Link Account` (see Figure 4e) to allow Home Assistant to link the OAut
 
 __IMPORTANT__ - Note the hi-lited URL prefix value in the Figure 4e example; this should match the Redirect URI value (e.g. `https://my.home-assistant.io/redirect/oauth`) that you entered for the Spotify Developer Application in [Step 2b - Create Application](#step-2b---create-application).  If it does NOT match, then you will need to modify the Spotify Developer Application settings and add it as an allowed Redirect URI value.  Note that you can specify more than one Redirect URI value in the Spotify Developer Application settings.  You can adjust the Spotify Developer Application settings after this step is complete if need be.
 
+__IMPORTANT__ - Note the `Your instance URL` value in the Figure 4e example; this should match the url that you use to access Home Assistant.  You may need to adjust the `http://` to `https://` if you access your instance of Home Assistant via Secure Sockets Layer (SSL).
+
 _Figure 4e - Home Assistant Link Account Form_  
 <img src="images/DeviceConfig/AddService_05HALinkAccount.png?v01_20240314">  
 
