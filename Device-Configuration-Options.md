@@ -203,7 +203,7 @@ __IMPORTANT__ - Note the hi-lited URL prefix value in the Figure 4e example (top
 __IMPORTANT__ - Note the `Your Instance URL` value in the Figure 4e example (toward the bottom); this should match the url that you use to access Home Assistant.  You may need to adjust the `http://` to `https://` if you access your instance of Home Assistant via Secure Sockets Layer (SSL).
 
 _Figure 4e - Home Assistant Link Account Form_  
-<img src="images/DeviceConfig/AddService_05HALinkAccount.png?v01_20240314">  
+<img src="images/DeviceConfig/AddService_05HALinkAccount.png?v01_20240505">  
 
 ### Step 4f - Verify Results
 
