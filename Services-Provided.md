@@ -49,6 +49,7 @@ The following custom services are provided by this integration.
 * [Unfollow Playlist](#unfollow-playlist)
 * [Unfollow Users](#unfollow-users)
 * [ZeroConf Device GetInformation](#zeroconf-device-getinformation)
+* [ZeroConf Device ResetUsers](#zeroconf-device-resetusers)
 * [ZeroConf Discover Devices](#zeroconf-discover-devices)
 
 
@@ -1777,6 +1778,47 @@ result:
   TokenType: accesstoken
   Version: 2.7.1
   VoiceSupport: "YES"
+```
+
+
+# ZeroConf Device ResetUsers
+Reset users for a Spotify Connect device by calling the Spotify Zeroconf API `resetUsers` endpoint.
+
+Use the [ZeroConf Discover Devices](#zeroconf-discover-devices) service to retrieve the `resetUsers` action url for a device, or roll your own if you know what the action url is.
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus device that will make the request to the ZeroConf service.
+- `action_url` - The Zeroconf action url to issue the request to (e.g. http://192.168.1.81:8200/zc?action=resetUsers).
+  
+#### Example YAML
+```
+service: spotifyplus.zeroconf_device_resetusers
+data:
+  entity_id: media_player.spotifyplus_john_s
+  action_url: http://192.168.1.81:8200/zc?action=resetUsers
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A `ZeroconfResponse` object that contains the response.
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result:
+  SpotifyError: 0
+  Status: 301
+  StatusString: ERROR-MISSING-ACTION
+  ResponseSource: null
 ```
 
 
