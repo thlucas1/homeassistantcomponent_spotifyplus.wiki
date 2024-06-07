@@ -1722,7 +1722,7 @@ data:
 # ZeroConf Device GetInformation
 Retrieve Spotify Connect device information from the Spotify Zeroconf API `getInfo` endpoint.
 
-Use the [ZeroConf Discover Devices](#zeroconf-discover-devices) service to retrieve the `getInfo` action url for a device, or roll your own if you know what the action url is.
+Use the [ZeroConf Discover Devices](#zeroconf-discover-devices) service to retrieve the `getInfo` action url for a device (`ZeroconfApiEndpointGetInformation` returned value), or roll your own if you know what the action url is.
 
 This service will return service response data.
 
@@ -1784,7 +1784,7 @@ result:
 # ZeroConf Device ResetUsers
 Reset users for a Spotify Connect device by calling the Spotify Zeroconf API `resetUsers` endpoint.
 
-Use the [ZeroConf Discover Devices](#zeroconf-discover-devices) service to retrieve the `resetUsers` action url for a device, or roll your own if you know what the action url is.
+Use the [ZeroConf Discover Devices](#zeroconf-discover-devices) service to retrieve the `resetUsers` action url for a device (`ZeroconfApiEndpointResetUsers` returned value), or roll your own if you know what the action url is.
 
 This service will return service response data.
 
