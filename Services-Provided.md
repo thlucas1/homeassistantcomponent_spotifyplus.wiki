@@ -48,6 +48,8 @@ The following custom services are provided by this integration.
 * [Unfollow Artists](#unfollow-artists)
 * [Unfollow Playlist](#unfollow-playlist)
 * [Unfollow Users](#unfollow-users)
+* [ZeroConf Device GetInformation](#zeroconf-device-getinformation)
+* [ZeroConf Discover Devices](#zeroconf-discover-devices)
 
 
 # Follow Artists
@@ -1713,4 +1715,149 @@ service: spotifyplus.unfollow_users
 data:
   entity_id: media_player.spotifyplus_john_s
   ids: smedjan,3758dfdsfjk435hjk6k79lm0n3c4
+```
+
+
+# ZeroConf Device GetInformation
+Retrieve Spotify Connect device information from the Spotify Zeroconf API `getInfo` endpoint.
+
+Use the [ZeroConf Discover Devices](#zeroconf-discover-devices) service to retrieve the `getInfo` action url for a device, or roll your own if you know what the action url is.
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus device that will make the request to the ZeroConf service.
+- `action_url` - The Zeroconf action url to issue the request to (e.g. http://192.168.1.80:8200/zc?action=getInfo).
+  
+#### Example YAML
+```
+service: spotifyplus.zeroconf_device_getinfo
+data:
+  entity_id: media_player.spotifyplus_john_s
+  action_url: http://192.168.1.81:8200/zc?action=getInfo
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A `ZeroconfGetInfo` object that contains the response.
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result:
+  SpotifyError: 0
+  Status: 101
+  StatusString: OK
+  ResponseSource: null
+  AccountReq: DONTCARE
+  ActiveUser: 31l77y2123456789012345678901
+  Aliases: []
+  Availability: ""
+  BrandDisplayName: Bose
+  ClientId: 12345678901234567890123456789012
+  DeviceId: 30fbc80e35598f3c242f2121234567890d9715fe
+  DeviceType: SPEAKER
+  GroupStatus: NONE
+  LibraryVersion: 3.88.29-gc4d4bb01
+  ModelDisplayName: Soundtouch
+  ProductId: 70001
+  PublicKey: xxxxxxxxx
+  RemoteName: Bose-ST10-1
+  ResolverVersion: "0"
+  Scope: streaming
+  SupportedCapabilities: null
+  SupportedDrmMediaFormats: []
+  TokenType: accesstoken
+  Version: 2.7.1
+  VoiceSupport: "YES"
+```
+
+
+# ZeroConf Discover Devices
+Discover Spotify Connect devices on the local network via the ZeroConf (aka MDNS) service, and return details about each device. 
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus device that will make the request to the ZeroConf service.
+- `timeout` - Maximum amount of time to wait (in seconds) for the discovery to complete.  Default is 5, range is 1 thru 10.
+  
+#### Example YAML
+```
+service: spotifyplus.zeroconf_discover_devices
+data:
+  entity_id: media_player.spotifyplus_john_s
+  timeout: 2
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: An array of `ZeroconfDiscoveryResult` objects of matching results.
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result:
+  - DeviceName: Bose-ST10-1
+    Domain: .local
+    HostIpv4Address: 192.168.1.81
+    HostIpPort: 8200
+    HostTTL: 120
+    Key: bose-st10-1._spotify-connect._tcp.local.
+    Name: Bose-ST10-1._spotify-connect._tcp.local.
+    Priority: 0
+    OtherTTL: 4500
+    Server: Bose-SM2-341513fbeeae.local.
+    ServerKey: bose-sm2-341513fbeeae.local.
+    ServiceType: _spotify-connect._tcp.local.
+    Weight: 0
+    Properties:
+      - Name: CPath
+        Value: /zc
+      - Name: VERSION
+        Value: "1.0"
+    SpotifyConnectCPath: /zc
+    SpotifyConnectIsInDeviceList: false
+    SpotifyConnectVersion: "1.0"
+    ZeroconfApiEndpointAddUser: http://192.168.1.81:8200/zc?action=addUser&version=1.0
+    ZeroconfApiEndpointGetInformation: http://192.168.1.81:8200/zc?action=getInfo&version=1.0
+    ZeroconfApiEndpointResetUsers: http://192.168.1.81:8200/zc?action=resetUsers&version=1.0
+  - DeviceName: Bose-ST300
+    Domain: .local
+    HostIpv4Address: 192.168.1.80
+    HostIpPort: 8200
+    HostTTL: 120
+    Key: bose-st300._spotify-connect._tcp.local.
+    Name: Bose-ST300._spotify-connect._tcp.local.
+    Priority: 0
+    OtherTTL: 4500
+    Server: Bose-SM2-d43639610922.local.
+    ServerKey: bose-sm2-d43639610922.local.
+    ServiceType: _spotify-connect._tcp.local.
+    Weight: 0
+    Properties:
+      - Name: CPath
+        Value: /zc
+      - Name: VERSION
+        Value: "1.0"
+    SpotifyConnectCPath: /zc
+    SpotifyConnectIsInDeviceList: false
+    SpotifyConnectVersion: "1.0"
+    ZeroconfApiEndpointAddUser: http://192.168.1.80:8200/zc?action=addUser&version=1.0
+    ZeroconfApiEndpointGetInformation: http://192.168.1.80:8200/zc?action=getInfo&version=1.0
+    ZeroconfApiEndpointResetUsers: http://192.168.1.80:8200/zc?action=resetUsers&version=1.0
 ```
