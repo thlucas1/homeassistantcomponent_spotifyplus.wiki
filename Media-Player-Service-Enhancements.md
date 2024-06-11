@@ -189,9 +189,11 @@ Spotify content can also be played via the HA media browser.  The selected conte
 
 The following custom state variables have been added (see [_Figure 1_](#state-enhancement-screenshot) below):
 
-- `spotifyplus_device_id`: Device ID
+- `media_playlist_content_id`: Playlist Context Content ID  
+  contains a Spotify URI value of the currently active playlist context if a playlist is active; otherwise, null.
+- `spotifyplus_device_id`: Device ID  
   contains the Spotify Connect Player device id if one is active; otherwise `no_device`.
-- `spotifyplus_device_name`: true / false
+- `spotifyplus_device_name`: true / false  
   contains the Spotify Connect Player device name if one is active; otherwise `no_device`.  This _normally_ matches the `source` state attribute value, but can be different when the player is not playing active content.
 
 ## State Enhancement Screenshot
