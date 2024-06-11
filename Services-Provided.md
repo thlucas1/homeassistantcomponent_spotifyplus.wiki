@@ -48,8 +48,9 @@ The following custom services are provided by this integration.
 * [Unfollow Artists](#unfollow-artists)
 * [Unfollow Playlist](#unfollow-playlist)
 * [Unfollow Users](#unfollow-users)
+* [ZeroConf Device Connect](#zeroconf-device-connect)
+* [ZeroConf Device Disconnect](#zeroconf-device-disconnect)
 * [ZeroConf Device GetInformation](#zeroconf-device-getinformation)
-* [ZeroConf Device ResetUsers](#zeroconf-device-resetusers)
 * [ZeroConf Discover Devices](#zeroconf-discover-devices)
 
 
@@ -1719,24 +1720,142 @@ data:
 ```
 
 
-# ZeroConf Device GetInformation
-Retrieve Spotify Connect device information from the Spotify Zeroconf API `getInfo` endpoint.
+# ZeroConf Device Connect
+Calls the `addUser` Spotify Zeroconf API endpoint to issue a call to SpConnectionLoginBlob.  If successful, the associated device id is added to the Spotify Connect active device list for the specified user account.  This will also issue a `resetUsers` call prior to the `addUser` call.
 
-Use the [ZeroConf Discover Devices](#zeroconf-discover-devices) service to retrieve the `getInfo` action url for a device (`ZeroconfApiEndpointGetInformation` returned value), or roll your own if you know what the action url is.
+Use the [ZeroConf Discover Devices](#zeroconf-discover-devices) service to retrieve the various parameters for this method.
+
+This service will return service response data.
+
+The login (on the device) is performed asynchronously, so the return result only indicates whether the library is able to perform the login attempt.  You should issue a call to the Spotify Web API `Get Available Devices` endpoint to check the current device list to ensure that the device id was successfully added or not.
+
+Use the `verifyDeviceListEntry` argument to check if the device is currently listed in the Spotify Connect device list.  If True, a `GetInformation` call is issued to get the device id, and a `GetPlayerDevice` call is made to check if the device id is in the Spotify Connect device list.  If the device id is found in the  Spotify Connect device list then the Connect command is not issued; if the device id is NOT found in the Spotify Connect device list then the Connect command is issued
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus device that will make the request to the ZeroConf service.
+- `host_ipv4_address` - IPV4 address at which the Spotify Connect Zeroconf API can be reached on the Spotify Connect device (e.g. '192.168.1.81').
+- `host_ip_port` - Port number at which the Spotify Connect Zeroconf API can be reached on the Spotify Connect device (e.g. 8200).
+- `cpath` - Spotify Connect Zeroconf API CPath property value (e.g. '/zc').
+- `version` - (optional) Spotify Connect Zeroconf API version number that the device supports (e.g. '1.0').  Default is '1.0'.
+- `use_ssl` - (optional) Spotify Connect Zeroconf API version number that the device supports (e.g. False).  Default is False.
+- `username` - Spotify user name to login with; this can be a standard username (e.g. 'yourusername@mail.com') or a canonical userid (e.g. '31l77y75hfnhk79f7gk6jkk878mg').  This MUST match the account name (or one of them) that was used to configure Spotify Connect on the manufacturer device.
+- `password` - Spotify user password to login with.
+- `pre_disconnect` - (optional) True if a Disconnect should be made prior to the Connect call.  This will ensure that the active user is logged out, which must be done if switching user accounts; otherwise, False to not issue a Disconnect call.  Default is False.
+- `verify_device_list_entry` - (optional) True to ensure that the device id is present in the Spotify Connect device list before issuing a call to Connect; Connect will not be called if the device id is already in the list; otherwise, False to always call Connect to add the device.  Default is False.
+  
+#### Example YAML
+```
+service: spotifyplus.zeroconf_device_connect
+data:
+  entity_id: media_player.spotifyplus_john_s
+  host_ipv4_address: 192.168.1.81
+  host_ip_port: 8200
+  cpath: /zc
+  version: 1
+  use_ssl: false
+  username: yourusername@mail.com
+  password: yourpassword
+  pre_disconnect: true
+  verify_device_list_entry: true
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A `ZeroconfResponse` object that contains the response.
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result:
+  SpotifyError: 0
+  Status: 101
+  StatusString: OK
+  ResponseSource: null
+```
+
+
+# ZeroConf Device Disconnect
+Calls the `resetUsers` Spotify Zeroconf API endpoint to issue a call to SpConnectionLogout. The currently logged in user (if any) will be logged out of Spotify Connect, and the device id removed from the active Spotify Connect device list.
+
+Use the [ZeroConf Discover Devices](#zeroconf-discover-devices) service to retrieve the various parameters for this method.
 
 This service will return service response data.
 
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus device that will make the request to the ZeroConf service.
-- `action_url` - The Zeroconf action url to issue the request to (e.g. http://192.168.1.80:8200/zc?action=getInfo).
+- `host_ipv4_address` - IPV4 address at which the Spotify Connect Zeroconf API can be reached on the Spotify Connect device (e.g. '192.168.1.81').
+- `host_ip_port` - Port number at which the Spotify Connect Zeroconf API can be reached on the Spotify Connect device (e.g. 8200).
+- `cpath` - Spotify Connect Zeroconf API CPath property value (e.g. '/zc').
+- `version` - (optional) Spotify Connect Zeroconf API version number that the device supports (e.g. '1.0').  Default is '1.0'.
+- `use_ssl` - (optional) Spotify Connect Zeroconf API version number that the device supports (e.g. False).  Default is False.
   
+#### Example YAML
+```
+service: spotifyplus.zeroconf_device_disconnect
+data:
+  entity_id: media_player.spotifyplus_john_s
+  host_ipv4_address: 192.168.1.81
+  host_ip_port: 8200
+  cpath: /zc
+  version: 1
+  use_ssl: false
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A `ZeroconfResponse` object that contains the response.
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result:
+  SpotifyError: 0
+  Status: 101
+  StatusString: OK
+  ResponseSource: null
+```
+
+
+# ZeroConf Device GetInformation
+Calls the `getInfo` Spotify Zeroconf API endpoint to return information about the device.
+
+Use the [ZeroConf Discover Devices](#zeroconf-discover-devices) service to retrieve the various parameters for this method.
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus device that will make the request to the ZeroConf service.
+- `host_ipv4_address` - IPV4 address at which the Spotify Connect Zeroconf API can be reached on the Spotify Connect device (e.g. '192.168.1.81').
+- `host_ip_port` - Port number at which the Spotify Connect Zeroconf API can be reached on the Spotify Connect device (e.g. 8200).
+- `cpath` - Spotify Connect Zeroconf API CPath property value (e.g. '/zc').
+- `version` - (optional) Spotify Connect Zeroconf API version number that the device supports (e.g. '1.0').  Default is '1.0'.
+- `use_ssl` - (optional) Spotify Connect Zeroconf API version number that the device supports (e.g. False).  Default is False.
+
 #### Example YAML
 ```
 service: spotifyplus.zeroconf_device_getinfo
 data:
   entity_id: media_player.spotifyplus_john_s
-  action_url: http://192.168.1.81:8200/zc?action=getInfo
+  host_ipv4_address: 192.168.1.81
+  host_ip_port: 8200
+  cpath: /zc
+  version: 1
+  use_ssl: false
 ```
 
 #### Example Response
@@ -1778,47 +1897,6 @@ result:
   TokenType: accesstoken
   Version: 2.7.1
   VoiceSupport: "YES"
-```
-
-
-# ZeroConf Device ResetUsers
-Reset users for a Spotify Connect device by calling the Spotify Zeroconf API `resetUsers` endpoint.
-
-Use the [ZeroConf Discover Devices](#zeroconf-discover-devices) service to retrieve the `resetUsers` action url for a device (`ZeroconfApiEndpointResetUsers` returned value), or roll your own if you know what the action url is.
-
-This service will return service response data.
-
-#### Parameters
-All parameters are required unless otherwise noted.
-- `entity_id` - Entity ID of the SpotifyPlus device that will make the request to the ZeroConf service.
-- `action_url` - The Zeroconf action url to issue the request to (e.g. http://192.168.1.81:8200/zc?action=resetUsers).
-  
-#### Example YAML
-```
-service: spotifyplus.zeroconf_device_resetusers
-data:
-  entity_id: media_player.spotifyplus_john_s
-  action_url: http://192.168.1.81:8200/zc?action=resetUsers
-```
-
-#### Example Response
-A dictionary that contains the following keys:
-- `user_profile`: A (partial) user profile that retrieved the result.
-- `result`: A `ZeroconfResponse` object that contains the response.
-```
-user_profile:
-  country: US
-  display_name: John Smith
-  email: jsmith@maildomain.com
-  id: 3758dfdsfjk435hjk6k79lm0n3c4
-  product: premium
-  type: user
-  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
-result:
-  SpotifyError: 0
-  Status: 301
-  StatusString: ERROR-MISSING-ACTION
-  ResponseSource: null
 ```
 
 
