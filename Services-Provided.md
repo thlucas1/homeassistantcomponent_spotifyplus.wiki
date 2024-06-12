@@ -1995,5 +1995,5 @@ Sorted in alphabetical order by manufacturer.
 
 * Bluesound Powernode 330  
   CPath=`/spotifyconnect`, port=`11000`
-* Bose SoundTouch (ST-10, ST-300)
+* Bose SoundTouch (ST-10, ST-300)  
   CPath=`/zc`, port=`8200`
