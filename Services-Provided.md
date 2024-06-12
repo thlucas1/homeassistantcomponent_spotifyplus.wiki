@@ -53,6 +53,8 @@ The following custom services are provided by this integration.
 * [ZeroConf Device GetInformation](#zeroconf-device-getinformation)
 * [ZeroConf Discover Devices](#zeroconf-discover-devices)
 
+#### Related Links
+* [ZeroConf Device Info by Manufacturer](#zeroconf-device-info-by-manufacturer)
 
 # Follow Artists
 Add the current user as a follower of one or more artists.
@@ -1981,3 +1983,17 @@ result:
     ZeroconfApiEndpointGetInformation: http://192.168.1.80:8200/zc?action=getInfo&version=1.0
     ZeroconfApiEndpointResetUsers: http://192.168.1.80:8200/zc?action=resetUsers&version=1.0
 ```
+
+
+# ZeroConf Device Info by Manufacturer
+The following documents the various manufacturers and their devices that have been proven to work with the Spotify ZeroConf API.  These devices contain functionality that natively supports Spotify Connect as a "headless device".  
+
+Use the ZeronConf [Connect](#zeroconf-device-connect), [Disconnect](#zeroconf-device-disconnect), [GetInformation](#zeroconf-device-getinformation), and [Discover Devices](#zeroconf-discover-devices) methods to control these devices.
+
+#### Manufacturer Device List 
+Sorted in alphabetical order by manufacturer.
+
+* Bluesound Powernode 330  
+  CPath=`/spotifyconnect`, port=`11000`
+* Bose SoundTouch (ST-10, ST-300)
+  CPath=`/zc`, port=`8200`
