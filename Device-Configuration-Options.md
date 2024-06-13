@@ -328,7 +328,7 @@ The following tries to document solutions to various common problems that arise 
 Regardless of whether you have a dynamic or static device id, the device id WILL disappear from the Spotify Web API available device list once the session or application has been shut down or a period of inactivity has passed (e.g. approximately 10 minutes).  In this case, you need a way of "waking up" the device so that a Spotify Connect client will re-add it to the active device list.
 
 #### Requirements
-- [SpotifyPlus integration is installed](Device-Configuration-Options#pre-installation-requirements) and properly configured.  
+- [SpotifyPlus integration (>= 1.0.27) is installed](Device-Configuration-Options#pre-installation-requirements) and properly configured.  
 - the device in question natively supports the Spotify Connect ZeroConf API.  You will need to consult the manufacturer specifications of the device to determine if it supports Spotify Connect or not.
 - It is recommended that you assign static ip addresses (via router DHCP reservation) to each of your Spotify Connect devices if you have not done so already.
 
