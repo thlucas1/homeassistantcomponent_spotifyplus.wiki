@@ -1999,5 +1999,8 @@ Sorted in alphabetical order by manufacturer.
   CPath=`/spotifyconnect`, port=`11000`
 * Bose SoundTouch (ST-10, ST-300)  
   CPath=`/zc`, port=`8200`
+* Onkyo TX-NR727  
+  CPath=`/SpotifyConnect`, port=`8080`  
+  Ensure "Network Standby" setting is enabled.
 * Yamaha R-N402D (with MusicCast)  
   CPath=`/goform/spotifyConfig`, port=`80`
