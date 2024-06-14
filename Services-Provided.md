@@ -14,6 +14,8 @@ The following custom services are provided by this integration.
 * [Get Category Playlists](#get-category-playlists)
 * [Get Featured Playlists](#get-featured-playlists)
 * [Get Player Devices](#get-player-devices)
+* [Get Player Now Playing](#get-player-now-playing)
+* [Get Player Playback State](#get-player-playback-state)
 * [Get Player Queue Info](#get-player-queue-info)
 * [Get Player Recent Tracks](#get-player-recent-tracks)
 * [Get Playlist](#get-playlist)
@@ -512,6 +514,80 @@ data:
 A dictionary that contains the following keys:
 - `user_profile`: A (partial) user profile that retrieved the result.
 - `result`: A list of `Device` objects that contain the device details, sorted by name.
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result:
+  ... <data truncated for brevity - same results as Spotify Web API returns>
+```
+
+
+# Get Player Now Playing
+Get the object currently being played on the user's Spotify account.
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
+- `market` - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.
+- `additional_types` - A comma-separated list of item types that your client supports besides the default track type. Valid types are 'track' and 'episode'.  Example: "episode"
+
+#### Example YAML
+```
+service: spotifyplus.get_player_now_playing
+data:
+  entity_id: media_player.spotifyplus_john_s
+  additional_types: episode
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A `PlayerPlayState` object that contains the player state details.
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result:
+  ... <data truncated for brevity - same results as Spotify Web API returns>
+```
+
+
+# Get Player Playback State
+Get information about the user's current playback state, including track or episode, progress, and active device.
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
+- `market` - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.
+- `additional_types` - A comma-separated list of item types that your client supports besides the default track type. Valid types are 'track' and 'episode'.  Example: "episode"
+
+#### Example YAML
+```
+service: spotifyplus.get_player_playback_state
+data:
+  entity_id: media_player.spotifyplus_john_s
+  additional_types: episode
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A `PlayerPlayState` object that contains the player playback state details.
 ```
 user_profile:
   country: US
