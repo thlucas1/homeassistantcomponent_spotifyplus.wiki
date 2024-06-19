@@ -269,6 +269,21 @@ _Figure 6a - Default Device ID Selection_
 
 <img src="images/DeviceConfig/ServiceOptions_02DefaultDevice.png?v01_20240225">  
 
+### Spotify Connect Device Username
+This option contains the Spotify Connect user name used to login to a Spotify Connect device.
+This MUST match the account name (or one of them) that was used to configure Spotify Connect 
+on a manufacturer device. 
+
+The `spotifyConnectUsername` and `spotifyConnectPassword` values are only used when a
+Spotify Connect account switch is performed on a selected player device.  Note that these credentials are NOT used to access the Spotify Web API (the Spotify Web API token is used for that).
+
+### Spotify Connect Device Password
+This option contains the Spotify Connect password used to login to a Spotify Connect device.
+This value is required if a non-null value was specified for the `spotifyConnectUsername` value.
+
+Note that if you don't have a password setup for your Spotify account (e.g. you utilize the "Continue with Google" or other non-password methods for login), then you will need to define a "device password" in order to use the ZeroConf Connect service; use the [Spotify Set Device Password](https://www.spotify.com/uk/account/set-device-password/) page to define a device password.  You will then use your Spotify username and the device password as your 
+Spotify Connect credentials.
+
 ### Turn On Script
 This option allows you to specify a script that will be executed when a `turn_on` service request is made to power on the integration.  The script can be used to prepare the audio output device(s) (e.g. speaker, AV receiver, etc) for playing Spotify Connect Player content.  For example, you could have a script that performs the following actions:
 - turn on AV receiver.

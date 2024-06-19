@@ -26,9 +26,11 @@ The following custom services are provided by this integration.
 * [Get Track Favorites](#get-track-favorites)
 * [Get Users Top Artists](#get-users-top-artists)
 * [Get Users Top Tracks](#get-users-top-tracks)
+* [Player Activate Devices](#player-activate-devices)
 * [Player Media Play Context](#player-media-play-context)
 * [Player Media Play Track Favorites](#player-media-play-track-favorites)
 * [Player Media Play Tracks](#player-media-play-tracks)
+* [Player Resolve Device Id](#player-resolve-device-id)
 * [Player Transfer Playback](#player-transfer-playback)
 * [Playlist Change](#playlist-change)
 * [Playlist Cover Image Add](#playlist-cover-image-add)
@@ -991,6 +993,98 @@ result:
 ```
 
 
+# Player Activate Devices
+Activates all static Spotify Connect player devices, and (optionally) switches the active user context to the current user context.
+
+A Zeroconf discovery process is initiated to search for all Spotify Connect devices connected to the local network.  A Spotify Zeroconf API `getInfo` call is then issued for each device that was found to retrieve device information.  A Spotify Zeroconf API `addUser` call is also issued for each device that does not have an active user context established, OR if the currently active user context does not match the `Spotify Connect Username` value specified in the integration configuration options.
+
+The user context switch is bypassed if the `verify_user_context` argument is False.  If the user context is to be switched, then a Disconnect will be issued if a user context is active on the device followed by a Connect to the user context specified in the integration configuration options.
+
+Dynamic Spotify Connect devices are not processed by this method, as they are temporary devices and are already active and in the device list.  These devices are not found in Zeroconf discovery process, and only exist in the player device list.  These are usually Spotify Connect web or mobile players with temporary device id's.  
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `verify_user_context` (optional) - If True, the active user context of the resolved device is checked to ensure it matches the specified Spotify Connect user context.  If False, the user context will not be checked.  Default is False.  
+- `delay` (optional) - Time delay (in seconds) to wait AFTER issuing the final Connect command (if necessary). This delay will give the spotify web api time to process the device list change before another command is issued.  Default is 0.50; value range is 0 - 10.  
+  
+#### Example YAML
+Activate all Spotify Connect player devices on the local network and switch the device user context to our user context.  This will disconnect other users from all spotify connect player devices defined to the local network.
+```
+service: spotifyplus.player_activate_devices
+data:
+  entity_id: media_player.spotifyplus_john_s
+  verify_user_context: true
+  delay: 0.5
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A `string` object that contains result details.
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result: >
+  - Device Name="Bose-ST10-2", ID="5d4931f9d0684b625d702eaa24137b2c1d99539c",
+  ActiveUser="3758dfdsfjk435hjk6k79lm0n3c4", Status=ACTIVE, user context switch
+  not needed
+
+  - Device Name="Bose-ST10-1", ID="30fbc80e35598f3c242f2120413c943dfd9715fe",
+  ActiveUser="3758dfdsfjk435hjk6k79lm0n3c4", Status=ACTIVE, user context switch
+  not needed
+
+  - Device Name="Bose-ST300", ID="3756903295ba7b47f8c36fc9a4ff7d833431a667",
+  ActiveUser="3758dfdsfjk435hjk6k79lm0n3c4", Status=ACTIVE, user context switch
+  not needed
+```
+
+#### Example YAML
+Activate all Spotify Connect player devices on the local network without switching the device user context.
+```
+service: spotifyplus.player_activate_devices
+data:
+  entity_id: media_player.spotifyplus_john_s
+  verify_user_context: false
+  delay: 0.5
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A `string` object that contains result details.
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result: >
+  - Device Name="Bose-ST10-2", ID="5d4931f9d0684b625d702eaa24137b2c1d99539c",
+  ActiveUser="3758dfdsfjk435hjk6k79lm0n3c4", Status=ACTIVE, caller bypassed user
+  context switch
+
+  - Device Name="Bose-ST10-1", ID="30fbc80e35598f3c242f2120413c943dfd9715fe",
+  ActiveUser="3758dfdsfjk435hjk6k79lm0n3c4", Status=ACTIVE, caller bypassed user
+  context switch
+
+  - Device Name="Bose-ST300", ID="3756903295ba7b47f8c36fc9a4ff7d833431a667",
+  ActiveUser="3758dfdsfjk435hjk6k79lm0n3c4", Status=ACTIVE, caller bypassed user
+  context switch
+```
+
+
 # Player Media Play Context
 Start playing one or more tracks of the specified context on a Spotify Connect device.
 
@@ -1048,6 +1142,7 @@ data:
   device_id: "*"
 ```
 
+
 # Player Media Play Track Favorites
 Start playing track favorites on a Spotify Connect device.
 
@@ -1099,6 +1194,79 @@ data:
   entity_id: media_player.spotifyplus_john_s
   uris: spotify:track:6zd8T1PBe9JFHmuVnurdRp,spotify:track:1kWUud3vY5ij5r62zxpTRy
   position_ms: 50000
+```
+
+
+# Player Resolve Device ID
+Resolves a Spotify Connect device identifier from a specified device id, name, alias id, or alias name.  This will ensure that the device id can be found on the network, as well as connect to the device if necessary with the current user context. 
+
+A Zeroconf discovery process is initiated to search for all Spotify Connect devices connectedto the local network.  A Spotify Zeroconf API `getInfo` call is then issued for each device that was found, searching for a match on the `device_value` argument.  Depending on the format of the `device_value`, the search will match on either a Device ID or RemoteName as well as any alias ID's or Names that are in use (for multi-room configurations).  
+
+The device ID value is returned if a match is found; otherwise, null is returned.
+
+A user context switch will also be performed if a device id is resolved AND the active user of the device does not match the `Spotify Connect Username` value specified in the integration configuration options.  The user context switch is bypassed if the `verify_user_context` argument is False, or if the `Spotify Connect Username` was not supplied in the integration configuration options.  If the user context is to be switched, then a Disconnect will be issued if a user context is active on the device followed by a Connect to the user context specified in the integration configuration options.
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `device_value` - The device id (e.g. '0d1841b0976bae2a3a310dd74c0f337465899bc8') or name (e.g. 'Bose-ST10-1') value to resolve.  
+- `verify_user_context` (optional) - If True, the active user context of the resolved device is checked to ensure it matches the user context specified in the integration configuration options. If False, the user context will not be checked.  Default is True.  
+- `verify_timeout` (optional) - Time delay (in seconds) to wait AFTER issuing the final Connect command (if necessary). This delay will give the spotify web api time to process the device list change before another command is issued.  Default is 5.0; value range is 0 - 10.  
+  
+#### Example YAML
+Resolve Spotify Connect player device by it's name value.
+```
+service: spotifyplus.player_resolve_device_id
+data:
+  entity_id: media_player.spotifyplus_john_s
+  device_value: Bose-ST10-1
+  verify_user_context: true
+  verify_timeout: 5
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A `string` object that contains result details.
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result: 30fbc80e35598f3c242f2120413c943dfd9715fe
+```
+
+#### Example YAML
+Resolve Spotify Connect player device by it's ID value.
+```
+service: spotifyplus.player_resolve_device_id
+data:
+  entity_id: media_player.spotifyplus_john_s
+  device_value: 30fbc80e35598f3c242f2120413c943dfd9715fe
+  verify_user_context: true
+  verify_timeout: 5
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A `string` object that contains result details.
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result: 30fbc80e35598f3c242f2120413c943dfd9715fe
 ```
 
 
