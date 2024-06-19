@@ -23,6 +23,7 @@ The following custom services are provided by this integration.
 * [Get Show](#get-show)
 * [Get Show Episodes](#get-show-episodes)
 * [Get Show Favorites](#get-show-favorites)
+* [Get Spotify Connect Devices](#get-spotify-connect-devices)
 * [Get Track Favorites](#get-track-favorites)
 * [Get Users Top Artists](#get-users-top-artists)
 * [Get Users Top Tracks](#get-users-top-tracks)
@@ -871,6 +872,80 @@ user_profile:
   uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
 result:
   ... <data truncated for brevity - same results as Spotify Web API returns>
+```
+
+
+# Get Spotify Connect Devices
+Get information about all available Spotify Connect player (both static and dynamic) devices.
+
+This service is similar to the [Get Player Devices](#get-player-devices) service, but it contains ALL available Spotify Connect devices that are known to the local network (versus
+just the devices known to a specific user).
+
+This service gathers Spotify Connect device information from Zeroconf (for static devices) as well as the [Get Player Devices](#get-player-devices) service (for dynamic devices).  Dynamic devices are Spotify Connect devices that are not found in Zeroconf discovery
+process, but still exist in the player device list.  These are usually Spotify Connect
+web or mobile players with temporary device id's.
+
+Note that only certain properties of the returned `Device` objects are populated, as the information is gathered from both static and dynamic devices.  The populated properties are: `id`, `name`, and `type`.
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
+
+#### Example YAML
+```
+service: spotifyplus.get_spotify_connect_devices
+data:
+  entity_id: media_player.spotifyplus_john_s
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A list of `Device` objects that contain the device details, sorted by name.
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result:
+  - id: 30fbc80e35598f3c242f2120413c943dfd9715fe
+    is_active: true
+    is_private_session: false
+    is_restricted: false
+    name: Bose-ST10-1
+    supports_volume: false
+    type: SPEAKER
+    volume_percent: 0
+  - id: 5d4931f9d0684b625d702eaa24137b2c1d99539c
+    is_active: true
+    is_private_session: false
+    is_restricted: false
+    name: Bose-ST10-2
+    supports_volume: false
+    type: SPEAKER
+    volume_percent: 0
+  - id: 3756903295ba7b47f8c36fc9a4ff7d833431a667
+    is_active: true
+    is_private_session: false
+    is_restricted: false
+    name: Bose-ST300
+    supports_volume: false
+    type: SPEAKER
+    volume_percent: 0
+  - id: 753b8ed0c25b783c48c4dea784cd4ce8c29030f5
+    is_active: true
+    is_private_session: false
+    is_restricted: false
+    name: Web Player (Chrome)
+    supports_volume: false
+    type: Computer
+    volume_percent: 0
 ```
 
 
