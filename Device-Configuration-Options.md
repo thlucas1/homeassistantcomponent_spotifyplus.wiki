@@ -347,7 +347,19 @@ Regardless of whether you have a dynamic or static device id, the device id WILL
 - the device in question natively supports the Spotify Connect ZeroConf API.  You will need to consult the manufacturer specifications of the device to determine if it supports Spotify Connect or not.
 - It is recommended that you assign static ip addresses (via router DHCP reservation) to each of your Spotify Connect devices if you have not done so already.
 
-#### The Solution
+__The Solution (for ALL devices)__  
+The easiest way to solve this is to utilize the [Player Activate Devices](./Services-Provided#player-activate-devices) service.  This service activates all static Spotify Connect player devices, and (optionally) switches the active user context to the current user context.  Note that this will disconnect other users from all spotify connect player devices defined to the local network.
+
+__Example YAML__
+```
+service: spotifyplus.player_activate_devices
+data:
+  entity_id: media_player.spotifyplus_john_s
+  verify_user_context: true
+  delay: 0.5
+```
+
+__The Solution (for INDIVIDUAL devices)__  
 Prior to re-connecting, we must discover details of the device using the [SpotifyPlus ZeroConf Discover Devices](Services-Provided#zeroconf-discover-devices) service.  This will return the various details that are used to call the ZeroConf Connect service, namely the ip address, port, and CPath of the device.  Use the following service call to get that information:
 ```
 service: spotifyplus.zeroconf_discover_devices
