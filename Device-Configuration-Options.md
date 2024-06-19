@@ -256,7 +256,14 @@ _Figure 6 - SpotifyPlus Service Options Form_
 The following fields are available for this form:
 
 ### Default Player Device ID
-This option controls what Spotify Connect Player device is used to play content when there is no active device, or when the default player device id is selected.  It contains the Spotify Connect Device Name and ID of the player that will be used for Spotify Web API calls to player specific functions (e.g. play, pause, transfer playback, etc).  A dropdown list of currently active Spotify Connect device id's (gathered when the options form is opened) are displayed to select an entry from.  If you don't see your desired device id in the list, then start playing some Spotify content on the device of choice, and close / re-open the configuration options; the desired device should then be present.  Select an item from the dropdown list to set the default player for the specified integration.  If no selection is made, then the previously active player will be used.  If no player is active, then the player command will probably fail as there will be no active device.  
+This option controls what Spotify Connect Player device is used to play content when ANY of the following conditions are met:
+* when there is no active device.
+* when the default player device id (e.g. `*`) is specified for a service that requires a device id parameter.
+* when the integration is initially powered on; in this case, the active player is transferred to the specified device id.
+
+It contains the Spotify Connect Device Name and ID of the player that will be used for Spotify Web API calls to player specific functions (e.g. play, pause, transfer playback, etc).  A dropdown list of Spotify Connect device id's (gathered when the options form is opened) are displayed to select an entry from.  If you don't see your desired device id in the list, then start playing some Spotify content on the device of choice, and close / re-open the configuration options; the desired device should then be present.  
+
+Select an item from the dropdown list to set the default player for the specified integration.  If no selection is made, then the previously active player will be used.  If no player is active, then the player command will probably fail as there will be no active device.  
 
 __Static Device ID's__  
 Some Spotify Connect capable devices retain the same device id for the life of the device (e.g. static / does not change).  For example, the Bose SoundTouch line of speakers utilize the same Spotify Connect Player device id, even between power cycles.  Static device id's are the best choice when assigning a default player device id.  
