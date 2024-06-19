@@ -1348,11 +1348,14 @@ result: 30fbc80e35598f3c242f2120413c943dfd9715fe
 # Player Transfer Playback
 Transfer playback to a new Spotify Connect Player device and optionally begin playback.
 
+The following log message will be generated if the `device_value` was supplied, but could not be resolved to a Spotify Connect device.
+_Device value 'X' could not be resolved to an active Spotify Connect device, which denotes subsequent operations for the device will probably fail; please ensure that the specified device is available on the network_.  
+
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
 - `device_id` - The id or name of the Spotify Connect Player device on which playback should be started/transferred.  If no device is specified, then the SpotifyPlus default device is activated.
-- `play` - True (default) to start playback on the new device; otherise, False to keep the current playback state on the existing device.
+- `play` (optional) - True (default) to start playback on the new device; otherise, False to keep the current playback state on the existing device.
   
 #### Example YAML
 Transfer playback to the "Bose-ST300" Spotify Connect Player device id.
