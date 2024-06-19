@@ -21,6 +21,8 @@ This page is fairly lengthy, so use the following index to get to where you want
   * [Remove Application Credential](#step-5b---remove-application-credential)
 * [Integration Options](#integration-options)
   * [Default Player Device ID](#default-player-device-id)
+  * [Spotify Connect Device Username](#spotify-connect-device-username)
+  * [Spotify Connect Device Password](#spotify-connect-device-password)
   * [Turn On Script](#turn-on-script)
   * [Turn Off Script](#turn-off-script)
 * [Common Spotify Connect Issues](#common-spotify-connect-issues)
