@@ -1071,7 +1071,7 @@ result:
 # Player Activate Devices
 Activates all static Spotify Connect player devices, and (optionally) switches the active user context to the current user context.
 
-A Zeroconf discovery process is initiated to search for all Spotify Connect devices connected to the local network.  A Spotify Zeroconf API `getInfo` call is then issued for each device that was found to retrieve device information.  A Spotify Zeroconf API `addUser` call is also issued for each device that does not have an active user context established, OR if the currently active user context does not match the `Spotify Connect Username` value specified in the integration configuration options.
+A Zeroconf discovery process is initiated to search for all Spotify Connect devices connected to the local network.  A Spotify Zeroconf API `getInfo` call is then issued for each device that was found to retrieve device information.  A Spotify Zeroconf API `addUser` call is also issued for each device that does not have an active user context established, OR if the currently active user context does not match the `Spotify Connect Username` value specified in the integration configuration options and the `verify_user_context` argument is True.
 
 The user context switch is bypassed if the `verify_user_context` argument is False.  If the user context is to be switched, then a Disconnect will be issued if a user context is active on the device followed by a Connect to the user context specified in the integration configuration options.
 
