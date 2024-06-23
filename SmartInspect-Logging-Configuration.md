@@ -1,6 +1,16 @@
-# Overview
 The SmartInspectPython package (installed with this integration) can be used to easily debug the integration; furthermore, you can see the logged events as they happen if you have the SmartInspect Redistributable Console application installed.
 
+Use the index to learn more about SmartInspect tracing.  
+
+* [SmartInspect Overview](#smartinspect-overview)
+  * [SmartInspect Redistributable Console Viewer](#smartinspect-redistributable-console-viewer)
+  * [SmartInspect Configuration File](#create-smartinspect-configuration-file)
+  * [Enable / Disable Logging](#enable--disable-logging)
+* [Tracing HA Integration Components](#tracing-ha-integration-components)
+* [More Information](#more-information)
+
+
+# SmartInspect Overview
 SmartInspect logging is controlled for the integration by creating a configuration file in the Home Assistant `config` folder.  The file contains the logging level (e.g. Debug, Verbose, Message, Warning, Error), the type of connection to log to (e.g. a local file, another computer on the network running the SI Console, both, etc), as well as session-specific colors and logging levels.  If logging to a local file, the connection settings can control the rotation of the log (e.g. only keep 3 log files) as well as the frequency of rotation (e.g. hourly, daily, weekly, etc).  This ensures that your file system is not filled with endless log files if you forget to turn tracing off.
 
 SmartInspect logging CANNOT log data from other applications or Home Assistant base code.  The information logged by the integration is controlled by lines of code embedded in the integration source code.  It's the same thing as using a standard Python logger - it won't log anything unless you tell it to via coding.
@@ -20,11 +30,15 @@ Here is an example of an SI Console and what it captures:
 
 Now that you are somewhat familiar with the SI Console, let's get started on setting up a configuration file and start logging some data!
 
-## Create SmartInspect Configuration File
+## SmartInspect Configuration File
 
-The integration is coded so that it looks for a file named `smartinspect.cfg` located in the Home Assistant `config` folder.  There are various ways to create this file in the HA environment (copy via ssh, nano via the terminal, etc).  I prefer to use the HA `File Editor` add-on; if you are not familiar with it, follow the initial instructions in [this tutorial](https://www.home-assistant.io/getting-started/configuration/) to install it to your HA environment.
+The SmartInspect configuration file controls various aspects of the trace: where to log information, enabling / disabling of logging, logging level, session colors, etc.
 
-Create a new file path named `/config/smartinspect.cfg` and add the following lines:
+The various integrations that I author are coded so that they look for a file named `smartinspect.cfg` located in the Home Assistant configuration folder. 
+
+There are various ways to create this file in the HA environment (HA File Editor add-on, VSCode editor, copy via ssh, etc).  I prefer to use the HA File Editor add-on; if you are not familiar with it, follow the initial instructions in [this tutorial](https://www.home-assistant.io/getting-started/configuration/) to install it to your HA environment.
+
+Using your editor of choice, create a new file in the HA configuration folder path named `/config/smartinspect.cfg` and add the following lines:
 
 ``` ini
 ; smartinspect.cfg
@@ -94,13 +108,15 @@ Edit the `/config/smartinspect.cfg` file and change the `Enabled` setting:
 - you DO NOT need to restart Home Assistant.  
 
 
-# Integration Trace File Setup
+# Tracing HA Integration Components
 
-The various integrations that I author are coded so that they look for a file named `smartinspect.cfg` located in the Home Assistant configuration folder. There are various ways to create this file in the HA environment (HA File Editor add-on, VSCode editor, copy via ssh, etc).  I prefer to use the HA File Editor add-on; if you are not familiar with it, follow the initial instructions in [this tutorial](https://www.home-assistant.io/getting-started/configuration/) to install it to your HA environment.
+The various integrations that I author are coded so that they look for a file named `smartinspect.cfg` located in the Home Assistant configuration folder. 
+
+There are various ways to create this file in the HA environment (HA File Editor add-on, VSCode editor, copy via ssh, etc).  I prefer to use the HA File Editor add-on; if you are not familiar with it, follow the initial instructions in [this tutorial](https://www.home-assistant.io/getting-started/configuration/) to install it to your HA environment.
 
 Using your editor of choice, create a new file in the HA configuration folder path named `/config/smartinspect.cfg` and add the following lines:
 
-```
+``` ini
 ; smartinspect.cfg
 ; SmartInspect Configuration File settings.
 
