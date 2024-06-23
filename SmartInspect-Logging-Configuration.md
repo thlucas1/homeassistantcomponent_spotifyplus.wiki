@@ -5,7 +5,7 @@ SmartInspect logging is controlled for the integration by creating a configurati
 
 SmartInspect logging CANNOT log data from other applications or Home Assistant base code.  The information logged by the integration is controlled by lines of code embedded in the integration source code.  It's the same thing as using a standard Python logger - it won't log anything unless you tell it to via coding.
 
-# SmartInspect Redistributable Console Viewer
+## SmartInspect Redistributable Console Viewer
 
 A SmartInspect Console Viewer is required to view SmartInspect Log (.sil) formatted log files, as well capture packets that are sent over the network.  The SI Console Viewer can accept connections from multiple machines, so you can capture logging information from many sources simultaneously.  Note that a Console Viewer is NOT required to view plain text (non .sil) formatted log files.
 
@@ -20,7 +20,7 @@ Here is an example of an SI Console and what it captures:
 
 Now that you are somewhat familiar with the SI Console, let's get started on setting up a configuration file and start logging some data!
 
-# Create SmartInspect Configuration File
+## Create SmartInspect Configuration File
 
 The integration is coded so that it looks for a file named `smartinspect.cfg` located in the Home Assistant `config` folder.  There are various ways to create this file in the HA environment (copy via ssh, nano via the terminal, etc).  I prefer to use the HA `File Editor` add-on; if you are not familiar with it, follow the initial instructions in [this tutorial](https://www.home-assistant.io/getting-started/configuration/) to install it to your HA environment.
 
@@ -86,12 +86,47 @@ Save the configuration file to immediately apply the changes.
 
 IMPORTANT - don't forget to disable logging (e.g. `Enabled=False`) when you are done with it, as it consumes extra resources to log information; especially if you are using the Debug log level!
 
-# Enable / Disable Logging
+## Enable / Disable Logging
 
 Edit the `/config/smartinspect.cfg` file and change the `Enabled` setting:
 - specify `Enabled=True` to enable logging, or `Enabled=False` to disable logging.
 - save your changes to the file.
 - you DO NOT need to restart Home Assistant.  
+
+
+# Integration Trace File Setup
+
+The various integrations that I author are coded so that they look for a file named `smartinspect.cfg` located in the Home Assistant configuration folder. There are various ways to create this file in the HA environment (HA File Editor add-on, VSCode editor, copy via ssh, etc).  I prefer to use the HA File Editor add-on; if you are not familiar with it, follow the initial instructions in [this tutorial](https://www.home-assistant.io/getting-started/configuration/) to install it to your HA environment.
+
+Using your editor of choice, create a new file in the HA configuration folder path named `/config/smartinspect.cfg` and add the following lines:
+
+```
+; smartinspect.cfg
+; SmartInspect Configuration File settings.
+
+; SmartInspect Logging output settings.
+; - Log to a encrypted file, keeping 3 days worth of logs, with a new log file created each day.
+Connections = file(filename="/config/smartinspect.sil", encrypt=true, key="123456", rotate=daily, maxparts=3, append=true)
+
+; SmartInspect Logging Configuration General settings.
+Enabled = True
+Level = Verbose
+DefaultLevel = Debug
+AppName = HA DODDS
+        
+; set defaults for new sessions
+; session defaults only apply to newly added sessions and do not affect existing sessions.
+SessionDefaults.Active = True
+SessionDefaults.Level = Verbose
+SessionDefaults.ColorBG = 0xFFFFFF
+```
+
+You can select your own encryption key by changing the `key="123456"` value to the key of your choice (e.g. key="8675309").  The `key` value cannot exceed 16 characters.
+
+Restart Home Assistant, waiting for the "Home Assistant has started" message to appear in the browser window (e.g. restarted fully).  This will allow the integration you are tracing time to fully start.
+
+This should generate a new (encrypted) trace file in the config folder with a date stamp suffix (e.g. `/config/smartinspect-yyyy-mm-dd-hh-mm-ss.sil`).  I will then ask you to send me that file for diagnosis, as well as the encryption key value you specified.
+
 
 # More Information
 
