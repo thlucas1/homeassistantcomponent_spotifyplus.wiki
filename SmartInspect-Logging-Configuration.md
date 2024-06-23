@@ -112,7 +112,7 @@ Connections = file(filename="/config/smartinspect.sil", encrypt=true, key="12345
 Enabled = True
 Level = Verbose
 DefaultLevel = Debug
-AppName = HA DODDS
+AppName = HA
         
 ; set defaults for new sessions
 ; session defaults only apply to newly added sessions and do not affect existing sessions.
