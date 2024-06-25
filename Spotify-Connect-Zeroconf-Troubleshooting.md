@@ -124,11 +124,9 @@ The `getInfo` action returns specific information about a Spotify Connect device
 
 Issue the following request (from your desktop browser of choice) to execute this action for instance name `Bose-ST10-1`:
 
-`http://Bose-SM2-341513fbeeae.local.:8200/zc?action=getInfo&VERSION=1.0`
-
-you could also specify the direct IP address of the device, if it's a static (or DHCP reserved) address:
-
-`http://192.168.1.81:8200/zc?action=getInfo&VERSION=1.0`
+`http://Bose-SM2-341513fbeeae.local.:8200/zc?action=getInfo&VERSION=1.0`  
+you could also specify the direct IP address of the device, if it's a static (or DHCP reserved) address:  
+`http://192.168.1.81:8200/zc?action=getInfo&VERSION=1.0`  
 
 #### Endpoint Results: getInfo Action
 ```
@@ -164,11 +162,9 @@ Refer to the [Endpoint URL](#zeroconf-api-service-endpoint-url) section above fo
 
 Issue the following request (from your desktop browser of choice) to execute this action for instance name `Bose-ST10-1`:
 
-`http://Bose-SM2-341513fbeeae.local.:8200/zc?action=resetUsers&VERSION=1.0`
-
-you could also specify the direct IP address of the device, if it's a static (or DHCP reserved) address:
-
-`http://192.168.1.81:8200/zc?action=resetUsers&VERSION=1.0`
+`http://Bose-SM2-341513fbeeae.local.:8200/zc?action=resetUsers&VERSION=1.0`  
+you could also specify the direct IP address of the device, if it's a static (or DHCP reserved) address:  
+`http://192.168.1.81:8200/zc?action=resetUsers&VERSION=1.0`  
 
 #### Endpoint Results: resetUsers Action
 ```
