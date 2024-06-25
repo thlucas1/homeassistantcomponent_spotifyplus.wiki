@@ -7,7 +7,7 @@ This page is fairly lengthy, so use the following index to get to where you want
   * [DNS-SD Service Discovery Tool](#dns-sd-service-discovery-tool)
   * [DNS-SD Service Browse](#dns-sd-service-browse)
   * [DNS-SD Service Lookup](#dns-sd-service-lookup)
-* [Manufacturer Device Zeroconf Reference](#zeroconf-device-info-by-manufacturer)
+* [Manufacturer Device Zeroconf Reference](#manufacturer-device-zeroconf-reference)
 
 # Discovering Devices on the Local Network
 
