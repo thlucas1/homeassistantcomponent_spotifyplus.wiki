@@ -7,6 +7,11 @@ This page is fairly lengthy, so use the following index to get to where you want
   * [DNS-SD Service Discovery Tool](#dns-sd-service-discovery-tool)
   * [DNS-SD Service Browse](#dns-sd-service-browse)
   * [DNS-SD Service Lookup](#dns-sd-service-lookup)
+* [Zeroconf API Services: Spotify Connect](#zeroconf-api-services-spotify-connect)
+  * [Endpoint URL](#zeroconf-api-service-endpoint-url)
+  * [Get Information Action](#zeroconf-api-service-get-information)
+  * [Reset Users Action]()
+  * [Add User Action]()
 * [Manufacturer Device Zeroconf Reference](#manufacturer-device-zeroconf-reference)
 
 # Discovering Devices on the Local Network
@@ -80,8 +85,99 @@ Per the command output, this device instance has the following attributes:
 You can then repeat the `dns-sd -L ...` command for each instance name found in the [listed devices output](#command-output-dns-sd-service-browse).
 
 
+# Zeroconf API Services: Spotify Connect
+
+The [Spotify Zeroconf API](https://developer.spotify.com/documentation/commercial-hardware/implementation/guides/zeroconf) guide contains specifics on each of the service endpoints available.  
+
+We will simply summarize that data in this document.
+
+As of this writing, there are 3 service endpoint actions supported:
+- addUser
+- getInfo
+- resetUsers
+
+These actions are supported by making an HTTP request to the service endpoint url for the desired action.  Service endpoint url's can be formulated using the [DNS-SD Service Lookup](#dns-sd-service-lookup) details, combined with the service action that you want to call.
+
+## Zeroconf API Service: Endpoint URL
+
+A service endpoint url is comprised of the following parts:  
+
+`http://<ipalias>:<port><cpath?action=<action>&<version>=<versionvalue>`
+
+- `<ipalias>` - DNS-SD Lookup IP Alias value (e.g. `Bose-SM2-341513fbeeae.local.`)
+- `<port>` - DNS-SD Lookup Port value (e.g. `8200`)
+- `<cpath>` - DNS-SD Lookup CPath property value (e.g. `/zc`)
+- `<action>` - Service action to execute (e.g. `getInfo`)
+- `<version>` - DNS-SD Lookup Version property name (e.g. `VERSION`)
+- `<versionvalue>` - DNS-SD Lookup Version property value (e.g. `1.0`)
+
+Using the above example values for the `Bose-ST10-1` instance name and an action of `getInfo`, we come up with a service endpoint url value of:
+
+`http://Bose-SM2-341513fbeeae.local.:8200/zc?action=getInfo&VERSION=1.0`
+
+The following topics explain each action in detail.
 
 
+## Zeroconf API Service: Get Information
+
+The `getInfo` action returns specific information about a Spotify Connect device instance name.  Refer to the [Endpoint URL](#zeroconf-api-service-endpoint-url) section above for how to formulate the service endpoint request url for this action, as well as how to interpret its output.
+
+Issue the following request (from your desktop browser of choice) to execute this action for instance name `Bose-ST10-1`:
+
+`http://Bose-SM2-341513fbeeae.local.:8200/zc?action=getInfo&VERSION=1.0`
+
+you could also specify the direct IP address of the device, if it's a static (or DHCP reserved) address:
+
+`http://192.168.1.81:8200/zc?action=getInfo&VERSION=1.0`
+
+#### Endpoint Results: getInfo Action
+```
+{ 'status': 101,
+  'statusString': 'OK',
+  'spotifyError': 0,
+  'version': '2.7.1',
+  'deviceID': '30fbc80e35598f3c242f2120413c943dfd9715fe',
+  'remoteName': 'Bose-ST10-1',
+  'activeUser': '31l77y2123456789012345678901',
+  'publicKey': 'zd0izOw8jx ...',
+  'deviceType': 'SPEAKER',
+  'libraryVersion': '3.88.29-gc4d4bb01',
+  'accountReq': 'DONTCARE',
+  'brandDisplayName': 'Bose',
+  'modelDisplayName': 'Soundtouch',
+  'resolverVersion': '0',
+  'groupStatus': 'NONE',
+  'tokenType': 'accesstoken',
+  'clientID': '12345678901234567890123456789012',
+  'productID': 70001,
+  'scope': 'streaming',
+  'availability': '',
+  'voiceSupport': 'YES'
+}
+```
+
+## Zeroconf API Service: Reset Users
+
+The `resetUsers` action should issue a call to SpConnectionLogout.  The currently logged in user (if any) will be logged out of Spotify Connect, and the device id removed from the active Spotify Connect device list.  
+
+Refer to the [Endpoint URL](#zeroconf-api-service-endpoint-url) section above for how to formulate the service endpoint request url for this action, as well as how to interpret its output.
+
+Issue the following request (from your desktop browser of choice) to execute this action for instance name `Bose-ST10-1`:
+
+`http://Bose-SM2-341513fbeeae.local.:8200/zc?action=resetUsers&VERSION=1.0`
+
+you could also specify the direct IP address of the device, if it's a static (or DHCP reserved) address:
+
+`http://192.168.1.81:8200/zc?action=resetUsers&VERSION=1.0`
+
+#### Endpoint Results: resetUsers Action
+```
+{
+  'status': 101, 
+  'statusString': 'OK', 
+  'spotifyError': 0
+}
+```
 
 
 # Manufacturer Device Zeroconf Reference
