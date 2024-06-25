@@ -7,7 +7,7 @@ This page is fairly lengthy, so use the following index to get to where you want
 * [Manufacturer Device Zeroconf Reference](#zeroconf-device-info-by-manufacturer)
 
 # Discovering Devices on the Local Network
-As stated in the Spotify Zeroconf API guide:  
+As stated in the [Spotify Zeroconf API](https://developer.spotify.com/documentation/commercial-hardware/implementation/guides/zeroconf) guide:  
 _The hardware device must use mDNS/DNS-SD in a way compatible with Apple's Bonjour, to advertise its IP address, the port of its HTTP service, and the path to the ZeroConf API implementation on the web server._
 
 So let's explore what Spotify Connect devices can be discovered on our network.  To do this, we will issue a DNS-SD command to browse for all services that support the Spotify Connect Zeroconf API.  A service will use the `_spotify-connect._tcp.` service type to advertise to mDNS that is supports the Spotify Connect Zeroconf API.
