@@ -1,5 +1,3 @@
-# Spotify Connect Zeroconf Troubleshooting
-
 This page is devoted to troubleshooting Spotify Connect Zeroconf API issues.  There are so many different Spotify Connect manufacturers out there that support the Zeroconf API; some of them do it well, while others leave much to be desired.  Regardless of my opinion, let's dive right into it!
 
 I'm a Windows OS kind of guy, so all OS command-line examples in this document are being ran on a Windows 11 (ESXi VM) machine.
