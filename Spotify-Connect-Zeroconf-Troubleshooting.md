@@ -10,8 +10,8 @@ This page is fairly lengthy, so use the following index to get to where you want
 * [Zeroconf API Services: Spotify Connect](#zeroconf-api-services-spotify-connect)
   * [Endpoint URL](#zeroconf-api-service-endpoint-url)
   * [Get Information Action](#zeroconf-api-service-get-information)
-  * [Reset Users Action]()
-  * [Add User Action]()
+  * [Reset Users Action](#zeroconf-api-service-reset-users)
+  * [Add User Action](#zeroconf-api-service-add-users)
 * [Manufacturer Device Zeroconf Reference](#manufacturer-device-zeroconf-reference)
 
 # Discovering Devices on the Local Network
@@ -113,7 +113,7 @@ A service endpoint url is comprised of the following parts:
 
 Using the above example values for the `Bose-ST10-1` instance name and an action of `getInfo`, we come up with a service endpoint url value of:
 
-`http://Bose-SM2-341513fbeeae.local.:8200/zc?action=getInfo&VERSION=1.0`
+`http://Bose-SM2-341513fbeeae.local.:8200/zc?action=getInfo&version=1.0`
 
 The following topics explain each action in detail.
 
@@ -124,9 +124,9 @@ The `getInfo` action returns specific information about a Spotify Connect device
 
 Issue the following request (from your desktop browser of choice) to execute this action for instance name `Bose-ST10-1`:
 
-`http://Bose-SM2-341513fbeeae.local.:8200/zc?action=getInfo&VERSION=1.0`  
+`http://Bose-SM2-341513fbeeae.local.:8200/zc?action=getInfo&version=1.0`  
 you could also specify the direct IP address of the device, if it's a static (or DHCP reserved) address:  
-`http://192.168.1.81:8200/zc?action=getInfo&VERSION=1.0`  
+`http://192.168.1.81:8200/zc?action=getInfo&version=1.0`  
 
 #### Endpoint Results: getInfo Action
 ```
@@ -162,9 +162,9 @@ Refer to the [Endpoint URL](#zeroconf-api-service-endpoint-url) section above fo
 
 Issue the following request (from your desktop browser of choice) to execute this action for instance name `Bose-ST10-1`:
 
-`http://Bose-SM2-341513fbeeae.local.:8200/zc?action=resetUsers&VERSION=1.0`  
+`http://Bose-SM2-341513fbeeae.local.:8200/zc?action=resetUsers&version=1.0`  
 you could also specify the direct IP address of the device, if it's a static (or DHCP reserved) address:  
-`http://192.168.1.81:8200/zc?action=resetUsers&VERSION=1.0`  
+`http://192.168.1.81:8200/zc?action=resetUsers&version=1.0`  
 
 #### Endpoint Results: resetUsers Action
 ```
@@ -172,6 +172,45 @@ you could also specify the direct IP address of the device, if it's a static (or
   'status': 101, 
   'statusString': 'OK', 
   'spotifyError': 0
+}
+```
+
+## Zeroconf API Service: Add Users
+
+The `addUser` action should cause the device to issue a call to SpConnectionLoginBlob.  If successful, the associated device id is added to the Spotify Connect active device list for the specified user account.  
+
+The login (on the device) is performed asynchronously, so the return result only indicates whether the library is able to perform the login attempt.  You should issue a call to the Spotify Web API `Get Available Devices` endpoint to check the current device list to ensure that the device id was successfully added or not.
+
+Note that if you don't have a password setup for your Spotify account (e.g. you utilize the "Continue with Google" or other non-password methods for login), then you will need to define a "device password" in order to use the ZeroConf Connect service; use the [Spotify Set Device Password](https://www.spotify.com/uk/account/set-device-password/) page to define a device password.  You will then use your Spotify username and the device password to Connect to the device.
+
+Some Spotify Connect device types will be "woken up" with the initial `addUser` request; when this happens, the initial request will return a 203 status (ERROR-INVALID-PUBLICKEY), and return a valid public key in the response.  This public key is then used to submit another `addUser` request to connect to the device with the newly returned public key.  When this happens, a `ZeroconfResponse` object is returned with the result of the final `addUser` request.  If only one `addUser` request is processed, then a `ZeroconfGetInfo` object is
+returned with the result of the `addUser` request.  Note that `ZeroconfGetInfo` inherits from `ZeroconfResponse`, so you can always treat the result of this method as a `ZeroconfResponse` object.
+
+Refer to the [Endpoint URL](#zeroconf-api-service-endpoint-url) section above for how to formulate the service endpoint request url for this action, as well as how to interpret its output.
+
+You must also pass other parameters to this endpoint which contain the login details: `username`, `blob`, `clientKey`, `loginId`, and `tokenType`.  The Spotify Zeroconf API guide does not disclose how to formulate these parameters, but some careful searching on the web reveals how it can be done.
+
+Issue the following request (from your desktop browser of choice) to execute this action for instance name `Bose-ST10-1`:
+
+`http://Bose-SM2-341513fbeeae.local.:8200/zc?action=addUser&version=1.0`  
+you could also specify the direct IP address of the device, if it's a static (or DHCP reserved) address:  
+`http://192.168.1.81:8200/zc?action=resetUsers&version=1.0`  
+
+#### Endpoint Results: addUsers Action
+```
+{
+  'status': 101, 
+  'statusString': 'OK', 
+  'spotifyError': 0
+}
+
+# if an invalid publicKey was detected:
+{
+  'status': 203, 
+  'statusString': 'ERROR-INVALID-PUBLICKEY', 
+  'spotifyError': 0,
+  'deviceID': '30fbc80e35598f3c242f2120413c943dfd9715fe',
+  'publicKey': 'zd0izOw8jx ...'
 }
 ```
 
