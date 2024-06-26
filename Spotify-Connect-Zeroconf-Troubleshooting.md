@@ -9,9 +9,9 @@ This page is fairly lengthy, so use the following index to get to where you want
   * [DNS-SD Service Lookup](#dns-sd-service-lookup)
 * [Zeroconf API Services: Spotify Connect](#zeroconf-api-services-spotify-connect)
   * [Endpoint URL](#zeroconf-api-service-endpoint-url)
-  * [Get Information Action](#zeroconf-api-service-get-information)
-  * [Reset Users Action](#zeroconf-api-service-reset-users)
-  * [Add User Action](#zeroconf-api-service-add-users)
+  * [Get Information Action](#zeroconf-api-service-getinfo-action)
+  * [Reset Users Action](#zeroconf-api-service-resetusers-action)
+  * [Add User Action](#zeroconf-api-service-adduser-action)
 * [Manufacturer Device Zeroconf Reference](#manufacturer-device-zeroconf-reference)
 
 # Discovering Devices on the Local Network
@@ -118,7 +118,7 @@ Using the above example values for the `Bose-ST10-1` instance name and an action
 The following topics explain each action in detail.
 
 
-## Zeroconf API Service: Get Information
+## Zeroconf API Service: getInfo Action
 
 The `getInfo` action returns specific information about a Spotify Connect device instance name.  Refer to the [Endpoint URL](#zeroconf-api-service-endpoint-url) section above for how to formulate the service endpoint request url for this action, as well as how to interpret its output.
 
@@ -154,7 +154,7 @@ you could also specify the direct IP address of the device, if it's a static (or
 }
 ```
 
-## Zeroconf API Service: Reset Users
+## Zeroconf API Service: resetUsers Action
 
 The `resetUsers` action should issue a call to SpConnectionLogout.  The currently logged in user (if any) will be logged out of Spotify Connect, and the device id removed from the active Spotify Connect device list.  
 
@@ -175,7 +175,7 @@ you could also specify the direct IP address of the device, if it's a static (or
 }
 ```
 
-## Zeroconf API Service: Add Users
+## Zeroconf API Service: addUser Action
 
 The `addUser` action should cause the device to issue a call to SpConnectionLoginBlob.  If successful, the associated device id is added to the Spotify Connect active device list for the specified user account.  
 
