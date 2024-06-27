@@ -216,7 +216,7 @@ you could also specify the direct IP address of the device, if it's a static (or
 
 
 # Manufacturer Device Zeroconf Reference
-The following documents the various manufacturers and their devices that have been proven to work with the Spotify ZeroConf API.  These devices contain functionality that natively supports Spotify Connect as a "headless device".  
+The following documents the various manufacturer devices that support Spotify Connect, and   that can be controlled via the SpotifyPlus integration.
 
 #### Manufacturer Device List 
 Sorted in alphabetical order by manufacturer.  
