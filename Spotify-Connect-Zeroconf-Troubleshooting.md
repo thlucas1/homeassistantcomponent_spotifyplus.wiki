@@ -84,6 +84,8 @@ Per the command output, this device instance has the following attributes:
 
 You can then repeat the `dns-sd -L ...` command for each instance name found in the [listed devices output](#command-output-dns-sd-service-browse).
 
+Armed with the above details about the device instance, we can now issue calls to the device to obtain more detailed information, logout of the device, and login to the device.  All of these actions are done via the Spotify Zeroconf API services that are hosted on the device itself.
+
 
 # Zeroconf API Services: Spotify Connect
 
