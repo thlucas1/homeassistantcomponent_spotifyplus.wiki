@@ -216,7 +216,7 @@ you could also specify the direct IP address of the device, if it's a static (or
 
 
 # Manufacturer Device Zeroconf Reference
-The following documents the various manufacturer devices that support Spotify Connect, and   that can be controlled via the SpotifyPlus integration.
+The following documents the various manufacturer devices that support Spotify Connect, and   that can be controlled via the Home Assistant SpotifyPlus integration.
 
 #### Manufacturer Device List 
 Sorted in alphabetical order by manufacturer.  
@@ -224,7 +224,7 @@ Sorted in alphabetical order by manufacturer.
 | Manufacturer| Model | CPath | Port | Notes   
 | ----------- | ----------- | ----------- | ----------- | ----------- |
 | Blusound | Powernode 330 | `/spotifyconnect` | 11000 | |
-| Bose | SoundTouch (ST-10, ST-300) | `/zc` | 8200 | |
+| Bose | SoundTouch: ST-10, ST-300 | `/zc` | 8200 | |
 | Home Assistant Addon | SpotifyConnect | `/` | [*1] | |
 | Onkyo | TX-NR727 | `/SpotifyConnect` | 8080 | Ensure "Network Standby" setting is enabled.|
 | TCL Roku TV | 7128X, H130X | `/zc` | [*1] | |
