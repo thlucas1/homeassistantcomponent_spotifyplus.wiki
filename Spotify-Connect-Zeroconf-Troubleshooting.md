@@ -27,7 +27,7 @@ To do this, the manufacturer's device (Speaker, TV, AVR, etc) must register and 
 
 From a Windows command line, you can use the `dns-sd` command to browse for services that are being broadcast on the local network by mDNSResponder (a Bonjour system service that uses Multicast DNS Service Discovery for discovery of services on the local network).
 
-The following topics explain the details of how to use this tool to discover and retrieve Spotify Connect devices.
+The following topics explain the details of how to use this tool to discover and identify Spotify Connect devices on your local network.
 
 ## DNS-SD Service Browse
 
