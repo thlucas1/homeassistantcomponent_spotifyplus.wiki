@@ -227,6 +227,7 @@ Sorted in alphabetical order by manufacturer.
 | Bose | SoundTouch (ST-10, ST-300) | `/zc` | 8200 | |
 | Home Assistant Addon | SpotifyConnect | `/` | [*1] | |
 | Onkyo | TX-NR727 | `/SpotifyConnect` | 8080 | Ensure "Network Standby" setting is enabled.|
+| TCL Roku TV | 7128X, H130X | `/zc` | [*1] | |
 | Yamaha | R-N402D, RX-V481BL | `/goform/spotifyConfig` | 80 | with MusicCast support
 | | | `` | |
 
