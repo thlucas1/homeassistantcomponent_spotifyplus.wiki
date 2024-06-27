@@ -91,12 +91,10 @@ Armed with the above details about the device instance, we can now issue calls t
 
 The [Spotify Zeroconf API](https://developer.spotify.com/documentation/commercial-hardware/implementation/guides/zeroconf) guide contains specifics on each of the service endpoints available.  
 
-We will simply summarize that data in this document.
-
-As of this writing, there are 3 service endpoint actions supported:
-- addUser
-- getInfo
-- resetUsers
+To summarize, there are 3 service endpoint actions supported:
+- `getInfo` - retrieves detailed information about the device and what it is capable of.  
+- `addUser` - logs a user into the device and makes it available to Spotify Player clients.  
+- `resetUsers` - logs a user out of the device, and makes it unavailable to Spotifu Player clients.  
 
 These actions are supported by making an HTTP request to the service endpoint url for the desired action.  Service endpoint url's can be formulated using the [DNS-SD Service Lookup](#dns-sd-service-lookup) details, combined with the service action that you want to call.
 
@@ -110,7 +108,7 @@ A service endpoint url is comprised of the following parts:
 - `<port>` - DNS-SD Lookup Port value (e.g. `8200`)
 - `<cpath>` - DNS-SD Lookup CPath property value (e.g. `/zc`)
 - `<action>` - Service action to execute (e.g. `getInfo`)
-- `<version>` - DNS-SD Lookup Version property name (e.g. `VERSION`)
+- `<version>` - DNS-SD Lookup Version property name (e.g. `version`)
 - `<versionvalue>` - DNS-SD Lookup Version property value (e.g. `1.0`)
 
 Using the above example values for the `Bose-ST10-1` instance name and an action of `getInfo`, we come up with a service endpoint url value of:
