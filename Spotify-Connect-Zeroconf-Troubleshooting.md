@@ -218,6 +218,8 @@ you could also specify the direct IP address of the device, if it's a static (or
 # Manufacturer Device Zeroconf Reference
 The following documents the various manufacturer devices that support Spotify Connect, and   that can be controlled via the Home Assistant SpotifyPlus integration.
 
+This list is by no means complete, and is a work in progress.  Please let me know if you have a device that can be controlled by the integration, but is not listed below, and I will get it added.
+
 #### Manufacturer Device List 
 Sorted in alphabetical order by manufacturer.  
 
