@@ -289,7 +289,6 @@ Content-Type: application/json
   "deviceID":"5d4931f9d0684b625d702eaa24137b2c1d99539c",
   "publicKey":"XXXX"
 }
-
 ```
 
 _Request #2 (POST)_
