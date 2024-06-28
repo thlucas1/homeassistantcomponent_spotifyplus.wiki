@@ -12,7 +12,7 @@ This page is fairly lengthy, so use the following index to get to where you want
   * [Get Information Action](#zeroconf-api-service-getinfo-action)
   * [Reset Users Action](#zeroconf-api-service-resetusers-action)
   * [Add User Action](#zeroconf-api-service-adduser-action)
-* [Spotify Connect Device Tracing](#spotify-connect-tracing)
+* [Spotify Connect Device Tracing](#spotify-connect-device-tracing)
   * [Capture Login Flow](#capture-login-flow)
   * [Diagnose Trace Results](#diagnose-trace-results)
 * [Manufacturer Device Zeroconf Reference](#manufacturer-device-zeroconf-reference)
