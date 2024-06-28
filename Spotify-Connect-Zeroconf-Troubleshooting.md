@@ -12,6 +12,9 @@ This page is fairly lengthy, so use the following index to get to where you want
   * [Get Information Action](#zeroconf-api-service-getinfo-action)
   * [Reset Users Action](#zeroconf-api-service-resetusers-action)
   * [Add User Action](#zeroconf-api-service-adduser-action)
+* [Spotify Connect Device Tracing](#spotify-connect-tracing)
+  * [Capture Login Flow](#capture-login-flow)
+  * [Diagnose Trace Results](#diagnose-trace-results)
 * [Manufacturer Device Zeroconf Reference](#manufacturer-device-zeroconf-reference)
 
 # Discovering Devices on the Local Network
@@ -211,6 +214,174 @@ you could also specify the direct IP address of the device, if it's a static (or
   'spotifyError': 0,
   'deviceID': '30fbc80e35598f3c242f2120413c943dfd9715fe',
   'publicKey': 'zd0izOw8jx ...'
+}
+```
+
+
+# Spotify Connect Device Tracing
+The following walks you through how to trace Spotify Connect activity that takes place between the Spotify player (e.g. Spotify desktop app) and the Spotify Connect device (e.g. Bose Soundtouch, Sonos, Yamaha, etc).
+
+## Requirements
+The following are required in order to capture Spotify Connect device activity:
+- Spotify desktop application installed, and logged on to your Spotify Premium account.
+- Spotify Connect enabled device, that shows up in the Spotify desktop device list.
+- Spotify Connect device endpoint URI - see the [Spotify Connect Zeroconf Troubleshooting guide](https://github.com/thlucas1/homeassistantcomponent_spotifyplus/wiki/Spotify-Connect-Zeroconf-Troubleshooting#zeroconf-api-service-endpoint-url) for more information on how to obtain the endpoint URI for a Spotify Connect device.
+- Network tracing tool (Wireshark, etc).
+
+## Capture Login Flow
+Use the following steps to capture the Spotify Connect logon flow.  
+
+1) Ensure that the Spotify desktop application is shut down; once we start it back up, it should re-discover any Spotify Connect devices on the network as well as log them in.
+
+2) Start the network trace, using your tool of choice (e.g. WireShark, etc).  You can limit the trace to the IP addresses of the Spotify Connect device and the Spotify Desktop application, or capture everything and filter the results later.
+
+3) Issue a disconnect request to the device.  
+This will cause the device to logout from Spotify, and remove the device from the Spotify player's active device list.  You can use the `curl` command-line tool to do this, using the Spotify Connect device endpoint URI and `action=resetUsers` parameter as a POST request.
+
+    Example, with response:
+    ```
+    C:\Users\thluc>curl -X POST http://192.168.1.82:8200/zc -d "action=resetUsers"
+    {"status":101,"statusString":"OK","spotifyError":0}
+    ```
+
+4) Start the Spotify desktop application.  
+This should re-discover any Spotify Connect devices on the network, as well as log them in.
+
+5) Stop the network trace, and save the results.
+
+## Diagnose Trace Results
+The trace file should contain requests made to the Spotify Zeroconf API endpoints.  These requests are sent from the Spotify desktop player to the device, which tell the device to login to Spotify.  
+
+### Action `addUser` Requests
+The `addUser` request and response will look something like this.  
+
+Note that the Spotify player does not perform the actual login for the device; it's the device itself that will issue the login request to Spotify directly via its embedded SDK software.
+
+Some devices require multiple `addUser` requests and responses in order to login to Spotify.  
+
+_Request #1 (POST)_
+```
+POST /spotifyzc HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
+x-www-form-urlencoded:
+
+action=addUser
+&userName=XXXX
+&blob=
+&clientKey=
+&tokenType=default
+&loginId=XXXX
+&deviceName=mypc
+&deviceId=eff383adad456422d43a77801a05ae587abf4095
+&version=2.7.1
+```
+
+_Response #1_
+```
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "status":203,
+  "statusString":"ERROR-INVALID-PUBLICKEY",
+  "spotifyError":0,
+  "version":"2.9.0",
+  "deviceID":"5d4931f9d0684b625d702eaa24137b2c1d99539c",
+  "publicKey":"XXXX"
+}
+
+```
+
+_Request #2 (POST)_
+```
+POST /spotifyzc HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
+
+action=addUser
+&userName=XXXX
+&blob=XXXX
+&clientKey=XXXX
+&tokenType=default
+&loginId=XXXX
+&deviceName=mypc
+&deviceId=eff383adad456422d43a77801a05ae587abf4095
+&version=2.7.1
+```
+
+_Response #2_
+```
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "status":101, 
+  "statusString":"OK", 
+  "spotifyError":0
+}
+```
+
+### Action `resetUsers` Requests
+The `resetUsers` request and response will look something like this.  
+
+Note that the Spotify player does not perform the actual logout for the device; it's the device itself that will issue the logout request to Spotify directly via its embedded SDK software.
+
+_Request (POST)_
+```
+POST /spotifyzc HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
+
+action=resetUsers
+&version=2.7.1
+```
+
+_Response_
+```
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "status":101,
+  "statusString":"OK",
+  "spotifyError":0
+}
+```
+
+### Action `getInfo` Requests
+The `addUser` request and response will look something like this.  
+
+_Request (GET)_
+```
+GET /spotifyzc?action=getInfo&version=2.7.1 HTTP/1.1\r\n
+Content-Type: application/x-www-form-urlencoded
+```
+
+_Response_
+```
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  'status': 101,
+  'statusString': 'OK',
+  'spotifyError': 0,
+  'version': '2.7.1',
+  'deviceID': '5d4931f9d0684b625d702eaa24137b2c1d99539c',
+  'remoteName': 'Bose-ST10-2',
+  'activeUser': '',
+  'publicKey': 'XXXX',
+  'deviceType': 'SPEAKER',
+  'libraryVersion': '3.88.29-gc4d4bb01',
+  'accountReq': 'DONTCARE',
+  'brandDisplayName': 'Bose',
+  'modelDisplayName': 'Soundtouch',
+  'resolverVersion': '0',
+  'groupStatus': 'NONE',
+  'tokenType': 'accesstoken',
+  'clientID': 'XXXX',
+  'productID': 70001,
+  'scope': 'streaming',
+  'availability': '',
+  'voiceSupport': 'YES'
 }
 ```
 
