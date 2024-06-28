@@ -401,13 +401,6 @@ The following settings will need to be adjusted for your environment:
 ```
 alias: SpotifyPlus Connection Tests
 sequence:
-  - alias: Test PlayerResolveDeviceId - resolve spotify connect deviceId from device name
-    service: spotifyplus.player_resolve_device_id
-    data:
-      entity_id: media_player.YOUR_SPOTIFYPLUS_ENTITY_ID
-      device_value: YOUR_DEVICE_NAME
-      verify_timeout: 4
-    response_variable: response_PlayerResolveDeviceId
   - alias: Test Disconnect - remove device from player active device list
     service: spotifyplus.zeroconf_device_disconnect
     data:
@@ -427,6 +420,13 @@ sequence:
       password: YOUR_SPOTIFY_PASSWORD
       pre_disconnect: true
     response_variable: response_Connect
+  - alias: Test PlayerResolveDeviceId - resolve spotify connect deviceId from device name
+    service: spotifyplus.player_resolve_device_id
+    data:
+      entity_id: media_player.YOUR_SPOTIFYPLUS_ENTITY_ID
+      device_value: YOUR_DEVICE_NAME
+      verify_timeout: 4
+    response_variable: response_PlayerResolveDeviceId
   - alias: Test PlayerTransferPlayback - transfer playback to specified device name
     service: spotifyplus.player_transfer_playback
     data:
