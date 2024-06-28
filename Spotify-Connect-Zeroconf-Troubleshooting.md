@@ -438,6 +438,17 @@ description: >-
   services.
 ```
 
+## How To Test
+I would suggest running individual steps in the script, versus running all steps at once.
+
+For example ...
+
+- run the `Test Disconnect` step and verify that the device (specified by its IP address) was removed from the Spotify Connect player active device list.  
+
+- run the `Test Connect` step and verify that the device (specified by its IP address) was added to the Spotify Connect player active device list.  
+
+- for the `Test PlayerTransferPlayback` step, start playing a track on a Spotify Connect device via the web player.  run the `Test PlayerTransferPlayback` step, and verify that the playing track was transferred to the device (specified by its device id / name).  
+
 
 # Manufacturer Device Zeroconf Reference
 The following documents the various manufacturer devices that support Spotify Connect, and   that can be controlled via the Home Assistant SpotifyPlus integration.
