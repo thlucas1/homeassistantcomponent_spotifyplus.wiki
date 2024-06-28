@@ -15,6 +15,7 @@ This page is fairly lengthy, so use the following index to get to where you want
 * [Spotify Connect Device Tracing](#spotify-connect-device-tracing)
   * [Capture Login Flow](#capture-login-flow)
   * [Diagnose Trace Results](#diagnose-trace-results)
+  * [Spotify Connect Test Script](#spotify-connect-test-script)
 * [Manufacturer Device Zeroconf Reference](#manufacturer-device-zeroconf-reference)
 
 # Discovering Devices on the Local Network
@@ -382,6 +383,59 @@ Content-Type: application/json
   'availability': '',
   'voiceSupport': 'YES'
 }
+```
+
+
+# Spotify Connect Test Script
+The following script can be used to test various Spotify Connect related services.
+
+The following settings will need to be adjusted for your environment:
+- YOUR_SPOTIFYPLUS_ENTITY_ID - e.g. "john_smith_premium"
+- YOUR_SPOTIFY_USERNAME
+- YOUR_SPOTIFY_PASSWORD
+- YOUR_DEVICE_IP_ADDRESS - e.g. "192.168.1.82" [EndPoint](#zeroconf-api-service-endpoint-url)
+- YOUR_DEVICE_IP_PORT - e.g. 8200
+- YOUR_DEVICE_CPATH - e.g. "/zc"
+- YOUR_DEVICE_NAME - e.g. "LivingRoom"
+
+```
+alias: SpotifyPlus Connection Tests
+sequence:
+  - alias: Test PlayerResolveDeviceId - resolve spotify connect deviceId from device name
+    service: spotifyplus.player_resolve_device_id
+    data:
+      entity_id: media_player.YOUR_SPOTIFYPLUS_ENTITY_ID
+      device_value: YOUR_DEVICE_NAME
+      verify_timeout: 4
+    response_variable: response_PlayerResolveDeviceId
+  - alias: Test Disconnect - remove device from player active device list
+    service: spotifyplus.zeroconf_device_disconnect
+    data:
+      entity_id: media_player.YOUR_SPOTIFYPLUS_ENTITY_ID
+      host_ipv4_address: YOUR_DEVICE_IP_ADDRESS
+      host_ip_port: YOUR_DEVICE_IP_PORT
+      cpath: YOUR_DEVICE_CPATH
+    response_variable: response_Disconnect
+  - alias: Test Connect - add device to player active device list
+    service: spotifyplus.zeroconf_device_connect
+    data:
+      entity_id: media_player.YOUR_SPOTIFYPLUS_ENTITY_ID
+      host_ipv4_address: YOUR_DEVICE_IP_ADDRESS
+      host_ip_port: YOUR_DEVICE_IP_PORT
+      cpath: YOUR_DEVICE_CPATH
+      username: YOUR_SPOTIFY_USERNAME
+      password: YOUR_SPOTIFY_PASSWORD
+      pre_disconnect: true
+    response_variable: response_Connect
+  - alias: Test PlayerTransferPlayback - transfer playback to specified device name
+    service: spotifyplus.player_transfer_playback
+    data:
+      entity_id: media_player.YOUR_SPOTIFYPLUS_ENTITY_ID
+      device_id: YOUR_DEVICE_NAME
+      play: true
+description: >-
+  Test Spotify Connect device control with various SpotifyPlus integration
+  services.
 ```
 
 
