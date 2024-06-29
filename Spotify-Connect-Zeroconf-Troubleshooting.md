@@ -443,11 +443,11 @@ I would suggest running individual steps in the script, versus running all steps
 
 For example ...
 
-- run the `Test Disconnect` step and verify that the device (specified by its IP address) was removed from the Spotify Connect player active device list.  
+- `Test Disconnect` - Prior to running this test step, ensure that the device exists in the Spotify player's active device list.  Run the test step, and then verify that the device was removed from the Spotify player's active device list.  
 
-- run the `Test Connect` step and verify that the device (specified by its IP address) was added to the Spotify Connect player active device list.  
+- `Test Connect` - Prior to running this test step, ensure that the device does not exist in the Spotify player's active device list.  Run the test step, and then verify that the device was added to the Spotify player's active device list.  
 
-- for the `Test PlayerTransferPlayback` step, start playing a track on a Spotify Connect device via the web player.  run the `Test PlayerTransferPlayback` step, and verify that the playing track was transferred to the device (specified by its device id / name).  
+- `Test PlayerTransferPlayback` - Prior to running this test, start playing a track on a Spotify Connect device via the Spotify web / desktop / mobile player.  Run the test step and verify that play was transferred to the specified device id / name.
 
 
 # Manufacturer Device Zeroconf Reference
