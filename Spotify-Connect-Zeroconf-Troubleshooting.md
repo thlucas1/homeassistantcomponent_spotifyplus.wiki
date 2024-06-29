@@ -443,7 +443,7 @@ I would suggest running individual steps in the script, versus running all steps
 
 For example ...
 
-- `Test Disconnect` - Prior to running this test step, ensure that the device exists in the Spotify player's active device list.  Run the test step, and then verify that the device was removed from the Spotify player's active device list.  
+- `Test Disconnect` - Prior to running this test step, ensure that the device exists in the Spotify player's active device list.  Run the test step, and then verify that the device was removed from the Spotify player's active device list.  Also check the response data to ensure that the returned response contains the following: `status=101, statusString=OK, spotifyError=0`.
 
 - `Test Connect` - Prior to running this test step, ensure that the device does not exist in the Spotify player's active device list.  Run the test step, and then verify that the device was added to the Spotify player's active device list.  
 
