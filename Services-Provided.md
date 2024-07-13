@@ -2052,6 +2052,8 @@ The login (on the device) is performed asynchronously, so the return result only
 
 Note that if you don't have a password setup for your Spotify account (e.g. you utilize the "Continue with Google" or other non-password methods for login), then you will need to define a "device password" in order to use the ZeroConf Connect service; use the [Spotify Set Device Password](https://www.spotify.com/uk/account/set-device-password/) page to define a device password.  You will then use your Spotify username and the device password to Connect to the device.
 
+The `loginid` value can be obtained by calling the [ZeroConf Device Get Information](#zeroconf-device-getinformation) service.  The Spotify canonical userid value is returned in the `user_profile` \ `id` value.  It is also the suffix of the Spotify User URI value (e.g. `spotify:user:xxxxxxxxxxxx`) value.
+
 Use the `verifyDeviceListEntry` argument to check if the device is currently listed in the Spotify Connect device list.  If True, a `GetInformation` call is issued to get the device id, and a `GetPlayerDevice` call is made to check if the device id is in the Spotify Connect device list.  If the device id is found in the Spotify Connect device list then the Connect command is not issued; if the device id is NOT found in the Spotify Connect device list then the Connect command is issued
 
 #### Parameters
@@ -2064,6 +2066,7 @@ All parameters are required unless otherwise noted.
 - `use_ssl` - (optional) Spotify Connect Zeroconf API version number that the device supports (e.g. False).  Default is False.
 - `username` - Spotify user name to login with; this can be a standard username (e.g. 'yourusername@mail.com') or a canonical userid (e.g. '31l77y75hfnhk79f7gk6jkk878mg').  This MUST match the account name (or one of them) that was used to configure Spotify Connect on the manufacturer device.
 - `password` - Spotify user password to login with.
+- `loginid` - Spotify Connect login id to login with (e.g. '31l77fd87g8h9j00k89f07jf87ge'). This is also known as the canonical user id value. This MUST be the value that relates to the `username` argument.
 - `pre_disconnect` - (optional) True if a Disconnect should be made prior to the Connect call.  This will ensure that the active user is logged out, which must be done if switching user accounts; otherwise, False to not issue a Disconnect call.  Default is False.
 - `verify_device_list_entry` - (optional) True to ensure that the device id is present in the Spotify Connect device list before issuing a call to Connect; Connect will not be called if the device id is already in the list; otherwise, False to always call Connect to add the device.  Default is False.
   
@@ -2079,6 +2082,7 @@ data:
   use_ssl: false
   username: yourusername@mail.com
   password: yourpassword
+  loginid: yourspotifyloginid
   pre_disconnect: true
   verify_device_list_entry: true
 ```
