@@ -2052,7 +2052,7 @@ The login (on the device) is performed asynchronously, so the return result only
 
 Note that if you don't have a password setup for your Spotify account (e.g. you utilize the "Continue with Google" or other non-password methods for login), then you will need to define a "device password" in order to use the ZeroConf Connect service; use the [Spotify Set Device Password](https://www.spotify.com/uk/account/set-device-password/) page to define a device password.  You will then use your Spotify username and the device password to Connect to the device.
 
-The `loginid` value can be obtained by calling the [ZeroConf Device Get Information](#zeroconf-device-getinformation) service.  The Spotify canonical userid value is returned in the `user_profile` \ `id` value.  It is also the suffix of the Spotify User URI value (e.g. `spotify:user:xxxxxxxxxxxx`) value.
+The `loginid` value can be obtained by calling the [ZeroConf Device Get Information](#zeroconf-device-getinformation) service.  The Spotify loginid value (aka canonical user id) is returned in the `user_profile` \ `id` value.  It is also the suffix of the Spotify User `uri` (e.g. `spotify:user:xxxxxxxxxxxx`) value.
 
 Use the `verifyDeviceListEntry` argument to check if the device is currently listed in the Spotify Connect device list.  If True, a `GetInformation` call is issued to get the device id, and a `GetPlayerDevice` call is made to check if the device id is in the Spotify Connect device list.  If the device id is found in the Spotify Connect device list then the Connect command is not issued; if the device id is NOT found in the Spotify Connect device list then the Connect command is issued
 
