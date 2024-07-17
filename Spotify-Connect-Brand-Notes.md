@@ -10,8 +10,19 @@ With that said, let's break things down by manufacturer ...
 
 
 # Sonos
-Sonos behaves eratically when the Sonos Desktop / Mobile player applications are used to control the Sonos device!  
+It appears that Sonos does not fully implement the Spotify Connect API correctly, in that the Sonos Desktop Application does NOT keep the Spotify Web API informed of status updates or transport status.
 
-The Sonos Applications utilize the Spotify Embedded SDK (or ESDK) to control the player transport and display status information.  Unfortunately, the Sonos Application does NOT keep the Spotify Web API informed of status updates or transport status!  This causes the SpotifyPlus integration to display the wrong status information, as well as prohibits the control of the Sonos device.
+### Sonos Observations
+The following are a few things I have noticed while testing the integration with a Sonos Symfonisk device.
+ 
+#### Sonos Observations - Sonos Desktop Application
+The following were observed when starting Spotify playback using the Sonos Desktop Application:  
+- The current song status (e.g. artist / album / track title, cover image, duration, progress, etc) is correct.  
+- Transport controls (pause, resume play, next track, previous track, seek, repeat, shuffle, mute, volume up / down, etc) work correctly.
+- Cannot transfer playback to the device (yet).  I am still working on a way to do this.
 
-The integration will function normally when used with the various Spotify Applications (e.g. Desktop, Mobile, and Web).
+#### Sonos Observations - Spotidy Desktop / Web / Mobile Application
+The following were observed when starting Spotify playback using the Spotify Desktop Application:  
+- The current song status (e.g. artist / album / track title, cover image, duration, progress, etc) is correct.  
+- Most Transport controls (pause, resume play, next track, previous track, seek, repeat, shuffle, mute, volume up / down, etc) work correctly.
+- Some Transport controls (repeat, shuffle) do not work correctly; it's almost like they are using the last state from the Sonos Application settings.
