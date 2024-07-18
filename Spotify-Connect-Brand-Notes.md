@@ -19,14 +19,14 @@ Note that the SpotifyPlus integration ONLY processes information from the Sonos 
 ### Sonos Limitations
 The following are known limitations when using the SpotifyPlus integration with Sonos devices:
 
-- Cannot change media content via the HA Media Browser, nor through the integration custom services; you can control the transport of content (e.g. pause, resume, next track, etc) as well as transfer playback between devices.  I am working on overcoming this limitation, but am not quite there yet.
+- Cannot change media content via the HA Media Browser, nor through the integration custom services.  To be more clear, you cannot select content to be played from the HA Media Browser, nor specify content to be played via integration services.  I am working on overcoming this limitation, but am not quite there yet.
 
 - The `repeat` and `shuffle` transport controls cannot be changed in some instances; it's almost like they are using the last state from the Sonos Application settings, and the Sonos Application prevents them from being changed.
 
 ### Sonos Observations
 The following are a few things I have noticed while testing the integration with a Sonos Symfonisk device using the Spotify Music Service.
 
-Things start to get weird whenever the Sonos Application is used to control the Sonos device.  I believe this is due to the fact that the Sonos Desktop Application does NOT keep the Spotify Web API informed of status updates or transport status.  Since the SpotifyPlus integration relies on the Spotify Web API to control the device, it returns incomplete (or even incorrect) information to the Home Assistant UI for display.  
+Things start to get weird whenever the Sonos Desktop Application is used to control the Sonos device.  I believe this is due to the fact that the Sonos Desktop Application does NOT keep the Spotify Web API informed of status updates or transport status.  This causes incorrect information to be returned from the Spotify Web API to the SpotifyPlus integration, which in turn causes incorrect status information to be displayed in the Home Assistant UI.   
 
 #### Sonos Observations - Sonos Desktop Application
 The following were observed when starting Spotify playback using the Sonos Desktop Application:  

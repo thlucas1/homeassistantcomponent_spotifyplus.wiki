@@ -1345,13 +1345,13 @@ result: 30fbc80e35598f3c242f2120413c943dfd9715fe
 # Player Transfer Playback
 Transfer playback to a new Spotify Connect Player device and optionally begin playback.
 
-The following log message will be generated if the `device_value` was supplied, but could not be resolved to a Spotify Connect device.
+The following log message will be generated if the `device_id` was supplied, but could not be resolved to a Spotify Connect device.
 _Device value 'X' could not be resolved to an active Spotify Connect device, which denotes subsequent operations for the device will probably fail; please ensure that the specified device is available on the network_.  
 
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
-- `device_id` - The id or name of the Spotify Connect Player device on which playback should be started/transferred.  If no device is specified, then the SpotifyPlus default device is activated.
+- `device_id` - The id or name of the Spotify Connect Player device on which playback should be started/transferred.  If no device is specified, then the SpotifyPlus default device is activated.  For Sonos devices, use the device name instead of the device id.
 - `play` (optional) - True (default) to start playback on the new device; otherise, False to keep the current playback state on the existing device.
   
 #### Example YAML
@@ -1359,16 +1359,24 @@ Transfer playback to the "Bose-ST300" Spotify Connect Player device id.
 ```
 service: spotifyplus.player_transfer_playback
 data:
-  entity_id: media_player.spotifyplus_john_s           # Bose-ST10-1 device
-  device_id: 6f66ef4fbf687bbba393d8c38599aad484b30901  # Bose-ST300 device id
+  entity_id: media_player.spotifyplus_john_s
+  device_id: 6f66ef4fbf687bbba393d8c38599aad484b30901
   play: true
 ```
 Transfer playback to the "Bose-ST300" Spotify Connect Player device name.
 ```
 service: spotifyplus.player_transfer_playback
 data:
-  entity_id: media_player.spotifyplus_john_s           # Bose-ST10-1 device
-  device_id: "Bose-ST300"                              # Bose-ST300 device name
+  entity_id: media_player.spotifyplus_john_s
+  device_id: "Bose-ST300"
+  play: true
+```
+Transfer playback to the "Sonos-Office" Spotify Connect Player device name.
+```
+service: spotifyplus.player_transfer_playback
+data:
+  entity_id: media_player.spotifyplus_john_s
+  device_id: "Sonos-Office"
   play: true
 ```
 
