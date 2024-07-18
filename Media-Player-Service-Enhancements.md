@@ -180,7 +180,9 @@ The following are some examples of playing various Spotify content.
 
 With the release of v1.0.12, the player supports the `turn_on` and `turn_off` media player services.  Please refer to the [Device Configuration Options - Integration Options](/Device-Configuration-Options#integration-options) wiki page for instructions on how to configure the power behavior.
 
-When powering on the integration, a Spotify Player Transfer Playback command is issued to take control of the Spotify Connect Player for the Spotify user account associated with the integration.  You can transfer control to another recognized Spotify Connect Device via the media player source list selection.
+When powering on the integration, the previously selected source will resume play; if the previously selected source has been deactivated due to inactivity, then it will automatically be reactivated and play will resume.  In the case of a Home Assistant restart, there is no previously selected source which will cause the [configuration options Default Player Device ID](./Device-Configuration-Options#default-player-device-id) to be selected if one was configured.  If the Default Player Device ID option was not configured, then the player will be in an IDLE state with nothing playing.
+
+You can transfer control to another Spotify Connect Device via the media player source list selection.
 
 Spotify content can also be played via the HA media browser.  The selected content will be played on the Spotify Connect Device that is selected in the media player source list.  If the integration is powered off, then it will be powered on and the default device selected automatically.
 

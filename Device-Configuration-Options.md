@@ -260,7 +260,7 @@ The following fields are available for this form:
 This option contains the Device Name and ID of the Spotify Connect device that will be used to play content when ANY of the following conditions are met:
 * when there is no active device.
 * when the default player device id (e.g. `*`) is specified for a service that requires a device id parameter (e.g. play, pause, transfer playback, etc).  
-* when the media player is initially powered on; in this case, the active player is transferred to the specified default player device id.
+* when the media player is initially powered on; in this case, the active player is transferred to the specified default player device id if there is no previously selected source.
 
 A dropdown list of Spotify Connect device id's (gathered when the options form is opened) are displayed to select an entry from.  If you don't see your desired device id in the list, then start playing some Spotify content on the device of choice, and close / re-open the configuration options; the desired device should then be present.  
 
