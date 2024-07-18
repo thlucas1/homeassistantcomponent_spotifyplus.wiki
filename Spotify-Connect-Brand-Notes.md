@@ -23,7 +23,7 @@ The following are known limitations when using the SpotifyPlus integration with 
 
 - Cannot change media content via the HA Media Browser, nor through the integration custom services.  To be more clear, you cannot select content to be played from the HA Media Browser, nor specify content to be played via integration services.  I am working on overcoming this limitation, but am not quite there yet.
 
-- The `repeat` and `shuffle` transport controls cannot be changed in some instances; it's almost like they are using the last state from the Sonos Application settings, and the Sonos Application prevents them from being changed.
+- The Spotify Web API PlayerState values for `Shuffle` and `Repeat` can be different than what the Sonos Controller API (SoCo) report for the device!  Sonos uses a `PlayMode` value, which is a combination of the Shuffle and Repeat settings.  I would think that the Spotify Web API would report the same values as the Sonos Controller API for these settings, but that is not the case.  I found that using the Spotify Web API values was more accurate than using the Sonos Controller API values.
 
 ### Sonos Observations
 The following are a few things I have noticed while testing the integration with a Sonos Symfonisk device using the Spotify Music Service.
@@ -34,22 +34,20 @@ Things start to get weird whenever the Sonos Desktop Application is used to cont
 The following were observed when starting Spotify playback using the Sonos Desktop Application:  
 
 - The current song status (e.g. artist / album / track title, cover image, duration, progress, etc) is correct.  
-- Transport controls (pause, resume play, next track, previous track, seek, repeat, shuffle, mute, volume up / down, etc) work correctly.
-- Cannot transfer playback to the device (yet).  I am still working on a way to do this.
+- Some Transport controls (pause, resume play, next track, previous track, seek, mute, volume up / down, etc) work correctly.
+- Some Transport controls (repeat, shuffle) do not work as expected.  I think this has something to do with the way Sonos queues tracks for play on the device.
 
 #### Sonos Observations - Spotify Desktop / Web / Mobile Application
 The following were observed when starting Spotify playback using the Spotify Desktop Application:  
 
 - The current song status (e.g. artist / album / track title, cover image, duration, progress, etc) is correct.  
-- Most Transport controls (pause, resume play, next track, previous track, seek, repeat, shuffle, mute, volume up / down, etc) work correctly.
-- Some Transport controls (repeat, shuffle) do not work correctly; it's almost like they are using the last state from the Sonos Application settings.
+- All Transport controls (pause, resume play, next track, previous track, seek, repeat, shuffle, mute, volume up / down, etc) work correctly.
 
 #### Sonos Observations - Home Assistant UI
 The following were observed when starting Spotify playback using the Home Assistant media player interface (specifically the Mini-Media Player):  
 
 - The current song status (e.g. artist / album / track title, cover image, duration, progress, etc) is correct.  
-- Most Transport controls (pause, resume play, next track, previous track, seek, repeat, shuffle, mute, volume up / down, etc) work correctly.
-- Some Transport controls (repeat, shuffle) do not work correctly; it's almost like they are using the last state from the Sonos Application settings.
+- All Transport controls (pause, resume play, next track, previous track, seek, repeat, shuffle, mute, volume up / down, etc) work correctly when player is controlled by HA or any of the Spotify developed applications.
 
 #### Sonos Observations - Resetting Transport Control
 If you find yourself in the situation where the Sonos device cannot be controlled via the Home Assistant media player UI, you can do the following to "reset" Spotify on the Sonos device:  
