@@ -38,3 +38,19 @@ The following were observed when starting Spotify playback using the Home Assist
 - The current song status (e.g. artist / album / track title, cover image, duration, progress, etc) is correct.  
 - Most Transport controls (pause, resume play, next track, previous track, seek, repeat, shuffle, mute, volume up / down, etc) work correctly.
 - Some Transport controls (repeat, shuffle) do not work correctly; it's almost like they are using the last state from the Sonos Application settings.
+
+#### Sonos Observations - Resetting Transport Control
+If you find yourself in the situation where the Sonos device cannot be controlled via the Home Assistant media player UI, you can do the following to "reset" Spotify on the Sonos device:  
+- restart Home Assistant.
+- start the Sonos desktop application.
+- select a Spotify playlist and click on `Play Now`; this should start play on the Sonos device.
+- click the `Clear Queue` button to clear the Sonos queue; this should stop play on the Sonos device and clear the play queue.
+- shut down the Sonos desktop application.
+- start the Spotify desktop application (mobile application would probably work too).
+- select a Spotify playlist and click on `Play`; this should start play on the Sonos device.
+- from a desktop browser, browse to the Home Assistant page that is displaying the SpotifyPlus integration UI.
+- power on the SpotifyPlus media player.
+- verify that the SpotifyPlus media player UI is displaying the correct information for the content that is playing.
+- open the [Spotify Developer Get Playback State](https://developer.spotify.com/documentation/web-api/reference/get-information-about-the-users-current-playback) web page in a new browser tab.
+- click on the `Try It` button to retrieve current Spotify Connect Player playback state.
+- verify that the result is displaying the correct information for the content that is playing.
