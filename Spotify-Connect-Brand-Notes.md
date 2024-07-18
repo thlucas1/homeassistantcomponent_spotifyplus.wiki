@@ -16,6 +16,8 @@ The integration utilizes the [Sonos Controller (or SoCo)](https://soco.readthedo
 
 Note that the SpotifyPlus integration ONLY processes information from the Sonos device when it is playing Spotify Music Service content.  You will need to use the [Sonos Music Player integration](https://www.home-assistant.io/integrations/sonos/) if you want to control / display content from other Sonos music services.
 
+For best results, it is recommended that you not use the Sonos Desktop (or mobile) Applications as they do not fully communicate status updates to the Spotify Web API.
+
 ### Sonos Limitations
 The following are known limitations when using the SpotifyPlus integration with Sonos devices:
 
