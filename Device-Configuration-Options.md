@@ -26,6 +26,7 @@ This page is fairly lengthy, so use the following index to get to where you want
   * [Spotify Connect Device LoginId](#spotify-connect-device-loginid)
   * [Turn On Script](#turn-on-script)
   * [Turn Off Script](#turn-off-script)
+* [Integration Log Filtering](#integration-log-filtering)
 * [Common Spotify Connect Issues](#common-spotify-connect-issues)
   * [Disappearing Device ID's](#disappearing-device-ids)
 
@@ -346,6 +347,28 @@ sequence:
     data: {}
 mode: single
 icon: mdi:power
+```
+
+
+## Integration Log Filtering
+The SpotifyPlus integration expects a response from Spotify within 1 second.  It should be noted that SpotifyPlus does not call the Spotify Web API every second, but it can call the Spotify Web API every second for 8-10 consecutive seconds in certain scenarios.  
+
+There are times when the Spotify Web API services become overloaded by circumstances beyond our control, and are subsequently sluggish to respond.  In those times, Home Assistant will detect that the SpotifyPlus integration has not responded within the expected 1 second timeframe (because it's waiting on Spotify Web API to return a response).  A System Log warning message is issued when this happens, which will look like the following:
+
+```
+2024-07-21 09:37:04.778 WARNING (MainThread) [homeassistant.components.media_player] Updating spotifyplus media_player took longer than the scheduled update interval 0:00:01
+2024-07-21 09:37:05.784 WARNING (MainThread) [homeassistant.components.media_player] Updating spotifyplus media_player took longer than the scheduled update interval 0:00:01
+2024-07-21 09:37:06.790 WARNING (MainThread) [homeassistant.components.media_player] Updating spotifyplus media_player took longer than the scheduled update interval 0:00:01
+```
+
+To avoid numerous duplicated log messages, it is recommended that you add the following to your `configuration.yaml` to filter out these warning messages:
+
+```
+logger:
+  filters:
+    # filter spotifyplus media_player log warnings for lengthy Spotify responses.
+    homeassistant.components.media_player:
+      - "Updating spotifyplus media_player took longer than the scheduled update interval"
 ```
 
 
