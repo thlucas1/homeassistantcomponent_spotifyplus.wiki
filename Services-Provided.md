@@ -1411,6 +1411,29 @@ data:
 ```
 
 
+# Player Set Volume Level
+Set volume level for the specified Spotify Connect device.
+
+Use this service instead of the `media_player.volume_set` when you want to set the volume level for a specific Spotify Player device id.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `volume_level` - The volume level to set, expressed as a percentage value (e.g. 25).  Must be a value from 0 (muted) to 100 (max volume) inclusive.
+- `device_id` (optional) - The id of the device this command is targeting.  If not supplied, the user's currently active device is the target.  If no device is active (or an "*" is specified), then the SpotifyPlus default device is activated.
+- `delay` (optional) - Time delay (in seconds) to wait AFTER issuing the command to the player.  This delay will give the spotify web api time to process the change before another command is issued.  Default is 0.50; value range is 0 - 10.
+  
+#### Example YAML
+Set volume level to 25 for the "Bose-ST10-1" player.
+```
+service: spotifyplus.player_set_volume_level
+data:
+  entity_id: media_player.spotifyplus_john_s
+  volume_level: 25
+  device_id: Bose-ST10-1
+```
+
+
 # Player Transfer Playback
 Transfer playback to a new Spotify Connect Player device and optionally begin playback.
 
