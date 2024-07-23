@@ -33,6 +33,7 @@ The following custom services are provided by this integration.
 * [Player Resolve Device Id](#player-resolve-device-id)
 * [Player Set Repeat Mode](#player-set-repeat-mode)
 * [Player Set Shuffle Mode](#player-set-shuffle-mode)
+* [Player Set Volume Level](#player-set-volume-level)
 * [Player Transfer Playback](#player-transfer-playback)
 * [Playlist Change](#playlist-change)
 * [Playlist Cover Image Add](#playlist-cover-image-add)
