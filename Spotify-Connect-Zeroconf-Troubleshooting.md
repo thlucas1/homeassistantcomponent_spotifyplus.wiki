@@ -106,7 +106,7 @@ These actions are supported by making an HTTP request to the service endpoint ur
 
 A service endpoint url is comprised of the following parts:  
 
-`http://<ipalias>:<port><cpath?action=<action>&<version>=<versionvalue>`
+`http://<ipalias>:<port><cpath>?action=<action>&<version>=<versionvalue>`
 
 - `<ipalias>` - DNS-SD Lookup IP Alias value (e.g. `Bose-SM2-341513fbeeae.local.`)
 - `<port>` - DNS-SD Lookup Port value (e.g. `8200`)
