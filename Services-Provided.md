@@ -31,6 +31,8 @@ The following custom services are provided by this integration.
 * [Player Media Play Track Favorites](#player-media-play-track-favorites)
 * [Player Media Play Tracks](#player-media-play-tracks)
 * [Player Resolve Device Id](#player-resolve-device-id)
+* [Player Set Repeat Mode](#player-set-repeat-mode)
+* [Player Set Shuffle Mode](#player-set-shuffle-mode)
 * [Player Transfer Playback](#player-transfer-playback)
 * [Playlist Change](#playlist-change)
 * [Playlist Cover Image Add](#playlist-cover-image-add)
@@ -1339,6 +1341,73 @@ user_profile:
   type: user
   uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
 result: 30fbc80e35598f3c242f2120413c943dfd9715fe
+```
+
+
+# Player Set Repeat Mode
+Set repeat mode for the specified Spotify Connect device.
+
+Use this service instead of the `media_player.repeat_set` when you want to set the repeat mode for a specific Spotify Player device id.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `state` - The repeat mode state to set:
+  - `track` - will repeat the current track.
+  - `context` - will repeat the current context.
+  - `off` - will turn repeat off. 
+- `device_id` (optional) - The id of the device this command is targeting.  If not supplied, the user's currently active device is the target.  If no device is active (or an "*" is specified), then the SpotifyPlus default device is activated.
+- `delay` (optional) - Time delay (in seconds) to wait AFTER issuing the command to the player.  This delay will give the spotify web api time to process the change before another command is issued.  Default is 0.50; value range is 0 - 10.
+  
+#### Example YAML
+Set repeat mode to repeat the currently playing track for the "Bose-ST10-1" player.
+```
+service: spotifyplus.player_set_shuffle_mode
+data:
+  entity_id: media_player.spotifyplus_john_s
+  state: track
+  device_id: Bose-ST10-1
+```
+
+Set repeat mode to repeat the currently playing playlist for the "Bose-ST10-1" player.
+```
+service: spotifyplus.player_set_shuffle_mode
+data:
+  entity_id: media_player.spotifyplus_john_s
+  state: context
+  device_id: Bose-ST10-1
+```
+
+Set repeat mode to off for the "Bose-ST10-1" player.
+```
+service: spotifyplus.player_set_shuffle_mode
+data:
+  entity_id: media_player.spotifyplus_john_s
+  state: off
+  device_id: Bose-ST10-1
+```
+
+
+# Player Set Shuffle Mode
+Set shuffle mode for the specified Spotify Connect device.
+
+Use this service instead of the `media_player.shuffle_set` when you want to set the shuffle mode for a specific Spotify Player device id.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `state` - True to set player shuffle mode to on; otherwise, False for no shuffle.
+- `device_id` (optional) - The id of the device this command is targeting.  If not supplied, the user's currently active device is the target.  If no device is active (or an "*" is specified), then the SpotifyPlus default device is activated.
+- `delay` (optional) - Time delay (in seconds) to wait AFTER issuing the command to the player.  This delay will give the spotify web api time to process the change before another command is issued.  Default is 0.50; value range is 0 - 10.
+  
+#### Example YAML
+Set shuffle mode to true for the "Bose-ST10-1" player.
+```
+service: spotifyplus.player_set_shuffle_mode
+data:
+  entity_id: media_player.spotifyplus_john_s
+  state: true
+  device_id: Bose-ST10-1
 ```
 
 
