@@ -16,19 +16,19 @@ The integration utilizes the [Sonos Controller (or SoCo)](https://soco.readthedo
 
 Note that the SpotifyPlus integration ONLY processes information from the Sonos device when it is playing Spotify Music Service content.  You will need to use the [Sonos Music Player integration](https://www.home-assistant.io/integrations/sonos/) if you want to control / display content from other Sonos music services.
 
-For best results, it is recommended that you not use the Sonos Desktop (or mobile) Applications as they do not fully communicate status updates to the Spotify Web API.
+For best results, it is recommended that you use the Spotify Desktop / Mobile / Web applications to control the Sonos device.  Do not use the Sonos Desktop / Mobile applications, as they do not fully communicate status updates to the Spotify Web API.
 
 ### Sonos Limitations
 The following are known limitations when using the SpotifyPlus integration with Sonos devices:
 
-- Cannot change media content via the HA Media Browser, nor through the integration custom services.  To be more clear, you cannot select content to be played from the HA Media Browser, nor specify content to be played via integration services.  I am working on overcoming this limitation, but am not quite there yet.
-
-- The Spotify Web API PlayerState values for `Shuffle` and `Repeat` can be different than what the Sonos Controller API (SoCo) report for the device!  Sonos uses a `PlayMode` value, which is a combination of the Shuffle and Repeat settings.  I would think that the Spotify Web API would report the same values as the Sonos Controller API for these settings, but that is not the case.  I found that using the Spotify Web API values was more accurate than using the Sonos Controller API values.
+- Sonos can play most Spotify media content types via the media browser: playlists, tracks, albums, podcasts.  It seems to have trouble playing Spotify artists and audiobook media content types.  The SpotifyPlus integration handles the artists limitations by issuing a call to the Spotify Web API Get Albums For Artist endpoint, and loading the results to a local queue on the Sonos device for play.  Audiobooks cannot currently be played at this time.
 
 ### Sonos Observations
 The following are a few things I have noticed while testing the integration with a Sonos Symfonisk device using the Spotify Music Service.
 
-Things start to get weird whenever the Sonos Desktop Application is used to control the Sonos device.  I believe this is due to the fact that the Sonos Desktop Application does NOT keep the Spotify Web API informed of status updates or transport status.  This causes incorrect information to be returned from the Spotify Web API to the SpotifyPlus integration, which in turn causes incorrect status information to be displayed in the Home Assistant UI.   
+- Things start to get weird whenever the Sonos Desktop Application is used to control the Sonos device.  I believe this is due to the fact that the Sonos Desktop Application does NOT keep the Spotify Web API informed of status updates or transport status.  This causes incorrect information to be returned from the Spotify Web API to the SpotifyPlus integration, which in turn causes incorrect status information to be displayed in the Home Assistant UI.   
+
+- The Spotify Web API PlayerState values for `Shuffle` and `Repeat` can be different than what the Sonos Controller API (SoCo) report for the device.  Sonos uses a `PlayMode` value, which is a combination of the Shuffle and Repeat settings.  I would think that the Spotify Web API would report the same values as the Sonos Controller API for these settings, but that is not the case.  I found that using the Spotify Web API values was more accurate than using the Sonos Controller API values.
 
 #### Sonos Observations - Sonos Desktop Application
 The following were observed when starting Spotify playback using the Sonos Desktop Application:  
