@@ -7,6 +7,7 @@ Here are a few helpful links to get you started:
 * [Media Library Browser](./Media-Library-Browser)
 * [UI Dashboards](./UI-Dashboards)
 * [Device Configuration Options](./Device-Configuration-Options)
+* [Frequently Asked Questions](./Frequently-Asked-Questions)
 * [Spotify Connect Zeroconf Troubleshooting](./Spotify-Connect-Zeroconf-Troubleshooting)
 * [Spotify Connect Brand Notes](./Spotify-Connect-Brand-Notes)
 * [Advanced Logging using SmartInspect](./SmartInspect-Logging-Configuration)
