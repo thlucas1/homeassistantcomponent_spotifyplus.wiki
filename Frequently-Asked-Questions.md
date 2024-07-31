@@ -4,7 +4,7 @@ Use the following index to quickly find what you are looking for.
 * [How do I find the device_id value required by various service calls?](#how-do-i-find-the-device_id-value-required-by-various-service-calls)
 
 
-## How do I find the device_id value required by various service calls?
+## How do I find the `device_id` value required by various service calls?
 Most of the integration custom services require a `device_id` argument in order to process a command.  The `device_id` argument is usually passed to the corresponding Spotify Web API endpoint for the specified service.  The `device_id` is also referred to as the Spotify Connect device id, and in some instances the Spotify Connect device name.  Most services will allow you to specify either the name (e.g. `Office Speaker`) or the id (e.g. `f87342b3ad455375317d5af8aabde64a28bd49d0`).
 
 The Spotify Connect device name can be found in the Spotify Mobile / Desktop App “Connect to a device” menu:  
