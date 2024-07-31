@@ -1,6 +1,6 @@
 Welcome to the SpotifyPlus custom component integration for Home Assistant frequently asked questions (FAQ) wiki.
 
-Use the following index to quickly find an answered questions.
+Use the following index to quickly find what you are looking for.
 * [How do I find the device_id value required by various service calls?](#how-do-i-find-the-device_id-value-required-by-various-service-calls)
 
 
