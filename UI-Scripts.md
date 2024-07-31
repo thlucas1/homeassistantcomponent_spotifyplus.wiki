@@ -7,10 +7,10 @@ The following scripts have been created for various user requests, so I thought 
 ## Play First Context of Category Playlists
 Gets the Spotify Jazz Category Playlists and plays the context returned from the first returned result.
 
-_Example_
-Change the following to your environment:
+_Example_  
+Change the following script details for your environment:
 - `YOUR_SPOTIFYPLUS_ENTITY` - your SpotifyPlus entity_id.
-- `YOUR_DEVICE_NAME` - your Spotify Connect device name.
+- `YOUR_DEVICE_NAME` - your Spotify Connect device name.  
 ```
 alias: SpotifyPlus Play First Context of Category Playlists
 description: >-
