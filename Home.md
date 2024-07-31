@@ -8,6 +8,7 @@ Here are a few helpful links to get you started:
 * [UI Dashboards](./UI-Dashboards)
 * [Device Configuration Options](./Device-Configuration-Options)
 * [Frequently Asked Questions](./Frequently-Asked-Questions)
+* [Script Examples](./UI-Scripts)
 * [Spotify Connect Zeroconf Troubleshooting](./Spotify-Connect-Zeroconf-Troubleshooting)
 * [Spotify Connect Brand Notes](./Spotify-Connect-Brand-Notes)
 * [Advanced Logging using SmartInspect](./SmartInspect-Logging-Configuration)
