@@ -26,6 +26,7 @@ This page is fairly lengthy, so use the following index to get to where you want
   * [Spotify Connect Device LoginId](#spotify-connect-device-loginid)
   * [Turn On Script](#turn-on-script)
   * [Turn Off Script](#turn-off-script)
+  * [Hide Source List Devices]()
 * [Integration Log Filtering](#integration-log-filtering)
 * [Common Spotify Connect Issues](#common-spotify-connect-issues)
   * [Disappearing Device ID's](#disappearing-device-ids)
@@ -348,6 +349,13 @@ sequence:
 mode: single
 icon: mdi:power
 ```
+
+### Hide Source List Devices
+This option allows you to specify a list of device names (semi-colon delimited) that will be hidden from the HA media player UI source list.  The device names listed here will not be displayed in the HA media player UI `source_list` attribute of device names.  Note that hidden device names are still accessible via the various integration custom service calls though.  
+
+The device names can be specified case-insensitive (e.g. "bose-st10-1" and "Bose-ST10-1" specify the same device), and have leading / trailing spaces; all comparisons are done with lower-case, and leading / trailing spaces removed.
+
+This option was introduced with integration v1.0.46.
 
 
 ## Integration Log Filtering
