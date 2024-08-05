@@ -26,7 +26,7 @@ This page is fairly lengthy, so use the following index to get to where you want
   * [Spotify Connect Device LoginId](#spotify-connect-device-loginid)
   * [Turn On Script](#turn-on-script)
   * [Turn Off Script](#turn-off-script)
-  * [Hide Source List Devices]()
+  * [Hide Source List Devices](#hide-source-list-devices)
 * [Integration Log Filtering](#integration-log-filtering)
 * [Common Spotify Connect Issues](#common-spotify-connect-issues)
   * [Disappearing Device ID's](#disappearing-device-ids)
