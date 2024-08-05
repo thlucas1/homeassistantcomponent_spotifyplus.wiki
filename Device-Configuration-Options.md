@@ -355,7 +355,7 @@ This option allows you to specify a list of device names (semi-colon delimited) 
 
 The device names can be specified case-insensitive (e.g. "bose-st10-1" and "Bose-ST10-1" specify the same device), and have leading / trailing spaces; all comparisons are done with lower-case, and leading / trailing spaces removed.
 
-This option was introduced with integration v1.0.46.
+This option was introduced with integration v1.0.47.
 
 
 ## Integration Log Filtering
