@@ -1224,6 +1224,9 @@ Start playing track favorites on a Spotify Connect device.
 
 This service simply calls the `GetTrackFavorites` method to retrieve the current users favorite tracks (200 max), then calls the `PlayerMediaPlayTracks` method to play them.  The desired shuffle mode is also set before tracks are played.
 
+#### Limitations
+For Sonos devices, the tracks (up to 200 max) are loaded to a local queue on the Sonos device and played from there.  This can be a lengthy operation, depending on the number of track favorites that you have.  It takes about 1 second to load 5 tracks, give or take based upon the speed of your network.
+
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
