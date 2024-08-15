@@ -9,6 +9,7 @@ The following custom services are provided by this integration.
 * [Get Artist](#get-artist)
 * [Get Artists Albums](#get-artist-albums)
 * [Get Artists Followed](#get-artists-followed)
+* [Get Audiobook Favorites](#get-audiobook-favorites)
 * [Get Browse Categories](#get-browse-categories)
 * [Get Category Playlists](#get-category-playlists)
 * [Get Featured Playlists](#get-featured-playlists)
@@ -177,10 +178,12 @@ This service will return service response data.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
-- `limit` - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
-- `offset` - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
-- `market` - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
-- `limit_total` - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `limit` (optional) - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
+- `offset` (optional) - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
+- `market` (optional) - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
+- `limit_total` (optional) - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `sortResult` (optional) - True to sort the items by name; otherwise, False to leave the items in the same order they were returned in by the Spotify Web API.  Default is True.
+
 
 #### Example YAML
 ```
@@ -217,10 +220,11 @@ This service will return service response data.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
-- `limit` - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
-- `offset` - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
-- `country` - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
-- `limit_total` - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `limit` (optional) - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
+- `offset` (optional) - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
+- `country` (optional) - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
+- `limit_total` (optional) - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `sortResult` (optional) - True to sort the items by name; otherwise, False to leave the items in the same order they were returned in by the Spotify Web API.  Default is True.
 
 #### Example YAML
 ```
@@ -295,11 +299,12 @@ This service will return service response data.
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
 - `artist_id` - The Spotify ID of the artist.  Example: `6APm8EjxOHSYM5B4i3vT3q`  
-- `include_groups` - A comma-separated list of keywords that will be used to filter the response.  If not supplied, all album types will be returned. Valid values are `album`, `single`, `appears_on`, `compilation`.  
-- `limit` - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
-- `offset` - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
-- `market` - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
-- `limit_total` - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `include_groups` (optional) - A comma-separated list of keywords that will be used to filter the response.  If not supplied, all album types will be returned. Valid values are `album`, `single`, `appears_on`, `compilation`.  
+- `limit` (optional) - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
+- `offset` (optional) - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
+- `market` (optional) - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
+- `limit_total` (optional) - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `sortResult` (optional) - True to sort the items by name; otherwise, False to leave the items in the same order they were returned in by the Spotify Web API.  Default is True.
 
 #### Example YAML
 ```
@@ -338,10 +343,11 @@ This service will return service response data.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
-- `after` - The last artist ID retrieved from the previous request, or null for the first request.
+- `after` (optional) - The last artist ID retrieved from the previous request, or null for the first request.
       example: "6APm8EjxOHSYM5B4i3vT3q"  
-- `limit` - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
-- `limit_total` - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `limit` (optional) - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
+- `limit_total` (optional) - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `sortResult` (optional) - True to sort the items by name; otherwise, False to leave the items in the same order they were returned in by the Spotify Web API.  Default is True.
 
 #### Example YAML
 ```
@@ -382,6 +388,7 @@ All parameters are required unless otherwise noted.
 - `country` - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.
 - `locale` - The desired language, consisting of a lowercase ISO 639-1 language code and an uppercase ISO 3166-1 alpha-2 country code, joined by an underscore.  For example `es_MX`, meaning `Spanish (Mexico)`.  Provide this parameter if you want the results returned in a particular language (where available).  Note that if locale is not supplied, or if the specified language is not available, all strings will be returned in the Spotify default language (American English).
 - `refresh` - True to return real-time information from the spotify web api and update the cache; otherwise, False to just return the cached value.
+- `sortResult` (optional) - True to sort the items by name; otherwise, False to leave the items in the same order they were returned in by the Spotify Web API.  Default is True.
 
 #### Example YAML
 ```
@@ -418,10 +425,11 @@ This service will return service response data.
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
 - `category_id` - Spotify category ID (not name) for the category. 
-- `limit` - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
-- `offset` - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
-- `country` - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
-- `limit_total` - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `limit` (optional) - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
+- `offset` (optional) - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
+- `country` (optional) - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
+- `limit_total (optional)` - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `sortResult` (optional) - True to sort the items by name; otherwise, False to leave the items in the same order they were returned in by the Spotify Web API.  Default is True.
 
 #### Example YAML
 ```
@@ -461,12 +469,13 @@ This service will return service response data.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
-- `limit` - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
-- `offset` - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
-- `country` - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
-- `locale` - The desired language, consisting of a lowercase ISO 639-1 language code and an uppercase ISO 3166-1 alpha-2 country code, joined by an underscore.  For example `es_MX`, meaning `Spanish (Mexico)`.  Provide this parameter if you want the results returned in a particular language (where available).  Note that if locale is not supplied, or if the specified language is not available, all strings will be returned in the Spotify default language (American English).
-- `timestamp` - A timestamp in ISO 8601 format (yyyy-MM-ddTHH:mm:ss). Use this parameter to specify the user's local time to get results tailored for that specific date and time in the day. If not provided, the response defaults to the current UTC time.
-- `limit_total` - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `limit` (optional) - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
+- `offset` (optional) - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
+- `country` (optional) - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
+- `locale` (optional) - The desired language, consisting of a lowercase ISO 639-1 language code and an uppercase ISO 3166-1 alpha-2 country code, joined by an underscore.  For example `es_MX`, meaning `Spanish (Mexico)`.  Provide this parameter if you want the results returned in a particular language (where available).  Note that if locale is not supplied, or if the specified language is not available, all strings will be returned in the Spotify default language (American English).
+- `timestamp` (optional) - A timestamp in ISO 8601 format (yyyy-MM-ddTHH:mm:ss). Use this parameter to specify the user's local time to get results tailored for that specific date and time in the day. If not provided, the response defaults to the current UTC time.
+- `limit_total` (optional) - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `sortResult` (optional) - True to sort the items by name; otherwise, False to leave the items in the same order they were returned in by the Spotify Web API.  Default is True.
 
 #### Example YAML
 ```
@@ -504,6 +513,7 @@ This service will return service response data.
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
 - `refresh` - True to return real-time information from the spotify web api and update the cache; otherwise, False to just return the cached values.
+- `sortResult` (optional) - True to sort the items by name; otherwise, False to leave the items in the same order they were returned in by the Spotify Web API.  Default is True.
 
 #### Example YAML
 ```
@@ -729,9 +739,10 @@ This service will return service response data.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
-- `limit` - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
-- `offset` - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
-- `limit_total` - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `limit` (optional) - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
+- `offset` (optional) - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
+- `limit_total` (optional) - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `sortResult` (optional) - True to sort the items by name; otherwise, False to leave the items in the same order they were returned in by the Spotify Web API.  Default is True.
 
 #### Example YAML
 ```
@@ -805,10 +816,10 @@ This service will return service response data.
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
 - `show_id` - The Spotify ID for the show. Example: `6kAsbP8pxwaU2kPibKTuHE`
-- `limit` - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
-- `offset` - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
-- `market` - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
-- `limit_total` - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `limit` (optional) - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
+- `offset` (optional) - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
+- `market` (optional) - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
+- `limit_total` (optional) - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
 
 #### Example YAML
 ```
@@ -845,9 +856,10 @@ This service will return service response data.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
-- `limit` - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
-- `offset` - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
-- `limit_total` - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `limit` (optional) - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
+- `offset` (optional) - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
+- `limit_total` (optional) - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `sortResult` (optional) - True to sort the items by name; otherwise, False to leave the items in the same order they were returned in by the Spotify Web API.  Default is True.
 
 #### Example YAML
 ```
@@ -892,6 +904,8 @@ This service will return service response data.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
+- `refresh` (optional) - True (default) to return real-time information from the spotify zeroconf api and update the cache; otherwise, False to just return the cached value.
+- `sortResult` (optional) - True to sort the items by name; otherwise, False to leave the items in the same order they were returned in by the Spotify Web API.  Default is True.
 
 #### Example YAML
 ```
@@ -957,10 +971,11 @@ This service will return service response data.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
-- `limit` - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
-- `offset` - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
-- `market` - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
-- `limit_total` - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `limit` (optional) - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
+- `offset` (optional) - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
+- `market` (optional) - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
+- `limit_total` (optional) - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `sortResult` (optional) - True to sort the items by name; otherwise, False to leave the items in the same order they were returned in by the Spotify Web API.  Default is True.
 
 #### Example YAML
 ```
@@ -997,9 +1012,10 @@ This service will return service response data.
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
 - `time_range` - Over what time frame the affinities are computed. Valid values are `long_term` (calculated from several years of data and including all new data as it becomes available), `medium_term` (approximately last 6 months), and `short_term` (approximately last 4 weeks).  Example: "long_term"
-- `limit` - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
-- `offset` - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
-- `limit_total` - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `limit` (optional) - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
+- `offset` (optional) - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
+- `limit_total` (optional) - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `sortResult` (optional) - True to sort the items by name; otherwise, False to leave the items in the same order they were returned in by the Spotify Web API.  Default is True.
 
 #### Example YAML
 ```
@@ -1037,9 +1053,10 @@ This service will return service response data.
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
 - `time_range` - Over what time frame the affinities are computed. Valid values are `long_term` (calculated from several years of data and including all new data as it becomes available), `medium_term` (approximately last 6 months), and `short_term` (approximately last 4 weeks).  Example: "long_term"
-- `limit` - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
-- `offset` - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
-- `limit_total` - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `limit` (optional) - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
+- `offset` (optional) - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
+- `limit_total` (optional) - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `sortResult` (optional) - True to sort the items by name; otherwise, False to leave the items in the same order they were returned in by the Spotify Web API.  Default is True.
 
 #### Example YAML
 ```
@@ -1797,11 +1814,11 @@ This service will return service response data.
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
 - `criteria` - The criteria to search for (e.g. "Daily Mix"). Example: "Daily Mix"
-- `limit` - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
-- `offset` - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
-- `market` - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
-- `include_external` - If 'audio' is specified it signals that the client can play externally hosted audio content, and marks the content as playable in the response. By default externally hosted audio content is marked as unplayable in the response.  Allowed values are 'audio'.  Example: "audio"
-- `limit_total` - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `limit` (optional) - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
+- `offset` (optional) - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
+- `market` (optional) - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
+- `include_external` (optional) - If 'audio' is specified it signals that the client can play externally hosted audio content, and marks the content as playable in the response. By default externally hosted audio content is marked as unplayable in the response.  Allowed values are 'audio'.  Example: "audio"
+- `limit_total` (optional) - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
   
 #### Example YAML
 ```
@@ -1840,11 +1857,11 @@ This service will return service response data.
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
 - `criteria` - The criteria to search for (e.g. "Daily Mix"). Example: "Daily Mix"
-- `limit` - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
-- `offset` - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
-- `market` - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
-- `include_external` - If 'audio' is specified it signals that the client can play externally hosted audio content, and marks the content as playable in the response. By default externally hosted audio content is marked as unplayable in the response.  Allowed values are 'audio'.  Example: "audio"
-- `limit_total` - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `limit` (optional) - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
+- `offset` (optional) - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
+- `market` (optional) - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
+- `include_external` (optional) - If 'audio' is specified it signals that the client can play externally hosted audio content, and marks the content as playable in the response. By default externally hosted audio content is marked as unplayable in the response.  Allowed values are 'audio'.  Example: "audio"
+- `limit_total` (optional) - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
   
 #### Example YAML
 ```
@@ -1883,11 +1900,11 @@ This service will return service response data.
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
 - `criteria` - The criteria to search for (e.g. "Daily Mix"). Example: "Daily Mix"
-- `limit` - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
-- `offset` - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
-- `market` - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
-- `include_external` - If 'audio' is specified it signals that the client can play externally hosted audio content, and marks the content as playable in the response. By default externally hosted audio content is marked as unplayable in the response.  Allowed values are 'audio'.  Example: "audio"
-- `limit_total` - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `limit` (optional) - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
+- `offset` (optional) - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
+- `market` (optional) - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
+- `include_external` (optional) - If 'audio' is specified it signals that the client can play externally hosted audio content, and marks the content as playable in the response. By default externally hosted audio content is marked as unplayable in the response.  Allowed values are 'audio'.  Example: "audio"
+- `limit_total` (optional) - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
   
 #### Example YAML
 ```
@@ -1926,11 +1943,11 @@ This service will return service response data.
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
 - `criteria` - The criteria to search for (e.g. "Daily Mix"). Example: "Daily Mix"
-- `limit` - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
-- `offset` - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
-- `market` - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
-- `include_external` - If 'audio' is specified it signals that the client can play externally hosted audio content, and marks the content as playable in the response. By default externally hosted audio content is marked as unplayable in the response.  Allowed values are 'audio'.  Example: "audio"
-- `limit_total` - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `limit` (optional) - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
+- `offset` (optional) - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
+- `market` (optional) - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
+- `include_external` (optional) - If 'audio' is specified it signals that the client can play externally hosted audio content, and marks the content as playable in the response. By default externally hosted audio content is marked as unplayable in the response.  Allowed values are 'audio'.  Example: "audio"
+- `limit_total` (optional) - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
   
 #### Example YAML
 ```
@@ -1969,11 +1986,11 @@ This service will return service response data.
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
 - `criteria` - The criteria to search for (e.g. "Daily Mix"). Example: "Daily Mix"
-- `limit` - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
-- `offset` - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
-- `market` - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
-- `include_external` - If 'audio' is specified it signals that the client can play externally hosted audio content, and marks the content as playable in the response. By default externally hosted audio content is marked as unplayable in the response.  Allowed values are 'audio'.  Example: "audio"
-- `limit_total` - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `limit` (optional) - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
+- `offset` (optional) - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
+- `market` (optional) - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
+- `include_external` (optional) - If 'audio' is specified it signals that the client can play externally hosted audio content, and marks the content as playable in the response. By default externally hosted audio content is marked as unplayable in the response.  Allowed values are 'audio'.  Example: "audio"
+- `limit_total` (optional) - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
   
 #### Example YAML
 ```
@@ -2011,11 +2028,11 @@ This service will return service response data.
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
 - `criteria` - The criteria to search for (e.g. "Daily Mix"). Example: "Daily Mix"
-- `limit` - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
-- `offset` - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
-- `market` - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
-- `include_external` - If 'audio' is specified it signals that the client can play externally hosted audio content, and marks the content as playable in the response. By default externally hosted audio content is marked as unplayable in the response.  Allowed values are 'audio'.  Example: "audio"
-- `limit_total` - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `limit` (optional) - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
+- `offset` (optional) - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
+- `market` (optional) - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
+- `include_external` (optional) - If 'audio' is specified it signals that the client can play externally hosted audio content, and marks the content as playable in the response. By default externally hosted audio content is marked as unplayable in the response.  Allowed values are 'audio'.  Example: "audio"
+- `limit_total` (optional) - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
   
 #### Example YAML
 ```
@@ -2054,11 +2071,11 @@ This service will return service response data.
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
 - `criteria` - The criteria to search for (e.g. "Daily Mix"). Example: "Daily Mix"
-- `limit` - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
-- `offset` - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
-- `market` - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
-- `include_external` - If 'audio' is specified it signals that the client can play externally hosted audio content, and marks the content as playable in the response. By default externally hosted audio content is marked as unplayable in the response.  Allowed values are 'audio'.  Example: "audio"
-- `limit_total` - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `limit` (optional) - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
+- `offset` (optional) - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
+- `market` (optional) - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
+- `include_external` (optional) - If 'audio' is specified it signals that the client can play externally hosted audio content, and marks the content as playable in the response. By default externally hosted audio content is marked as unplayable in the response.  Allowed values are 'audio'.  Example: "audio"
+- `limit_total (optional)` - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
   
 #### Example YAML
 ```
