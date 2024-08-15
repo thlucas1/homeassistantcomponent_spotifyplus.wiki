@@ -22,6 +22,7 @@ The following custom services are provided by this integration.
 * [Get Show](#get-show)
 * [Get Show Episodes](#get-show-episodes)
 * [Get Show Favorites](#get-show-favorites)
+* [Get Spotify Connect Device](#get-spotify-connect-device)
 * [Get Spotify Connect Devices](#get-spotify-connect-devices)
 * [Get Track Favorites](#get-track-favorites)
 * [Get Users Top Artists](#get-users-top-artists)
@@ -883,6 +884,119 @@ user_profile:
   uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
 result:
   ... <data truncated for brevity - same results as Spotify Web API returns>
+```
+
+
+# Get Spotify Connect Device
+Get information about a specific Spotify Connect player device, and (optionally)
+activate the device if it requires it.
+
+Resolves a Spotify Connect device from a specified device id, name, alias id,
+or alias name.  This will ensure that the device can be found on the network, as well 
+as connect to the device if necessary with the current user context.  
+
+The Spotify Connect discovery list is searched for the specified device value; the search will match on either a Device ID or RemoteName as well as any alias ID's or Names that are in use.  The cached Spotify Connect discovery list will be used if the `refreshDeviceList` argument is False, or if the cache is empty; otherwise, Spotify Connect discovery list will be refreshed and the cache updated prior to the search.
+
+The `SpotifyConnectDevice` object is returned if a match is found; otherwise, a null value is returned.
+
+A user context switch will also be performed if a device id is resolved AND the active user of the device does not match the `SpotifyConnectUsername` argument specified on the class constructor.  The user context switch is bypassed if the `verifyUserContext` argument is False, or if the `SpotifyConnectUsername` was not supplied in the integration configuration options.  If the user context is to be switched, then a Disconnect will be issued if a user context is active on the device followed by a Connect to the user context specified on the class constructor.
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `device_value` - The device id (e.g. '0d1841b0976bae2a3a310dd74c0f337465899bc8') or name (e.g. 'Bose-ST10-1') value to resolve.
+- `verify_user_context` (optional) - If True, the active user context of the resolved device is checked to ensure it matches the user context specified on the class constructor.  If False, the user context will not be checked.  Default is True.  
+- `verify_timeout` (optional) - Maximum time to wait (in seconds) for the device to become active in the Spotify Connect device list.  This value is only used if a Connect command has to be issued to activate the device.  Default is 5; value range is 0 - 10.  
+- `refresh_device_list` (optional) - True to refresh the Spotify Connect device list; otherwise, False to use the Spotify Connect device list cache.  
+- `activate_device` (optional) - True to activate the device if necessary; otherwise, False.
+- `delay` (optional) - Time delay (in seconds) to wait AFTER issuing any command to the device. This delay will give the spotify zeroconf api time to process the change before another command is issued.  Default is 0.25; value range is 0 - 10.  
+
+#### Example YAML
+```
+service: spotifyplus.get_spotify_connect_device
+data:
+  entity_id: media_player.spotifyplus_john_s
+  device_value: Bose-ST10-1
+  verify_user_context: true
+  verify_timeout: 0.5
+  refresh_device_list: false
+  activate_device: true  
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A list of `Device` objects that contain the device details, sorted by name.
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result:
+  Id: 30fbc80e35598f3c242f2120413c943dfd9715fe
+  Name: Bose-ST10-1
+  WasReConnected: false
+  DeviceInfo:
+    SpotifyError: 0
+    Status: 101
+    StatusString: OK
+    ResponseSource: null
+    AccountReq: DONTCARE
+    ActiveUser: ... redacted ...
+    Aliases: []
+    Availability: ""
+    BrandDisplayName: Bose
+    ClientId: ... redacted ...
+    DeviceId: 30fbc80e35598f3c242f2120413c943dfd9715fe
+    DeviceType: SPEAKER
+    GroupStatus: NONE
+    LibraryVersion: 3.88.29-gc4d4bb01
+    ModelDisplayName: Soundtouch
+    ProductId: 70001
+    PublicKey: ... redacted ...
+    RemoteName: Bose-ST10-1
+    ResolverVersion: "0"
+    Scope: streaming
+    SupportedCapabilities: null
+    SupportedDrmMediaFormats: []
+    TokenType: accesstoken
+    Version: 2.7.1
+    VoiceSupport: "YES"
+    IsActiveDevice: false
+    IsInDeviceList: true
+  DiscoveryResult:
+    DeviceName: Bose-ST10-1
+    Domain: .local
+    HostIpAddress: 192.168.1.81
+    HostIpAddresses:
+      - 192.168.1.81
+    HostIpPort: 8200
+    HostTTL: 120
+    Key: bose-st10-1._spotify-connect._tcp.local.
+    Name: Bose-ST10-1._spotify-connect._tcp.local.
+    Priority: 0
+    OtherTTL: 4500
+    Server: Bose-SM2-341513fbeeae.local.
+    ServerKey: bose-sm2-341513fbeeae.local.
+    ServiceType: _spotify-connect._tcp.local.
+    Weight: 0
+    Properties:
+      - Name: CPath
+        Value: /zc
+      - Name: VERSION
+        Value: "1.0"
+    SpotifyConnectCPath: /zc
+    SpotifyConnectIsInDeviceList: false
+    SpotifyConnectVersion: "1.0"
+    ZeroconfApiEndpointAddUser: http://192.168.1.81:8200/zc?action=addUser&version=1.0
+    ZeroconfApiEndpointGetInformation: http://192.168.1.81:8200/zc?action=getInfo&version=1.0
+    ZeroconfApiEndpointResetUsers: http://192.168.1.81:8200/zc?action=resetUsers&version=1.0
 ```
 
 

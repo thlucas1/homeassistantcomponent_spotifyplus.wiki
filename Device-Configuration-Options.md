@@ -27,6 +27,7 @@ This page is fairly lengthy, so use the following index to get to where you want
   * [Turn On Script](#turn-on-script)
   * [Turn Off Script](#turn-off-script)
   * [Hide Source List Devices](#hide-source-list-devices)
+* [OAuth2 Token for TokenType=Authorization_Code Devices](#oauth2-token-for-tokentypeauthorization_code-devices)
 * [Integration Log Filtering](#integration-log-filtering)
 * [Common Spotify Connect Issues](#common-spotify-connect-issues)
   * [Disappearing Device ID's](#disappearing-device-ids)
@@ -378,6 +379,24 @@ logger:
     homeassistant.components.media_player:
       - "Updating spotifyplus media_player took longer than the scheduled update interval"
 ```
+
+
+## OAuth2 Token for TokenType=Authorization_Code Devices
+The SpotifyPlus integration uses OAuth2 secure token processing for Spotify Connect devices that utilize the `authorization_code` token type.  As of this writing (08/15/2024), it appears that only Sonos devices utilize this type of token authorization for Spotify Connect authentication.  To be clear, if you don't use (or don't care about) Sonos devices then you can ignore this OAuth2 Token functionality.
+
+In order to accomodate this token type, you need to authorize the Spotify Desktop Application for access to your Spotify account via the Spotify Authorization URL.  I have created a Python Script to do this for you, which also contains further instructions of how to install the token to Home Assistant once it has been authorized.
+
+To be clear, this is an inconvenient work-around for this issue; but after much trial and error, this is the only way that I could find to do this.  I would much prefer to just login to Spotiify using the supplied username and password, but it seems that Spotify is transitioning away from username / password authentication to using OAuth2 authorization for third-party apps.  it is what it is, I'm afraid.  With that said ...
+
+Use the following link to access the Python script:  
+[SpotifyPlus OAuth2 Authorization Token Updater for Spotify](https://github.com/thlucas1/SpotifyWebApiPython/blob/master/docs/include/samplecode/ZeroconfConnect/AuthTokenGenerator.py)
+
+#### Requirements
+- [SpotifyPlus integration (>= 1.0.49) is installed](Device-Configuration-Options#pre-installation-requirements) and properly configured.  
+- the device in question natively supports the Spotify Connect ZeroConf API and utilizes the `authorization_code` token type.
+- It is recommended that you assign static ip addresses (via router DHCP reservation) to each of your Spotify Connect devices if you have not done so already.
+- ensure you have the Spotify Connect Device [Username](./Device-Configuration-Options#spotify-connect-device-username), [Password](./Device-Configuration-Options#spotify-connect-device-password), and [LoginId](./Device-Configuration-Options#spotify-connect-device-loginid) values set.
+- Knowledge of how to run a Python script.
 
 
 ## Common Spotify Connect Issues  
