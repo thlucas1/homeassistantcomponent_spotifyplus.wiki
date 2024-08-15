@@ -9,7 +9,6 @@ The following custom services are provided by this integration.
 * [Get Artist](#get-artist)
 * [Get Artists Albums](#get-artist-albums)
 * [Get Artists Followed](#get-artists-followed)
-* [Get Audiobook Favorites](#get-audiobook-favorites)
 * [Get Browse Categories](#get-browse-categories)
 * [Get Category Playlists](#get-category-playlists)
 * [Get Featured Playlists](#get-featured-playlists)
