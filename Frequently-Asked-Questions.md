@@ -1,22 +1,7 @@
 Welcome to the SpotifyPlus custom component integration for Home Assistant frequently asked questions (FAQ) wiki.
 
 Use the following index to quickly find what you are looking for.
-* [Spotify Desktop Client Application access token was not authorized](#spotify-desktop-client-application-access-token-was-not-authorized)
 * [How do I find the device_id value required by various service calls?](#how-do-i-find-the-device_id-value-required-by-various-service-calls)
-
-
-## Spotify Desktop Client Application access token was not authorized
-Why do I keep seeing this message when I try to transfer playback to a Sonos device?
-
-Sonos devices utilize the `authorization_code` token type to authenticate to the Spotify Connect Zeroconf API that runs on all Sonos devices that are Spotify Connect enabled.  This token type authentication does not support using the Spotify Username and Password like other token types (e.g. `default`, `accesstoken`, etc).
-
-In order to accomodate this token type, you need to authorize the Spotify Desktop Application for access to your Spotify account via the Spotify Authorization URL.  This will create an OAuth2 authorization access token, which can then be used by SpotifyPlus to authenticate to the device.  I have created a Python Script to do this for you, which also contains further instructions of how to install the token to Home Assistant once it has been authorized.
-
-To be clear, this is an inconvenient work-around for this issue; but after much trial and error, this is the only way that I could find to do this.  I would much prefer to just login to Spotiify using the supplied username and password, but it seems that Spotify is transitioning away from username / password authentication to using OAuth2 authorization for third-party apps.  It is what it is, I'm afraid, and with that said ...
-
-Use the following link to access the Python script:  
-[SpotifyPlus OAuth2 Authorization Token Updater for Spotify](https://github.com/thlucas1/SpotifyWebApiPython/blob/master/docs/include/samplecode/ZeroconfConnect/AuthTokenGenerator.py)
-
 
 
 ## How do I find the `device_id` value required by various service calls?

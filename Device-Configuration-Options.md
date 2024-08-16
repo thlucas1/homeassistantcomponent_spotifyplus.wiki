@@ -384,12 +384,15 @@ logger:
 ## OAuth2 Token for TokenType=Authorization_Code Devices
 The SpotifyPlus integration uses OAuth2 secure token processing for Spotify Connect devices that utilize the `authorization_code` token type.  As of this writing (08/15/2024), it appears that only Sonos devices utilize this type of token authorization for Spotify Connect authentication.  To be clear, if you don't use (or don't care about) Sonos devices then you can ignore this OAuth2 Token functionality.
 
-In order to accomodate this token type, you need to authorize the Spotify Desktop Application for access to your Spotify account via the Spotify Authorization URL.  This will create an OAuth2 authorization access token, which can then be used by SpotifyPlus to authenticate to the device.  I have created a Python Script to do this for you, which also contains further instructions of how to install the token to Home Assistant once it has been authorized.
+In order to accomodate this token type, you need to authorize the Spotify Desktop Application for access to your Spotify account via the Spotify Authorization URL.  This will create an OAuth2 authorization access token, which can then be used by SpotifyPlus to authenticate to the device.  This process only needs to be performed once, as it will automatically refresh the access token when it expires.
 
-To be clear, this is an inconvenient work-around for this issue; but after much trial and error, this is the only way that I could find to do this.  I would much prefer to just login to Spotiify using the supplied username and password, but it seems that Spotify is transitioning away from username / password authentication to using OAuth2 authorization for third-party apps.  it is what it is, I'm afraid.  With that said ...
+I have created a Python Script to do this for you, but it has to be executed (by you) on your local desktop.  It will open a default browser window and have you authorize the "Allow Spotify to connect to: Spotify for Desktop" request.  You may be prompted to login as part of the authorization if you have not logged in using your desktop before.  It should not matter what operating system you use to execute the script (e.g. Windows, Mac OS, Linux), just as long as it's a desktop and has a default browser available; that said, I have only tested this on Windows, so reach out if you have issues.
 
-Use the following link to access the Python script:  
-[SpotifyPlus OAuth2 Authorization Token Updater for Spotify](https://github.com/thlucas1/SpotifyWebApiPython/blob/master/docs/include/samplecode/ZeroconfConnect/AuthTokenGenerator.py)
+You will need to repeat the python script execution process for each Spotify User account that you will be using with the HA SpotifyPlus integration.
+
+It is important to note that your Spotify login credentials are NOT saved as part of this process; only the token information returned by the Spotify OAuth2 authorization server is stored in the SpotifyPlus Token Cache file.  This file will then be moved to your Home Assistant server once you have authorized all Spotify Login ID's that are used with SpotifyPlus.
+
+To be clear, this is an inconvenient work-around for this issue; but after much trial and error, this is the only way that I could find to do this.  I would much prefer to just login to Spotiify using the supplied username and password, but it seems that Spotify is transitioning away from username / password authentication to using OAuth2 authorization for third-party apps.
 
 #### Requirements
 - [SpotifyPlus integration (>= 1.0.49) is installed](Device-Configuration-Options#pre-installation-requirements) and properly configured.  
@@ -397,6 +400,40 @@ Use the following link to access the Python script:
 - It is recommended that you assign static ip addresses (via router DHCP reservation) to each of your Spotify Connect devices if you have not done so already.
 - ensure you have the Spotify Connect Device [Username](./Device-Configuration-Options#spotify-connect-device-username), [Password](./Device-Configuration-Options#spotify-connect-device-password), and [LoginId](./Device-Configuration-Options#spotify-connect-device-loginid) values set.
 - Knowledge of how to run a Python script.
+
+#### Token Creation Instructions
+1) Download the [SpotifyPlus OAuth2 Authorization Token Updater for Spotify](https://github.com/thlucas1/SpotifyWebApiPython/blob/master/docs/include/samplecode/ZeroconfConnect/AuthTokenGenerator.py) Python script to your local desktop.  
+
+2) Open the script in your editor of choice (e.g. Notepad, etc).
+
+3) Modify the `tokenProfileId` variable; change the `YourSpotifyLoginId` value to your Spotify Login ID value (in canonical format).  This value can be found by logging into the Spotify Developer web-site, and using the [Get Current Users Profile](https://developer.spotify.com/documentation/web-api/reference/get-current-users-profile) page to retrieve the `id` value via the "Try It" functionality.  This value is also the ending portion of your Spotify User URI (e.g. `spotify:user:xxx`, where `xxx` is the `id` value).
+
+4) Note the value of the `tokenStorageDir` variable.  This variable contains the relative directory path of the Token Cache File.  This directory will be created by the process, and will contain a `tokens.json` file that contains the token(s) that are generated by this process.  Once you have finished running the script, you will then copy this file to your Home Assistant server config folder that contains SpotifyPlus integration data: `./config/custom_components/spotifyplus/data`.
+
+5) Save script changes and exit the editor.
+
+6) execute the python script, using the following command:  
+`python AuthTokenGenerator.py`  
+Follow the prompts in the script console log.
+
+7) Once the script completes, repeat steps 1-6 for each Spotify Login ID that will be used with SpotifyPlus.  The process will create one authorization access token per Login ID in the Token Cache file.
+
+8) Once all access tokens have been created, copy the `tokens.json` file from the `tokenStorageDir` location (step 4) to your Home Assistant server configuration folder that contains SpotifyPlus integration data: `./config/custom_components/spotifyplus/data/tokens.json`.
+
+9) The process should now be complete, and the Python script and any temporary directories can be removed from your desktop machine.
+
+#### Testing
+Use the [SpotifyPlus Player Transfer Playback](https://github.com/thlucas1/homeassistantcomponent_spotifyplus/wiki/Services-Provided#player-transfer-playback) service to test functionality, specifying any Sonos device as the target `device_id`:
+```
+service: spotifyplus.player_transfer_playback
+data:
+  entity_id: media_player.spotifyplus_john_s
+  device_id: "Sonos-Office"
+  play: true
+  refresh_device_list: true
+```
+
+It should transfer to the Sonos device, picking up where it left off from the source player.  You can also verify the transfer by starting the Sonos Dekstop App, and verifying that the device local queue is not in use - e.g. "Queue (not in use)".
 
 
 ## Common Spotify Connect Issues  
