@@ -18,6 +18,8 @@ Note that the SpotifyPlus integration ONLY processes information from the Sonos 
 
 For best results, it is recommended that you use the Spotify Desktop / Mobile / Web applications to control the Sonos device.  Do not use the Sonos Desktop / Mobile applications, as they do not fully communicate status updates to the Spotify Web API.
 
+And if you have not done so, make sure to check out the [OAuth2 Token for TokenType=Authorization_Code Devices](./Device-Configuration-Options#oauth2-token-for-tokentypeauthorization_code-devices) documentation for enabling better support of Spotify Connect functionality on Sonos devices.
+
 ### Sonos Limitations
 The following are known limitations when using the SpotifyPlus integration with Sonos devices:
 
@@ -29,6 +31,8 @@ The following are known limitations when using the SpotifyPlus integration with 
 
 ### Sonos Observations
 The following are a few things I have noticed while testing the integration with a Sonos Symfonisk device using the Spotify Music Service.
+
+Before
 
 - The HA media player UI for the SpotifyPlus integration reports the current status of the users Spotify player via the Spotify Web API [Get Playback State](https://developer.spotify.com/documentation/web-api/reference/get-information-about-the-users-current-playback) endpoint.  The Sonos device's music source must be set to Spotify in order to reflect the correct status of the Sonos device in the HA media player UI for the SpotifyPlus integration.  If the Sonos device is playing a non-Spotify music source (e.g. local queue items, QPlay, etc), then the status of the Sonos device will not be reflected correctly in the HA media player UI for the SpotifyPlus integration.  This is because the Sonos device is no longer providing updates to the Spotify Web API, as the Sonos device music source is not set to Spotify.  This can be confusing, especially if a Sonos local queue is built from a Spotify queue or playlist; the Sonos device appears to be playing Spotify content, but it's really playing items from a local queue (that happen to be copied from a Spotify queue or playlist).  
 
