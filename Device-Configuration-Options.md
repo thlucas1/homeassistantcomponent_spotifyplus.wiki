@@ -449,9 +449,10 @@ Assumes `pyenv` is installed.
   -> `cd tokengen`
 4) execute the following command to create a new Python virtual environment.  This allows us to install temporary packages, so that they are not installed to your permanent Python environment.  
   -> `pyenv install 3.11`            (optional - installs python 3.11 if not present)  
-  -> `pyenv virtualenv 3.11 env311`  (creates env311 virtual environment)  
+  -> `pyenv local 3.11`              (switch local context to python version 3.11)  
+  -> `python -m venv ./env311`  (creates env311 virtual environment)  
 5) execute the following command to switch to the virtual environment.  
-  -> `pyenv activate env311`  
+  -> `source env311/bin/activate`  
 6) execute the following to install script requirements.  
   -> `pip install spotifywebapipython`  
   -> `pip install lxml`  
