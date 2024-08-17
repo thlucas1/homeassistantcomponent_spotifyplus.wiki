@@ -28,6 +28,8 @@ This page is fairly lengthy, so use the following index to get to where you want
   * [Turn Off Script](#turn-off-script)
   * [Hide Source List Devices](#hide-source-list-devices)
 * [OAuth2 Token for TokenType=Authorization_Code Devices](#oauth2-token-for-tokentypeauthorization_code-devices)
+  * [Python Environment Setup Instructions](#python-environment-setup-instructions)
+  * [Token Creation Instructions](#token-creation-instructions)
 * [Integration Log Filtering](#integration-log-filtering)
 * [Common Spotify Connect Issues](#common-spotify-connect-issues)
   * [Disappearing Device ID's](#disappearing-device-ids)
@@ -456,10 +458,12 @@ Follow the prompts in the script console log.
 
 8) Once all access tokens have been created, copy the `tokens.json` file from the `tokenStorageDir` location (step 4) to your Home Assistant server configuration folder that contains SpotifyPlus integration data: `./config/custom_components/spotifyplus/data/tokens.json`.
 
-9) The process should now be complete, and the Python script and any temporary directories can be removed from your desktop machine.
+9) The process should now be complete, and the Python script and any temporary directories can be removed from your desktop machine.  You do not have to reboot Home Assistant for these changes to take effect.
 
 #### Testing
-Use the [SpotifyPlus Player Transfer Playback](https://github.com/thlucas1/homeassistantcomponent_spotifyplus/wiki/Services-Provided#player-transfer-playback) service to test functionality, specifying any Sonos device as the target `device_id`:
+You can test the changes by simply selecting a Sonos device from the media player source list to transfer playback to the device.
+
+You can also use the [SpotifyPlus Player Transfer Playback](https://github.com/thlucas1/homeassistantcomponent_spotifyplus/wiki/Services-Provided#player-transfer-playback) service, specifying any Sonos device as the target `device_id`:
 ```
 service: spotifyplus.player_transfer_playback
 data:
@@ -469,7 +473,7 @@ data:
   refresh_device_list: true
 ```
 
-It should transfer to the Sonos device, picking up where it left off from the source player.  You can also verify the transfer by starting the Sonos Dekstop App, and verifying that the device local queue is not in use - e.g. "Queue (not in use)".
+It should transfer to the Sonos device, picking up where it left off from the source player.  You can verify that Spotify Connect is the music source by starting the Sonos Dekstop App, and verifying that the device local queue is not in use - e.g. "Queue (not in use)".
 
 
 ## Common Spotify Connect Issues  
