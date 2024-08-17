@@ -399,10 +399,45 @@ To be clear, this is an inconvenient work-around for this issue; but after much 
 - the device in question natively supports the Spotify Connect ZeroConf API and utilizes the `authorization_code` token type.
 - It is recommended that you assign static ip addresses (via router DHCP reservation) to each of your Spotify Connect devices if you have not done so already.
 - ensure you have the Spotify Connect Device [Username](./Device-Configuration-Options#spotify-connect-device-username), [Password](./Device-Configuration-Options#spotify-connect-device-password), and [LoginId](./Device-Configuration-Options#spotify-connect-device-loginid) values set.
+- Python version 3.11 or greater installed.
 - Knowledge of how to run a Python script.
 
+#### Python Environment Setup Instructions
+Use any of the following operating-specific instructions to create a new virtual environment for Python on your machine.  This assumes that you already have Python 3.11 (or greater) installed and configured correctly.  Note that the script requires Python 3.11 or greater.  
+
+##### Windows
+1) open a new MS-DOS prompt window (e.g. cmd.exe).
+2) execute the following command to create a new temporary directory:
+  -> `md tokengen`
+3) execute the following command to switch to the temporary directory:  
+  -> `cd tokengen`
+4) execute the following command to create a new Python virtual environment.  This allows us to install temporary packages, so that they are not installed to your permanent Python environment.  Change the `-3.11` to whatever version of Python you have installed.
+  -> `py -3.11 -m venv ./env`
+5) execute the following command to switch to the virtual environment.
+  -> `env\Scripts\activate.bat`
+6) execute the following to install script requirements.
+  -> `pip install spotifywebapipython`
+  -> `pip install lxml`
+
+##### MacOS
+1) open a new Terminal window.
+2) execute the following command to create a new temporary directory:  
+  -> `mkdir tokengen`
+3) execute the following command to switch to the temporary directory:  
+  -> `cd tokengen`
+4) execute the following command to create a new Python virtual environment.  This allows us to install temporary packages, so that they are not installed to your permanent Python environment.  
+  -> `pyenv install 3.11`            (optional - installs python 3.11 if not present)  
+  -> `pyenv virtualenv 3.11 env311`  (creates env311 virtual environment)  
+5) execute the following command to switch to the virtual environment.  
+  -> `pyenv activate env311`  
+6) execute the following to install script requirements.  
+  -> `pip install spotifywebapipython`  
+  -> `pip install lxml`  
+
 #### Token Creation Instructions
-1) Download the [SpotifyPlus OAuth2 Authorization Token Updater for Spotify](https://github.com/thlucas1/SpotifyWebApiPython/blob/master/docs/include/samplecode/ZeroconfConnect/AuthTokenGenerator.py) Python script to your local desktop.  
+Prior to downloading the python script, ensure you have followed the instructions in the [Python Environment Setup Instructions](#python-environment-instructions) section of this document.
+
+1) Download the [SpotifyPlus OAuth2 Authorization Token Updater for Spotify](https://github.com/thlucas1/SpotifyWebApiPython/blob/master/docs/include/samplecode/ZeroconfConnect/AuthTokenGenerator.py) Python script to your temporary directory.  
 
 2) Open the script in your editor of choice (e.g. Notepad, etc).
 
@@ -413,7 +448,8 @@ To be clear, this is an inconvenient work-around for this issue; but after much 
 5) Save script changes and exit the editor.
 
 6) execute the python script, using the following command:  
-`python AuthTokenGenerator.py`  
+  NOTE - ensure you have switched to the virtual environment created in step 5 of the _Python Environment Setup Instructions_ first.   
+  -> `python AuthTokenGenerator.py`
 Follow the prompts in the script console log.
 
 7) Once the script completes, repeat steps 1-6 for each Spotify Login ID that will be used with SpotifyPlus.  The process will create one authorization access token per Login ID in the Token Cache file.
