@@ -409,17 +409,17 @@ Use any of the following operating-specific instructions to create a new virtual
 
 ##### Windows
 1) open a new MS-DOS prompt window (e.g. cmd.exe).
-2) execute the following command to create a new temporary directory:
-  -> `md tokengen`
+2) execute the following command to create a new temporary directory:  
+  -> `md tokengen`  
 3) execute the following command to switch to the temporary directory:  
-  -> `cd tokengen`
-4) execute the following command to create a new Python virtual environment.  This allows us to install temporary packages, so that they are not installed to your permanent Python environment.  Change the `-3.11` to whatever version of Python you have installed.
-  -> `py -3.11 -m venv ./env`
-5) execute the following command to switch to the virtual environment.
-  -> `env\Scripts\activate.bat`
-6) execute the following to install script requirements.
-  -> `pip install spotifywebapipython`
-  -> `pip install lxml`
+  -> `cd tokengen`  
+4) execute the following command to create a new Python virtual environment.  This allows us to install temporary packages, so that they are not installed to your permanent Python environment.  Change the `-3.11` to whatever version of Python you have installed.  
+  -> `py -3.11 -m venv ./env`  
+5) execute the following command to switch to the virtual environment.  
+  -> `env\Scripts\activate.bat`  
+6) execute the following to install script requirements.  
+  -> `pip install spotifywebapipython`  
+  -> `pip install lxml`  
 
 ##### MacOS
 1) open a new Terminal window.
