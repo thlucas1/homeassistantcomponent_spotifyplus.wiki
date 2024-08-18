@@ -422,34 +422,16 @@ Use any of the following operating-specific instructions to create a new virtual
   -> `pip install lxml`  
 7) proceed to the [Token Creation Instructions](#token-creation-instructions).
 
-##### Linux
+##### MacOS, CentOS7, Debian, etc
 Assumes `pyenv` is installed.
 1) open a new Terminal window.
 2) execute the following command to create a new temporary directory:  
   -> `mkdir tokengen`
 3) execute the following command to switch to the temporary directory:  
   -> `cd tokengen`
-4) execute the following command to create a new Python virtual environment.  This allows us to install temporary packages, so that they are not installed to your permanent Python environment.  
+4) execute the following commands to create a new Python virtual environment.  This allows us to install temporary packages, so that they are not installed to your permanent Python environment.  
   -> `pyenv install 3.11`       (optional - installs python 3.11 if not present)  
   -> `pyenv local 3.11`         (switch local context to python version 3.11)  
-  -> `python -m venv ./env311`  (creates env311 virtual environment)  
-5) execute the following command to switch to the virtual environment.  
-  -> `source env311/bin/activate`  
-6) execute the following to install script requirements.  
-  -> `pip install spotifywebapipython`  
-  -> `pip install lxml`  
-7) proceed to the [Token Creation Instructions](#token-creation-instructions).
-
-##### MacOS
-Assumes `pyenv` is installed.
-1) open a new Terminal window.
-2) execute the following command to create a new temporary directory:  
-  -> `mkdir tokengen`
-3) execute the following command to switch to the temporary directory:  
-  -> `cd tokengen`
-4) execute the following command to create a new Python virtual environment.  This allows us to install temporary packages, so that they are not installed to your permanent Python environment.  
-  -> `pyenv install 3.11`            (optional - installs python 3.11 if not present)  
-  -> `pyenv local 3.11`              (switch local context to python version 3.11)  
   -> `python -m venv ./env311`  (creates env311 virtual environment)  
 5) execute the following command to switch to the virtual environment.  
   -> `source env311/bin/activate`  
