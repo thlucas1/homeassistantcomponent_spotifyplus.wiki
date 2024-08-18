@@ -443,7 +443,7 @@ Assumes `pyenv` is installed.
 #### Token Creation Instructions
 Prior to downloading the python script, ensure you have followed the instructions in the [Python Environment Setup Instructions](#python-environment-instructions) section of this document.
 
-1) Download the [SpotifyPlus OAuth2 Authorization Token Updater for Spotify](https://github.com/thlucas1/SpotifyWebApiPython/blob/master/docs/include/samplecode/ZeroconfConnect/AuthTokenGenerator.py) Python script to your temporary directory.  
+1) Download the [SpotifyPlus OAuth2 Authorization Token Updater for Spotify](https://github.com/thlucas1/SpotifyWebApiPython/blob/master/docs/include/samplecode/ZeroconfConnect/AuthTokenGenerator.py) Python script to your temporary directory.  Ensure that you do not rename the script to a common Python class name or reserved word (e.g. "token.py"), as it will cause issues when running the script.  It's best to leave the name as `AuthTokenGenerator.py`.
 
 2) Open the script in your editor of choice (e.g. Notepad, etc).
 
