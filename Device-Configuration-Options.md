@@ -109,7 +109,7 @@ Click on the `Create App` button to start the application create process (see Fi
 
 Use the following details for the input fields on the form.
 
-NOTE - it is VERY IMPORTANT that you get the `Redirect URI` correct, as it is case-sensitive and must match exactly what is specified below!
+NOTE - it is VERY IMPORTANT that you get the `Redirect URI` correct, as it is case-sensitive and must match exactly what is specified below!  I would also avoid any special characters in the App Name and Description fields (e.g. `+ % & #` etc).
 
 - App name: `Home Assistant Spotify Plus Integration`
 - App description: `Home Assistant integration that allows Spotify content to be played for a Premium user account.`
