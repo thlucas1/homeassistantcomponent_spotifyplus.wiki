@@ -42,10 +42,16 @@ The following custom services are provided by this integration.
 * [Playlist Items Add](#playlist-items-add)
 * [Playlist Items Clear](#playlist-items-clear)
 * [Playlist Items Remove](#playlist-items-remove)
-* [Save Album Favorites](#save-album-favorites)
-* [Save Track Favorites](#save-track-favorites)
 * [Remove Album Favorites](#remove-album-favorites)
+* [Remove Audiobook Favorites](#remove-audiobook-favorites)
+* [Remove Episode Favorites](#remove-episode-favorites)
+* [Remove Show Favorites](#remove-show-favorites)
 * [Remove Track Favorites](#remove-track-favorites)
+* [Save Album Favorites](#save-album-favorites)
+* [Save Audiobook Favorites](#save-audiobook-favorites)
+* [Save Episode Favorites](#save-episode-favorites)
+* [Save Show Favorites](#save-show-favorites)
+* [Save Track Favorites](#save-track-favorites)
 * [Search Albums](#search-albums)
 * [Search Artists](#search-artists)
 * [Search Audiobooks](#search-audiobooks)
@@ -1846,6 +1852,78 @@ data:
 ```
 
 
+# Remove Audiobook Favorites
+Remove one or more audiobooks from the current user's 'Your Library'.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `ids` (optional) - A comma-separated list of Spotify audiobook id's (e.g. `3PFyizE2tGCSRLusl2Qizf,7iHfbu1YPACw6oZPAFJtqe`).  A maximum of 50 id's may be specified.  If omitted, the currently playing audiobook uri id value is used.
+  
+#### Example YAML
+Remove specified audiobooks to current user favorites.
+```
+service: spotifyplus.remove_audiobook_favorites
+data:
+  entity_id: media_player.spotifyplus_john_s
+  ids: 3PFyizE2tGCSRLusl2Qizf,7iHfbu1YPACw6oZPAFJtqe
+```
+Remove currently playing track audiobook to current user favorites.
+```
+service: spotifyplus.remove_audiobook_favorites
+data:
+  entity_id: media_player.spotifyplus_john_s
+```
+
+
+# Remove Episode Favorites
+Remove one or more episodes from the current user's 'Your Library'.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `ids` (optional) - A comma-separated list of Spotify episode id's (e.g. `3F97boSWlXi8OzuhWClZHQ,1hPX5WJY6ja6yopgVPBqm4`).  A maximum of 50 id's may be specified.  If omitted, the currently playing episode uri id value is used.
+  
+#### Example YAML
+Remove specified episodes to current user favorites.
+```
+service: spotifyplus.remove_episode_favorites
+data:
+  entity_id: media_player.spotifyplus_john_s
+  ids: 3F97boSWlXi8OzuhWClZHQ,1hPX5WJY6ja6yopgVPBqm4
+```
+Remove currently playing track episode to current user favorites.
+```
+service: spotifyplus.remove_episode_favorites
+data:
+  entity_id: media_player.spotifyplus_john_s
+```
+
+
+# Remove Show Favorites
+Remove one or more shows from the current user's 'Your Library'.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `ids` (optional) - A comma-separated list of Spotify show id's (e.g. `6kAsbP8pxwaU2kPibKTuHE,4rOoJ6Egrf8K2IrywzwOMk`).  A maximum of 50 id's may be specified.  If omitted, the currently playing show uri id value is used.
+  
+#### Example YAML
+Remove specified shows to current user favorites.
+```
+service: spotifyplus.remove_show_favorites
+data:
+  entity_id: media_player.spotifyplus_john_s
+  ids: 6kAsbP8pxwaU2kPibKTuHE,4rOoJ6Egrf8K2IrywzwOMk
+```
+Remove currently playing track show to current user favorites.
+```
+service: spotifyplus.remove_show_favorites
+data:
+  entity_id: media_player.spotifyplus_john_s
+```
+
+
 # Remove Track Favorites
 Remove one or more tracks from the current user's 'Your Library'.
 
@@ -1889,6 +1967,78 @@ data:
 Save currently playing track album to current user favorites.
 ```
 service: spotifyplus.save_album_favorites
+data:
+  entity_id: media_player.spotifyplus_john_s
+```
+
+
+# Save Audiobook Favorites
+Save one or more audiobooks to the current user's 'Your Library'.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `ids` (optional) - A comma-separated list of Spotify audiobook id's (e.g. `3PFyizE2tGCSRLusl2Qizf,7iHfbu1YPACw6oZPAFJtqe`).  A maximum of 50 id's may be specified.  If omitted, the currently playing audiobook uri id value is used.
+  
+#### Example YAML
+Save specified audiobooks to current user favorites.
+```
+service: spotifyplus.save_audiobook_favorites
+data:
+  entity_id: media_player.spotifyplus_john_s
+  ids: 3PFyizE2tGCSRLusl2Qizf,7iHfbu1YPACw6oZPAFJtqe
+```
+Save currently playing audiobook to current user favorites.
+```
+service: spotifyplus.save_audiobook_favorites
+data:
+  entity_id: media_player.spotifyplus_john_s
+```
+
+
+# Save Episode Favorites
+Save one or more episodes to the current user's 'Your Library'.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `ids` (optional) - A comma-separated list of Spotify episode id's (e.g. `3F97boSWlXi8OzuhWClZHQ,1hPX5WJY6ja6yopgVPBqm4`).  A maximum of 50 id's may be specified.  If omitted, the currently playing episode uri id value is used.
+  
+#### Example YAML
+Save specified episodes to current user favorites.
+```
+service: spotifyplus.save_episode_favorites
+data:
+  entity_id: media_player.spotifyplus_john_s
+  ids: 3F97boSWlXi8OzuhWClZHQ,1hPX5WJY6ja6yopgVPBqm4
+```
+Save currently playing episode to current user favorites.
+```
+service: spotifyplus.save_episode_favorites
+data:
+  entity_id: media_player.spotifyplus_john_s
+```
+
+
+# Save Show Favorites
+Save one or more shows to the current user's 'Your Library'.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `ids` (optional) - A comma-separated list of Spotify show id's (e.g. `6kAsbP8pxwaU2kPibKTuHE,4rOoJ6Egrf8K2IrywzwOMk`).  A maximum of 50 id's may be specified.  If omitted, the currently playing show uri id value is used.
+  
+#### Example YAML
+Save specified shows to current user favorites.
+```
+service: spotifyplus.save_show_favorites
+data:
+  entity_id: media_player.spotifyplus_john_s
+  ids: 6kAsbP8pxwaU2kPibKTuHE,4rOoJ6Egrf8K2IrywzwOMk
+```
+Save currently playing show to current user favorites.
+```
+service: spotifyplus.save_show_favorites
 data:
   entity_id: media_player.spotifyplus_john_s
 ```
