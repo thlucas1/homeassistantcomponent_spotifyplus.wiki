@@ -169,6 +169,9 @@ We are now ready to add the SpotifyPlus integration.
 
 Use the following steps to install and configure the integration.
 
+__*** IMPORTANT ***__   
+Please restart Home Assistant and clear your browser cache (including files, cookies, and images) prior to executing the following steps!  There have been quite a few issues with HA OAuth2 Authorization with Spotify and cached pages of late, so just to save you (and me) some headaches: clear your browser cache before installing the integration.
+
 ### Step 4a - Integration Install
 
 Go to the [Integrations Dashboard](http://homeassistant.local:8123/config/integrations/dashboard) page to add the integration.  This is located under Settings \ Devices & Services.  Click on the `Add Integration` button to start the process.
