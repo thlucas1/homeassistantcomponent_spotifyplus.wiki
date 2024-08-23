@@ -248,7 +248,7 @@ Add the current user as a follower of a playlist.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
-- `playlist_id` - The Spotify ID of the playlist (e.g. `37i9dQZF1E39vTG3GurFPW`).
+- `playlist_id` (optional) - The Spotify ID of the playlist (e.g. `37i9dQZF1E39vTG3GurFPW`).  If omitted, the currently playing playlist uri id value is used.
 - `public` (optional) - If true the playlist will be included in user's public playlists, if false it will remain private.  Default is `True`.
   
 #### Example YAML
@@ -296,7 +296,7 @@ This service will return service response data.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
-- `album_id` - The Spotify ID of the album. example: `6vc9OTcyd3hyzabCmsdnwE`
+- `album_id` (optional) - The Spotify ID of the album. If omitted, the currently playing album uri id value is used. example: `6vc9OTcyd3hyzabCmsdnwE`
 - `market` - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
 
 #### Example YAML
@@ -417,7 +417,7 @@ This service will return service response data.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
-- `artist_id` - The Spotify ID of the artist.  Example: `6APm8EjxOHSYM5B4i3vT3q`  
+- `artist_id` (optional) - The Spotify ID of the artist.  If omitted, the currently playing artist uri id value is used.  Example: `6APm8EjxOHSYM5B4i3vT3q`  
 
 #### Example YAML
 ```
@@ -454,7 +454,7 @@ This service will return service response data.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
-- `artist_id` - The Spotify ID of the artist.  Example: `6APm8EjxOHSYM5B4i3vT3q`  
+- `artist_id` (optional) - The Spotify ID of the artist.  If omitted, the currently playing artist uri id value is used.  Example: `6APm8EjxOHSYM5B4i3vT3q`  
 - `include_groups` (optional) - A comma-separated list of keywords that will be used to filter the response.  If not supplied, all album types will be returned. Valid values are `album`, `single`, `appears_on`, `compilation`.  
 - `limit` (optional) - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
 - `offset` (optional) - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
@@ -853,7 +853,7 @@ This service will return service response data.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
-- `playlist_id` - The Spotify ID of the playlist. Example: "5v5ETK9WFXAnGQ3MRubKuE"
+- `playlist_id` (optional) - The Spotify ID of the playlist.  If omitted, the currently playing playlist uri id value is used.  Example: "5v5ETK9WFXAnGQ3MRubKuE"
 - `market` - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.
 - `fields` - A comma-separated list of fields to return from the Spotify Web API. All fields are returned if omitted. Limiting fields results can improve performance.  Example: `description,id,name,public,snapshot_id,type,uri,tracks(limit,next,offset,previous,total,items(track(id,name,track_number,type,uri,album(id,images,name,total_tracks,type,uri,artists(id,name,type,uri)))))`
 - `additional_types` - A comma-separated list of item types that your client supports besides the default track type. Valid types are 'track' and 'episode'.  Example: "episode"
@@ -934,7 +934,7 @@ This service will return service response data.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
-- `show_id` - The Spotify ID for the show. Example: `5CfCWKI5pZ28U0uOzXkDHe`
+- `show_id` (optional) - The Spotify ID for the show.  If omitted, the currently playing show uri id value is used.   Example: `5CfCWKI5pZ28U0uOzXkDHe`
 - `market` - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.
 
 #### Example YAML
@@ -971,7 +971,7 @@ This service will return service response data.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
-- `show_id` - The Spotify ID for the show. Example: `6kAsbP8pxwaU2kPibKTuHE`
+- `show_id` (optional) - The Spotify ID for the show.  If omitted, the currently playing show uri id value is used.   Example: `6kAsbP8pxwaU2kPibKTuHE`
 - `limit` (optional) - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
 - `offset` (optional) - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
 - `market` (optional) - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
