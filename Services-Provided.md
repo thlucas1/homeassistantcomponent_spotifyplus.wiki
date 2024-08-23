@@ -1,5 +1,11 @@
 The following custom services are provided by this integration.
 
+* [Check Album Favorites](#check-album-favorites)
+* [Check Artists Following](#check-artists-following)
+* [Check Audiobook Favorites](#check-audiobook-favorites)
+* [Check Episode Favorites](#check-episode-favorites)
+* [Check Show Favorites](#check-show-favorites)
+* [Check Track Favorites](#check-track-favorites)
 * [Follow Artists](#follow-artists)
 * [Follow Playlist](#follow-playlist)
 * [Follow Users](#follow-users)
@@ -66,6 +72,150 @@ The following custom services are provided by this integration.
 * [ZeroConf Device Disconnect](#zeroconf-device-disconnect)
 * [ZeroConf Device GetInformation](#zeroconf-device-getinformation)
 * [ZeroConf Discover Devices](#zeroconf-discover-devices)
+
+
+# Check Album Favorites
+Check if one or more albums (or the currently playing album) exists in the current user's 'Your Library' favorites.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `ids` (optional) - A comma-separated list of Spotify album id's (e.g. `6vc9OTcyd3hyzabCmsdnwE,382ObEPsp2rxGrnsizN5TX`).  A maximum of 50 id's may be specified.  If omitted, the currently playing track album uri id value is used.
+  
+#### Example YAML
+Check if specified albums are in current user favorites.
+```
+service: spotifyplus.check_album_favorites
+data:
+  entity_id: media_player.spotifyplus_john_s
+  ids: 6vc9OTcyd3hyzabCmsdnwE,382ObEPsp2rxGrnsizN5TX
+```
+Check if nowplaying playing album is in current user favorites.
+```
+service: spotifyplus.check_album_favorites
+data:
+  entity_id: media_player.spotifyplus_john_s
+```
+
+
+# Check Artists Following
+Check if one or more artists (or the currently playing artist) is followed in the current user's 'Your Library' favorites.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `ids` (optional) - A comma-separated list of Spotify album id's (e.g. `2CIMQHirSU0MQqyYHq0eOx,1IQ2e1buppatiN1bxUVkrk`).  A maximum of 50 id's may be specified.  If omitted, the currently playing artist uri id value is used.
+  
+#### Example YAML
+Check if specified albums are in current user favorites.
+```
+service: spotifyplus.check_artists_following
+data:
+  entity_id: media_player.spotifyplus_john_s
+  ids: 2CIMQHirSU0MQqyYHq0eOx,1IQ2e1buppatiN1bxUVkrk
+```
+Check if nowplaying playing artist is in current user favorites.
+```
+service: spotifyplus.check_artists_following
+data:
+  entity_id: media_player.spotifyplus_john_s
+```
+
+
+# Check Audiobook Favorites
+Check if one or more audiobooks (or the currently playing audiobook) exists in the current user's 'Your Library' favorites.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `ids` (optional) - A comma-separated list of Spotify audiobook id's (e.g. `3PFyizE2tGCSRLusl2Qizf,7iHfbu1YPACw6oZPAFJtqe`).  A maximum of 50 id's may be specified.  If omitted, the currently playing audiobook uri id value is used.
+  
+#### Example YAML
+Check if specified audiobooks are in current user favorites.
+```
+service: spotifyplus.check_audiobook_favorites
+data:
+  entity_id: media_player.spotifyplus_john_s
+  ids: 3PFyizE2tGCSRLusl2Qizf,7iHfbu1YPACw6oZPAFJtqe
+```
+Check if nowplaying playing audiobook is in current user favorites.
+```
+service: spotifyplus.check_audiobook_favorites
+data:
+  entity_id: media_player.spotifyplus_john_s
+```
+
+
+# Check Episode Favorites
+Check if one or more episodes (or the currently playing episode) exists in the current user's 'Your Library' favorites.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `ids` (optional) - A comma-separated list of Spotify episode id's (e.g. `3PFyizE2tGCSRLusl2Qizf,7iHfbu1YPACw6oZPAFJtqe`).  A maximum of 50 id's may be specified.  If omitted, the currently playing episode uri id value is used.
+  
+#### Example YAML
+Check if specified episodes are in current user favorites.
+```
+service: spotifyplus.check_episode_favorites
+data:
+  entity_id: media_player.spotifyplus_john_s
+  ids: 3PFyizE2tGCSRLusl2Qizf,7iHfbu1YPACw6oZPAFJtqe
+```
+Check if nowplaying playing episode is in current user favorites.
+```
+service: spotifyplus.check_episode_favorites
+data:
+  entity_id: media_player.spotifyplus_john_s
+```
+
+
+# Check Show Favorites
+Check if one or more shows (or the currently playing show) exists in the current user's 'Your Library' favorites.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `ids` (optional) - A comma-separated list of Spotify show id's (e.g. `6kAsbP8pxwaU2kPibKTuHE,4rOoJ6Egrf8K2IrywzwOMk`).  A maximum of 50 id's may be specified.  If omitted, the currently playing show uri id value is used.
+  
+#### Example YAML
+Check if specified shows are in current user favorites.
+```
+service: spotifyplus.check_show_favorites
+data:
+  entity_id: media_player.spotifyplus_john_s
+  ids: 6kAsbP8pxwaU2kPibKTuHE,4rOoJ6Egrf8K2IrywzwOMk
+```
+Check if nowplaying playing show is in current user favorites.
+```
+service: spotifyplus.check_show_favorites
+data:
+  entity_id: media_player.spotifyplus_john_s
+```
+
+
+# Check Track Favorites
+Check if one or more tracks (or the currently playing track) exists in the current user's 'Your Library' favorites.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `ids` (optional) - A comma-separated list of Spotify track id's (e.g. `1kWUud3vY5ij5r62zxpTRy,4eoYKv2kDwJS7gRGh5q6SK`).  A maximum of 50 id's may be specified.  If omitted, the currently playing track uri id value is used.
+  
+#### Example YAML
+Check if specified tracks are in current user favorites.
+```
+service: spotifyplus.check_track_favorites
+data:
+  entity_id: media_player.spotifyplus_john_s
+  ids: 1kWUud3vY5ij5r62zxpTRy,4eoYKv2kDwJS7gRGh5q6SK
+```
+Check if nowplaying playing track is in current user favorites.
+```
+service: spotifyplus.check_track_favorites
+data:
+  entity_id: media_player.spotifyplus_john_s
+```
 
 
 # Follow Artists
