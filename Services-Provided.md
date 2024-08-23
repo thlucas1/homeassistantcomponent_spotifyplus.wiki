@@ -2548,7 +2548,7 @@ Remove the current user as a follower of a playlist.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
-- `playlist_id` - The Spotify ID of the playlist (e.g. `37i9dQZF1E39vTG3GurFPW`).  
+- `playlist_id` (optional) - The Spotify ID of the playlist (e.g. `37i9dQZF1E39vTG3GurFPW`).  If omitted, the currently playing playlist uri id value is used.  
   
 #### Example YAML
 Unfollow the specified playlist.
