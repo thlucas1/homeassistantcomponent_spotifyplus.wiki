@@ -1305,6 +1305,24 @@ user_profile:
   type: user
   uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
 result:
+  - acousticness: 0.000273
+    analysis_url: https://api.spotify.com/v1/audio-analysis/7ouMYWpwJ422jRcDASZB7P
+    danceability: 0.366
+    duration_ms: 366213
+    energy: 0.963
+    id: 7ouMYWpwJ422jRcDASZB7P
+    instrumentalness: 0.0122
+    key: 11
+    liveness: 0.115
+    loudness: -5.301
+    mode: 0
+    speechiness: 0.142
+    tempo: 137.114
+    time_signature: 4
+    track_href: https://api.spotify.com/v1/tracks/7ouMYWpwJ422jRcDASZB7P
+    type: audio_features
+    uri: spotify:track:7ouMYWpwJ422jRcDASZB7P
+    valence: 0.211
   ... <data truncated for brevity - same results as Spotify Web API returns>
 ```
 
