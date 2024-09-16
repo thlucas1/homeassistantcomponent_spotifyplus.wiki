@@ -31,6 +31,7 @@ The following custom services are provided by this integration.
 * [Get Spotify Connect Device](#get-spotify-connect-device)
 * [Get Spotify Connect Devices](#get-spotify-connect-devices)
 * [Get Track Favorites](#get-track-favorites)
+* [Get Tracks Audio Features](#get-tracks-audio-features)
 * [Get Users Top Artists](#get-users-top-artists)
 * [Get Users Top Tracks](#get-users-top-tracks)
 * [Player Activate Devices](#player-activate-devices)
@@ -1258,6 +1259,42 @@ data:
 A dictionary that contains the following keys:
 - `user_profile`: A (partial) user profile that retrieved the result.
 - `result`: A `TrackPageSaved` object that contains playlist information.
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result:
+  ... <data truncated for brevity - same results as Spotify Web API returns>
+```
+
+
+# Get Tracks Audio Features
+Get audio features for multiple tracks based on their Spotify IDs.
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
+- `ids` - A comma-separated list of the Spotify track IDs. Maximum of 100 IDs.  Example = `7ouMYWpwJ422jRcDASZB7P,4VqPOruhp5EdPBeR92t6lQ,2takcwOaAZWiXQijPHIx7B`.
+
+#### Example YAML
+```
+service: spotifyplus.get_tracks_audio_features
+data:
+  entity_id: media_player.spotifyplus_john_s
+  ids: 7ouMYWpwJ422jRcDASZB7P,4VqPOruhp5EdPBeR92t6lQ,2takcwOaAZWiXQijPHIx7B  
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A list of `AudioFeatures` objects that contain the audio feature details.
 ```
 user_profile:
   country: US
