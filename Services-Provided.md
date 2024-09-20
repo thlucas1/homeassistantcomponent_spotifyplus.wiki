@@ -15,8 +15,10 @@ The following custom services are provided by this integration.
 * [Get Artist](#get-artist)
 * [Get Artists Albums](#get-artist-albums)
 * [Get Artists Followed](#get-artists-followed)
+* [Get Audiobook Favorites](#get-audiobook-favorites)
 * [Get Browse Categories](#get-browse-categories)
 * [Get Category Playlists](#get-category-playlists)
+* [Get Episode Favorites](#get-episode-favorites)
 * [Get Featured Playlists](#get-featured-playlists)
 * [Get Player Devices](#get-player-devices)
 * [Get Player Now Playing](#get-player-now-playing)
@@ -534,6 +536,45 @@ result:
 ```
 
 
+# Get Audiobook Favorites
+Get a list of the audiobooks saved in the current Spotify user's 'Your Library'.
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
+- `limit` (optional) - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
+- `offset` (optional) - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
+- `limit_total` (optional) - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `sortResult` (optional) - True to sort the items by name; otherwise, False to leave the items in the same order they were returned in by the Spotify Web API.  Default is True.
+
+#### Example YAML
+```
+service: spotifyplus.get_audiobook_favorites
+data:
+  entity_id: media_player.spotifyplus_john_s
+  limit_total: 100
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A `AudiobookPageSimplified` object that contains playlist information.
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result:
+  ... <data truncated for brevity - same results as Spotify Web API returns>
+```
+
+
 # Get Browse Categories
 Get a sorted list of ALL categories used to tag items in Spotify.
 
@@ -615,6 +656,45 @@ result:
   ... <data truncated for brevity - same results as Spotify Web API returns>
 message:
   message: Popular Playlists
+```
+
+
+# Get Episode Favorites
+Get a list of the episodes saved in the current Spotify user's 'Your Library'.
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
+- `limit` (optional) - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
+- `offset` (optional) - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
+- `limit_total` (optional) - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `sortResult` (optional) - True to sort the items by name; otherwise, False to leave the items in the same order they were returned in by the Spotify Web API.  Default is True.
+
+#### Example YAML
+```
+service: spotifyplus.get_episode_favorites
+data:
+  entity_id: media_player.spotifyplus_john_s
+  limit_total: 100
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A `EpisodePageSaved` object that contains episode information.
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result:
+  ... <data truncated for brevity - same results as Spotify Web API returns>
 ```
 
 
