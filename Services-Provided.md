@@ -1873,6 +1873,8 @@ All parameters are required unless otherwise noted.
 - `device_id` - The id or name of the Spotify Connect Player device on which playback should be started/transferred.  If no device is specified, then the SpotifyPlus default device is activated.  For Sonos devices, use the device name instead of the device id.
 - `play` (optional) - True (default) to start playback on the new device; otherise, False to keep the current playback state on the existing device.
 - `delay` (optional) - Time delay (in seconds) to wait AFTER issuing the command to the player.  This delay will give the spotify web api time to process the change before another command is issued.  Default is 0.50; value range is 0 - 10.
+- `refresh_device_list` (optional) - True to refresh the Spotify Connect device list; otherwise, False to use the Spotify Connect device list cache.  Default is True.  
+- `force_activate_device` (optional) - True to issue a Spotify Connect Disconnect call prior to transfer, which will force the device to reconnect to Spotify Connect; otherwise, False to not disconnect. Default is True.  
   
 #### Example YAML
 Transfer playback to the "Bose-ST300" Spotify Connect Player device id.
