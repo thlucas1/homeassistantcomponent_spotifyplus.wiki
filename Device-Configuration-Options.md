@@ -301,7 +301,7 @@ Note that if you don't have a password setup for your Spotify account (e.g. you 
 Spotify Connect credentials.
 
 ### Spotify Connect Device LoginId
-This option contains the Spotify Connect canonical login ID (e.g. `3758dfdsfjk435hjk6k79lm0n3c4`) used to login to a Spotify Connect device.  This MUST be the canonical equivalent value of the `spotifyConnectUsername` value.
+This option contains the Spotify Connect canonical login ID (e.g. `3758dfdsfjk435hjk6k79lm0n3c4`) used to login to a Spotify Connect device.  This MUST be the canonical equivalent value of the `spotifyConnectUsername` value.  This value can easily be found using the Spotify Developer Web portal, using the [Get Current Users profile](https://developer.spotify.com/documentation/web-api/reference/get-current-users-profile) service.  Click on the `Try It` button, then find the `id` response value.  It will look something like this: `31l77y75hfnhk79f7gk6jkk878mg`.
 
 The `spotifyConnectUsername`, `spotifyConnectPassword`, and `spotifyConnectLoginid` values are only used when a Spotify Connect account switch is performed on a selected player device.  Note that these credentials are NOT used to access the Spotify Web API (the Spotify Web API token is used for that).
 
