@@ -18,6 +18,7 @@ The following custom services are provided by this integration.
 * [Get Audiobook Favorites](#get-audiobook-favorites)
 * [Get Browse Categories](#get-browse-categories)
 * [Get Category Playlists](#get-category-playlists)
+* [Get Episode](#get-episode)
 * [Get Episode Favorites](#get-episode-favorites)
 * [Get Featured Playlists](#get-featured-playlists)
 * [Get Player Devices](#get-player-devices)
@@ -32,6 +33,7 @@ The following custom services are provided by this integration.
 * [Get Show Favorites](#get-show-favorites)
 * [Get Spotify Connect Device](#get-spotify-connect-device)
 * [Get Spotify Connect Devices](#get-spotify-connect-devices)
+* [Get Track](#get-track)
 * [Get Track Favorites](#get-track-favorites)
 * [Get Tracks Audio Features](#get-tracks-audio-features)
 * [Get Users Top Artists](#get-users-top-artists)
@@ -656,6 +658,43 @@ result:
   ... <data truncated for brevity - same results as Spotify Web API returns>
 message:
   message: Popular Playlists
+```
+
+
+# Get Episode
+Get Spotify catalog information for a single episode identified by its unique Spotify ID.
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
+- `episode_id` (optional) - The Spotify ID for the episode.  If omitted, the currently playing episode uri id value is used.   Example: `26c0zVyOv1lzfYpBXdh1zC`
+- `market` - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.
+
+#### Example YAML
+```
+service: spotifyplus.get_episode
+data:
+  entity_id: media_player.spotifyplus_john_s
+  episode_id: 26c0zVyOv1lzfYpBXdh1zC
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A `Episode` object that contain the episode details.
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result:
+  ... <data truncated for brevity - same results as Spotify Web API returns>
 ```
 
 
@@ -1310,6 +1349,42 @@ result:
     supports_volume: false
     type: Computer
     volume_percent: 0
+```
+
+
+# Get Track
+Get Spotify catalog information for a single track identified by its unique Spotify ID.
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
+- `track_id` (optional) - The Spotify ID for the track.  If omitted, the currently playing track uri id value is used.   Example: `1kWUud3vY5ij5r62zxpTRy`
+
+#### Example YAML
+```
+service: spotifyplus.get_track
+data:
+  entity_id: media_player.spotifyplus_john_s
+  track_id: 1kWUud3vY5ij5r62zxpTRy
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A `Track` object that contain the track details.
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result:
+  ... <data truncated for brevity - same results as Spotify Web API returns>
 ```
 
 
