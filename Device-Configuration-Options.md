@@ -33,6 +33,7 @@ This page is fairly lengthy, so use the following index to get to where you want
   * [Token Creation Instructions](#token-creation-instructions)
 * [librespot and spotifyD Device Support](#librespot-and-spotifyd-device-support)
   * [Generate librespot Cached Credentials for spotifyD](#generate-librespot-cached-credentials-for-spotifyd)
+* [Spotify Password Changes]()
 * [Common Spotify Connect Issues](#common-spotify-connect-issues)
   * [Disappearing Device ID's](#disappearing-device-ids)
 
@@ -389,7 +390,9 @@ logger:
 
 
 ## OAuth2 Token for TokenType=Authorization_Code Devices
-The SpotifyPlus integration uses OAuth2 secure token processing for Spotify Connect devices that utilize the `authorization_code` token type.  As of this writing (08/15/2024), it appears that only Sonos devices utilize this type of token authorization for Spotify Connect authentication.  To be clear, if you don't use (or don't care about) Sonos devices then you can ignore this OAuth2 Token functionality.
+You can ignore this section if you don't utilize OAuth2 Token functionality, which currently only applies to Sonos devices that support Spotify Connect.
+
+The SpotifyPlus integration uses OAuth2 secure token processing for Spotify Connect devices that utilize the `authorization_code` token type.  As of this writing (08/15/2024), it appears that only Sonos devices utilize this type of token authorization for Spotify Connect authentication.  
 
 In order to accomodate this token type, you need to authorize the Spotify Desktop Application for access to your Spotify account via the Spotify Authorization URL.  This will create an OAuth2 authorization access token, which can then be used by SpotifyPlus to authenticate to the device.  This process only needs to be performed once, as it will automatically refresh the access token when it expires.
 
@@ -486,6 +489,8 @@ It should transfer to the Sonos device, picking up where it left off from the so
 
 
 ## librespot and spotifyD Device Support
+You can ignore this section if you don't utilize librespot or spotifyD services.
+
 The integration supports Spotify Connect devices that are hosted by applications that utilize the [librespot library](https://github.com/librespot-org/librespot) for playback control (e.g. [spotifyD](https://github.com/Spotifyd/spotifyd), etc).  The application must also utilize librespot `discovery mode`, so that it will advertise its available Spotify Connect devices via the Zeroconf / mDNS protocol.  
 
 __The integration does not support librespot applications that utilize the non-discovery mode of librespot.__  This is because the Spotify Connect instance is not registered to Zeroconf, so the integration cannot find the device(s).
@@ -522,6 +527,16 @@ Use the following to generate the librespot `credentials.json` file for spotifyD
   3. Connect with any of the official Spotify clients to `spotifyd` (which has to be on the same network).
 
   4. Stop `spotifyd`. Make sure that in the cache directory that you set before, there is now a file called `credentials.json`.
+
+
+## Spotify Password Changes
+Use the following checklist when updating your Spotify Password.  These are all of the various places that your Spotify credentials could be specified or indirectly accessed (e.g. OAuth authorization, etc).
+
+- Spotify.com
+- librespot / spotifyD cached credentials (e.g. `/home/<user>/.cache/spotifyd/credentials.json`).
+- Home Assistant SpotifyPlus librespot cached credentials (e.g. `/config/.storage/spotifywebapiPython_librespot_credentials.json`).
+- [Home Assistant Application Credentials](http://homeassistant.local:8123/config/application_credentials) must be re-authorized.
+- Device manufacturer applications (e.g. Bose Soundtouch App, Sonos App, etc.)
 
 
 ## Common Spotify Connect Issues  
