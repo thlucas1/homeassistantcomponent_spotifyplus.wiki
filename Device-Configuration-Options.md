@@ -27,10 +27,12 @@ This page is fairly lengthy, so use the following index to get to where you want
   * [Turn On Script](#turn-on-script)
   * [Turn Off Script](#turn-off-script)
   * [Hide Source List Devices](#hide-source-list-devices)
+* [Integration Log Filtering](#integration-log-filtering)
 * [OAuth2 Token for TokenType=Authorization_Code Devices](#oauth2-token-for-tokentypeauthorization_code-devices)
   * [Python Environment Setup Instructions](#python-environment-setup-instructions)
   * [Token Creation Instructions](#token-creation-instructions)
-* [Integration Log Filtering](#integration-log-filtering)
+* [librespot and spotifyD Device Support](#librespot-and-spotifyd-device-support)
+  * [Generate librespot Cached Credentials for spotifyD](#generate-librespot-cached-credentials-for-spotifyd)
 * [Common Spotify Connect Issues](#common-spotify-connect-issues)
   * [Disappearing Device ID's](#disappearing-device-ids)
 
@@ -481,6 +483,45 @@ data:
 ```
 
 It should transfer to the Sonos device, picking up where it left off from the source player.  You can verify that Spotify Connect is the music source by starting the Sonos Dekstop App, and verifying that the device local queue is not in use - e.g. "Queue (not in use)".
+
+
+## librespot and spotifyD Device Support
+The integration supports Spotify Connect devices that are hosted by applications that utilize the [librespot library](https://github.com/librespot-org/librespot) for playback control (e.g. [spotifyD](https://github.com/Spotifyd/spotifyd), etc).  The application must also utilize librespot `discovery mode`, so that it will advertise its available Spotify Connect devices via the Zeroconf / mDNS protocol.  
+
+__The integration does not support librespot applications that utilize the non-discovery mode of librespot.__  This is because the Spotify Connect instance is not registered to Zeroconf, so the integration cannot find the device(s).
+
+You must also generate a librespot `credentials.json` file that contains cached Spotify credentials.  This file should be located in the librespot cache folder, or in the case of spotifyD the location specified by the `CACHE_PATH` configuration setting (e.g. `/home/<user>/.cache/spotifyd/credentials.json`).  The contents of this file will not change, unless you change your Spotify password.  
+
+After you generate the librespot credentials file, you must make a copy of it and place it in the spotifywebapiPython storage folder: `/config/.storage/spotifywebapiPython_librespot_credentials.json`.  This is required, as the spotifywebapiPython library is not able to access the librespot credentials file from where it resides on whatever server is hosting your librespot application.
+
+Note that you must re-copy the credentials file to the spotifywebapiPython storage location if you update your Spotify password.
+
+#### Requirements
+- [SpotifyPlus integration (>= 1.0.59) is installed](Device-Configuration-Options#pre-installation-requirements) and properly configured.  
+- librespot application is configured in `discovery mode`.
+- librespot `credentials.json` file copied to spotifywebapiPython storage location.
+
+#### librespot Helpful Links
+- [GitHub Repository](https://github.com/librespot-org/librespot)
+- [Configuration Options](https://github.com/librespot-org/librespot/wiki/Options)
+- [OAuth Authentication](https://github.com/librespot-org/librespot/wiki/Options#oauth-authentication)
+
+#### SpotifyD Helpful Links
+- [GitHub Repository](https://github.com/Spotifyd/spotifyd)
+- [Configuration File Options](https://docs.spotifyd.rs/config/File.html)
+- [spotifyD Installation on Linux](https://www.stableit.blog/2023/01/spotifyd-installation-ubuntu-linux-2204.html)
+- [WSL TCP Network Forwarding](https://github.com/microsoft/WSL/issues/4150#issuecomment-504209723) - if running spotifyD on Windows 11 WSL Debian Linux
+
+#### Generate librespot Cached Credentials for spotifyD
+Use the following to generate the librespot `credentials.json` file for spotifyD.
+
+  1. Set `cache_path` to a writable directory (e.g. `/home/<user>/.cache/spotifyd`).
+
+  2. Start `spotifyd` in discovery mode (by commenting all the `username`, `username_cmd`, ... options). You should see the line `no usable credentials found, enabling discovery` in the spotifyd logs.
+
+  3. Connect with any of the official Spotify clients to `spotifyd` (which has to be on the same network).
+
+  4. Stop `spotifyd`. Make sure that in the cache directory that you set before, there is now a file called `credentials.json`.
 
 
 ## Common Spotify Connect Issues  
