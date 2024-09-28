@@ -497,9 +497,42 @@ __The integration does not support librespot applications that utilize the non-d
 
 You must also generate a librespot `credentials.json` file that contains cached Spotify credentials.  This file should be located in the librespot cache folder, or in the case of spotifyD the location specified by the `CACHE_PATH` configuration setting (e.g. `/home/<user>/.cache/spotifyd/credentials.json`).  The contents of this file will not change, unless you change your Spotify password.  
 
-After you generate the librespot credentials file, you must make a copy of it and place it in the spotifywebapiPython storage folder: `/config/.storage/spotifywebapiPython_librespot_credentials.json`.  This is required, as the spotifywebapiPython library is not able to access the librespot credentials file from where it resides on whatever server is hosting your librespot application.
+After you generate the librespot credentials file, you must make a copy of it and place it in the spotifywebapiPython storage folder, using a new name: `/config/.storage/spotifywebapiPython_librespot_credentials.json`.  This is required, as the spotifywebapiPython library is not able to access the librespot credentials file from where it resides on whatever server is hosting your librespot application.
 
 Note that you must re-copy the credentials file to the spotifywebapiPython storage location if you update your Spotify password.
+
+#### SpotifyWebApiPython librespot Credentials File Format
+The spotifywebapiPython librespot credentials file supports both single credentials and multi-credential formats.  The standard librespot credentials file format uses a single credential per file.  The spotifywebapiPython package understands this format, and it will work fine if you just have a single librespot application user.
+
+If you have multiple librespot / spotifyD user instances, then you will want to utilize the multi-credential format for the spotifywebapiPython librespot credentials file.  It's very easy to convert the spotifywebapiPython librespot credentials file to a multi-credential format - just add the starting bracket `[` at the beginning of the file, and the ending bracket `]` at the end of the file (see examples below).  This turns the file contents into an array of credential items.  To a
+
+Note - do not convert the original librespot `cedentials.json` file to a multi-user format, as librespot will not understand it!
+
+The single credential file format looks like this:
+```
+{
+  "username": "31l77xxxxxxxxxxxxxxxxxxxxxxx",
+  "auth_type": 1,
+  "auth_data": "QVFET2h6 ... aFp3OHg="
+}
+```
+
+The multi-credential file format looks like this:
+```
+[
+  {
+    "username": "31l77xxxxxxxxxxxxxxxxxxxxxxx",
+    "auth_type": 1,
+    "auth_data": "QVFET2h6 ... aFp3OHg="
+  },
+  {
+    "username": "31dg6xxxxxxxxxxxxxxxxxxxxxxx",
+    "auth_type": 1,
+    "auth_data": "QVFET2h6 ... aFp3OHg="
+  }
+  ...
+]
+```
 
 #### Requirements
 - [SpotifyPlus integration (>= 1.0.59) is installed](Device-Configuration-Options#pre-installation-requirements) and properly configured.  
