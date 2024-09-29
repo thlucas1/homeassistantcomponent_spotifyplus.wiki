@@ -504,7 +504,7 @@ Note that you must re-copy the credentials file to the spotifywebapiPython stora
 #### SpotifyWebApiPython librespot Credentials File Format
 The spotifywebapiPython librespot credentials file supports both single credentials and multi-credential formats.  The standard librespot credentials file format uses a single credential per file.  The spotifywebapiPython package understands this format, and it will work fine if you just have a single librespot application user.
 
-If you have multiple librespot / spotifyD user instances, then you will want to utilize the multi-credential format for the spotifywebapiPython librespot credentials file.  It's very easy to convert the spotifywebapiPython librespot credentials file to a multi-credential format - just add the starting bracket `[` at the beginning of the file, and the ending bracket `]` at the end of the file (see examples below).  This turns the file contents into an array of credential items.  To a
+If you have multiple librespot / spotifyD user instances, then you will want to utilize the multi-credential format for the spotifywebapiPython librespot credentials file.  It's very easy to convert the spotifywebapiPython librespot credentials file to a multi-credential format - just add the starting bracket `[` at the beginning of the file, and the ending bracket `]` at the end of the file (see examples below).  This turns the file contents into an array of credential items.  You can then add as many user credentials that you need; just be sure to add the separating comma between the credential entries.
 
 Note - do not convert the original librespot `cedentials.json` file to a multi-user format, as librespot will not understand it!
 
