@@ -563,13 +563,25 @@ Use the following to generate the librespot `credentials.json` file for spotifyD
 
 
 ## Spotify Password Changes
-Use the following checklist when updating your Spotify Password.  These are all of the various places that your Spotify credentials could be specified or indirectly accessed (e.g. OAuth authorization, etc).
+Use the following checklist when updating your Spotify Password.  These are various places that your Spotify credentials could be specified or indirectly accessed.
 
-- Spotify.com
-- librespot / spotifyD cached credentials (e.g. `/home/<user>/.cache/spotifyd/credentials.json`).
-- Home Assistant SpotifyPlus librespot cached credentials (e.g. `/config/.storage/SpotifyWebApiPython_librespot_credentials.json`).
-- [Home Assistant Application Credentials](http://homeassistant.local:8123/config/application_credentials) must be re-authorized.
-- Device manufacturer applications (e.g. Bose Soundtouch App, Sonos App, etc.)
+- [Spotify.com](https://open.spotify.com/)
+
+- Home Assistant Integrations
+  - [SpotifyPlus configuration options](http://homeassistant.local:8123/config/integrations/integration/spotifyplus)
+  - [Application Credentials](http://homeassistant.local:8123/config/application_credentials) (do you need to re-authorize?)
+  - librespot cached credentials
+   `/config/.storage/SpotifyWebApiPython_librespot_credentials.json`)
+
+- Home Assistant AddOns:
+  - [SpotifyConnect configuration options](http://homeassistant.local:8123/hassio/addon/a0d7b954_spotify/config)
+
+- librespot / spotifyD cached credentials
+  - `/home/<user>/.cache/spotifyd/credentials.json`
+
+- Device manufacturer applications (web, desktop, mobile, etc)
+  - Bose Soundtouch App
+  - Sonos App
 
 
 ## Common Spotify Connect Issues  
