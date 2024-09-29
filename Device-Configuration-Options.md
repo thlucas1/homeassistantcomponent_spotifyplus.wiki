@@ -497,7 +497,7 @@ __The integration does not support librespot applications that utilize the non-d
 
 You must also generate a librespot `credentials.json` file that contains cached Spotify credentials.  This file should be located in the librespot cache folder, or in the case of spotifyD the location specified by the `CACHE_PATH` configuration setting (e.g. `/home/<user>/.cache/spotifyd/credentials.json`).  The contents of this file will not change, unless you change your Spotify password.  
 
-After you generate the librespot credentials file, you must make a copy of it and place it in the spotifywebapiPython storage folder, using a new name: `/config/.storage/spotifywebapiPython_librespot_credentials.json`.  This is required, as the spotifywebapiPython library is not able to access the librespot credentials file from where it resides on whatever server is hosting your librespot application.
+After you generate the librespot credentials file, you must make a copy of it and place it in the spotifywebapiPython storage folder, using a new name: `/config/.storage/SpotifyWebApiPython_librespot_credentials.json`.  This is required, as the spotifywebapiPython library is not able to access the librespot credentials file from where it resides on whatever server is hosting your librespot application.
 
 Note that you must re-copy the credentials file to the spotifywebapiPython storage location if you update your Spotify password.
 
@@ -567,7 +567,7 @@ Use the following checklist when updating your Spotify Password.  These are all 
 
 - Spotify.com
 - librespot / spotifyD cached credentials (e.g. `/home/<user>/.cache/spotifyd/credentials.json`).
-- Home Assistant SpotifyPlus librespot cached credentials (e.g. `/config/.storage/spotifywebapiPython_librespot_credentials.json`).
+- Home Assistant SpotifyPlus librespot cached credentials (e.g. `/config/.storage/SpotifyWebApiPython_librespot_credentials.json`).
 - [Home Assistant Application Credentials](http://homeassistant.local:8123/config/application_credentials) must be re-authorized.
 - Device manufacturer applications (e.g. Bose Soundtouch App, Sonos App, etc.)
 
