@@ -591,7 +591,7 @@ Use the following to generate the librespot credentials file for the `spotifyd` 
 ### Spotify Connect AddOn librespot Support
 The Spotify Connect AddOn utilizes the `spotifyd` service, which in turn uses librespot to authenticate to Spotify and control the player.  As of 2024/08, the Spotify Connect AddOn can no longer authenticate using the username and password configuration options; you must initiate player control from a Spotify Client (mobile, desktop, etc), and then the player can be controlled from Home Assistant.  This is a big limitation, as it restricts you from starting the Spotify player directly from HA.
 
-There is a workaround for this limitation, and that is to store librespot authorization credentials to a file which can then be used by SpotifyPlus to authenticate to Spotify.  The integration simply passes the credentials on to librespot to be used in the Spotify authentication process.  This is the same way the official Spotify apps do it, but they store the credentials on their own file systems.
+There is a workaround for this limitation, and that is to copy the librespot authorization credentials to a file which can then be used by SpotifyPlus to authenticate to Spotify.  The integration will then pass the credentials on to the Spotify Connect Zeroconf `addUser` endpoint to authenticate to Spotify.  This is the same way the official Spotify apps do it, but they store the credentials on their own file systems.
 
 See the [librespot Credentials Generator](#librespot-credentials-generator) topic below for detailed instructions on how to generate the `credentials.json` file and where to place it for Spotifyplus integration access.
 
