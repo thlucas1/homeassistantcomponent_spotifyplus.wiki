@@ -5,7 +5,7 @@ The following enhancements were made to built-in services that are supported by 
 - [Player Idling](#player-idling)
 - [Play Media (Enqueue Support)](#play-media-enqueue)
   - [Play By Content Type](#play-media-content-types)
-- [turn_on / turn_off](#turn-on--off)
+- [Turn On / Turn Off](#turn-on--turn-off)
 - [State Custom Variables](#state-custom-variables)
 
 The integration also supports a number of custom services.  Check out the [Services Provided](./Services-Provided) wiki document for a complete list.
@@ -176,9 +176,9 @@ The following are some examples of playing various Spotify content.
   ```
 
 
-## Turn On / Off
+## Turn On / Turn Off
 
-With the release of v1.0.12, the player supports the `turn_on` and `turn_off` media player services.  Please refer to the [Device Configuration Options - Integration Options](/Device-Configuration-Options#integration-options) wiki page for instructions on how to configure the power behavior.
+With the release of v1.0.12, the player supports the `turn_on` and `turn_off` media player services.  Please refer to the [Device Configuration Options - Integration Options](./Device-Configuration-Options#integration-options) wiki page for instructions on how to configure the power behavior.
 
 When powering on the integration, the previously selected source will resume play; if the previously selected source has been deactivated due to inactivity, then it will automatically be reactivated and play will resume.  In the case of a Home Assistant restart, there is no previously selected source which will cause the [configuration options Default Player Device ID](./Device-Configuration-Options#default-player-device-id) to be selected if one was configured.  If the Default Player Device ID option was not configured, then the player will be in an IDLE state with nothing playing.
 
