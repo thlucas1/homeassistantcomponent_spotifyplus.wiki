@@ -42,6 +42,7 @@ The following custom services are provided by this integration.
 * [Player Media Play Context](#player-media-play-context)
 * [Player Media Play Track Favorites](#player-media-play-track-favorites)
 * [Player Media Play Tracks](#player-media-play-tracks)
+* [Player Media Seek](#player-media-seek)
 * [Player Resolve Device Id](#player-resolve-device-id)
 * [Player Set Repeat Mode](#player-set-repeat-mode)
 * [Player Set Shuffle Mode](#player-set-shuffle-mode)
@@ -1770,6 +1771,36 @@ data:
   entity_id: media_player.spotifyplus_john_s
   uris: spotify:track:6zd8T1PBe9JFHmuVnurdRp,spotify:track:1kWUud3vY5ij5r62zxpTRy
   position_ms: 50000
+```
+
+
+# Player Media Seek
+Seeks to the given absolute or relative position in the user's currently playing track for the specified Spotify Connect device.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `position_ms` (optional) - The absolute position in milliseconds to seek to; must be a positive number or zero if the `relativePositionMS` argument is specified. Passing in a position that is greater than the length of the track will cause the player to start playing the next song. Example = `25000` to start playing at the 25 second mark.
+- `device_id` (optional) - The id of the device this command is targeting.  If not supplied, the user's currently active device is the target.  If no device is active (or an "*" is specified), then the SpotifyPlus default device is activated.
+- `delay` (optional) - Time delay (in seconds) to wait AFTER issuing the command to the player.  This delay will give the spotify web api time to process the change before another command is issued.  Default is 0.50; value range is 0 - 10.
+- `relative_position_ms` (optional) - The relative position in milliseconds to seek to; can be a positive or negative number, or zero if the `positionMS` argument is specified. Example = `-10000` to seek behind by 10 seconds; `10000` to seek ahead by 10 seconds. 
+  
+#### Example YAML
+Seek ahead by 10 seconds (10000 milliseconds).
+```
+service: spotifyplus.player_media_seek
+data:
+  entity_id: media_player.spotifyplus_john_s
+  relative_position_ms: 10000
+  delay: 0
+```
+Seek behind by 25 seconds (25000 milliseconds)
+```
+service: spotifyplus.player_media_seek
+data:
+  entity_id: media_player.spotifyplus_john_s
+  relative_position_ms: -25000
+  delay: 0
 ```
 
 
