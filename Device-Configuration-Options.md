@@ -603,12 +603,30 @@ __Note that you must re-copy the credentials file to the spotifywebapiPython sto
 - [GitHub Repository](https://github.com/hassio-addons/addon-spotify-connect)
 - [Configuration Options](https://github.com/hassio-addons/addon-spotify-connect/blob/main/spotify/DOCS.md)
 
-### librespot Credentials Generator
-Use the following to generate the librespot `credentials.json` file manually via the [librespot-auth Credentials Generator](https://github.com/dspearson/librespot-auth) tool by Dominic Pearson.  Check out the repository link for requirements (`rustup`, etc).
 
-Note that you have to have some Linux knowledge on how to do this.  I was able to successfully build and run the script on my Windows 11 WSL Debian image.
+## librespot Credentials Generator
+`librespot-auth` is a simple program for populating a `credentials.json` file via Spotify's Zeroconf authentication.  It was developed by Dominic Pearson, and is hosted on the [librespot-auth Credentials Generator](https://github.com/dspearson/librespot-auth) GitHub repository.
 
-1) open a new terminal window on Linux.
+This program is useful in cases where you run librespot on remote hosts on a different network (thus complicating Zeroconf).  As of version 3.203.235 of the Spotify eSDK, the SpConnectionLoginPassword API has been removed.
+
+This program only needs to be ran initially, or whenever you change your Spotify password.  
+
+#### How librespot-auth Works
+While running on the same network as a Spotify client, it should appear as a Spotify Connect device with the given name. Select it once as an output device, and the Spotify client will transmit the required authentication blob. This blob is received by the application, written to the specified credentials path, and the application immediately exits.  
+
+#### librespot-auth Command-Line Arguments
+* `--name` - Spotify Connect device name (default: "Speaker").  Note that the name is not saved with the authorization credentials.  You should also avoid using spaces in the name, as some Spotify clients have trouble with spaces in the name.
+* `--path` - Target path for credentials file (default: `credentials.json`, relative to execution current directory).  
+* `--class` - Spotify Connect device class (default is "speaker").  Valid values are: `computer`, `tablet`, `smartphone`, `speaker`, `tv`, `avr`, `stb`, `audiodongle`, `gameconsole`, `castaudio`, `castvideo`, `automobile`, `smartwatch`, `chromebook`, `carthing`, `homething`.  Some users have pointed out that if you select a device type of class `computer` then premium is not required.
+
+#### How To Build librespot-auth
+The source code is written in the Rust programming language, so you must have the Rust compiler installed to build it.  Check out the [rust toolchain site](https://rustup.rs/) for more information on how to install the Rust compiler if required.
+
+__IMPORTANT__ - this should be done from a machine on the same network where you run your Spotify client (e.g. Spotify Desktop) from, ensuring no proxy is in use that may interfere with Zeroconf connectivity.
+
+Use the following steps to clone the repository to your local workspace, and build the binary executable.
+
+1) open a new terminal window on Linux.  This should run on any flavor of Linux; I personally use Windows 11 WSL Debian for mine, but I'm a Windows guy (don't hate me :) ).
 
 2) clone the `librespot-auth` github repository to your local machine.  
   `git clone https://github.com/dspearson/librespot-auth`
@@ -619,10 +637,28 @@ Note that you have to have some Linux knowledge on how to do this.  I was able t
 4) build the library.  
   `cargo build --release`
 
-5) execute the library.  
-  `./target/release/librespot-auth --name "Librespot-Auth" --class=computer`
+#### How To Execute librespot-auth
 
-6) copy `credentials.json` file to the Home Assistant storage folder location:
+Use the following steps to execute the program.  It should be ran from the same location where you built the binary using the [How To Build librespot-auth](#how-to-build-librespot-auth) instructions.
+
+1) execute the program.  
+  `./target/release/librespot-auth --name "Librespot-Auth" --class=computer`  
+
+    You should see the following console message:  
+    `Open Spotify and select output device: Librespot-Auth`
+
+2) Open the Spotify Desktop client from a machine on the same network as you ran this, ensuring no proxy is in use that may interfere with zeroconf.  Note that the Spotify Mobile client does not find devices immediately like the Spotify Desktop client does.  It is suggested that you use the Spotify Desktop client for this process.
+
+3) Use the Spotify client "Connect to a Device" menu to select the `Librespot-Auth` device name that you specified on the command-line in step 1 (or whatever you chose as the device name using the `--name` command-line option).
+
+4) The credentials are then saved to `credentials.json` in the provided path (using the `--path` command-line option).
+
+    You should see the following console message:  
+    `Credentials saved: credentials.json`
+
+    The tool should then exit, returning control back to the command prompt.
+
+5) copy `credentials.json` file to the Home Assistant storage folder location:
   `/config/.storage/SpotifyWebApiPython_librespot_credentials.json`.
 
 
