@@ -36,7 +36,7 @@ This page is fairly lengthy, so use the following index to get to where you want
   * [spotifyd Service librespot Support](#spotifyd-service-librespot-support)
   * [Spotify Connect AddOn librespot Support](#spotify-connect-addon-librespot-support)
   * [librespot Credentials Generator](#librespot-credentials-generator)
-* [Spotify Password Changes]()
+* [Spotify Password Changes](#spotify-password-changes)
 * [Common Spotify Connect Issues](#common-spotify-connect-issues)
   * [Disappearing Device ID's](#disappearing-device-ids)
 
