@@ -32,7 +32,7 @@ This page is fairly lengthy, so use the following index to get to where you want
   * [Python Environment Setup Instructions](#python-environment-setup-instructions)
   * [Token Creation Instructions](#token-creation-instructions)
 * [librespot Device Support](#librespot-device-support)
-  * [SpotifyPlus librespot Credentials File Format](#spotifyplus-librespot-credentials-file-format)
+  * [SpotifyPlus librespot Credentials File](#spotifyplus-librespot-credentials-file-format)
   * [spotifyd Service librespot Support](#spotifyd-service-librespot-support)
   * [Spotify Connect AddOn librespot Support](#spotify-connect-addon-librespot-support)
   * [librespot Credentials Generator](#librespot-credentials-generator)
@@ -501,15 +501,16 @@ The application must utilize librespot `discovery mode`, so that it will adverti
 You must also generate a librespot `credentials.json` file that contains cached Spotify credentials.  The contents of this file will not change, unless you change your Spotify password.  
 
 The location of the file can vary depending on the application that you are using - refer to the following topics for application-specific details:
-- [librespot via spotifyd Service](#librespot-via-spotifyd-service)
-- [librespot via Spotify Connect AddOn](#librespot-via-spotify-connect-addon)
+- [spotifyd Service librespot Support](#spotifyd-service-librespot-support)
+- [Spotify Connect AddOn librespot Support](#spotify-connect-addon-librespot-support)
 - [librespot Credentials Generator](#librespot-credentials-generator)
 
-Once you have a librespot credentials file, you must make a copy of it and place it in the Home Assistant storage folder with a new name: `/config/.storage/SpotifyWebApiPython_librespot_credentials.json`.  Note that the file path is case-sensitive on some operating systems.  
+### SpotifyPlus librespot Credentials File
+Once you have a librespot credentials file, you must make a copy of it and place it in the Home Assistant storage folder with a new name (file path is case-sensitive on some operating systems):
+`/config/.storage/SpotifyWebApiPython_librespot_credentials.json`.  
 
 __Note that you must re-generate / re-copy the librespot credentials file to the Home Assistant storage folder location if you update your Spotify password.__
 
-### SpotifyPlus librespot Credentials File Format
 The SpotifyPlus integration utilizes the `spotifywebapiPython` python library to connect to a Spotify Connect enabled device.  The library will read the contents of the librespot credentials file that is stored in the Home Assistant storage folder location, and pass them on to the Spotify Connect Zeroconf `addUser` endpoint to authenticate to Spotify.
 
 The librespot credentials file that is stored in the Home Assistant storage folder location is also known as the spotifywebapiPython librespot credentials file.  It's important to not confuse it with the standard librespot `credentials.json` file, even though the contents can be the same - but they can also be different.  
@@ -579,29 +580,27 @@ Use the following to generate the librespot credentials file for the `spotifyd` 
 
   4. Stop `spotifyd`. Make sure that in the cache directory that you set before, there is now a file called `credentials.json`.
 
-  5) copy `credentials.json` file to the Home Assistant storage folder location:
-   `/config/.storage/SpotifyWebApiPython_librespot_credentials.json`.
+At this point, you should have a valid `credentials.json` file.  Please refer to the [SpotifyPlus librespot Credentials File](#spotifyplus-librespot-credentials-file) topic for further instructions on how to utilize the credentials with the integration.
 
 #### spotifyd Service Helpful Links
 - [GitHub Repository](https://github.com/Spotifyd/spotifyd)
 - [Configuration File Options](https://docs.spotifyd.rs/config/File.html)
 - [spotifyD Installation on Linux](https://www.stableit.blog/2023/01/spotifyd-installation-ubuntu-linux-2204.html)
 - [WSL TCP Network Forwarding](https://github.com/microsoft/WSL/issues/4150#issuecomment-504209723) - if running spotifyD on Windows 11 WSL Debian Linux
+- [librespot-auth Credentials Generator](#librespot-credentials-generator)
+
 
 ### Spotify Connect AddOn librespot Support
 The Spotify Connect AddOn utilizes the `spotifyd` service, which in turn uses librespot to authenticate to Spotify and control the player.  As of 2024/08, the Spotify Connect AddOn can no longer authenticate using the username and password configuration options; you must initiate player control from a Spotify Client (mobile, desktop, etc), and then the player can be controlled from Home Assistant.  This is a big limitation, as it restricts you from starting the Spotify player directly from HA.
 
 There is a workaround for this limitation, and that is to copy the librespot authorization credentials to a file which can then be used by SpotifyPlus to authenticate to Spotify.  The integration will then pass the credentials on to the Spotify Connect Zeroconf `addUser` endpoint to authenticate to Spotify.  This is the same way the official Spotify apps do it, but they store the credentials on their own file systems.
 
-See the [librespot Credentials Generator](#librespot-credentials-generator) topic below for detailed instructions on how to generate the `credentials.json` file and where to place it for Spotifyplus integration access.
-
-After you generate the librespot credentials file, you must make a copy of it and place it in the spotifywebapiPython storage folder, using a new name: `/config/.storage/SpotifyWebApiPython_librespot_credentials.json`.  The file name is case-sensitive on some operating systems.  This is required, as the spotifywebapiPython library is not able to access the librespot credentials file from where it resides on whatever server is hosting your librespot application.
-
-__Note that you must re-copy the credentials file to the spotifywebapiPython storage location if you update your Spotify password.__
+See the [librespot-auth Credentials Generator](#librespot-credentials-generator) topic below for detailed instructions on how to generate the `credentials.json` file.
 
 #### Spotify Connect AddOn Helpful Links
 - [GitHub Repository](https://github.com/hassio-addons/addon-spotify-connect)
 - [Configuration Options](https://github.com/hassio-addons/addon-spotify-connect/blob/main/spotify/DOCS.md)
+- [librespot-auth Credentials Generator](#librespot-credentials-generator)
 
 
 ## librespot Credentials Generator
@@ -658,8 +657,7 @@ Use the following steps to execute the program.  It should be ran from the same 
 
     The tool should then exit, returning control back to the command prompt.
 
-5) copy `credentials.json` file to the Home Assistant storage folder location:
-  `/config/.storage/SpotifyWebApiPython_librespot_credentials.json`.
+At this point, you have a valid `credentials.json` file.  Please refer to the [SpotifyPlus librespot Credentials File](#spotifyplus-librespot-credentials-file) topic for further instructions on how to utilize the credentials with the integration.
 
 
 ## Spotify Password Changes
