@@ -1176,7 +1176,14 @@ The Spotify Connect discovery list is searched for the specified device value; t
 
 The `SpotifyConnectDevice` object is returned if a match is found; otherwise, a null value is returned.
 
-A user context switch will also be performed if a device id is resolved AND the active user of the device does not match the `SpotifyConnectUsername` argument specified on the class constructor.  The user context switch is bypassed if the `verifyUserContext` argument is False, or if the `SpotifyConnectUsername` was not supplied in the integration configuration options.  If the user context is to be switched, then a Disconnect will be issued if a user context is active on the device followed by a Connect to the user context specified on the class constructor.
+The device will be activated if it requires it, or if the caller forces us to do so (e.g. `activate_device: true`).  A Spotify Connect Zeroconf discovery process is initiated to search for the device connected to the local network.  It will then perform the following on the device:
+- call Spotify Zeroconf API `getInfo` endpoint to retrieve device information.  
+- call Spotify Zeroconf API `resetUsers` endpoint to disconnect the device.  This step is omitted for dynamic devices (see note below).  Note that this will force any users that are connected to the device off of the device.
+- call Spotify Zeroconf API `addUser` endpoint to connect the device.  This step is omitted for dynamic devices (see note below).  This should "re-awaken" the device if necessary, and make it ready for immediate use.
+
+Dynamic Spotify Connect devices are not processed by this method, as they are temporary devices and are already active and in the device list.  These devices are not found in Zeroconf discovery process, and only exist in the player device list.  These are usually Spotify Connect web or mobile players with temporary device id's.  
+
+Note that the [SpotifyConnectUsername](./Device-Configuration-Options#spotify-connect-device-username), [SpotifyConnectPassword](./Device-Configuration-Options#spotify-connect-device-password), and [SpotifyConnectLoginId](./Device-Configuration-Options#spotify-connect-device-loginid) configuration options must be specified in order to use this method.  Depending on the device, they can all be required in order to reactivate a Spotify Connect device.
 
 This service will return service response data.
 
@@ -1568,11 +1575,14 @@ result:
 # Player Activate Devices
 Activates all static Spotify Connect player devices, and (optionally) switches the active user context to the current user context.
 
-A Zeroconf discovery process is initiated to search for all Spotify Connect devices connected to the local network.  A Spotify Zeroconf API `getInfo` call is then issued for each device that was found to retrieve device information.  A Spotify Zeroconf API `addUser` call is also issued for each device that does not have an active user context established, OR if the currently active user context does not match the `Spotify Connect Username` value specified in the integration configuration options and the `verify_user_context` argument is True.
-
-The user context switch is bypassed if the `verify_user_context` argument is False.  If the user context is to be switched, then a Disconnect will be issued if a user context is active on the device followed by a Connect to the user context specified in the integration configuration options.
+A Zeroconf discovery process is initiated to search for all Spotify Connect devices connected to the local network.  It will then iterate through the returned devices and perform the following on each one:  
+- call Spotify Zeroconf API `getInfo` endpoint to retrieve device information.  
+- call Spotify Zeroconf API `resetUsers` endpoint to disconnect the device.  This step is omitted for dynamic devices (see note below).  Note that this will force any users that are connected to the device off of the device.
+- call Spotify Zeroconf API `addUser` endpoint to connect the device.  This step is omitted for dynamic devices (see note below).  This should "re-awaken" the device if necessary, and make it ready for immediate use.
 
 Dynamic Spotify Connect devices are not processed by this method, as they are temporary devices and are already active and in the device list.  These devices are not found in Zeroconf discovery process, and only exist in the player device list.  These are usually Spotify Connect web or mobile players with temporary device id's.  
+
+Note that the [SpotifyConnectUsername](./Device-Configuration-Options#spotify-connect-device-username), [SpotifyConnectPassword](./Device-Configuration-Options#spotify-connect-device-password), and [SpotifyConnectLoginId](./Device-Configuration-Options#spotify-connect-device-loginid) configuration options must be specified in order to use this method.  They are all required in order to reactivate a Spotify Connect device.
 
 This service will return service response data.
 
@@ -1805,76 +1815,10 @@ data:
 
 
 # Player Resolve Device ID
+
+__Deprecated - this method will be removed in a future release.  Use the [Get Spotify Connect Device](#get-spotify-connect-device) method instead.__
+
 Resolves a Spotify Connect device identifier from a specified device id, name, alias id, or alias name.  This will ensure that the device id can be found on the network, as well as connect to the device if necessary with the current user context. 
-
-A Zeroconf discovery process is initiated to search for all Spotify Connect devices connectedto the local network.  A Spotify Zeroconf API `getInfo` call is then issued for each device that was found, searching for a match on the `device_value` argument.  Depending on the format of the `device_value`, the search will match on either a Device ID or RemoteName as well as any alias ID's or Names that are in use (for multi-room configurations).  
-
-The device ID value is returned if a match is found; otherwise, null is returned.
-
-A user context switch will also be performed if a device id is resolved AND the active user of the device does not match the `Spotify Connect Username` value specified in the integration configuration options.  The user context switch is bypassed if the `verify_user_context` argument is False, or if the `Spotify Connect Username` was not supplied in the integration configuration options.  If the user context is to be switched, then a Disconnect will be issued if a user context is active on the device followed by a Connect to the user context specified in the integration configuration options.
-
-This service will return service response data.
-
-#### Parameters
-All parameters are required unless otherwise noted.
-- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
-- `device_value` - The device id (e.g. '0d1841b0976bae2a3a310dd74c0f337465899bc8') or name (e.g. 'Bose-ST10-1') value to resolve.  
-- `verify_user_context` (optional) - If True, the active user context of the resolved device is checked to ensure it matches the user context specified in the integration configuration options. If False, the user context will not be checked.  Default is True.  
-- `verify_timeout` (optional) - Time delay (in seconds) to wait AFTER issuing the final Connect command (if necessary). This delay will give the spotify web api time to process the device list change before another command is issued.  Default is 5.0; value range is 0 - 10.  
-  
-#### Example YAML
-Resolve Spotify Connect player device by it's name value.
-```
-service: spotifyplus.player_resolve_device_id
-data:
-  entity_id: media_player.spotifyplus_john_s
-  device_value: Bose-ST10-1
-  verify_user_context: true
-  verify_timeout: 5
-```
-
-#### Example Response
-A dictionary that contains the following keys:
-- `user_profile`: A (partial) user profile that retrieved the result.
-- `result`: A `string` object that contains result details.
-```
-user_profile:
-  country: US
-  display_name: John Smith
-  email: jsmith@maildomain.com
-  id: 3758dfdsfjk435hjk6k79lm0n3c4
-  product: premium
-  type: user
-  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
-result: 30fbc80e35598f3c242f2120413c943dfd9715fe
-```
-
-#### Example YAML
-Resolve Spotify Connect player device by it's ID value.
-```
-service: spotifyplus.player_resolve_device_id
-data:
-  entity_id: media_player.spotifyplus_john_s
-  device_value: 30fbc80e35598f3c242f2120413c943dfd9715fe
-  verify_user_context: true
-  verify_timeout: 5
-```
-
-#### Example Response
-A dictionary that contains the following keys:
-- `user_profile`: A (partial) user profile that retrieved the result.
-- `result`: A `string` object that contains result details.
-```
-user_profile:
-  country: US
-  display_name: John Smith
-  email: jsmith@maildomain.com
-  id: 3758dfdsfjk435hjk6k79lm0n3c4
-  product: premium
-  type: user
-  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
-result: 30fbc80e35598f3c242f2120413c943dfd9715fe
-```
 
 
 # Player Set Repeat Mode
