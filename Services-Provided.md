@@ -1294,7 +1294,7 @@ This service gathers Spotify Connect device information from Zeroconf (for stati
 process, but still exist in the player device list.  These are usually Spotify Connect
 web or mobile players with temporary device id's.
 
-Note that only certain properties of the returned `Device` objects are populated, as the information is gathered from both static and dynamic devices.  The populated properties are: `id`, `name`, and `type`.
+Note that only certain properties of the returned `DeviceResult` objects are populated if `IsDynamicDevice: true`, as the information is gathered from a dynamic device.
 
 This service will return service response data.
 
@@ -1314,7 +1314,7 @@ data:
 #### Example Response
 A dictionary that contains the following keys:
 - `user_profile`: A (partial) user profile that retrieved the result.
-- `result`: A list of `Device` objects that contain the device details, sorted by name.
+- `result`: A `SpotifyConnectDevices` object that contain the device details.
 ```
 user_profile:
   country: US
@@ -1325,38 +1325,78 @@ user_profile:
   type: user
   uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
 result:
-  - id: 30fbc80e35598f3c242f2120413c943dfd9715fe
-    is_active: true
-    is_private_session: false
-    is_restricted: false
-    name: Bose-ST10-1
-    supports_volume: false
-    type: SPEAKER
-    volume_percent: 0
-  - id: 5d4931f9d0684b625d702eaa24137b2c1d99539c
-    is_active: true
-    is_private_session: false
-    is_restricted: false
-    name: Bose-ST10-2
-    supports_volume: false
-    type: SPEAKER
-    volume_percent: 0
-  - id: 3756903295ba7b47f8c36fc9a4ff7d833431a667
-    is_active: true
-    is_private_session: false
-    is_restricted: false
-    name: Bose-ST300
-    supports_volume: false
-    type: SPEAKER
-    volume_percent: 0
-  - id: 753b8ed0c25b783c48c4dea784cd4ce8c29030f5
-    is_active: true
-    is_private_session: false
-    is_restricted: false
-    name: Web Player (Chrome)
-    supports_volume: false
-    type: Computer
-    volume_percent: 0
+  AgeLastRefreshed: 0.004431962966918945
+  DateLastRefreshed: 1728347123.171437
+  ItemsCount: 5
+  Items:
+    - Id: 30fbc80e35598f3c242f2120413c943dfd9715fe
+      Name: Bose-ST10-1
+      Title: Bose-ST10-1 (30fbc80e35598f3c242f2120413c943dfd9715fe)
+      WasReConnected: false
+      DeviceInfo:
+        SpotifyError: 0
+        Status: 101
+        StatusString: OK
+        ResponseSource: null
+        AccountReq: DONTCARE
+        ActiveUser: thlucas2010@gmail.com
+        Aliases: []
+        Availability: ""
+        BrandDisplayName: Bose
+        ClientId: 79ebcb2168936e9a892e795557931810
+        DeviceId: 30fbc80e35598f3c242f2120413c943dfd9715fe
+        DeviceType: SPEAKER
+        GroupStatus: NONE
+        LibraryVersion: 3.88.29-gc4d4bb01
+        ModelDisplayName: Soundtouch
+        ProductId: 70001
+        PublicKey: eDzNVMgBm6bOGx ... cdK
+        RemoteName: Bose-ST10-1
+        ResolverVersion: "0"
+        Scope: streaming
+        SupportedCapabilities: null
+        SupportedDrmMediaFormats: []
+        TokenType: accesstoken
+        Version: 2.7.1
+        VoiceSupport: "YES"
+        HasActiveUser: true
+        HasAliases: false
+        IsAvailable: true
+        IsBrandSonos: false
+        IsActiveDevice: false
+        IsInDeviceList: true
+      DiscoveryResult:
+        DeviceName: Bose-ST10-1
+        Domain: .local
+        HostIpAddress: 192.168.1.81
+        HostIpAddresses:
+          - 192.168.1.81
+        HostIpPort: 8200
+        HostTTL: 120
+        IsDynamicDevice: false
+        Key: bose-st10-1._spotify-connect._tcp.local.
+        Name: Bose-ST10-1._spotify-connect._tcp.local.
+        Priority: 0
+        OtherTTL: 4500
+        Server: Bose-SM2-3415670beeae.local.
+        ServerKey: bose-sm2-3415670beeae.local.
+        ServiceType: _spotify-connect._tcp.local.
+        Weight: 0
+        Properties:
+          - Name: CPath
+            Value: /zc
+          - Name: VERSION
+            Value: "1.0"
+        SpotifyConnectCPath: /zc
+        SpotifyConnectIsInDeviceList: false
+        SpotifyConnectVersion: "1.0"
+        ZeroconfApiEndpointAddUser: http://192.168.1.81:8200/zc?action=addUser&version=1.0
+        ZeroconfApiEndpointGetInformation: http://192.168.1.81:8200/zc?action=getInfo&version=1.0
+        ZeroconfApiEndpointResetUsers: http://192.168.1.81:8200/zc?action=resetUsers&version=1.0
+    - Id: 5d4931f9d0684b625d702eaa24137b2c1d99539c
+      Name: Bose-ST10-2
+      Title: Bose-ST10-2 (5d4931f9d0684b625d702eaa24137b2c1d99539c)
+... truncated for example
 ```
 
 
