@@ -28,6 +28,7 @@ The following custom services are provided by this integration.
 * [Get Player Recent Tracks](#get-player-recent-tracks)
 * [Get Playlist](#get-playlist)
 * [Get Playlist Favorites](#get-playlist-favorites)
+* [Get Playlist Items](#get-playlist-items)
 * [Get Show](#get-show)
 * [Get Show Episodes](#get-show-episodes)
 * [Get Show Favorites](#get-show-favorites)
@@ -1047,6 +1048,51 @@ result:
 ```
 
 
+# Get Playlist Items
+Get full details of the items of a playlist owned by a Spotify user.
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
+- `playlist_id` (optional) - The Spotify ID of the playlist (e.g. `5v5ETK9WFXAnGQ3MRubKuE`).  If null, the currently playing playlist uri id value is used.
+- `limit` (optional) - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
+- `offset` (optional) - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
+- `market` (optional) - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.
+- `fields` (optional) - Filters for the query; a comma-separated list of the fields to return. If omitted, all fields are returned. For example, specify 'items(track(name,uri))' to get just the playlist's track names and URIs.
+- `additional_types` (optional) - A comma-separated list of item types that your client supports besides the default track type.  Valid types are 'track' and 'episode'.
+- `limit_total` (optional) - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
+
+#### Example YAML
+```
+service: spotifyplus.get_playlist_items
+data:
+  entity_id: media_player.spotifyplus_john_s
+  playlist_id: 5v5ETK9WFXAnGQ3MRubKuE
+  fields: items(track(name,uri))
+  additional_types: track
+  limit_total: 100
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A `PlaylistPage` object that contains the playlist item information.
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result:
+  ... <data truncated for brevity - same results as Spotify Web API returns>
+```
+
+
 # Get Show
 Get Spotify catalog information for a single show identified by its unique Spotify ID.
 
@@ -1056,7 +1102,7 @@ This service will return service response data.
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
 - `show_id` (optional) - The Spotify ID for the show.  If omitted, the currently playing show uri id value is used.   Example: `5CfCWKI5pZ28U0uOzXkDHe`
-- `market` - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.
+- `market` (optional) - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.
 
 #### Example YAML
 ```
