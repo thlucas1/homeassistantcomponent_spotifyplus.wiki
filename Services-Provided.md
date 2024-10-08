@@ -4,6 +4,7 @@ The following custom services are provided by this integration.
 * [Check Artists Following](#check-artists-following)
 * [Check Audiobook Favorites](#check-audiobook-favorites)
 * [Check Episode Favorites](#check-episode-favorites)
+* [Check Playlist Followers](#check-playlist-followers)
 * [Check Show Favorites](#check-show-favorites)
 * [Check Track Favorites](#check-track-favorites)
 * [Follow Artists](#follow-artists)
@@ -174,6 +175,25 @@ Check if nowplaying playing episode is in current user favorites.
 service: spotifyplus.check_episode_favorites
 data:
   entity_id: media_player.spotifyplus_john_s
+```
+
+
+# Check Playlist Followers
+Check to see if the current user is following a specified playlist.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `playlist_id` - The Spotify ID of the playlist (e.g. `3cEYpjA9oz9GiPac4AsH4n`).
+- `user_ids` (optional, __Deprecated__) - must contain the current user's Spotify Username; Maximum of 1 id.  Omit to default to current user name.
+  
+#### Example YAML
+Check if specified playlist is followed by the current user.
+```
+service: spotifyplus.check_playlist_followers
+data:
+  entity_id: media_player.spotifyplus_john_s
+  playlist_id: 3cEYpjA9oz9GiPac4AsH4n
 ```
 
 
