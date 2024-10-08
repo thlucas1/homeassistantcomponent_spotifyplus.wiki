@@ -16,6 +16,7 @@ The following custom services are provided by this integration.
 * [Get Artist](#get-artist)
 * [Get Artists Albums](#get-artist-albums)
 * [Get Artists Followed](#get-artists-followed)
+* [Get Audiobook Chapters](#get-audiobook-chapters)
 * [Get Audiobook Favorites](#get-audiobook-favorites)
 * [Get Browse Categories](#get-browse-categories)
 * [Get Category Playlists](#get-category-playlists)
@@ -560,6 +561,47 @@ result:
 ```
 
 
+# Get Audiobook Chapters
+Get Spotify catalog information about an audiobook's chapters.
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
+- `audiobook_id` (optional) - The Spotify ID for the audiobook (e.g. `74aydHJKgYz3AIq3jjBSv1`). If null, the currently playing audiobook uri id value is used.
+- `limit` (optional) - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
+- `offset` (optional) - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
+- `market` - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.
+- `limit_total` (optional) - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
+
+#### Example YAML
+```
+service: spotifyplus.get_audiobook_chapters
+data:
+  entity_id: media_player.spotifyplus_john_s
+  audiobook_id: 74aydHJKgYz3AIq3jjBSv1
+  limit_total: 100
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A `ChapterPageSimplified` object that contains audiobook chapter information.
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result:
+  ... <data truncated for brevity - same results as Spotify Web API returns>
+```
+
+
 # Get Audiobook Favorites
 Get a list of the audiobooks saved in the current Spotify user's 'Your Library'.
 
@@ -584,7 +626,7 @@ data:
 #### Example Response
 A dictionary that contains the following keys:
 - `user_profile`: A (partial) user profile that retrieved the result.
-- `result`: A `AudiobookPageSimplified` object that contains playlist information.
+- `result`: A `AudiobookPageSimplified` object that contains audiobook favorite information.
 ```
 user_profile:
   country: US
