@@ -32,6 +32,7 @@ This page is fairly lengthy, so use the following index to get to where you want
   * [Python Environment Setup Instructions](#python-environment-setup-instructions)
   * [Token Creation Instructions](#token-creation-instructions)
 * [librespot Device Support](#librespot-device-support)
+  * [Snapcast Server librespot Support](#snapcast-server-librespot-support)
   * [SpotifyPlus librespot Credentials File](#spotifyplus-librespot-credentials-file-format)
   * [spotifyd Service librespot Support](#spotifyd-service-librespot-support)
   * [Spotify Connect AddOn librespot Support](#spotify-connect-addon-librespot-support)
@@ -566,14 +567,53 @@ The multi-credential file format looks like this:
 
 The following topics discuss how to generate the `credentials.json` file for various applications that utilize librespot.
 
+
+### Snapcast Server librespot Support
+Snapcast can use the librespot stream source to authenticate to Spotify and control the player.  These instructions are for the `librespot` stream source, and will not work for other Snapcast server stream sources.
+
+The snapcast server librespot stream sources must be ran in "discovery mode", which will advertise them as Spotify Connect devices to the local network.  This means that you cannot use the following options in the librespot stream source configuration: `username`, `password`.  If configured correctly, you should see the line `no usable credentials found, enabling discovery` in the snapcast server logs.
+
+When ran in "dicovery mode", the snapcast server will store the librespot `credentials.json` file to the location specified by the ["cache" librespot configuration parameter](https://github.com/badaix/snapcast/blob/develop/doc/configuration.md#librespot) (e.g. `/tmp/snapserver-cache/credentials.json`).
+
+After you generate the librespot credentials file, you must make a copy of it and place it in the Home Assistant storage folder so that the SpotifyPlus integration can access it.  This is required, as the SpotifyPlus integration is not able to access the librespot credentials file from where it resides on whatever server is hosting your librespot application.  Please refer to the [SpotifyPlus librespot Credentials File](#spotifyplus-librespot-credentials-file) topic for further instructions on how to utilize the librespot credentials with the integration.
+
+Use the following to generate the librespot credentials file for the `snapserver` service.
+
+  1. Edit the `/etc/snapserver.conf` to add the cache parameter to one of your defined librespot stream source devices (which Snapcast calls a "source").  Note that this only needs to be done for a single device, as it is assumed that the same credentials are used across multiple devices.
+
+      Example:  
+        `source = spotify:///librespot?bitrate=320&devicename=All Speakers&cache=/tmp/snapserver-cache`
+
+  2. Restart the Snapcast server.  
+    `sudo systemctl restart snapserver`
+
+  3. Connect with any of the official Spotify clients (e.g. Mobile, Desktop, etc) to the Snapcast device that you configured the cache for (in step 1).  In this example, it's "All Speakers".
+
+  4. Revert the change in /etc/snapserver.conf and restart the server again.  
+    `source = spotify:///librespot?bitrate=320&devicename=All Speakers`  
+    `sudo systemctl restart snapserver`
+
+  5. Grab the librespot credentials from /tmp/snapserver-cache/credentials.json. Then copy it over to SpotifyWebApiPython_librespot_credentials.json per your instructions.
+
+At this point, you should have a valid librespot `credentials.json` file, located in the cache path; in this example it's `/tmp/snapserver-cache/credentials.json`, as specified in step 1.  
+
+Please refer to the [SpotifyPlus librespot Credentials File](#spotifyplus-librespot-credentials-file) topic for further instructions on how to utilize the librespot credentials with the integration.
+
+#### Snapcast Server Helpful Links
+- [GitHub Repository](https://github.com/badaix/snapcast/)
+- [Snapcast Server Configuration Options](https://github.com/badaix/snapcast/?tab=readme-ov-file#configuration)
+- [librespot Snapcast Configuration Options](https://github.com/badaix/snapcast/blob/develop/doc/configuration.md#librespot)
+- [HA Snapcast Integration](https://www.home-assistant.io/integrations/snapcast/)
+- [Snapcast Server Installation on Linux](https://github.com/badaix/snapcast/?tab=readme-ov-file#installation)
+- [librespot-auth Credentials Generator](#librespot-credentials-generator)
+
+
 ### spotifyd Service librespot Support
 The spotifyd Service uses librespot to authenticate to Spotify and control the player.  The service must be ran in "discovery mode", which will advertise itself as a Spotify Connect device to the local network.  This means that you cannot use the following options in the service configuration options: `username`, `username_cmd`, `password`.  If configured correctly, you should see the line `no usable credentials found, enabling discovery` in the spotifyd service logs.
 
 When ran in "dicovery mode", the spotifyd service will store the librespot `credentials.json` file to the location specified by the `CACHE_PATH` configuration setting (e.g. `/home/<user>/.cache/spotifyd/credentials.json`).
 
-After you generate the librespot credentials file, you must make a copy of it and place it in the Home Assistant storage folder, using a new name: `/config/.storage/SpotifyWebApiPython_librespot_credentials.json`.  The file name is case-sensitive on some operating systems.  This is required, as the SpotifyPlus integration is not able to access the librespot credentials file from where it resides on whatever server is hosting your librespot application.
-
-__Note that you must re-copy the credentials file to the spotifywebapiPython storage location if you update your Spotify password.__
+After you generate the librespot credentials file, you must make a copy of it and place it in the Home Assistant storage folder so that the SpotifyPlus integration can access it.  This is required, as the SpotifyPlus integration is not able to access the librespot credentials file from where it resides on whatever server is hosting your spotifyd service.  Please refer to the [SpotifyPlus librespot Credentials File](#spotifyplus-librespot-credentials-file) topic for further instructions on how to utilize the librespot credentials with the integration.
 
 Use the following to generate the librespot credentials file for the `spotifyd` service.
 
@@ -585,7 +625,10 @@ Use the following to generate the librespot credentials file for the `spotifyd` 
 
   4. Stop `spotifyd`. Make sure that in the cache directory that you set before, there is now a file called `credentials.json`.
 
-At this point, you should have a valid `credentials.json` file.  Please refer to the [SpotifyPlus librespot Credentials File](#spotifyplus-librespot-credentials-file) topic for further instructions on how to utilize the credentials with the integration.
+At this point, you should have a valid librespot `credentials.json` file, located in the cache path; in this example it's `/home/<user>/.cache/spotifyd/credentials.json`, as specified in step 1.  
+
+Please refer to the [SpotifyPlus librespot Credentials File](#spotifyplus-librespot-credentials-file) topic for further instructions on how to utilize the librespot credentials with the integration.
+
 
 #### spotifyd Service Helpful Links
 - [GitHub Repository](https://github.com/Spotifyd/spotifyd)
@@ -600,7 +643,7 @@ The Spotify Connect AddOn utilizes the `spotifyd` service, which in turn uses li
 
 There is a workaround for this limitation, and that is to copy the librespot authorization credentials to a file which can then be used by SpotifyPlus to authenticate to Spotify.  The integration will then pass the credentials on to the Spotify Connect Zeroconf `addUser` endpoint to authenticate to Spotify.  This is the same way the official Spotify apps do it, but they store the credentials on their own file systems.
 
-See the [librespot-auth Credentials Generator](#librespot-credentials-generator) topic below for detailed instructions on how to generate the `credentials.json` file.
+See the [librespot-auth Credentials Generator](#librespot-credentials-generator) topic below for detailed instructions on how to generate the librespot `credentials.json` file.
 
 #### Spotify Connect AddOn Helpful Links
 - [GitHub Repository](https://github.com/hassio-addons/addon-spotify-connect)
@@ -662,11 +705,13 @@ Use the following steps to execute the program.  It should be ran from the same 
 
     The tool should then exit, returning control back to the command prompt.
 
-At this point, you have a valid `credentials.json` file.  Please refer to the [SpotifyPlus librespot Credentials File](#spotifyplus-librespot-credentials-file) topic for further instructions on how to utilize the credentials with the integration.
+At this point, you should have a valid librespot `credentials.json` file, located in the listed `Credentials saved` path.
+
+Please refer to the [SpotifyPlus librespot Credentials File](#spotifyplus-librespot-credentials-file) topic for further instructions on how to utilize the librespot credentials with the integration.
 
 
 ## Spotify Password Changes
-Use the following checklist when updating your Spotify Password.  These are various places that your Spotify credentials could be specified or indirectly accessed.
+Use the following checklist when updating your Spotify Password.  These are various places that your Spotify credentials could be specified in / indirectly accessed from.
 
 - [Spotify.com](https://open.spotify.com/)
 
@@ -674,13 +719,15 @@ Use the following checklist when updating your Spotify Password.  These are vari
   - [SpotifyPlus configuration options](http://homeassistant.local:8123/config/integrations/integration/spotifyplus)
   - [Application Credentials](http://homeassistant.local:8123/config/application_credentials) (do you need to re-authorize?)
   - librespot cached credentials
-   `/config/.storage/SpotifyWebApiPython_librespot_credentials.json`)
+   `/config/.storage/SpotifyWebApiPython_librespot_credentials.json`
 
 - Home Assistant AddOns:
   - [SpotifyConnect configuration options](http://homeassistant.local:8123/hassio/addon/a0d7b954_spotify/config)
 
-- librespot / spotifyD cached credentials
+- spotifyd / librespot cached credentials
   - `/home/<user>/.cache/spotifyd/credentials.json`
+
+- [Snapcast librespot cached credentials](#snapcast-server-librespot-support)
 
 - Device manufacturer applications (web, desktop, mobile, etc)
   - Bose Soundtouch App
