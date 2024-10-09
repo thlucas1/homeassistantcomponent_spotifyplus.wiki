@@ -567,7 +567,7 @@ Get Spotify catalog information about an audiobook's chapters.
 This service will return service response data.
 
 #### Parameters
-All parameters are required unless otherwise noted.
+All parameters are required unless otherwise noted.  
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
 - `audiobook_id` (optional) - The Spotify ID for the audiobook (e.g. `74aydHJKgYz3AIq3jjBSv1`). If null, the currently playing audiobook uri id value is used.
 - `limit` (optional) - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
