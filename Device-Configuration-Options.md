@@ -508,10 +508,11 @@ The application must utilize librespot `discovery mode`, so that it will adverti
 You must also generate a librespot `credentials.json` file that contains cached Spotify credentials.  The contents of this file will not change, unless you change your Spotify password.  
 
 The location of the file can vary depending on the application that you are using - refer to the following topics for application-specific details:
-- [Snapcast Server librespot Support](#snapcast-server-librespot-support)
-- [spotifyd Service librespot Support](#spotifyd-service-librespot-support)
-- [Spotify Connect AddOn librespot Support](#spotify-connect-addon-librespot-support)
-- [librespot Credentials Generator](#librespot-credentials-generator)
+* [Snapcast Server librespot Support](#snapcast-server-librespot-support)
+* [SpoCon Service librespot Support](#spocon-service-librespot-support)
+* [spotifyd Service librespot Support](#spotifyd-service-librespot-support)
+* [Spotify Connect AddOn librespot Support](#spotify-connect-addon-librespot-support)
+* [librespot Credentials Generator](#librespot-credentials-generator)
 
 ### SpotifyPlus librespot Credentials File
 Once you have a librespot credentials file, you must make a copy of it and place it in the Home Assistant storage folder with a new name (file path is case-sensitive on some operating systems):
@@ -527,7 +528,7 @@ The standard librespot credentials file format only supports a single credential
 
 But what if you want to support multiple users?  The spotifywebapiPython librespot credentials file supports this by extending the format of the credentials file; it understands both single credential and multi-credential formats.  
 
-If you have multiple librespot / spotifyD users, then you will want to utilize the multi-credential format for the spotifywebapiPython librespot credentials file.  It's very easy to convert the spotifywebapiPython librespot credentials file to a multi-credential format - just add the starting bracket `[` at the beginning of the file, and the ending bracket `]` at the end of the file (see examples below).  This turns the file contents into an array of credential items.  You can then add as many user credentials that you need; just be sure to add the separating comma between the credential entries.
+If you have multiple librespot users, then you will want to utilize the multi-credential format for the spotifywebapiPython librespot credentials file.  It's very easy to convert the spotifywebapiPython librespot credentials file to a multi-credential format - just add the starting bracket `[` at the beginning of the file, and the ending bracket `]` at the end of the file (see examples below).  This turns the file contents into an array of credential items.  You can then add as many user credentials that you need; just be sure to add the separating comma between the credential entries.
 
 Note - do not convert the standard librespot `cedentials.json` file to a multi-user format, as librespot will not understand it!
 
@@ -594,8 +595,6 @@ Use the following to generate the librespot credentials file for the `snapserver
   4. Revert the change in /etc/snapserver.conf and restart the server again.  
     `source = spotify:///librespot?bitrate=320&devicename=All Speakers`  
     `sudo systemctl restart snapserver`
-
-  5. Grab the librespot credentials from /tmp/snapserver-cache/credentials.json. Then copy it over to SpotifyWebApiPython_librespot_credentials.json per your instructions.
 
 At this point, you should have a valid librespot `credentials.json` file, located in the cache path; in this example it's `/tmp/snapserver-cache/credentials.json`, as specified in step 1.  
 
