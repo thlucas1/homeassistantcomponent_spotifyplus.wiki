@@ -33,6 +33,7 @@ This page is fairly lengthy, so use the following index to get to where you want
   * [Token Creation Instructions](#token-creation-instructions)
 * [librespot Device Support](#librespot-device-support)
   * [Snapcast Server librespot Support](#snapcast-server-librespot-support)
+  * [SpoCon Service librespot Support](#spocon-service-librespot-support)
   * [SpotifyPlus librespot Credentials File](#spotifyplus-librespot-credentials-file-format)
   * [spotifyd Service librespot Support](#spotifyd-service-librespot-support)
   * [Spotify Connect AddOn librespot Support](#spotify-connect-addon-librespot-support)
@@ -606,6 +607,55 @@ Please refer to the [SpotifyPlus librespot Credentials File](#spotifyplus-libres
 - [librespot Snapcast Configuration Options](https://github.com/badaix/snapcast/blob/develop/doc/configuration.md#librespot)
 - [HA Snapcast Integration](https://www.home-assistant.io/integrations/snapcast/)
 - [Snapcast Server Installation on Linux](https://github.com/badaix/snapcast/?tab=readme-ov-file#installation)
+- [librespot-auth Credentials Generator](#librespot-credentials-generator)
+
+
+### SpoCon Service librespot Support
+SpoCon is a Spotify Connect for Debian package and associated repository which thinly wraps the librespot-java library. It works out of the box on all three revisions of the Pi, immediately after installation.
+
+Adjust your SpoCon `/opt/spocon/config.toml` configuration settings to use the following options for librespot Zeroconf authentication:
+
+```
+# Spotify Connect device name and info
+deviceName = "My-Spocon"
+deviceType = "COMPUTER" 
+preferredLocale = "en"
+
+[auth] # use zeroconf authentication (no username, password, blob)
+strategy = "ZEROCONF"
+
+[zeroconf] # listen on all interfaces, and bind to specific port 8600
+listenPort = 8600
+listenAll = true
+
+[cache] # enable cache path for librespot auth credentials
+enabled = true
+dir = "./cache/"
+doCleanUp = true
+```
+
+That should force SpoCon to advertise itself via Zeroconf / mdns on port 8600. I just picked 8600 out of the blue, you can choose whatever port you want. I like a dedicated (vs random) port, in case you need to open firewalls. If you do have to open firewalls, open activity for 8600 TCP and 5353 UDP (mdns advertise).
+
+I would also avoid spaces in the `deviceName` parameter, as some Spotify Clients have issues with handling spaces in the name.
+
+You must also enable the `[cache]` settings section so that librespot can store its `credentials.json` file.  This file contains the authorization credentials that are sent from the Spotify client, which will be used by the SpotifyPlus integration.
+
+Use the following to generate the librespot credentials file for the SpoCon service.
+
+  1. Edit the SpoCon `/opt/spocon/config.toml` configuration settings as described above.  Zeroconf discovery mode should be enabled, and cache enabled with a specified directory.
+
+  2. Restart the SpoCon service to apply configuration settings.  
+    `sudo systemctl restart spocon`
+
+  3. Connect with any of the official Spotify clients (e.g. Desktop, Mobile, etc) to the configured SpoCon device.  In this example, it's "My-Spocon".
+
+At this point, you should have a valid librespot `credentials.json` file, located in the cache directory.  In this example, it's `./cache/credentials.json`.  
+
+Please refer to the [SpotifyPlus librespot Credentials File](#spotifyplus-librespot-credentials-file) topic for further instructions on how to utilize the librespot credentials with the integration.
+
+#### Snapcast Server Helpful Links
+- [SpoCon Configuration Options](https://spocon.github.io/spocon/)
+- [librespot-java GitHub Repository](https://github.com/librespot-org/librespot-java)
 - [librespot-auth Credentials Generator](#librespot-credentials-generator)
 
 
