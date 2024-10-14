@@ -20,6 +20,7 @@ The following custom services are provided by this integration.
 * [Get Audiobook Favorites](#get-audiobook-favorites)
 * [Get Browse Categories](#get-browse-categories)
 * [Get Category Playlists](#get-category-playlists)
+* [Get Chapter](#get-chapter)
 * [Get Episode](#get-episode)
 * [Get Episode Favorites](#get-episode-favorites)
 * [Get Featured Playlists](#get-featured-playlists)
@@ -722,6 +723,43 @@ result:
   ... <data truncated for brevity - same results as Spotify Web API returns>
 message:
   message: Popular Playlists
+```
+
+
+# Get Chapter
+Get Spotify catalog information for a single audiobook chapter identified by its unique Spotify ID.
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
+- `chapter_id` (optional) - The Spotify ID for the chapter.  If omitted, the currently playing chapter uri id value is used.   Example: `3V0yw9UDrYAfkhAvTrvt9Y`
+- `market` - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.
+
+#### Example YAML
+```
+service: spotifyplus.get_chapter
+data:
+  entity_id: media_player.spotifyplus_john_s
+  chapter_id: 3V0yw9UDrYAfkhAvTrvt9Y
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A `Chapter` object that contain the audiobook chapter details.
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result:
+  ... <data truncated for brevity - same results as Spotify Web API returns>
 ```
 
 
