@@ -296,7 +296,9 @@ _Figure 6a - Default Device ID Selection_
 <img src="images/DeviceConfig/ServiceOptions_02DefaultDevice.png?v01_20240225">  
 
 ### Spotify Connect Device LoginId
-This option contains the Spotify Connect canonical login ID (e.g. `3758dfdsfjk435hjk6k79lm0n3c4`) used to login to a Spotify Connect device.  This MUST be the canonical equivalent value of the `spotifyConnectUsername` value.  This value can easily be found using the Spotify Developer Web portal, using the [Get Current Users profile](https://developer.spotify.com/documentation/web-api/reference/get-current-users-profile) service.  Click on the `Try It` button, then find the `id` response value.  It will look something like this: `31l77y75hfnhk79f7gk6jkk878mg`.
+This option contains the Spotify Connect canonical login ID (e.g. `3758dfdsfjk435hjk6k79lm0n3c4`, `1257898300`, etc) used to login to a Spotify Connect device.  This MUST be the canonical equivalent value of the `spotifyConnectUsername` value.  Note that for some Spotify accounts, the LoginId and Username values are the same.  Not sure why that is, as it's a Spotify internals kind of thing.
+
+The LoginId value can easily be found using the Spotify Developer Web portal, using the [Get Current Users profile](https://developer.spotify.com/documentation/web-api/reference/get-current-users-profile) service.  Click on the `Try It` button, then find the `id` response value.
 
 This option is required when activating Spotify Connect devices (including `librespot`).
 
