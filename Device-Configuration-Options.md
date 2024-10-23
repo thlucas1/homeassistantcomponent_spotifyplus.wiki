@@ -478,11 +478,21 @@ Prior to downloading the python script, ensure you have followed the instruction
   -> `python AuthTokenGenerator.py`
 Follow the prompts in the script console log.
 
-7) Once the script completes, repeat steps 1-6 for each Spotify Login ID that will be used with SpotifyPlus.  The process will create one authorization access token per Login ID in the Token Cache file.
+7) Once the script completes, repeat steps 1-6 for each Spotify Login ID that will be used with SpotifyPlus.  The process will create one authorization access token per Login ID in the Token Cache file, so you will need to copy (or rename) the Token Cache file to something user-specific.
 
-8) Once all access tokens have been created, copy the `spotifyplus_tokens.json` file from the `tokenStorageDir` location (step 4, default is `./spotifyplus_tokendata`) to your Home Assistant server configuration folder that contains long-term storage data: `/config/.storage/spotifyplus_tokens.json`.  Use the [How to find the HA configuration directory](https://www.home-assistant.io/docs/configuration/#to-find-the-configuration-directory) instructions for how to locate the base `/config` folder, then the `.storage` folder will be located beneath it.
+8) Once all access tokens have been created, copy the `spotifyplus_tokens.json` file from the `tokenStorageDir` location (step 4, default is `./spotifyplus_tokendata`) to your Home Assistant server configuration directory that contains persistent storage data.  
 
-9) The process should now be complete, and the Python script and any temporary directories can be removed from your desktop machine.  You do not have to reboot Home Assistant for these changes to take effect.
+    Use the [How to find the HA configuration directory](https://www.home-assistant.io/docs/configuration/#to-find-the-configuration-directory) instructions for how to locate the Home Assistant configuration directory, then the `.storage` directory will be located beneath it.  Here are a few examples of where that may be located on your installation of HA:
+    - Home Assistant Operating System (config directory of the installation)  
+      `/config/.storage/`
+    - Home Assistant Container (config directory that you mounted in your container)  
+      `/mnt/data/supervisor/homeassistant/.storage/`
+    - Home Assistant Core (config directory passed to the `hass` command)  
+      `~/.homeassistant/.storage/`
+
+    Please note that file paths are case-sensitive on some operating systems.
+
+9) The process should now be complete.  You do not have to reboot Home Assistant for these changes to take effect.
 
 #### Testing
 You can test the changes by simply selecting a Sonos device from the media player source list to transfer playback to the device.
@@ -516,25 +526,39 @@ The location of the file can vary depending on the application that you are usin
 * [Spotify Connect AddOn librespot Support](#spotify-connect-addon-librespot-support)
 * [librespot Credentials Generator](#librespot-credentials-generator)
 
+
 ### SpotifyPlus librespot Credentials File
-Once you have a librespot credentials file, you must make a copy of it and place it in the Home Assistant storage folder with a new name (file path is case-sensitive on some operating systems):
-`/config/.storage/SpotifyWebApiPython_librespot_credentials.json`.  
+Once you have a librespot credentials file (or files), you can then proceed to create the spotifywebapiPython librespot credentials file.  How that file is created is determined by the number of Spotify accounts that will be accessed by the SpotifyPlus integration.
 
-__Note that you must re-generate / re-copy the librespot credentials file to the Home Assistant storage folder location if you update your Spotify password.__
+The SpotifyPlus integration utilizes the `spotifywebapiPython` library to connect to a Spotify Connect enabled device.  The spotifywebapiPython library will load librespot credentials from a file named `SpotifyWebApiPython_librespot_credentials.json`, also know as the SpotifyPlus librespot Credentials File.  To be clear, the _SpotifyPlus librespot Credentials File_ and the _librespot credentials file_ are two different files, even though they may contain the same contents.
 
-The SpotifyPlus integration utilizes the `spotifywebapiPython` python library to connect to a Spotify Connect enabled device.  The library will read the contents of the librespot credentials file that is stored in the Home Assistant storage folder location, and pass them on to the Spotify Connect Zeroconf `addUser` endpoint to authenticate to Spotify.
+The SpotifyPlus librespot Credentials File format is determined by how many Spotify accounts you will be using with the SpotifyPlus integration (e.g. single user vs multi user).  The librespot `credentials.json` file format only supports a single user format (e.g. 1 credential per file).  The SpotifyPlus librespot Credentials File format supports both single user (e.g. 1 credential per file) and multiple users (e.g. 1+ credentials per file).
 
-The librespot credentials file that is stored in the Home Assistant storage folder location is also known as the spotifywebapiPython librespot credentials file.  It's important to not confuse it with the standard librespot `credentials.json` file, even though the contents can be the same - but they can also be different.  
+If you only have 1 Spotify account that will be using the integration, then you will want to utilize the [single user credential format](#single-user-credential-format) for the spotifywebapiPython librespot credentials file.
 
-The standard librespot credentials file format only supports a single credential per file.  The spotifywebapiPython package understands this format, and it will work fine if you just have a single librespot application user.
+If you have more than 1 Spotify account that will be using the integration, then you will want to utilize the [multiple user credential format](#multiple-user-credential-format) for the spotifywebapiPython librespot credentials file.
 
-But what if you want to support multiple users?  The spotifywebapiPython librespot credentials file supports this by extending the format of the credentials file; it understands both single credential and multi-credential formats.  
+#### Credentials File Location
+The SpotifyPlus librespot Credentials File is located in the Home Assistant configuration directory's persistent storage data sub-directory (e.g. `<configuration directory>\.storage`).  
 
-If you have multiple librespot users, then you will want to utilize the multi-credential format for the spotifywebapiPython librespot credentials file.  It's very easy to convert the spotifywebapiPython librespot credentials file to a multi-credential format - just add the starting bracket `[` at the beginning of the file, and the ending bracket `]` at the end of the file (see examples below).  This turns the file contents into an array of credential items.  You can then add as many user credentials that you need; just be sure to add the separating comma between the credential entries.
+Use the [How to find the HA configuration directory](https://www.home-assistant.io/docs/configuration/#to-find-the-configuration-directory) instructions for how to locate the Home Assistant configuration directory, then the `.storage` directory will be located beneath it.  Here are a few examples of where that may be located on your installation of HA:
+- Home Assistant Operating System (config directory of the installation)  
+  `/config/.storage/`
+- Home Assistant Container (config directory that you mounted in your container)  
+  `/mnt/data/supervisor/homeassistant/.storage/`
+- Home Assistant Core (config directory passed to the `hass` command)  
+  `~/.homeassistant/.storage/`
 
-Note - do not convert the standard librespot `cedentials.json` file to a multi-user format, as librespot will not understand it!
+Please note that file paths are case-sensitive on some operating systems.
 
-The single credential file format looks like this:
+If using the File editor or Filebrowser addons to modify the credentials file, you must enable configuration options that allow you to view hidden directories in the file system.  This is due to the HA-specific `.storage` location.  Consult the addon documentation for instructions on how to enable these features.
+
+__Note that if your Spotify account password changes, you must re-generate the librespot credentials file and update the SpotifyPlus librespot Credentials File with the new authorization credentials.__
+
+#### Single User Credential Format
+For single user accounts, you can simply copy the librespot `credentials.json` to the `SpotifyWebApiPython_librespot_credentials.json` file; the single user credential format is the same format as the librespot `credentials.json` format.  The spotifywebapiPython package understands this format, and it will read the file "as-is" without modifications.
+
+The single credential file format is organized as follows:
 ```
 {
   "username": "31l77xxxxxxxxxxxxxxxxxxxxxxx",
@@ -543,7 +567,10 @@ The single credential file format looks like this:
 }
 ```
 
-The multi-credential file format looks like this:
+#### Multiple User Credential Format
+For multiple user accounts, you must combine the contents of individual librespot `credentials.json` files (1 file per user account) into a single spotifywebapiPython `SpotifyWebApiPython_librespot_credentials.json` file.  
+
+The multi-credential file format is organized as follows:
 ```
 [
   {
@@ -559,6 +586,10 @@ The multi-credential file format looks like this:
   ...
 ]
 ```
+
+Note the similarities to the single user format; the multi-user format is simply an array of single user format credentials (e.g. starting bracket `[`, ending bracket `]`, and comma `,` separator between credentials).
+
+With this format, you can add as many user credentials that you need.
 
 #### Requirements
 - [SpotifyPlus integration (>= 1.0.59) is installed](Device-Configuration-Options#pre-installation-requirements) and properly configured.  
@@ -580,9 +611,9 @@ The snapcast server librespot stream sources must be ran in "discovery mode", wh
 
 When ran in "dicovery mode", the snapcast server will store the librespot `credentials.json` file to the location specified by the ["cache" librespot configuration parameter](https://github.com/badaix/snapcast/blob/develop/doc/configuration.md#librespot) (e.g. `/tmp/snapserver-cache/credentials.json`).
 
-After you generate the librespot credentials file, you must make a copy of it and place it in the Home Assistant storage folder so that the SpotifyPlus integration can access it.  This is required, as the SpotifyPlus integration is not able to access the librespot credentials file from where it resides on whatever server is hosting your librespot application.  Please refer to the [SpotifyPlus librespot Credentials File](#spotifyplus-librespot-credentials-file) topic for further instructions on how to utilize the librespot credentials with the integration.
+After you generate the librespot credentials file, you must make a copy of it and place it in the Home Assistant storage directory so that the SpotifyPlus integration can access it.  This is required, as the SpotifyPlus integration is not able to access the librespot credentials file from where it resides on whatever server is hosting your librespot application.  
 
-Use the following to generate the librespot credentials file for the `snapserver` service.
+Use the following steps to generate the librespot credentials file for the `snapserver` service.
 
   1. Edit the `/etc/snapserver.conf` to add the cache parameter to one of your defined librespot stream source devices (which Snapcast calls a "source").  Note that this only needs to be done for a single device, as it is assumed that the same credentials are used across multiple devices.
 
@@ -641,7 +672,7 @@ I would also avoid spaces in the `deviceName` parameter, as some Spotify Clients
 
 You must also enable the `[cache]` settings section so that librespot can store its `credentials.json` file.  This file contains the authorization credentials that are sent from the Spotify client, which will be used by the SpotifyPlus integration.
 
-Use the following to generate the librespot credentials file for the SpoCon service.
+Use the following steps to generate the librespot credentials file for the SpoCon service.
 
   1. Edit the SpoCon `/opt/spocon/config.toml` configuration settings as described above.  Zeroconf discovery mode should be enabled, and cache enabled with a specified directory.
 
@@ -665,9 +696,9 @@ The spotifyd Service uses librespot to authenticate to Spotify and control the p
 
 When ran in "dicovery mode", the spotifyd service will store the librespot `credentials.json` file to the location specified by the `CACHE_PATH` configuration setting (e.g. `/home/<user>/.cache/spotifyd/credentials.json`).
 
-After you generate the librespot credentials file, you must make a copy of it and place it in the Home Assistant storage folder so that the SpotifyPlus integration can access it.  This is required, as the SpotifyPlus integration is not able to access the librespot credentials file from where it resides on whatever server is hosting your spotifyd service.  Please refer to the [SpotifyPlus librespot Credentials File](#spotifyplus-librespot-credentials-file) topic for further instructions on how to utilize the librespot credentials with the integration.
+After you generate the librespot credentials file, you must make a copy of it and place it in the Home Assistant storage directory so that the SpotifyPlus integration can access it.  This is required, as the SpotifyPlus integration is not able to access the librespot credentials file from where it resides on whatever server is hosting your spotifyd service.  
 
-Use the following to generate the librespot credentials file for the `spotifyd` service.
+Use the following steps to generate the librespot credentials file for the `spotifyd` service.
 
   1. Set `cache_path` to a writable directory (e.g. `/home/<user>/.cache/spotifyd`).
 
