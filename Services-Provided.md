@@ -39,6 +39,7 @@ The following custom services are provided by this integration.
 * [Get Spotify Connect Devices](#get-spotify-connect-devices)
 * [Get Track](#get-track)
 * [Get Track Favorites](#get-track-favorites)
+* [Get Track Recommendations](#get-track-recommendations)
 * [Get Tracks Audio Features](#get-tracks-audio-features)
 * [Get Users Top Artists](#get-users-top-artists)
 * [Get Users Top Tracks](#get-users-top-tracks)
@@ -1602,6 +1603,92 @@ service: spotifyplus.get_track_favorites
 data:
   entity_id: media_player.spotifyplus_john_s
   limit_total: 100
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A `TrackPageSaved` object that contains playlist information.
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result:
+  ... <data truncated for brevity - same results as Spotify Web API returns>
+```
+
+
+# Get Track Recommendations
+Get track recommendations for specified criteria.
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
+- `limit` (optional) - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
+- `market` (optional) - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
+- `seed_artists` (optional) - A comma separated list of Spotify IDs for seed artists (e.g. 4NHQUGzhtTLFvgF5SZesLK).  Up to 5 seed values may be provided in any combination of seedArtists, seedTracks and seedGenres; only required if seedGenres and seedTracks are not set.
+- `seed_genres` (optional) - A comma separated list of any genres in the set of available genre seeds (e.g. classical,country).  Up to 5 seed values may be provided in any combination of seedArtists, seedTracks and seedGenres; only required if seedArtists and seedTracks are not set.
+- `seed_tracks` (optional) - A comma separated list of Spotify IDs for a seed track (e.g. 0c6xIDDpzE81m2q797ordA).  Up to 5 seed values may be provided in any combination of seedArtists, seedTracks and seedGenres; only required if seedArtists and seedGenres are not set.
+- `min_acousticness` (optional) - Restrict results to only those tracks whose acousticness level is greater than the specified value.  Range is `0` - `1`.
+- `max_acousticness` (optional) - Restrict results to only those tracks whose acousticness level is less than the specified value.  Range is `0` - `1`.
+- `target_acousticness` (optional) - Restrict results to only those tracks whose acousticness level is equal to the specified value.  Range is `0` - `1`.
+- `min_danceability` (optional) - Restrict results to only those tracks whose danceability level is greater than the specified value.  Range is `0` - `1`.
+- `max_danceability` (optional) - Restrict results to only those tracks whose danceability level is less than the specified value.  Range is `0` - `1`.
+- `target_danceability` (optional) - Restrict results to only those tracks whose acousticness is equal to the specified value.  Range is `0` - `1`.
+- `min_duration_ms` (optional) - Restrict results to only those tracks whose duration is greater than the specified value in milliseconds.
+- `max_duration_ms` (optional) - Restrict results to only those tracks whose duration is less than the specified value in milliseconds.
+- `target_duration_ms` (optional) - Restrict results to only those tracks whose duration is equal to the specified value in milliseconds.
+- `min_energy` (optional) - Restrict results to only those tracks whose energy level is greater than the specified value.  Range is `0` - `1`.
+- `max_energy` (optional) - Restrict results to only those tracks whose energy level is less than the specified value.  Range is `0` - `1`.
+- `target_energy` (optional) - Restrict results to only those tracks whose energy level is equal to the specified value.  Range is `0` - `1`.
+- `min_instrumentalness` (optional) - Restrict results to only those tracks whose instrumentalness level is greater than the specified value.  Range is `0` - `1`.
+- `max_instrumentalness` (optional) - Restrict results to only those tracks whose instrumentalness level is less than the specified value.  Range is `0` - `1`.
+- `target_instrumentalness` (optional) - Restrict results to only those tracks whose instrumentalness level is equal to the specified value.  Range is `0` - `1`.
+- `min_key` (optional) - Restrict results to only those tracks whose key level is greater than the specified value.  Range is `0` - `11`.
+- `max_key` (optional) - Restrict results to only those tracks whose key level is less than the specified value.  Range is `0` - `11`.
+- `target_key` (optional) - Restrict results to only those tracks whose key level is equal to the specified value.  Range is `0` - `11`.
+- `min_liveness` (optional) - Restrict results to only those tracks whose liveness level is greater than the specified value.  Range is `0` - `1`.
+- `max_liveness` (optional) - Restrict results to only those tracks whose liveness level is less than the specified value.  Range is `0` - `1`.
+- `target_liveness` (optional) - Restrict results to only those tracks whose liveness level is equal to the specified value.  Range is `0` - `1`.
+- `min_loudness` (optional) - Restrict results to only those tracks whose loudness level is greater than the specified value.
+- `max_loudness` (optional) - Restrict results to only those tracks whose loudness level is less than the specified value.
+- `target_loudness` (optional) - Restrict results to only those tracks whose loudness level is equal to the specified value.
+- `min_mode` (optional) - Restrict results to only those tracks whose mode level is greater than the specified value.  Range is `0` - `1`.
+- `max_mode` (optional) - Restrict results to only those tracks whose mode level is less than the specified value.  Range is `0` - `1`.
+- `target_mode` (optional) - Restrict results to only those tracks whose mode level is equal to the specified value.  Range is `0` - `1`.
+- `min_popularity` (optional) - Restrict results to only those tracks whose popularity level is greater than the specified value.  Range is `0` - `100`.
+- `max_popularity` (optional) - Restrict results to only those tracks whose popularity level is less than the specified value.  Range is `0` - `100`.
+- `target_popularity` (optional) - Restrict results to only those tracks whose popularity level is equal to the specified value.  Range is `0` - `100`.
+- `min_speechiness` (optional) - Restrict results to only those tracks whose speechiness level is greater than the specified value.  Range is `0` - `1`.
+- `max_speechiness` (optional) - Restrict results to only those tracks whose speechiness level is less than the specified value.  Range is `0` - `1`.
+- `target_speechiness` (optional) - Restrict results to only those tracks whose speechiness level is equal to the specified value.  Range is `0` - `1`.
+- `min_tempo` (optional) - Restrict results to only those tracks with a tempo greater than the specified number of beats per minute.
+- `max_tempo` (optional) - Restrict results to only those tracks with a tempo less than the specified number of beats per minute.
+- `target_tempo` (optional) - Restrict results to only those tracks with a tempo equal to the specified number of beats per minute.
+- `min_time_signature` (optional) - Restrict results to only those tracks whose time signature is greater than the specified value.  Range is `0` - `11`.
+- `max_time_signature` (optional) - Restrict results to only those tracks whose time signature is less than the specified value.  Range is `0` - `11`.
+- `target_time_signature` (optional) - Restrict results to only those tracks whose time signature is equal to the specified value.  Range is `0` - `11`.
+- `min_valence` (optional) - Restrict results to only those tracks whose valence level is greater than the specified value.  Range is `0` - `1`.
+- `max_valence` (optional) - Restrict results to only those tracks whose valence level is less than the specified value.  Range is `0` - `1`.
+- `target_valence` (optional) - Restrict results to only those tracks whose valence level is equal to the specified value.  Range is `0` - `1`.
+
+#### Example YAML
+```
+service: spotifyplus.get_track_recommendations
+data:
+  entity_id: media_player.spotifyplus_john_s
+  limit_total: 100
+  seed_genres: "rock,hard-rock,rock-n-roll"
+  min_loudness: -9.201
+  min_time_signature: 4
+  min_energy: 0.975
 ```
 
 #### Example Response
