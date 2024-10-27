@@ -1687,7 +1687,7 @@ Note that at least 1 of `seed_artists`, `seed_genres`, or `seed_tracks` is requi
 service: spotifyplus.get_track_recommendations
 data:
   entity_id: media_player.spotifyplus_john_s
-  limit_total: 100
+  limit_total: 50
   seed_genres: "rock,hard-rock,rock-n-roll"
   min_loudness: -9.201
   min_time_signature: 4
