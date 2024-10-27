@@ -1683,6 +1683,7 @@ Note that at least 1 of `seed_artists`, `seed_genres`, or `seed_tracks` is requi
 - `target_valence` (optional) - Restrict results to only those tracks whose valence level is equal to the specified value.  Range is `0` - `1`.
 
 #### Example YAML
+I wanna rock! example ...
 ```
 service: spotifyplus.get_track_recommendations
 data:
@@ -1692,6 +1693,17 @@ data:
   min_loudness: -9.201
   min_time_signature: 4
   min_energy: 0.975
+```
+
+I wanna wind down example - artist George Winston (e.g. 3jdODvx7rIdq0UGU7BOVR3) ...
+```
+service: spotifyplus.get_track_recommendations
+data:
+  entity_id: media_player.spotifyplus_john_s
+  limit_total: 50
+  seed_artists: "3jdODvx7rIdq0UGU7BOVR3"
+  seed_genres: "piano"
+  min_energy: 0.175
 ```
 
 #### Example Response
