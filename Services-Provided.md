@@ -1630,6 +1630,9 @@ This service will return service response data.
 
 #### Parameters
 All parameters are required unless otherwise noted.
+
+Note that at least 1 of `seed_artists`, `seed_genres`, or `seed_tracks` is required.  They are marked (optional) below, as not ALL are required.
+
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
 - `limit` (optional) - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
 - `market` (optional) - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
