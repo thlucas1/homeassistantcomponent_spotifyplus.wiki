@@ -15,7 +15,8 @@ The following custom services are provided by this integration.
 * [Get Album Favorites](#get-album-favorites)
 * [Get Album New Releases](#get-album-new-releases)
 * [Get Artist](#get-artist)
-* [Get Artists Albums](#get-artist-albums)
+* [Get Artist Albums](#get-artist-albums)
+* [Get Artist Related Artists](#get-artist-related-artists)
 * [Get Artists Followed](#get-artists-followed)
 * [Get Audiobook Chapters](#get-audiobook-chapters)
 * [Get Audiobook Favorites](#get-audiobook-favorites)
@@ -529,6 +530,43 @@ data:
   artist_id: 6APm8EjxOHSYM5B4i3vT3q
   include_groups: album
   limit_total: 100
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A `AlbumPageSimplified` object that contains album information.
+
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result:
+  ... <data truncated for brevity - same results as Spotify Web API returns>
+```
+
+
+# Get Artist Related Artists
+Get Spotify catalog information about artists similar to a given artist.  Similarity is based on analysis of the Spotify community's listening history.
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
+- `artist_id` (optional) - The Spotify ID of the artist.  If omitted, the currently playing artist uri id value is used.  Example: `6APm8EjxOHSYM5B4i3vT3q`  
+
+#### Example YAML
+```
+service: spotifyplus.get_artist_related_artists
+data:
+  entity_id: media_player.spotifyplus_john_s
+  artist_id: 6APm8EjxOHSYM5B4i3vT3q
 ```
 
 #### Example Response
