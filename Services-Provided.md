@@ -1,5 +1,6 @@
 The following custom services are provided by this integration.
 
+* [Add Player Queue Items](#add-player-queue-items)
 * [Check Album Favorites](#check-album-favorites)
 * [Check Artists Following](#check-artists-following)
 * [Check Audiobook Favorites](#check-audiobook-favorites)
@@ -83,6 +84,34 @@ The following custom services are provided by this integration.
 * [ZeroConf Device Disconnect](#zeroconf-device-disconnect)
 * [ZeroConf Device GetInformation](#zeroconf-device-getinformation)
 * [ZeroConf Discover Devices](#zeroconf-discover-devices)
+
+
+# Add Player Queue Items
+Add one or more items to the end of the user's current Spotify Player playback queue.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `uris` - A list of Spotify track or episode URIs to add to the queue (`spotify:track:6zd8T1PBe9JFHmuVnurdRp, spotify:track:1kWUud3vY5ij5r62zxpTRy`); values can be track or episode URIs.  All URIs must be of the same type - you cannot mix and match tracks and episodes.  An unlimited number of items can be added in one request, but the more items the longer it will take.
+- `device_id` (optional) - The id or name of the Spotify Connect Player device this command is targeting.  If not supplied, the user's currently active device is the target.  If no device is active (or an '*' is specified), then the SpotifyPlus default device is activated.
+- `verify_device_id` (optional) - True to verify a device id is active; otherwise, false to assume that a device id is already active. Default is True.
+- `delay` (optional) - Time delay (in seconds) to wait AFTER issuing the add request (if necessary). This delay will give the spotify web api time to process the change before another command is issued.  Default is 0.15; value range is 0 - 10.
+  
+#### Example YAML
+Add track to current player play queue.
+```
+service: spotifyplus.add_player_queue_items
+data:
+  entity_id: media_player.spotifyplus_john_s
+  uris: spotify:track:6zd8T1PBe9JFHmuVnurdRp
+```
+Add episode to current player play queue.
+```
+service: spotifyplus.add_player_queue_items
+data:
+  entity_id: media_player.spotifyplus_john_s
+  uris: spotify:episode:512ojhOuo1ktJprKbVcKyQ
+```
 
 
 # Check Album Favorites
