@@ -16,6 +16,7 @@ The following custom services are provided by this integration.
 * [Get Album New Releases](#get-album-new-releases)
 * [Get Artist](#get-artist)
 * [Get Artist Albums](#get-artist-albums)
+* [Get Artist Info](#get-artist-info)
 * [Get Artist Related Artists](#get-artist-related-artists)
 * [Get Artists Followed](#get-artists-followed)
 * [Get Audiobook Chapters](#get-audiobook-chapters)
@@ -551,6 +552,90 @@ result:
 ```
 
 
+# Get Artist Info
+Get artist about information from the Spotify Artist Biography page for the specified Spotify artist ID.
+
+This service is not provided by the Spotify Web API.
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
+- `artist_id` (optional) - The Spotify ID of the artist.  If omitted, the currently playing artist uri id value is used.  Example: `6APm8EjxOHSYM5B4i3vT3q`  
+
+#### Example YAML
+```
+service: spotifyplus.get_artist_info
+data:
+  entity_id: media_player.spotifyplus_john_s
+  artist_id: 6APm8EjxOHSYM5B4i3vT3q
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A `ArtistInfo` object that contains artist bio information.
+
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result:
+  about_url_facebook: https://facebook.com/mercyme
+  about_url_instagram: https://instagram.com/themercyme/
+  about_url_twitter: https://twitter.com/mercyme
+  about_url_wikipedia: https://en.wikipedia.org/wiki/MercyMe
+  bio: >-
+    MercyMe is a contemporary Christian music band formed in 1994 signed with
+    Fair Trade Services. With more than 9 million units in cumulative sales,
+    MercyMe has seen 28 of their songs reach No. 1 across multiple radio
+    formats, in addition to garnering four mainstream radio hits. Their landmark
+    song “I Can Only Imagine” was the first digital single in Christian music
+    history to be certified platinum and double-platinum. In 2009, Billboard
+    named MercyMe's "Word Of God Speak" the No. 1 Song of the Decade and the
+    group the No. 1 Artist of the Decade in both the Christian Songs and
+    Christian AC Songs categories. In addition, they have multiple GRAMMY®
+    nominations, American Music Awards, and GMA Dove Awards to their credit.
+    They have sold out venues throughout the US and Canada and have appeared on
+    the Macy’s Thanksgiving Day Parade, The Today Show, The Tonight Show with
+    Jay Leno, FOX & Friends and in the pages of Entertainment Weekly, The New
+    York Times, and more. Today, MercyMe continues touring rigorously, picking
+    up more No. 1 hits along the way. Their ninth studio album, Lifer, released
+    in March of 2017. Lifer went No. 1 on Christian Soundscan and No. 10 on the
+    Billboard Top 200 overall chart during its first week. The band is currently
+    promoting the feature film titled “I Can Only Imagine,” a true story based
+    on the life of lead singer Bart Millard who wrote the mega-hit song “I Can
+    Only Imagine” after the loss of his father to cancer. The film will release
+    in March of 2018.
+  id: 6APm8EjxOHSYM5B4i3vT3q
+  image_url: https://i.scdn.co/image/ab6761610000517446196125b56397cd4e0d9c4b
+  image_url_default: https://i.scdn.co/image/ab6761610000e5eb46196125b56397cd4e0d9c4b
+  name: MercyMe
+  monthly_listeners: 2367654
+  tour_events:
+    - title: null
+      venue_name: Crown Coliseum, Fayetteville
+      event_datetime: "2024-11-07T19:00:00"
+    - title: null
+      venue_name: CFG Bank Arena, Baltimore
+      event_datetime: "2024-11-08T19:00:00"
+    - title: null
+      venue_name: Cross Insurance Arena , Portland
+      event_datetime: "2024-11-09T19:00:00"
+    - title: null
+      venue_name: TD Garden, Boston
+      event_datetime: "2024-11-10T19:00:00"
+  type: artist
+  uri: spotify:artist:6APm8EjxOHSYM5B4i3vT3q
+```
+
+
 # Get Artist Related Artists
 Get Spotify catalog information about artists similar to a given artist.  Similarity is based on analysis of the Spotify community's listening history.
 
@@ -572,7 +657,7 @@ data:
 #### Example Response
 A dictionary that contains the following keys:
 - `user_profile`: A (partial) user profile that retrieved the result.
-- `result`: A `AlbumPageSimplified` object that contains album information.
+- `result`: A list of `Artist` objects that contain artist information.
 
 ```
 user_profile:
