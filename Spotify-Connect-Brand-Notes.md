@@ -10,7 +10,7 @@ With that said, let's break things down by manufacturer ...
 
 
 # Sonos
-It appears that Sonos does not fully implement the Spotify Connect API correctly, in that the Sonos Desktop Application does NOT keep the Spotify Web API informed of status updates or transport status.
+Sonos does not fully implement the Spotify Connect API correctly, in that the Sonos Desktop Application does NOT keep the Spotify Web API informed of status updates or transport status.  This is why it is flagged as a restricted device in the Spotify Web API when querying the current player state.
 
 The integration utilizes the [Sonos Controller (or SoCo)](https://soco.readthedocs.io/en/latest/) Python package to interface with the Sonos device.  The SoCo package utilizes the Sonos Control API in its code to access the Sonos device.
 
