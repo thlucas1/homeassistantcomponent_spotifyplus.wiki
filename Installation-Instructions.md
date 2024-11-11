@@ -1,4 +1,4 @@
-The easiest way to install the integration is via the Home Assistant Community Store (or HACS for short).  Check out the [HACS Install Documentation](https://hacs.xyz/docs/use/) form more information on how to install HACS in your Home Assistant environment.
+The easiest way to install the integration is via the Home Assistant Community Store (or HACS for short).  Check out the [HACS Install Documentation](https://hacs.xyz/docs/use/) for more information on how to install HACS in your Home Assistant environment.
 
 If you do not want to use HACS, you can also install the integration manually by copying files from the GitHub project.
 
