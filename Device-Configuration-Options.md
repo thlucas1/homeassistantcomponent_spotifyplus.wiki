@@ -160,7 +160,8 @@ Go to the [Application Credentials](http://homeassistant.local:8123/config/appli
 Click the `Add Application Credentials` button to add a new credential.
 
 Fill in the Credential Form fields (see Figure 3a):
-- Integration: `SpotifyPlus` (select from dropdown list).
+- Integration: `SpotifyPlus` (select from dropdown list).  
+  Note - if you don't see the `SpotifyPlus` entry in the list, then it denotes that a problem occured with the HACS installation (e.g. failed, HA was not restarted, browser cache was not cleared, etc).
 - Name: Enter a name for the credential.  I would suggest using "Spotify FIRST LAST" for this value, with FIRST being the Spotify user first name and LAST being the Spotify user last name (e.g. "Spotify John Smith").
 - OAuth client ID: The Client ID value for the Spotify User.
 - OAuth client secret: The Client Secret value for the Spotify User.
