@@ -9,7 +9,7 @@ Both installation types are covered below.
 
 - go to HACS main menu.
 - click on the 3-dot overflow menu in the upper right, and select `custom repositories` item.
-- copy / paste `https://github.com/thlucas1/homeassistantcomponent_spotifyplus` in the Repository textbox and select `Integration` for the category entry.
+- copy / paste `https://github.com/thlucas1/homeassistantcomponent_spotifyplus` in the Repository textbox, and select `Integration` for the category entry.
 - click on `Add` to add the custom repository, and close the custom repositories dialog.
 - you can then click on the SpotifyPlus repository entry (you may need to filter your list first to find the new entry).
 - click on `download` to start the download. It will install the spotifyplus integration to your config/custom_components directory.
