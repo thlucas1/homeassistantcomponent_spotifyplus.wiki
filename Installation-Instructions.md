@@ -13,18 +13,19 @@ Both installation types are covered below.
 - click on `Add` to add the custom repository.
 - you can then click on the SpotifyPlus repository entry (you may need to filter your list first to find the new entry).
 - click on `download` to start the download. It will install the spotifyplus integration to your config/custom_components directory.
-- restart HA to start using the component.
+- restart Home Assistant to apply the changes; I would also suggest clearing your browser cache prior to restart.
+- proceed to the [Device Configuration Options](./Device-Configuration-Options) wiki page for steps on how to configure the integration.
 
 
 ## Manual Installation
 
-- Using the tool of choice open the directory (folder) for your HA configuration (where you find `configuration.yaml`).
-- If you do not have a `custom_components` directory (folder) there, you need to create it.
-- In the `custom_components` directory (folder) create a new folder called `spotifyplus`.
-- Download _all_ of the files from the `custom_components/spotifyplus/` directory (folder) in this repository.
-- Place the files you downloaded in the new directory (folder) you created.
-- Restart Home Assistant.
-- In the HA UI go to "Configuration" -> "Integrations" click "+" and search for "SpotifyPlus"
+- using the tool of choice open the directory (folder) for your HA configuration (where you find `configuration.yaml`).
+- if you do not have a `custom_components` directory (folder) there, you need to create it.
+- in the `custom_components` directory (folder) create a new folder called `spotifyplus`.
+- download _all_ of the files from the `custom_components/spotifyplus/` directory (folder) in this repository.
+- place the files you downloaded in the new directory (folder) you created.
+- restart Home Assistant; I would also suggest clearing your browser cache prior to restart.
+- in the Home Assistant UI go to "Configuration" -> "Integrations" click "+" and search for "SpotifyPlus"
 
 ## Configuration 
 
