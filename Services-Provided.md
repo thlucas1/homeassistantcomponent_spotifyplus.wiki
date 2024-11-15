@@ -1895,7 +1895,7 @@ data:
   limit_total: 50
   seed_artists: "3jdODvx7rIdq0UGU7BOVR3"
   seed_genres: "piano"
-  min_energy: 0.175
+  max_energy: 0.275
 ```
 
 #### Example Response
