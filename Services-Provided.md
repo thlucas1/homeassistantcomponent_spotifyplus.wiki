@@ -34,6 +34,7 @@ The following custom services are provided by this integration.
 * [Get Player Queue Info](#get-player-queue-info)
 * [Get Player Recent Tracks](#get-player-recent-tracks)
 * [Get Playlist](#get-playlist)
+* [Get Playlist Cover Image](#get-playlist-cover-image)
 * [Get Playlist Favorites](#get-playlist-favorites)
 * [Get Playlist Items](#get-playlist-items)
 * [Get Show](#get-show)
@@ -52,7 +53,10 @@ The following custom services are provided by this integration.
 * [Player Media Play Context](#player-media-play-context)
 * [Player Media Play Track Favorites](#player-media-play-track-favorites)
 * [Player Media Play Tracks](#player-media-play-tracks)
+* [Player Media Resume](#player-media-resume)
 * [Player Media Seek](#player-media-seek)
+* [Player Media Skip Next](#player-media-skip-next)
+* [Player Media Skip Previous](#player-media-skip-previous)
 * [Player Resolve Device Id](#player-resolve-device-id)
 * [Player Set Repeat Mode](#player-set-repeat-mode)
 * [Player Set Shuffle Mode](#player-set-shuffle-mode)
@@ -1459,6 +1463,45 @@ result:
 ```
 
 
+# Get Playlist Cover Image
+Get the current image associated with a specific playlist.
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
+- `playlist_id` (optional) - The Spotify ID of the playlist (e.g. `5v5ETK9WFXAnGQ3MRubKuE`).  If omitted, the currently playing playlist uri id value is used.
+
+#### Example YAML
+```
+service: spotifyplus.get_playlist_cover_image
+data:
+  entity_id: media_player.spotifyplus_john_s
+  playlist_id: 5v5ETK9WFXAnGQ3MRubKuE
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: An `ImageObject` object that contains the playlist cover image details.
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result:
+  url: >-
+    https://image-cdn-ak.spotifycdn.com/image/ab67706c0000bebb2a1e8b013cde907c19a30af0
+  height: null
+  width: null
+```
+
+
 # Get Playlist Favorites
 Get a list of the playlists owned or followed by the current Spotify user.
 
@@ -2439,6 +2482,24 @@ data:
 ```
 
 
+# Player Media Resume
+Resume media play for the specified Spotify Connect device.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `device_id` (optional) - The id of the device this command is targeting.  If not supplied, the user's currently active device is the target.  If no device is active (or an "*" is specified), then the SpotifyPlus default device is activated.
+- `delay` (optional) - Time delay (in seconds) to wait AFTER issuing the command to the player.  This delay will give the spotify web api time to process the change before another command is issued.  Default is 0.50; value range is 0 - 10.
+  
+#### Example YAML
+```
+service: spotifyplus.player_media_resume
+data:
+  entity_id: media_player.spotifyplus_john_s
+  device_id: Office
+```
+
+
 # Player Media Seek
 Seeks to the given absolute or relative position in the user's currently playing track for the specified Spotify Connect device.
 
@@ -2466,6 +2527,42 @@ data:
   entity_id: media_player.spotifyplus_john_s
   relative_position_ms: -25000
   delay: 0
+```
+
+
+# Player Media Skip Next
+Skips to next track in the user's queue for the specified Spotify Connect device.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `device_id` (optional) - The id of the device this command is targeting.  If not supplied, the user's currently active device is the target.  If no device is active (or an "*" is specified), then the SpotifyPlus default device is activated.
+- `delay` (optional) - Time delay (in seconds) to wait AFTER issuing the command to the player.  This delay will give the spotify web api time to process the change before another command is issued.  Default is 0.50; value range is 0 - 10.
+  
+#### Example YAML
+```
+service: spotifyplus.player_media_skip_next
+data:
+  entity_id: media_player.spotifyplus_john_s
+  device_id: Office
+```
+
+
+# Player Media Skip Previous
+Skips to previous track in the user's queue for the specified Spotify Connect device.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `device_id` (optional) - The id of the device this command is targeting.  If not supplied, the user's currently active device is the target.  If no device is active (or an "*" is specified), then the SpotifyPlus default device is activated.
+- `delay` (optional) - Time delay (in seconds) to wait AFTER issuing the command to the player.  This delay will give the spotify web api time to process the change before another command is issued.  Default is 0.50; value range is 0 - 10.
+  
+#### Example YAML
+```
+service: spotifyplus.player_media_skip_previous
+data:
+  entity_id: media_player.spotifyplus_john_s
+  device_id: Office
 ```
 
 
