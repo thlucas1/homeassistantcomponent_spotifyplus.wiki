@@ -48,6 +48,7 @@ The following custom services are provided by this integration.
 * [Get Users Top Artists](#get-users-top-artists)
 * [Get Users Top Tracks](#get-users-top-tracks)
 * [Player Activate Devices](#player-activate-devices)
+* [Player Media Pause](#player-media-pause)
 * [Player Media Play Context](#player-media-play-context)
 * [Player Media Play Track Favorites](#player-media-play-track-favorites)
 * [Player Media Play Tracks](#player-media-play-tracks)
@@ -63,11 +64,14 @@ The following custom services are provided by this integration.
 * [Playlist Items Add](#playlist-items-add)
 * [Playlist Items Clear](#playlist-items-clear)
 * [Playlist Items Remove](#playlist-items-remove)
+* [Playlist Items Reorder](#playlist-items-reorder)
+* [Playlist Items Replace](#playlist-items-replace)
 * [Remove Album Favorites](#remove-album-favorites)
 * [Remove Audiobook Favorites](#remove-audiobook-favorites)
 * [Remove Episode Favorites](#remove-episode-favorites)
 * [Remove Show Favorites](#remove-show-favorites)
 * [Remove Track Favorites](#remove-track-favorites)
+* [Replace Playlist Items](#replace-playlist-items)
 * [Save Album Favorites](#save-album-favorites)
 * [Save Audiobook Favorites](#save-audiobook-favorites)
 * [Save Episode Favorites](#save-episode-favorites)
@@ -120,6 +124,8 @@ data:
 # Check Album Favorites
 Check if one or more albums (or the currently playing album) exists in the current user's 'Your Library' favorites.
 
+This service will return service response data.
+
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
@@ -140,9 +146,31 @@ data:
   entity_id: media_player.spotifyplus_john_s
 ```
 
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A dictionary of the ids, along with a boolean status for each that indicates 
+if the album is saved (True) in the users 'Your Library' or not (False).
+
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result:
+  6vc9OTcyd3hyzabCmsdnwE: true
+  382ObEPsp2rxGrnsizN5TX: false
+```
+
 
 # Check Artists Following
 Check if one or more artists (or the currently playing artist) is followed in the current user's 'Your Library' favorites.
+
+This service will return service response data.
 
 #### Parameters
 All parameters are required unless otherwise noted.
@@ -164,9 +192,31 @@ data:
   entity_id: media_player.spotifyplus_john_s
 ```
 
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A dictionary of the ids, along with a boolean status for each that indicates 
+if the album is saved (True) in the users 'Your Library' or not (False).
+
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result:
+  2CIMQHirSU0MQqyYHq0eOx: true
+  1IQ2e1buppatiN1bxUVkrk: true
+```
+
 
 # Check Audiobook Favorites
 Check if one or more audiobooks (or the currently playing audiobook) exists in the current user's 'Your Library' favorites.
+
+This service will return service response data.
 
 #### Parameters
 All parameters are required unless otherwise noted.
@@ -188,9 +238,31 @@ data:
   entity_id: media_player.spotifyplus_john_s
 ```
 
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A dictionary of the ids, along with a boolean status for each that indicates 
+if the album is saved (True) in the users 'Your Library' or not (False).
+
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result:
+  3PFyizE2tGCSRLusl2Qizf: true
+  7iHfbu1YPACw6oZPAFJtqe: true
+```
+
 
 # Check Episode Favorites
 Check if one or more episodes (or the currently playing episode) exists in the current user's 'Your Library' favorites.
+
+This service will return service response data.
 
 #### Parameters
 All parameters are required unless otherwise noted.
@@ -212,9 +284,31 @@ data:
   entity_id: media_player.spotifyplus_john_s
 ```
 
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A dictionary of the ids, along with a boolean status for each that indicates 
+if the album is saved (True) in the users 'Your Library' or not (False).
+
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result:
+  3PFyizE2tGCSRLusl2Qizf: false
+  7iHfbu1YPACw6oZPAFJtqe: false
+```
+
 
 # Check Playlist Followers
 Check to see if the current user is following a specified playlist.
+
+This service will return service response data.
 
 #### Parameters
 All parameters are required unless otherwise noted.
@@ -231,9 +325,30 @@ data:
   playlist_id: 3cEYpjA9oz9GiPac4AsH4n
 ```
 
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A dictionary of the ids, along with a boolean status for each that indicates 
+if the album is saved (True) in the users 'Your Library' or not (False).
+
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result:
+  31l77y2al5lnn7mxfrmd4bpfhqke: false
+```
+
 
 # Check Show Favorites
 Check if one or more shows (or the currently playing show) exists in the current user's 'Your Library' favorites.
+
+This service will return service response data.
 
 #### Parameters
 All parameters are required unless otherwise noted.
@@ -255,9 +370,31 @@ data:
   entity_id: media_player.spotifyplus_john_s
 ```
 
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A dictionary of the ids, along with a boolean status for each that indicates 
+if the album is saved (True) in the users 'Your Library' or not (False).
+
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result:
+  6kAsbP8pxwaU2kPibKTuHE: true
+  4rOoJ6Egrf8K2IrywzwOMk: true
+```
+
 
 # Check Track Favorites
 Check if one or more tracks (or the currently playing track) exists in the current user's 'Your Library' favorites.
+
+This service will return service response data.
 
 #### Parameters
 All parameters are required unless otherwise noted.
@@ -277,6 +414,26 @@ Check if nowplaying playing track is in current user favorites.
 service: spotifyplus.check_track_favorites
 data:
   entity_id: media_player.spotifyplus_john_s
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A dictionary of the ids, along with a boolean status for each that indicates 
+if the album is saved (True) in the users 'Your Library' or not (False).
+
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result:
+  1kWUud3vY5ij5r62zxpTRy: true
+  4eoYKv2kDwJS7gRGh5q6SK: false
 ```
 
 
@@ -2147,6 +2304,24 @@ result: >
 ```
 
 
+# Player Media Pause
+Pause media play for the specified Spotify Connect device.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `device_id` (optional) - The id of the device this command is targeting.  If not supplied, the user's currently active device is the target.  If no device is active (or an "*" is specified), then the SpotifyPlus default device is activated.
+- `delay` (optional) - Time delay (in seconds) to wait AFTER issuing the command to the player.  This delay will give the spotify web api time to process the change before another command is issued.  Default is 0.50; value range is 0 - 10.
+  
+#### Example YAML
+```
+service: spotifyplus.player_media_pause
+data:
+  entity_id: media_player.spotifyplus_john_s
+  device_id: Office
+```
+
+
 # Player Media Play Context
 Start playing one or more tracks of the specified context on a Spotify Connect device.
 
@@ -2599,6 +2774,22 @@ data:
   position: 0
 ```
 
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A `string` that contains a snapshot ID for the updated playlist.
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result: AAAABskyqYpbcIHu3w0M6VD69zTBI
+```
+
 
 # Playlist Items Clear
 Removes (clears) all items from a user's playlist.
@@ -2614,6 +2805,22 @@ service: spotifyplus.playlist_items_clear
 data:
   entity_id: media_player.spotifyplus_john_s
   playlist_id: 2hFfHs68giBGT4eMVnqVPt
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A `string` that contains a snapshot ID for the updated playlist.
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result: AAAABskyqYpbcIHu3w0M6VD69zTBI
 ```
 
 
@@ -2642,6 +2849,147 @@ service: spotifyplus.playlist_items_remove
 data:
   entity_id: media_player.spotifyplus_john_s
   playlist_id: 4yptcTKnXjCu3V92tVVafS
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A `string` that contains a snapshot ID for the updated playlist.
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result: AAAABskyqYpbcIHu3w0M6VD69zTBI
+```
+
+
+# Playlist Items Reorder
+Reorder items in a user's playlist.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `playlist_id` - The Spotify ID of the playlist (e.g. 5AC9ZXA7nJ7oGWO911FuDG).
+- `range_start` - The position of the first item to be reordered. This is a one-offset integer (NOT zero-offset).
+- `insert_before` - The position where the items should be inserted. To reorder the items to the end of the playlist, simply set `insertBefore` to the position after the last item. This is a one-offset integer (NOT zero-offset).
+- `range_length` - The amount of items to be reordered; defaults to 1 if not set. The range of items to be reordered begins from the `rangeStart` position, and includes the `rangeLength` subsequent items.
+- `snapshot_id` (optional) - The playlist's snapshot ID against which you want to make the changes (e.g. `MzgsMWVkNDY3MTQ5YjVjYWE0MzAyNjkyZWMyOThjNjE3YWMwOTY0ZmJjYg==`).  The API will validate that the specified items exist and make the changes, even if more recent changes have been made to the playlist.  If parameter is omitted, the current playlist is updated.
+  
+#### Example YAML
+Reorder items in current playlist - move track #5 to position #1 in the list.
+```
+service: spotifyplus.playlist_items_reorder
+data:
+  entity_id: media_player.spotifyplus_john_s
+  playlist_id: 4yptcTKnXjCu3V92tVVafS
+  range_start: 5
+  insert_before: 1
+  range_length: 1
+```
+Reorder items in current playlist - move tracks #5,6,7 to position #1 in the list.
+```
+service: spotifyplus.playlist_items_reorder
+data:
+  entity_id: media_player.spotifyplus_john_s
+  playlist_id: 4yptcTKnXjCu3V92tVVafS
+  range_start: 5
+  insert_before: 1
+  range_length: 3
+```
+Reorder items in current playlist - move track #7 to position #6 in the list.
+```
+service: spotifyplus.playlist_items_reorder
+data:
+  entity_id: media_player.spotifyplus_john_s
+  playlist_id: 4yptcTKnXjCu3V92tVVafS
+  range_start: 7
+  insert_before: 6
+  range_length: 1
+```
+Reorder items in current playlist - move track #5 to position #10 in the list.
+```
+service: spotifyplus.playlist_items_reorder
+data:
+  entity_id: media_player.spotifyplus_john_s
+  playlist_id: 4yptcTKnXjCu3V92tVVafS
+  range_start: 5
+  insert_before: 10
+  range_length: 1
+```
+Reorder items in a specific playlist snapshot - move track #5 to position #10 in the list.
+```
+service: spotifyplus.playlist_items_reorder
+data:
+  entity_id: media_player.spotifyplus_john_s
+  playlist_id: 4yptcTKnXjCu3V92tVVafS
+  range_start: 5
+  insert_before: 10
+  range_length: 1
+  snapshot_id: "AAAA0dJUdZX9JCH2G/ztzZA8MWCQ6fUh"
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A `string` that contains a snapshot ID for the updated playlist.
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result: AAAA0dJUdZX9JCH2G/ztzZA8MWCQ6fUh
+```
+
+
+# Playlist Items Replace
+Replace one or more items in a user's playlist. Replacing items in a playlist will overwrite its existing items. This service can also be used to clear a playlist.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `playlist_id` - The Spotify ID of the playlist (e.g. 5AC9ZXA7nJ7oGWO911FuDG).
+- `uris` (optional) - A comma-separated list of Spotify URIs to replace; can be track or episode URIs (e.g. `spotify:track:4iV5W9uYEdYUVa79Axb7Rh, spotify:episode:26c0zVyOv1lzfYpBXdh1zC`). A maximum of 100 items can be specified in one request.  Omit this parameter to clear all items from the specified playlist.
+  
+#### Example YAML
+Replace all items in the playlist with the following items.
+```
+service: spotifyplus.playlist_items_replace
+data:
+  entity_id: media_player.spotifyplus_john_s
+  playlist_id: 4yptcTKnXjCu3V92tVVafS
+  uris: spotify:track:0NL83oUQmHLErXLOuvhgNX,spotify:track:1HynOdAoMmGmkZOzafy492
+```
+Clear all items from the playlist.
+```
+service: spotifyplus.playlist_items_replace
+data:
+  entity_id: media_player.spotifyplus_john_s
+  playlist_id: 4yptcTKnXjCu3V92tVVafS
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A `string` that contains a snapshot ID for the updated playlist.
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result: AAAABskyqYpbcIHu3w0M6VD69zTBI
 ```
 
 
@@ -2762,6 +3110,48 @@ Remove currently playing track from current user favorites.
 service: spotifyplus.remove_track_favorites
 data:
   entity_id: media_player.spotifyplus_john_s
+```
+
+
+# Replace Playlist Items
+Replace one or more items in a user's playlist.  Replacing items in a playlist will 
+overwrite its existing items. 
+
+This service can also be used to clear a playlist.
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
+- `playlist_id` - The Spotify ID of the playlist (e.g. `5AC9ZXA7nJ7oGWO911FuDG`).  
+- `uris` - A comma-separated list of Spotify URIs to replace; can be track or episode URIs (e.g. `spotify:track:4iV5W9uYEdYUVa79Axb7Rh, spotify:episode:26c0zVyOv1lzfYpBXdh1zC`). A maximum of 100 items can be specified in one request.  
+
+#### Example YAML
+```
+service: spotifyplus.replace_playlist_items
+data:
+  entity_id: media_player.spotifyplus_john_s
+  playlist_id: 5AC9ZXA7nJ7oGWO911FuDG
+  uris: spotify:track:4iV5W9uYEdYUVa79Axb7Rh, spotify:episode:26c0zVyOv1lzfYpBXdh1zC
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: An `string` object that contains a snapshot ID for the updated playlist.
+
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result:
+  ... <data truncated for brevity - same results as Spotify Web API returns>
 ```
 
 
