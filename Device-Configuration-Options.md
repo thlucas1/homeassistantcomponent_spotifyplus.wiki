@@ -481,7 +481,7 @@ Follow the prompts in the script console log.
 
 7) Once the script completes, repeat steps 1-6 for each Spotify Login ID that will be used with SpotifyPlus.  The process will create one authorization access token per Login ID in the Token Cache File.
 
-8) Once all access tokens have been created, copy the `spotifyplus_tokens.json` Token Cache File from the script current directory to your Home Assistant server configuration directory that contains persistent storage data.  
+8) Once all access tokens have been created, copy the Token Cache File (e.g. `spotifyplus_tokens.json`) from the script current directory to your Home Assistant server configuration directory that contains persistent storage data.  
 
     Use the [How to find the HA configuration directory](https://www.home-assistant.io/docs/configuration/#to-find-the-configuration-directory) instructions for how to locate the Home Assistant configuration directory, then the `.storage` directory will be located beneath it.  Here are a few examples of where that may be located on your installation of HA:
     - Home Assistant Operating System (config directory of the installation)  
