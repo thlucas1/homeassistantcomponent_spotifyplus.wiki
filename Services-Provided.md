@@ -8,6 +8,7 @@ The following custom services are provided by this integration.
 * [Check Playlist Followers](#check-playlist-followers)
 * [Check Show Favorites](#check-show-favorites)
 * [Check Track Favorites](#check-track-favorites)
+* [Check Users Following](#check-users-following)
 * [Follow Artists](#follow-artists)
 * [Follow Playlist](#follow-playlist)
 * [Follow Users](#follow-users)
@@ -37,6 +38,7 @@ The following custom services are provided by this integration.
 * [Get Playlist Cover Image](#get-playlist-cover-image)
 * [Get Playlist Favorites](#get-playlist-favorites)
 * [Get Playlist Items](#get-playlist-items)
+* [Get Playlists For User](#get-playlists-for-user)
 * [Get Show](#get-show)
 * [Get Show Episodes](#get-show-episodes)
 * [Get Show Favorites](#get-show-favorites)
@@ -438,6 +440,46 @@ user_profile:
 result:
   1kWUud3vY5ij5r62zxpTRy: true
   4eoYKv2kDwJS7gRGh5q6SK: false
+```
+
+
+# Check Users Following
+Check to see if the current user is following one or more users.
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `ids` - A comma-separated list of Spotify user ID's to check (e.g. `smedjan, smedjan123`).  A maximum of 50 ID's can be specified.
+  
+#### Example YAML
+Check if specified albums are in current user favorites.
+```
+service: spotifyplus.check_users_following
+data:
+  entity_id: media_player.spotifyplus_john_s
+  ids: smedjan, smedjan123
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A dictionary of the ids, along with a boolean status for each that indicates 
+if the album is saved (True) in the users 'Your Library' or not (False).
+
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result:
+  smedjan: true
+  7piUznRWxNyKpaPvmOSdiZ: true
 ```
 
 
@@ -1572,6 +1614,47 @@ data:
 A dictionary that contains the following keys:
 - `user_profile`: A (partial) user profile that retrieved the result.
 - `result`: A `PlaylistPage` object that contains the playlist item information.
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result:
+  ... <data truncated for brevity - same results as Spotify Web API returns>
+```
+
+
+# Get Playlists For User
+Get a list of the playlists owned or followed by a Spotify user.
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
+- `user_id` - The user's Spotify user ID (e.g. `smedjan`).
+- `limit` (optional) - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
+- `offset` (optional) - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
+- `limit_total` (optional) - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `sortResult` (optional) - True to sort the items by name; otherwise, False to leave the items in the same order they were returned in by the Spotify Web API.  Default is True.
+
+#### Example YAML
+```
+service: spotifyplus.get_playlists_for_user
+data:
+  entity_id: media_player.spotifyplus_john_s
+  user_id: smedjan
+  limit_total: 75
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A `PlaylistPageSimplified` object that contains the playlist information.
 ```
 user_profile:
   country: US
@@ -3760,6 +3843,7 @@ All parameters are required unless otherwise noted.
 - `loginid` - Spotify Connect login id to login with (e.g. '31l77fd87g8h9j00k89f07jf87ge'). This is also known as the canonical user id value. This MUST be the value that relates to the `username` argument.
 - `pre_disconnect` - (optional) True if a Disconnect should be made prior to the Connect call.  This will ensure that the active user is logged out, which must be done if switching user accounts; otherwise, False to not issue a Disconnect call.  Default is False.
 - `verify_device_list_entry` - (optional) True to ensure that the device id is present in the Spotify Connect device list before issuing a call to Connect; Connect will not be called if the device id is already in the list; otherwise, False to always call Connect to add the device.  Default is False.
+- `delay` - (optional) Time delay (in seconds) to wait AFTER issuing a command to the device. This delay will give the spotify zeroconf api time to process the change before another command is issued. Default is 0.50; value range is 0 - 10.
   
 #### Example YAML
 ```
@@ -3814,6 +3898,7 @@ All parameters are required unless otherwise noted.
 - `cpath` - Spotify Connect Zeroconf API CPath property value (e.g. '/zc').
 - `version` - (optional) Spotify Connect Zeroconf API version number that the device supports (e.g. '1.0').  Default is '1.0'.
 - `use_ssl` - (optional) Spotify Connect Zeroconf API version number that the device supports (e.g. False).  Default is False.
+- `delay` - (optional) Time delay (in seconds) to wait AFTER issuing a command to the device. This delay will give the spotify zeroconf api time to process the change before another command is issued. Default is 0.50; value range is 0 - 10.
   
 #### Example YAML
 ```
