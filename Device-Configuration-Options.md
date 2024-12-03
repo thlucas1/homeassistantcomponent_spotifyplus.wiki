@@ -304,8 +304,7 @@ The LoginId value can easily be found using the Spotify Developer Web portal, us
 This option is required when activating Spotify Connect devices (including `librespot`).
 
 ### Spotify Connect Device Username
-This option contains the Spotify Connect user name (e.g. `yourusername@mail.com`) used to login to a Spotify Connect device.  This MUST match the account name (or one of them) that was used to configure Spotify Connect 
-on a manufacturer device. 
+This option contains the Spotify Connect user name (e.g. `yourusername@mail.com`) used to login to a Spotify Connect device.  This MUST match the account name (or one of them) that was used to configure Spotify Connect on a manufacturer device. Note that for some Spotify accounts, the LoginId and Username values are the same.  Not sure why that is, as it's a Spotify internals kind of thing.
 
 This option is required when activating Spotify Connect devices that utilize a user-id and password authorization parameters.
 
