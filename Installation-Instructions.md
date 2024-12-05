@@ -4,6 +4,11 @@ If you do not want to use HACS, you can also install the integration manually by
 
 Both installation types are covered below.
 
+## Limitations
+The following limitations are imposed if you choose to install the SpotifyPlus Integration.
+
+* Limited control of Chromecast devices.  Chromecast devices are currently not fully supported by the SpotifyPlus integration. You can perform player functions (e.g. pause, resume, next track, etc) if the device is the currently active player, but you can’t wake up a device or initiate play of tracks / context.
+
 
 ## HACS Installation Instructions
 
