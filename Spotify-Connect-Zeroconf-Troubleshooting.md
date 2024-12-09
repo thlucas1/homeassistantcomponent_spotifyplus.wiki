@@ -462,7 +462,7 @@ Sorted in alphabetical order by manufacturer.
 | ----------- | ----------- | ----------- | ----------- | ----------- |
 | Blusound | Powernode 330 | `/spotifyconnect` | 11000 | |
 | Bose | SoundTouch: ST-10, ST-300 | `/zc` | 8200 | |
-| Denon AVR | X2600H | `/zc` | [*1] | |
+| Denon AVR | 1600X, X2600H | `/zc` | [*1] | |
 | Home Assistant Addon | SpotifyConnect | `/` | [*1] | |
 | Onkyo | TX-NR727 | `/SpotifyConnect` | 8080 | Ensure "Network Standby" setting is enabled.|
 | Sonos | Symfonisk | `/spotifyzc` | 1400 | uses `tokenType=authorization_code` |
