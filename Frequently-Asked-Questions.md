@@ -97,7 +97,7 @@ The Spotify generated `Daily Mix n` entries are just playlists, with an assigned
 To find out the playlist id (and it's uri value), do the following:
 1) open [Spotify Web Site](https://open.spotify.com) in a new desktop browser window.
 2) click on the desired "Daily Mix ?" entry to display it's details; this will display the playlist id in the url (playlist id is circled in red in the following example):
-<img src="images/FAQ/spotify_playlist_id_details.png?v01_20241129">   
+<img src="images/FAQ/spotify_playlist_id_details.png?v01_20241210">   
 
 3) formulate the Spotify uri value for the playlist; in the example above, the uri would be `spotify:playlist:37i9dQZF1E39DIjrju3A9t`.
 
