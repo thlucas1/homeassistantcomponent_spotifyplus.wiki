@@ -842,7 +842,7 @@ result:
 
 # Get Artist Related Artists
 > [!CAUTION]
-> This service is no longer supported by Spotify as of 2024/11/27.  A `SAM1010E` exception will be raised if this service is called.  More information about the exception and the deprecated functionality can be found on the [FAQ wiki page](./Frequently-Asked-Questions/#sam1010e-deprecated-error-messages).
+> This service is no longer supported by the Spotify Web API as of 2024/11/27.  A `SAM1010E` exception will be raised if this service is called.  More information about the exception and the deprecated functionality can be found on the [FAQ wiki page](./Frequently-Asked-Questions/#sam1010e-deprecated-error-messages).
 
 Get Spotify catalog information about artists similar to a given artist.  Similarity is based on analysis of the Spotify community's listening history.
 
@@ -1081,11 +1081,8 @@ result:
 
 
 # Get Category Playlists
-<span style="background-color:maroon;padding:0 0.5rem">__DEPRECATED__</span>
-__API endpoint no longer supported by Spotify as of 2024/11/27.
-More information about the deprecated functionality can be found on the 
-<a href="https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api" target="_blank">Spotify Developer Forum Blog</a>
-page.__
+> [!CAUTION]
+> This service is no longer supported by the Spotify Web API as of 2024/11/27.  A `SAM1010E` exception will be raised if this service is called.  More information about the exception and the deprecated functionality can be found on the [FAQ wiki page](./Frequently-Asked-Questions/#sam1010e-deprecated-error-messages).
 
 Get a list of Spotify playlists tagged with a particular category.
 
@@ -1245,11 +1242,8 @@ result:
 
 
 # Get Featured Playlists
-<span style="background-color:maroon;padding:0 0.5rem">__DEPRECATED__</span>
-__API endpoint no longer supported by Spotify as of 2024/11/27.
-More information about the deprecated functionality can be found on the 
-<a href="https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api" target="_blank">Spotify Developer Forum Blog</a>
-page.__
+> [!CAUTION]
+> This service is no longer supported by the Spotify Web API as of 2024/11/27.  A `SAM1010E` exception will be raised if this service is called.  More information about the exception and the deprecated functionality can be found on the [FAQ wiki page](./Frequently-Asked-Questions/#sam1010e-deprecated-error-messages).
 
 Get a list of Spotify featured playlists.
 
@@ -2120,11 +2114,8 @@ result:
 
 
 # Get Track Recommendations
-<span style="background-color:maroon;padding:0 0.5rem">__DEPRECATED__</span>
-__API endpoint no longer supported by Spotify as of 2024/11/27.
-More information about the deprecated functionality can be found on the 
-<a href="https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api" target="_blank">Spotify Developer Forum Blog</a>
-page.__
+> [!CAUTION]
+> This service is no longer supported by the Spotify Web API as of 2024/11/27.  A `SAM1010E` exception will be raised if this service is called.  More information about the exception and the deprecated functionality can be found on the [FAQ wiki page](./Frequently-Asked-Questions/#sam1010e-deprecated-error-messages).
 
 Get track recommendations for specified criteria.
 
@@ -2227,11 +2218,8 @@ result:
 
 
 # Get Tracks Audio Features
-<span style="background-color:maroon;padding:0 0.5rem">__DEPRECATED__</span>
-__API endpoint no longer supported by Spotify as of 2024/11/27.
-More information about the deprecated functionality can be found on the 
-<a href="https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api" target="_blank">Spotify Developer Forum Blog</a>
-page.__
+> [!CAUTION]
+> This service is no longer supported by the Spotify Web API as of 2024/11/27.  A `SAM1010E` exception will be raised if this service is called.  More information about the exception and the deprecated functionality can be found on the [FAQ wiki page](./Frequently-Asked-Questions/#sam1010e-deprecated-error-messages).
 
 Get audio features for multiple tracks based on their Spotify IDs.
 
@@ -2683,8 +2671,8 @@ data:
 
 
 # Player Resolve Device ID
-
-__Deprecated - this method will be removed in a future release.  Use the [Get Spotify Connect Device](#get-spotify-connect-device) method instead.__
+> [!WARNING]
+> This method will be removed in a future release.  Use the [Get Spotify Connect Device](#get-spotify-connect-device) method instead.
 
 Resolves a Spotify Connect device identifier from a specified device id, name, alias id, or alias name.  This will ensure that the device id can be found on the network, as well as connect to the device if necessary with the current user context. 
 
