@@ -39,7 +39,7 @@ You can make your voice and opinion heard by posting a reply on the [Spotify Com
 Most of the integration custom services require a `device_id` argument in order to process a command.  The `device_id` argument is usually passed to the corresponding Spotify Web API endpoint for the specified service.  The `device_id` is also referred to as the Spotify Connect device id, and in some instances the Spotify Connect device name.  Most services will allow you to specify either the name (e.g. `Office Speaker`) or the id (e.g. `f87342b3ad455375317d5af8aabde64a28bd49d0`).
 
 The Spotify Connect device name can be found in the Spotify Mobile / Desktop App “Connect to a device” menu:  
-<img src="images/FAQ/spotify_player_connect_to_device.png?v01_20240731">   
+<img src="./images/FAQ/spotify_player_connect_to_device.png?v01_20240731">   
 
 You can also find the device name and device id via the [Get Spotify Connect Devices](./Services-Provided#get-spotify-connect-devices) service output. Use the HA Developer Tools \ Services to call the service and display the results.   
 
