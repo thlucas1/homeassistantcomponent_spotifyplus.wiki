@@ -1,8 +1,38 @@
 Welcome to the SpotifyPlus custom component integration for Home Assistant frequently asked questions (FAQ) wiki.
 
 Use the following index to quickly find what you are looking for.
+* [What is a `SAM1010E` Deprecated Error Message?](#sam1010e-deprecated-error-messages)
 * [How do I find the device_id value required by various service calls?](#how-do-i-find-the-device_id-value-required-by-various-service-calls)
 * [How do I find the Spotify "Daily Mix n" playlist id?](#how-do-i-find-the-spotify-daily-mix-n-playlist-id)
+
+
+## SAM1010E Deprecated Error Messages
+
+The following error message is displayed when trying to retrieve information from various [Spotify Web API](https://developer.spotify.com/documentation/web-api) endpoints:
+
+`SAM1010E - The "x" endpoint has been deprecated by Spotify without prior notice as of November 27th 2024, and the supporting functionality is no longer available.`
+
+__Why is it like this?__  
+The Spotify Developer Team deprecated (aka removed) the following functionality without any sort of warning or grace period.  This was announced on the Spotify Developer Forum Blog on Thursday November 27th 2024 (US Thanksgiving holiday - definitely not worth giving thanks for IMHO!) AFTER the changes were already implemented.  The Spotify Web API will no longer be able to access or use the following endpoints and functionality in third-party applications (SpotifyPlus being one of them):
+
+1. [Related Artists](https://developer.spotify.com/documentation/web-api/reference/get-an-artists-related-artists)
+2. [Recommendations](https://developer.spotify.com/documentation/web-api/reference/get-recommendations)
+3. [Audio Features](https://developer.spotify.com/documentation/web-api/reference/get-audio-features)
+4. [Audio Analysis](https://developer.spotify.com/documentation/web-api/reference/get-audio-analysis)
+5. [Get Featured Playlists](https://developer.spotify.com/documentation/web-api/reference/get-featured-playlists)
+6. [Get Category's Playlists](https://developer.spotify.com/documentation/web-api/reference/get-a-categories-playlists)
+7. [30-second preview URLs](https://developer.spotify.com/documentation/web-api/reference/get-track), in multi-get responses (`SimpleTrack` object)
+8. Algorithmic and Spotify-owned editorial playlists (e.g. "Made For You", etc)
+
+What these changes mean for [SpotifyPlus Integration](https://github.com/thlucas1/homeassistantcomponent_spotifyplus/wiki) and [SpotifyPlus Card Dashboard](https://github.com/thlucas1/spotifyplus_card/wiki) users is that the corresponding functions that access the above features will no longer work, and in most case will return the `SAM1010E` error message.
+
+Unfortunately, this is out of my control as the Spotify developers just decided to make the change to their API without prior notice, and my (and many other) complaints fall on deaf ears.  Let's just say I lost a LOT of respect for the Spotify platform after over the past few days after realizing what they did and their lack of communication!
+
+__How do I fix it?__  
+You don't.  However ...  
+
+You can make your voice and opinion heard by posting a reply on the [Spotify Community Forum](https://community.spotify.com/t5/Spotify-for-Developers/Changes-to-Web-API/td-p/6540414).  Let them know that this change is not acceptable and how disappointed you are.  Please be respectful in the process; scream and shout with your internal voice if you have to (like I did).  
+
 
 
 ## How do I find the `device_id` value required by various service calls?

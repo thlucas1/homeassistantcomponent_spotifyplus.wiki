@@ -841,11 +841,8 @@ result:
 
 
 # Get Artist Related Artists
-<span style="background-color:maroon;padding:0 0.5rem">__DEPRECATED__</span>
-__API endpoint no longer supported by Spotify as of 2024/11/27.
-More information about the deprecated functionality can be found on the 
-<a href="https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api" target="_blank">Spotify Developer Forum Blog</a>
-page.__
+> [!ERROR]
+> This service is no longer supported by Spotify as of 2024/11/27.  A `SAM1010E` exception will be raised if this service is called.  More information about the exception and the deprecated functionality can be found on the [FAQ wiki page](./Frequently-Asked-Questions/#sam1010e-deprecated-error-messages).
 
 Get Spotify catalog information about artists similar to a given artist.  Similarity is based on analysis of the Spotify community's listening history.
 
