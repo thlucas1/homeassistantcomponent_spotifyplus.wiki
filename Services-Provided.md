@@ -842,7 +842,7 @@ result:
 
 # Get Artist Related Artists
 > [!CAUTION]
-> This service is no longer supported by the Spotify Web API as of 2024/11/27.  A `SAM1010E` exception will be raised if this service is called.  More information about the exception and the deprecated functionality can be found on the [FAQ wiki page](./Frequently-Asked-Questions/#sam1010e-deprecated-error-messages).
+> This service is no longer supported by the Spotify Web API as of 2024/11/27.  A `SAM1010E` exception will be raised if this service is called.  More information about the exception and the deprecated functionality can be found on the [FAQ wiki page](Frequently-Asked-Questions/#sam1010e-deprecated-error-messages).
 
 Get Spotify catalog information about artists similar to a given artist.  Similarity is based on analysis of the Spotify community's listening history.
 
@@ -1082,7 +1082,7 @@ result:
 
 # Get Category Playlists
 > [!CAUTION]
-> This service is no longer supported by the Spotify Web API as of 2024/11/27.  A `SAM1010E` exception will be raised if this service is called.  More information about the exception and the deprecated functionality can be found on the [FAQ wiki page](./Frequently-Asked-Questions/#sam1010e-deprecated-error-messages).
+> This service is no longer supported by the Spotify Web API as of 2024/11/27.  A `SAM1010E` exception will be raised if this service is called.  More information about the exception and the deprecated functionality can be found on the [FAQ wiki page](Frequently-Asked-Questions/#sam1010e-deprecated-error-messages).
 
 Get a list of Spotify playlists tagged with a particular category.
 
@@ -1243,7 +1243,7 @@ result:
 
 # Get Featured Playlists
 > [!CAUTION]
-> This service is no longer supported by the Spotify Web API as of 2024/11/27.  A `SAM1010E` exception will be raised if this service is called.  More information about the exception and the deprecated functionality can be found on the [FAQ wiki page](./Frequently-Asked-Questions/#sam1010e-deprecated-error-messages).
+> This service is no longer supported by the Spotify Web API as of 2024/11/27.  A `SAM1010E` exception will be raised if this service is called.  More information about the exception and the deprecated functionality can be found on the [FAQ wiki page](Frequently-Asked-Questions/#sam1010e-deprecated-error-messages).
 
 Get a list of Spotify featured playlists.
 
@@ -2115,7 +2115,7 @@ result:
 
 # Get Track Recommendations
 > [!CAUTION]
-> This service is no longer supported by the Spotify Web API as of 2024/11/27.  A `SAM1010E` exception will be raised if this service is called.  More information about the exception and the deprecated functionality can be found on the [FAQ wiki page](./Frequently-Asked-Questions/#sam1010e-deprecated-error-messages).
+> This service is no longer supported by the Spotify Web API as of 2024/11/27.  A `SAM1010E` exception will be raised if this service is called.  More information about the exception and the deprecated functionality can be found on the [FAQ wiki page](Frequently-Asked-Questions/#sam1010e-deprecated-error-messages).
 
 Get track recommendations for specified criteria.
 
@@ -2219,7 +2219,7 @@ result:
 
 # Get Tracks Audio Features
 > [!CAUTION]
-> This service is no longer supported by the Spotify Web API as of 2024/11/27.  A `SAM1010E` exception will be raised if this service is called.  More information about the exception and the deprecated functionality can be found on the [FAQ wiki page](./Frequently-Asked-Questions/#sam1010e-deprecated-error-messages).
+> This service is no longer supported by the Spotify Web API as of 2024/11/27.  A `SAM1010E` exception will be raised if this service is called.  More information about the exception and the deprecated functionality can be found on the [FAQ wiki page](Frequently-Asked-Questions/#sam1010e-deprecated-error-messages).
 
 Get audio features for multiple tracks based on their Spotify IDs.
 
