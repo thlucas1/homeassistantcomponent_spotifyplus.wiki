@@ -841,6 +841,12 @@ result:
 
 
 # Get Artist Related Artists
+<span style="background-color:maroon;padding:0 0.5rem">__DEPRECATED__</span>
+__API endpoint no longer supported by Spotify as of 2024/11/27.
+More information about the deprecated functionality can be found on the 
+<a href="https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api" target="_blank">Spotify Developer Forum Blog</a>
+page.__
+
 Get Spotify catalog information about artists similar to a given artist.  Similarity is based on analysis of the Spotify community's listening history.
 
 This service will return service response data.
@@ -1078,6 +1084,12 @@ result:
 
 
 # Get Category Playlists
+<span style="background-color:maroon;padding:0 0.5rem">__DEPRECATED__</span>
+__API endpoint no longer supported by Spotify as of 2024/11/27.
+More information about the deprecated functionality can be found on the 
+<a href="https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api" target="_blank">Spotify Developer Forum Blog</a>
+page.__
+
 Get a list of Spotify playlists tagged with a particular category.
 
 This service will return service response data.
@@ -1236,6 +1248,12 @@ result:
 
 
 # Get Featured Playlists
+<span style="background-color:maroon;padding:0 0.5rem">__DEPRECATED__</span>
+__API endpoint no longer supported by Spotify as of 2024/11/27.
+More information about the deprecated functionality can be found on the 
+<a href="https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api" target="_blank">Spotify Developer Forum Blog</a>
+page.__
+
 Get a list of Spotify featured playlists.
 
 This service will return service response data.
@@ -2103,6 +2121,13 @@ result:
 
 
 # Get Track Recommendations
+<span style="background-color:maroon;padding:0 0.5rem">__DEPRECATED__</span>
+__API endpoint no longer supported by Spotify as of 2024/11/27.
+More information about the deprecated functionality can be found on the 
+<a href="https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api" target="_blank">Spotify Developer Forum Blog</a>
+page.__
+
+
 Get track recommendations for specified criteria.
 
 This service will return service response data.
@@ -2204,6 +2229,12 @@ result:
 
 
 # Get Tracks Audio Features
+<span style="background-color:maroon;padding:0 0.5rem">__DEPRECATED__</span>
+__API endpoint no longer supported by Spotify as of 2024/11/27.
+More information about the deprecated functionality can be found on the 
+<a href="https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api" target="_blank">Spotify Developer Forum Blog</a>
+page.__
+
 Get audio features for multiple tracks based on their Spotify IDs.
 
 This service will return service response data.
