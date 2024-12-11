@@ -841,7 +841,7 @@ result:
 
 
 # Get Artist Related Artists
-> [!CRITICAL]
+> [!CAUTION]
 > This service is no longer supported by Spotify as of 2024/11/27.  A `SAM1010E` exception will be raised if this service is called.  More information about the exception and the deprecated functionality can be found on the [FAQ wiki page](./Frequently-Asked-Questions/#sam1010e-deprecated-error-messages).
 
 Get Spotify catalog information about artists similar to a given artist.  Similarity is based on analysis of the Spotify community's listening history.
