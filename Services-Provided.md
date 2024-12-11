@@ -2127,7 +2127,6 @@ More information about the deprecated functionality can be found on the
 <a href="https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api" target="_blank">Spotify Developer Forum Blog</a>
 page.__
 
-
 Get track recommendations for specified criteria.
 
 This service will return service response data.
