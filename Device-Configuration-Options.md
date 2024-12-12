@@ -24,6 +24,7 @@ This page is fairly lengthy, so use the following index to get to where you want
   * [Spotify Connect Device LoginId](#spotify-connect-device-loginid)
   * [Spotify Connect Device Username](#spotify-connect-device-username)
   * [Spotify Connect Device Password](#spotify-connect-device-password)
+  * [Spotify Polling Interval](#spotify-polling-interval)
   * [Turn On Script](#turn-on-script)
   * [Turn Off Script](#turn-off-script)
   * [Hide Source List Devices](#hide-source-list-devices)
@@ -319,6 +320,16 @@ This option is not required when activating Spotify Connect devices that utilize
 
 Note that if you don't have a password setup for your Spotify account (e.g. you utilize the "Continue with Google" or other non-password methods for login), then you will need to define a "device password" in order to use the ZeroConf Connect service; use the [Spotify Set Device Password](https://www.spotify.com/uk/account/set-device-password/) page to define a device password.  You will then use your Spotify username and the device password as your 
 Spotify Connect credentials.
+
+### Spotify Polling Scan Interval
+This option specifies the polling scan interval (in seconds) used to query Spotify Player playstate.  
+
+Value entered must be in the range of 4 to 120 (seconds).  
+
+If not specified, the polling interval is set to 30 seconds.  
+
+> [!NOTE]
+> The Spotify Web API will not be polled when the media player is turned off - this is by design. It reduces traffic on your local network, as well as the extra load placed on [Spotify Web API](https://developer.spotify.com/documentation/web-api) servers (and your Home Assistant instance) that service the polling request.
 
 ### Turn On Script
 This option allows you to specify a script that will be executed when a `turn_on` service request is made to power on the integration.  The script can be used to prepare the audio output device(s) (e.g. speaker, AV receiver, etc) for playing Spotify Connect Player content.  For example, you could have a script that performs the following actions:
