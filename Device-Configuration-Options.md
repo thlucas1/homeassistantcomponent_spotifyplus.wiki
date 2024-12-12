@@ -322,7 +322,7 @@ Note that if you don't have a password setup for your Spotify account (e.g. you 
 Spotify Connect credentials.
 
 ### Spotify Polling Scan Interval
-This option specifies the polling scan interval (in seconds) used to query Spotify Player playstate.  A higher value equates to slower detection of Spotify player updates made outside of Home Assistant, as well as decreased network bandwidth.  A lower value equates to faster detection of Spotify player updates made outside of Home Assistant, as well as increased network bandwidth.  It also could get you [rate-limited by Spotify](https://developer.spotify.com/documentation/web-api/concepts/rate-limits), depending on how much other data you are retrieving via the Spotify Web API.
+This option specifies the polling scan interval (in seconds) used to query Spotify Player playstate.  A higher value equates to slower detection of Spotify player updates made outside of Home Assistant, as well as decreased network bandwidth.  A lower value equates to faster detection of Spotify player updates made outside of Home Assistant, as well as increased network bandwidth.  It could also get you [rate-limited by Spotify](https://developer.spotify.com/documentation/web-api/concepts/rate-limits), depending on how much other data you are retrieving via the Spotify Web API.
 
 Value entered must be in the range of 4 to 120 (seconds).  
 
