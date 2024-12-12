@@ -180,6 +180,9 @@ The following are some examples of playing various Spotify content.
 
 With the release of v1.0.12, the player supports the `turn_on` and `turn_off` media player services.  Please refer to the [Device Configuration Options - Integration Options](./Device-Configuration-Options#integration-options) wiki page for instructions on how to configure the power behavior.
 
+> [!NOTE]
+> The Spotify Web API will not be queried when the media player is powered off - this is by design.  It reduces traffic on your local network, as well as the extra load placed on Spotify Web API servers (and your Home Assistant instance) that service the request.
+
 When powering on the integration, the previously selected source will resume play; if the previously selected source has been deactivated due to inactivity, then it will automatically be reactivated and play will resume.  In the case of a Home Assistant restart, there is no previously selected source which will cause the [configuration options Default Player Device ID](./Device-Configuration-Options#default-player-device-id) to be selected if one was configured.  If the Default Player Device ID option was not configured, then the player will be in an IDLE state with nothing playing.
 
 You can transfer control to another Spotify Connect Device via the media player source list selection.
