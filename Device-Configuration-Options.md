@@ -24,7 +24,7 @@ This page is fairly lengthy, so use the following index to get to where you want
   * [Spotify Connect Device LoginId](#spotify-connect-device-loginid)
   * [Spotify Connect Device Username](#spotify-connect-device-username)
   * [Spotify Connect Device Password](#spotify-connect-device-password)
-  * [Spotify Polling Interval](#spotify-polling-interval)
+  * [Spotify Polling Scan Interval](#spotify-polling-scan-interval)
   * [Turn On Script](#turn-on-script)
   * [Turn Off Script](#turn-off-script)
   * [Hide Source List Devices](#hide-source-list-devices)
