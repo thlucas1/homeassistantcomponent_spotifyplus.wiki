@@ -194,12 +194,36 @@ Spotify content can also be played via the HA media browser.  The selected conte
 
 The following custom state variables have been added (see [_Figure 1_](#state-enhancement-screenshot) below):
 
-- `media_playlist_content_id`: Playlist Context Content ID  
-  contains a Spotify URI value of the currently active playlist context if a playlist is active; otherwise, null.
-- `spotifyplus_device_id`: Device ID  
-  contains the Spotify Connect Player device id if one is active; otherwise `no_device`.
-- `spotifyplus_device_name`: true / false  
-  contains the Spotify Connect Player device name if one is active; otherwise `no_device`.  This _normally_ matches the `source` state attribute value, but can be different when the player is not playing active content.
+- `sp_context_uri`: Context URI  
+  Spotify uri for the currently playing context (e.g. "spotify:album:5ovMagVMhha9qq0OYDzXFm"). 
+- `sp_device_id`: Device ID  
+  Spotify device identifier that is currently active (e.g. "5d4931f9d0684b625d702eaa24137b2c1d99539c").
+- `sp_device_name`: Device Name  
+  Spotify device name that is currently active (e.g. "Bose-ST10-2").  This _normally_ matches the `source` state attribute value, but can be different when the player is not playing active content.
+- `sp_device_is_brand_sonos`: Device Brand Sonos Indicator  
+  Denotes if the source device is a Sonos brand device (true) or not (false).
+- `sp_item_type`: Item Type  
+  Denotes the type of item being played: `track`, `podcast`, or `audiobook`.
+- `sp_playing_type`: Currently Playing Type  
+  The object type of the currently playing item, or null if nothing is playing.  If not null, it can be one of `track`, `episode`, `ad` or `unknown`.
+- `sp_playlist_name`: Playlist Context Name  
+  Playlist name being played, if the current context is a playlist (e.g. "DJ").  Note that this value will not be returned if the context is a Spotify Algorithmic playlist (e.g. "Daily Mix 1", etc).  
+- `sp_playlist_uri`: Playlist Context URI  
+  Playlist uri being played, if the current context is a playlist (e.g. "spotify:playlist:37i9dQZF1EYkqdzj48dyYq").
+- `sp_track_is_explicit`: Explicit Lyrics Indicator  
+  True if the track / episode has explicit content; otherwise, false.
+- `sp_user_country`: User Country Code / Market  
+  Country code for the active Spotify user account (e.g. "US").
+- `sp_user_display_name`: User Display Name  
+  Display name for the active Spotify user account (e.g. "Todd L").
+- `sp_user_email`: User EMail Address  
+  Email address for the active Spotify user account (e.g. "youremail@gmail.com").
+- `sp_user_id`: User ID  
+  User-id for the active Spotify user account (e.g. "31l77y75hfnhk79f7gk6jkk878mg").
+- `sp_user_product`: User Product Level  
+  Product code for the active Spotify user account (e.g. "premium", "free", "unknown").
+- `sp_user_uri`: User URI  
+  Uri for the active Spotify user account (e.g. "spotify:user:31l77y75hfnhk79f7gk6jkk878mg").
 
 ## State Enhancement Screenshot
 
