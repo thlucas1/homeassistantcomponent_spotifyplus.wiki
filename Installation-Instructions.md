@@ -9,7 +9,7 @@ The following limitations are imposed if you choose to install the SpotifyPlus I
 
 * A Spotify Premium level membership is required in order to control the Spotify Player (e.g. pause, resume, volume changes, etc) as well as retrieve player queue info.  
 
-  A Spotify Free level membership will work fine if you want to retrieve data, set / reset / check favorites, etc.  Any changes to the player must be made using a Spotify client (e.g. mobile, desktop, etc).
+  A Spotify Free level membership will work fine if you want to retrieve data, set / reset / check favorites, etc.  Any changes to the Spotify Player must be made using a Spotify client (e.g. mobile, desktop, etc).
 
 
 * Limited control of Chromecast devices.  Chromecast devices are currently not fully supported by the SpotifyPlus integration. You can perform player functions (e.g. pause, resume, next track, etc) if the device is the currently active player, but you can’t wake up a device or initiate play of tracks / context.
