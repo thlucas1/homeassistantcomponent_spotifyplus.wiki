@@ -1178,7 +1178,7 @@ The output path supports the replacement of the following keyword parameters:
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
-- `image_url` - The cover image to retrieve - can be either a url string that points to the exact cover image to transfer, or a list of `ImageObject` items that contain the cover art for the media in various sizes.  
+- `image_url` - The cover image url whose contents are to be retrieved.  
 - `output_path` - Fully-qualified path to store the downloaded image to.  
   
 #### Example YAML
