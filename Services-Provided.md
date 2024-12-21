@@ -26,6 +26,7 @@ The following custom services are provided by this integration.
 * [Get Browse Categories](#get-browse-categories)
 * [Get Category Playlists](#get-category-playlists)
 * [Get Chapter](#get-chapter)
+* [Get Cover Image File](#get-cover-image-file)
 * [Get Episode](#get-episode)
 * [Get Episode Favorites](#get-episode-favorites)
 * [Get Featured Playlists](#get-featured-playlists)
@@ -1162,6 +1163,32 @@ user_profile:
   uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
 result:
   ... <data truncated for brevity - same results as Spotify Web API returns>
+```
+
+
+# Get Cover Image File
+Gets the contents of an image url and transfers the contents to the local file system.
+
+The output path supports the replacement of the following keyword parameters:
+- `{dotfileextn}` - a "." followed by the file extension based on response content type (for known types: JPG,PNG,APNG,BMP,GIF - defaults to JPG).  
+
+> [!WARNING]
+> This service should only be used to download images for playlists that contain public domain images.  It should not be used to download copyright protected images, as that would violate the Spotify Web API Terms of Service.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `image_url` - The cover image to retrieve - can be either a url string that points to the exact cover image to transfer, or a list of `ImageObject` items that contain the cover art for the media in various sizes.  
+- `output_path` - Fully-qualified path to store the downloaded image to.  
+  
+#### Example YAML
+Get my playlist cover image from a url.
+```
+service: spotifyplus.get_cover_image_file
+data:
+  entity_id: media_player.spotifyplus_john_s
+  image_url: "https://i.scdn.co/image/ab67616d0000b27316c019c87a927829804caf0b"
+  output_path: /config/www/images/my_playlist_cover_image.jpg
 ```
 
 
