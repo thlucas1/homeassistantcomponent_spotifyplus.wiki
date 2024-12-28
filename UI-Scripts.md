@@ -2,6 +2,7 @@ The following scripts have been created for various user requests, so I thought 
 
 # Index
 * [Play First Context of Category Playlists](#play-first-context-of-category-playlists)
+* [Search Spotify Tracks and Play First Match](#search-spotify-tracks-and-play-first-match)
 
 
 ## Play First Context of Category Playlists
