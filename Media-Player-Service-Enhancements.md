@@ -210,6 +210,7 @@ The following custom state variables have been added (see [_Figure 1_](#state-en
   Playlist name being played, if the current context is a playlist (e.g. "DJ").  Note that this value will not be returned if the context is a Spotify Algorithmic playlist (e.g. "Daily Mix 1", etc).  
 - `sp_playlist_uri`: Playlist Context URI  
   Playlist uri being played, if the current context is a playlist (e.g. "spotify:playlist:37i9dQZF1EYkqdzj48dyYq").
+- `sp_source_list_hide`: List of device names to hide from the source list (colon delimited).
 - `sp_track_is_explicit`: Explicit Lyrics Indicator  
   True if the track / episode has explicit content; otherwise, false.
 - `sp_user_country`: User Country Code / Market  
