@@ -29,3 +29,31 @@ sequence:
       context_uri: "{{ search_result.result[\"items\"][0].uri }}"
       device_id: YOUR_DEVICE_NAME
 ```
+
+
+## Search Spotify Tracks and Play First Match
+Searches Spotify for the given track, and plays the first result returned in the list.
+
+_Example_  
+Change the following script details for your environment:
+- `YOUR_SPOTIFYPLUS_ENTITY` - your SpotifyPlus entity_id.
+- `YOUR_DEVICE_NAME` - your Spotify Connect device name.  
+```
+alias: SpotifyPlus Search Spotify Tracks and Play First Match
+description: >-
+  Searches Spotify for the given track, and plays the first result returned in
+  the list.
+sequence:
+  - action: spotifyplus.search_tracks
+    data:
+      entity_id: media_player.YOUR_SPOTIFYPLUS_ENTITY
+      criteria: "journey don't stop believing"
+      limit_total: 5
+    response_variable: search_result
+  - action: spotifyplus.player_media_play_tracks
+    data:
+      entity_id: media_player.YOUR_SPOTIFYPLUS_ENTITY
+      uris: "{{ search_result.result[\"items\"][0].uri }}"
+      device_id: YOUR_DEVICE_NAME
+
+```
