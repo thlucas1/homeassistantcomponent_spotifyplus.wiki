@@ -24,7 +24,7 @@ The following limitations are imposed if you choose to install the SpotifyPlus I
 - you can then click on the SpotifyPlus repository entry (you may need to filter your list first to find the new entry).
 - click on `download` to start the download. It will install the spotifyplus integration to your config/custom_components directory.
 - restart Home Assistant to apply the changes; I would also suggest clearing your browser cache prior to restart.
-- proceed to the [Device Configuration Options - Add Application Credentials](./Device-Configuration-Options#step-3a---add-application-credentials) wiki page for steps on how to configure the integration.
+- proceed to the [Device Configuration Options](./Device-Configuration-Options) wiki page for steps on how to configure the integration.
 
 
 ## Manual Installation
