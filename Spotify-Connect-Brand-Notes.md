@@ -6,7 +6,16 @@ Most manufacturers adhere to this standard, and update the Spotify Web API statu
 
 With that said, let's break things down by manufacturer ...
 
+- [Denon](#denon)
 - [Sonos](#sonos)
+
+
+# Denon
+The following are a few things I have noticed while users were testing the integration with a Denon AVR-1600H and HEOS 1 HS2 devices using the Spotify Music Service.
+
+### Denon Observations
+
+The Spotify Connect Zeroconf server will switch the connection port number (random number) when a `resetUsers` (e.g. Disconnect) is issued to the Zeroconf server.  This is important if you are trying to issue a subsequent `addUser` (e.g. Connect) or `getInfo` (e.g. GetInformation) request and expect it to respond on the same port number.  You will receive a `Connection refused` exception, as it is no longer listening on that port number.  You have to perform a Zeroconf rediscovery to obtain the updated port number, THEN issue the subsequent request.
 
 
 # Sonos
