@@ -7,6 +7,7 @@ This page is fairly lengthy, so use the following index to get to where you want
   * [DNS-SD Service Discovery Tool](#dns-sd-service-discovery-tool)
   * [DNS-SD Service Browse](#dns-sd-service-browse)
   * [DNS-SD Service Lookup](#dns-sd-service-lookup)
+  * [DNS-SD Manually Registering Spotify Connect Service Instances](#dns-sd-manually-registering-spotify-connect-service-instances)
 * [Zeroconf API Services: Spotify Connect](#zeroconf-api-services-spotify-connect)
   * [Endpoint URL](#zeroconf-api-service-endpoint-url)
   * [Get Information Action](#zeroconf-api-service-getinfo-action)
@@ -89,6 +90,78 @@ Per the command output, this device instance has the following attributes:
 You can then repeat the `dns-sd -L ...` command for each instance name found in the [listed devices output](#command-output-dns-sd-service-browse).
 
 Armed with the above details about the device instance, we can now issue calls to the device to obtain more detailed information, logout of the device, and login to the device.  All of these actions are done via the Spotify Zeroconf API services that are hosted on the device itself.
+
+
+## DNS-SD Manually Registering Spotify Connect Service Instances
+
+The `dns-sd` tool can be used to simulate Spotify Connect Zeroconf service entries.
+
+I tested the following on a Windows 11 Pro platform, but the commands should port to Unix flavored OS's using AVAHI equivalent commands.
+
+Note that the following tests will not cause the instance name to appear in the various Spotify Client Applications since there is no actual device that exists for the registration entry.  The only thing you are proving here is that you can register / unregister Spotify Connect Zeroconf service announcements.
+
+1) Open up 2 separate MS-DOS command console windows.  We will use 1 window for the directory browser, and 1 window for a new service registration request.
+
+2) Using console 1, issue the following command to start a zeroconf directory browser:
+   ```
+   dns-sd -B _spotify-connect._tcp. local.
+   ```
+   Console 1 should display results similar to the following:
+   ```
+    Microsoft Windows [Version 10.0.22631.4602]
+    (c) Microsoft Corporation. All rights reserved.
+
+    C:\Users\thluc>dns-sd -B _spotify-connect._tcp. local.
+    Browsing for _spotify-connect._tcp..local.
+    Timestamp     A/R Flags if Domain      Service Type              Instance Name
+    15:38:17.473  Add     3  4 local.      _spotify-connect._tcp.    Bose-ST300
+    15:38:17.473  Add     3  4 local.      _spotify-connect._tcp.    Bose-ST10-2
+    15:38:17.473  Add     3  4 local.      _spotify-connect._tcp.    Bose-ST10-1
+    15:38:17.473  Add     2  4 local.      _spotify-connect._tcp.    HAVM-SpotifyConnect   
+   ```
+
+3) Using console 2, issue the following command to register a new Spotify Connect service instance named `MyTestSC1`:
+   ```
+   dns-sd -R "MyTestSC1" _spotify-connect._tcp. local 45887 cpath=/zc version=1.0
+   ```
+   Console 2 should display results similar to the following; also notice that the command is still executing (it did not return to the command prompt).  The service instance `MyTestSC1` will remain registered until you end the DOS process (e.g. Ctrl-C, close window, kill process, etc).
+   ```
+    C:\>dns-sd -R "MyTestSC1" _spotify-connect._tcp. local 45887 cpath=/zc version=1.0
+    Registering Service MyTestSC1._spotify-connect._tcp..local port 45887 TXT cpath=/zc version=1.0
+    15:42:12.610  Got a reply for service MyTestSC1._spotify-connect._tcp.local.: Name now registered and active
+   ```
+   Console 1 should now display results similar to the following; notice the new `Add ... MyTestSC1` entry at the bottom of the output.  This indicates the service instance was added to the Zeroconf directory.
+   ```
+    Microsoft Windows [Version 10.0.22631.4602]
+    (c) Microsoft Corporation. All rights reserved.
+
+    C:\Users\thluc>dns-sd -B _spotify-connect._tcp. local.
+    Browsing for _spotify-connect._tcp..local.
+    Timestamp     A/R Flags if Domain      Service Type              Instance Name
+    15:38:17.473  Add     3  4 local.      _spotify-connect._tcp.    Bose-ST300
+    15:38:17.473  Add     3  4 local.      _spotify-connect._tcp.    Bose-ST10-2
+    15:38:17.473  Add     3  4 local.      _spotify-connect._tcp.    Bose-ST10-1
+    15:38:17.473  Add     2  4 local.      _spotify-connect._tcp.    HAVM-SpotifyConnect   
+    15:42:12.862  Add     2  4 local.      _spotify-connect._tcp.    MyTestSC1    
+   ```
+
+4) Using console 2, press Ctrl-C to end the command execution and return to the command prompt.
+
+   Console 1 should now display results similar to the following; notice the new `Rmv ... MyTestSC1` entry at the bottom of the output.  This indicates the service instance was removed from the Zeroconf directory.
+   ```
+    Microsoft Windows [Version 10.0.22631.4602]
+    (c) Microsoft Corporation. All rights reserved.
+
+    C:\Users\thluc>dns-sd -B _spotify-connect._tcp. local.
+    Browsing for _spotify-connect._tcp..local.
+    Timestamp     A/R Flags if Domain      Service Type              Instance Name
+    15:38:17.473  Add     3  4 local.      _spotify-connect._tcp.    Bose-ST300
+    15:38:17.473  Add     3  4 local.      _spotify-connect._tcp.    Bose-ST10-2
+    15:38:17.473  Add     3  4 local.      _spotify-connect._tcp.    Bose-ST10-1
+    15:38:17.473  Add     2  4 local.      _spotify-connect._tcp.    HAVM-SpotifyConnect   
+    15:42:12.862  Add     2  4 local.      _spotify-connect._tcp.    MyTestSC1    
+    15:48:12.108  Rmv     0  4 local.      _spotify-connect._tcp.    MyTestSC1
+   ```
 
 
 # Zeroconf API Services: Spotify Connect
