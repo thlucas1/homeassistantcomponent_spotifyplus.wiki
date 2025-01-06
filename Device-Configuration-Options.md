@@ -846,8 +846,8 @@ Use the following checklist when updating your Spotify Password.  These are vari
 
 - Device manufacturer applications (web, desktop, mobile, etc)
   - Bose Soundtouch App
-  - Sonos App
   - Google Home / Cast App
+  - Sonos App
 
 
 ## Common Spotify Connect Issues  
