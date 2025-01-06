@@ -493,14 +493,14 @@ Prior to downloading the python script, ensure you have followed the instruction
     Eventually, your default browser should open presenting you with a form (see Figure 6a) that will prompt you to authorize the access.  It may prompt you to login to Spotify first, if you have not done so before in the browser.  
     
     _Figure 6a - Authorize Spotify for Desktop Request_  
-    <img src="images/DeviceConfig/Spotify_AuthTokenGenerator_Sonos_01.png?v01_20250106">
+    <img src="images/DeviceConfig/Spotify_AuthTokenGenerator_Sonos_01.png?v01_20250107">
 
     Click on the green `Continue to the app` button to authorize the access.  
     
     You can then close the browser window (or tab) when prompted to do so (see Figure 6b).
 
     _Figure 6b - Authorize Spotify for Desktop Response_  
-    <img src="images/DeviceConfig/Spotify_AuthTokenGenerator_Sonos_02.png?v01_20250106">
+    <img src="images/DeviceConfig/Spotify_AuthTokenGenerator_Sonos_02.png?v01_20250107">
 
     Follow the prompts in the script console log.
 
