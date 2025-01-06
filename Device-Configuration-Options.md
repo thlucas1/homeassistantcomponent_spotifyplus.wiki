@@ -486,8 +486,23 @@ Prior to downloading the python script, ensure you have followed the instruction
 
 6) execute the python script, using the following command:  
   NOTE - ensure you have switched to the virtual environment created in step 5 of the _Python Environment Setup Instructions_ first.   
-  -> `python AuthTokenGenerator.py`
-Follow the prompts in the script console log.
+  -> `python AuthTokenGenerator.py`  
+
+    Follow the prompts in the script console log.
+
+    Eventually, your default browser should open presenting you with a form (see Figure 6a) that will prompt you to authorize the access.  It may prompt you to login to Spotify first, if you have not done so before in the browser.  
+    
+    _Figure 6a - Authorize Spotify for Desktop Request_  
+    <img src="images/DeviceConfig/Spotify_AuthTokenGenerator_Sonos_01.png?v01_20250106">
+
+    Click on the green `Continue to the app` button to authorize the access.  
+    
+    You can then close the browser window (or tab) when prompted to do so (see Figure 6b).
+
+    _Figure 6b - Authorize Spotify for Desktop Response_  
+    <img src="images/DeviceConfig/Spotify_AuthTokenGenerator_Sonos_02.png?v01_20250106">
+
+    Follow the prompts in the script console log.
 
 7) Once the script completes, repeat steps 1-6 for each Spotify Login ID that will be used with SpotifyPlus.  The process will create one authorization access token per Login ID in the Token Cache File.
 
