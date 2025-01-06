@@ -503,6 +503,12 @@ Follow the prompts in the script console log.
 
     Please note that file paths are case-sensitive on some operating systems.
 
+    There are a number of ways to copy the Token Cache File to the Home Assistant server configuration directory.  Here are a few options:
+
+    - via SSH and `nano`.  Check out [this tutorial](https://help.dreamhost.com/hc/en-us/articles/115006413028-Creating-and-editing-a-file-via-SSH) for more information. 
+    - via network share.  I do everything on Windows 11, then simply map a drive share to my HA config path; from there it's a simple drag and drop file copy.
+    - Home Assistant File Editor add-on.  Check out [this link](https://github.com/home-assistant/addons/blob/master/configurator/README.md) for more information.
+
 9) The process should now be complete.  You do not have to reboot Home Assistant for these changes to take effect.
 
 #### Testing
