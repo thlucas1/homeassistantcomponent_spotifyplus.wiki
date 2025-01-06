@@ -495,6 +495,8 @@ Prior to downloading the python script, ensure you have followed the instruction
     _Figure 6a - Authorize Spotify for Desktop Request_  
     <img src="images/DeviceConfig/Spotify_AuthTokenGenerator_Sonos_01.png?v01_20250105">
 
+    Verify that the Spotify account logged in is you (it will display your account avatar and name above the `Not You?` text just above the green `Continue to the app` button.  If that is NOT your account, then click the `Not You?` link, which will prompt you to login to Spotify.com.
+
     Click on the green `Continue to the app` button to authorize the access.  
     
     You can then close the browser window (or tab) when prompted to do so (see Figure 6b).
