@@ -48,13 +48,13 @@ Using your editor of choice, create a new file in the HA configuration folder pa
 ; remove the semi-colon (;) from a single "Connections = " line below to enable the option.
 ; only one "Connections = " line below can be active.
 ; - Log to SmartInspect Console Viewer running on the specified network address.
-Connections = tcp(host=192.168.1.1,port=4228,timeout=30000,reconnect=true,reconnect.interval=10s,async.enabled=true)
+Connections = tcp(host=192.168.1.1,port=4228,timeout=30000,reconnect=true,reconnect.interval=10s,async.enabled=false)
 ; - Log to a file, keeping 3 days worth of logs, with a new log file created each day.
 ;Connections = file(filename="/config/smartinspect.sil", rotate=daily, maxparts=3, append=true)
 ; - Log to an encrypted file, keeping 3 days worth of logs, with a new log file created each day.
 ;Connections = file(filename="/config/smartinspectEncrypted.sil", encrypt=true, key="1234567890123456", rotate=daily, maxparts=3, append=true)
 ; - Log to SmartInspect Console Viewer AND to a local log file.
-;Connections = tcp(host=192.168.1.1,port=4228,timeout=5000,reconnect=true,reconnect.interval=10s,async.enabled=true), file(filename="/config/smartinspect.sil",rotate=daily,maxparts=3,append=true)
+;Connections = tcp(host=192.168.1.1,port=4228,timeout=5000,reconnect=true,reconnect.interval=10s,async.enabled=false), file(filename="/config/smartinspect.sil",rotate=daily,maxparts=3,append=true)
 
 ; SmartInspect Logging Configuration General settings.
 Enabled = True
