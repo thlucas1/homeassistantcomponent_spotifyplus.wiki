@@ -271,7 +271,7 @@ The SpotifyPlus Service Options Form (Figure 6) allows you to customize various 
 
 _Figure 6 - SpotifyPlus Service Options Form_  
 
-<img src="images/DeviceConfig/ServiceOptions_01Main.png?v01_20240627">   
+<img src="images/DeviceConfig/ServiceOptions_01Main.png?v01_20250109">   
 
 The following fields are available for this form:
 
