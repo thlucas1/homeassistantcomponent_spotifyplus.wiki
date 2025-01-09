@@ -28,6 +28,7 @@ This page is fairly lengthy, so use the following index to get to where you want
   * [Turn On Script](#turn-on-script)
   * [Turn Off Script](#turn-off-script)
   * [Hide Source List Devices](#hide-source-list-devices)
+  * [Always On](#always-on)
 * [Integration Log Filtering](#integration-log-filtering)
 * [OAuth2 Token for TokenType=Authorization_Code Devices](#oauth2-token-for-tokentypeauthorization_code-devices)
   * [Python Environment Setup Instructions](#python-environment-setup-instructions)
@@ -388,6 +389,15 @@ This option allows you to specify a list of device names (semi-colon delimited) 
 The device names can be specified case-insensitive (e.g. "bose-st10-1" and "Bose-ST10-1" specify the same device), and have leading / trailing spaces; all comparisons are done with lower-case, and leading / trailing spaces removed.
 
 This option was introduced with integration v1.0.47.
+
+### Always On
+This option will keep the player in an "always on" state, similar to the HA Spotify integration.
+
+If enabled, the TURN_ON / TURN_OFF features of the media player are disabled and the corresponding `turn_on` / `turn_off` services cannot be called.  The Spotify Web API will also be constantly polled for updates to the player.
+
+If disabled (default), the TURN_ON / TURN_OFF features of the media player are enabled and the corresponding `turn_on` / `turn_off` services may be called.  The Spotify Web API will only be polled when the player state is not set to OFF (e.g. ON, PLAYING, IDLE, etc).
+
+This option was introduced with integration v1.0.85.
 
 
 ## Integration Log Filtering

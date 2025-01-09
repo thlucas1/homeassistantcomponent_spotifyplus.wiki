@@ -9,13 +9,15 @@ Use the following index to quickly find what you are looking for.
 
 ## Why does the media player support turn_on / turn_off?
 
-There are a few reasons why the integration supports the `turn_on` / `turn_off` features.
+There are a few reasons why the integration supports the `turn_on` / `turn_off` features by default.  
 
 - The Spotify Web API will not be queried when the media player is turned off - this is by design. It reduces traffic on your local network, as well as the extra load placed on [Spotify Web API](https://developer.spotify.com/documentation/web-api) servers (and your Home Assistant instance) that service the request.
 
 - Executes the [Turn On Script](Device-Configuration-Options#turn-on-script) option (if specified) when the player is turned on.  This option allows you to specify a script that will be executed when a `turn_on` service request is made to power on the integration.  The script can be used to prepare the audio output device(s) (e.g. speaker, AV receiver, etc) for playing Spotify Connect Player content.
 
 - Executes the [Turn Off Script](Device-Configuration-Options#turn-off-script) option (if specified) when the player is turned off.  This option allows you to specify a script that will be executed when a `turn_off` service request is made to power off the integration.  The script can be used to shut down the audio output device(s) (e.g. speaker, AV receiver, etc) after playing Spotify Connect Player content. 
+
+If you prefer "always on" functionality, you can disable the turn on / off features using the [Always On](/Device-Configuration-Options#always-on) configuration option.
 
 
 ## SAM1010E Deprecated Error Messages
