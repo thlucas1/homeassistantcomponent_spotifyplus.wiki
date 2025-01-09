@@ -2501,6 +2501,8 @@ Start playing one or more tracks of the specified context on a Spotify Connect d
 
 Valid contexts are albums, artists & playlists - Audiobooks and Shows (aka podcasts) are currently not supported (Spotify Web API limitation).
 
+This service will auto-power on the player if it is currently turned off.
+
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
@@ -2560,6 +2562,8 @@ Start playing track favorites on a Spotify Connect device.
 
 This service simply calls the `GetTrackFavorites` method to retrieve the current users favorite tracks (200 max), then calls the `PlayerMediaPlayTracks` method to play them.  The desired shuffle mode is also set before tracks are played.
 
+This service will auto-power on the player if it is currently turned off.
+
 #### Limitations
 For Sonos devices, the tracks (up to 200 max) are loaded to a local queue on the Sonos device and played from there.  This can be a lengthy operation, depending on the number of track favorites that you have.  It takes about 1 second to load 5 tracks, give or take based upon the speed of your network.
 
@@ -2586,6 +2590,8 @@ data:
 Start playing one or more tracks on a Spotify Connect device.
 
 Valid contexts are albums, artists & playlists - Audiobooks and Shows (aka podcasts) are currently not supported (Spotify Web API limitation).
+
+This service will auto-power on the player if it is currently turned off.
 
 #### Parameters
 All parameters are required unless otherwise noted.
@@ -2615,6 +2621,8 @@ data:
 
 # Player Media Resume
 Resume media play for the specified Spotify Connect device.
+
+This service will auto-power on the player if it is currently turned off.
 
 #### Parameters
 All parameters are required unless otherwise noted.
