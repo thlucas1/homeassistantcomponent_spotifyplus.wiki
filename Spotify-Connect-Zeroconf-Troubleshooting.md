@@ -8,15 +8,28 @@ This page is fairly lengthy, so use the following index to get to where you want
   * [DNS-SD Service Browse](#dns-sd-service-browse)
   * [DNS-SD Service Lookup](#dns-sd-service-lookup)
   * [DNS-SD Manually Registering Spotify Connect Service Instances](#dns-sd-manually-registering-spotify-connect-service-instances)
+
 * [Zeroconf API Services: Spotify Connect](#zeroconf-api-services-spotify-connect)
   * [Endpoint URL](#zeroconf-api-service-endpoint-url)
   * [Get Information Action](#zeroconf-api-service-getinfo-action)
   * [Reset Users Action](#zeroconf-api-service-resetusers-action)
   * [Add User Action](#zeroconf-api-service-adduser-action)
+
+* [Chromecast Zeroconf Spotify Application](#chromecast-zeroconf-spotify-application)
+  * [getInfo Request](#chromecast-message-request---getinfo)
+  * [getInfoResponse Response](#chromecast-message-response---getinforesponse)
+  * [getInfoError Response](#chromecast-message-response---getinfoerror)
+  * [addUser Request](#chromecast-message-request---adduser)
+  * [addUserResponse Response](#chromecast-message-response---adduserresponse)
+  * [addUserError Response](#chromecast-message-response---addusererror)
+  * [transferSuccess Response](#chromecast-message-response---transfersuccess)
+  * [transferError Response](#chromecast-message-response---transfererror)
+
 * [Spotify Connect Device Tracing](#spotify-connect-device-tracing)
   * [Capture Login Flow](#capture-login-flow)
   * [Diagnose Trace Results](#diagnose-trace-results)
   * [Spotify Connect Test Script](#spotify-connect-test-script)
+
 * [Manufacturer Device Zeroconf Reference](#manufacturer-device-zeroconf-reference)
 
 # Discovering Devices on the Local Network
@@ -41,12 +54,15 @@ So let's explore what Spotify Connect devices can be discovered on our network.
 To do this, we will issue a DNS-SD command to browse for all services that support the Spotify Connect Zeroconf API.  
 
 Issue the following command (from an MS-DOS prompt) to browse for Spotify Connect device instance names are available on the local network:  
-
 `dns-sd -B _spotify-connect._tcp. local.`
+
+Linux users: Issue the following command (from a terminal) to browse for Spotify Connect device instance names are available on the local network:  
+`avahi-browse _spotify-connect._tcp. -vv`
 
 #### Command Output: DNS-SD Service Browse
 ```
-C:\Users\thluc>dns-sd -B _spotify-connect._tcp. local.
+MS-DOS Output:
+C:\>dns-sd -B _spotify-connect._tcp. local.
 Browsing for _spotify-connect._tcp..local.
 Timestamp     A/R Flags if Domain                    Service Type              Instance Name
 13:54:33.369  Add     3  5 local.                    _spotify-connect._tcp.    Bose-ST300
@@ -54,8 +70,16 @@ Timestamp     A/R Flags if Domain                    Service Type              I
 13:54:33.369  Add     3  5 local.                    _spotify-connect._tcp.    Bose-ST10-2
 13:54:33.369  Add     2  5 local.                    _spotify-connect._tcp.    Bose-ST10-1
 13:54:33.417  Add     2  5 local.                    _spotify-connect._tcp.    HAVM-SpotifyConnect
-```
 
+avahi Output:
+Server version: avahi 0.8; Host name: server.local
+E Ifce Prot Name                                          Type                 Domain
++ enp6s18 IPv4 Bose-ST300                                    _spotify-connect._tcp local
++ enp6s18 IPv4 Bose-ST10-1 + Bose-ST10-2 (L+R)               _spotify-connect._tcp local
++ enp6s18 IPv4 Bose-ST10-2                                   _spotify-connect._tcp local
++ enp6s18 IPv4 Bose-ST10-1                                   _spotify-connect._tcp local
++ enp6s18 IPv4 HAVM-SpotifyConnect                           _spotify-connect._tcp local
+```
 Per the command output, I have five different Spotify Connect device instance names on my network:
 - Bose-ST300
 - Bose-ST10-1 + Bose-ST10-2 (L+R)
@@ -171,7 +195,7 @@ The [Spotify Zeroconf API](https://developer.spotify.com/documentation/commercia
 To summarize, there are 3 service endpoint actions supported:
 - `getInfo` - retrieves detailed information about the device and what it is capable of.  
 - `addUser` - logs a user into the device and makes it available to Spotify Player clients.  
-- `resetUsers` - logs a user out of the device, and makes it unavailable to Spotifu Player clients.  
+- `resetUsers` - logs a user out of the device, and makes it unavailable to Spotify Player clients.  
 
 These actions are supported by making an HTTP request to the service endpoint url for the desired action.  Service endpoint url's can be formulated using the [DNS-SD Service Lookup](#dns-sd-service-lookup) details, combined with the service action that you want to call.
 
@@ -288,6 +312,140 @@ you could also specify the direct IP address of the device, if it's a static (or
   'spotifyError': 0,
   'deviceID': '30fbc80e35598f3c242f2120413c943dfd9715fe',
   'publicKey': 'zd0izOw8jx ...'
+}
+```
+
+
+# Chromecast Zeroconf Spotify Application
+
+Google Chromecast devices implement the Spotify Connect Zeroconf interface using a Spotify Cast Application that is launched on the cast device.  The Spotify Cast Application accepts various commands via simple HTTPS JSON-formatted request payloads to the cast device, and returns JSON-formatted command responses.  Message processing is done asynchronously, which means that your calling application must provide a wait mechanism for message responses.  The Spotify Cast Application only appears to be running when the device is actively streaming, or is about to stream.  
+
+Once the user is logged in, you have a limited time to transfer playback to the device using any Spotify Connect Player client that you wish.  A `transferSuccess` message is received if player control was transferred to the device; a `transferError` message is received if player control was not transferred to the device, and the Spotify Cast Application has ended.
+
+Shutting down the Spotify Cast Application logs a user out of the device, and makes it unavailable to Spotify Player clients.  You have 
+
+There are several message types supported by the Spotify Cast Application:
+  * [getInfo Request](#chromecast-message-request---getinfo)
+  * [getInfoResponse Response](#chromecast-message-response---getinforesponse)
+  * [getInfoError Response](#chromecast-message-response---getinfoerror)
+  * [addUser Request](#chromecast-message-request---adduser)
+  * [addUserResponse Response](#chromecast-message-response---adduserresponse)
+  * [addUserError Response](#chromecast-message-response---addusererror)
+  * [transferSuccess Response](#chromecast-message-response---transfersuccess)
+  * [transferError Response](#chromecast-message-response---transfererror)
+
+### Chromecast Message Request - getInfo
+Contains a request for Spotify Connect Zeroconf device information for the specified device.
+```
+{ 'type': 'getInfo',
+  'payload': {
+    'remoteName': 'Nest Audio 01', 
+    'deviceID': 'bddc76176455911f8d908c701012a3de', 
+    'deviceAPI_isGroup': False
+  }
+}
+```
+
+### Chromecast Message Response - getInfoResponse
+Contains Spotify Connect Zeroconf information details about the device.  
+```
+{ 'type': 'getInfoResponse',
+  'payload': { 
+    'remoteName': 'Nest Audio 01',
+    'deviceID': 'bddc ...',
+    'deviceAPI_isGroup': False,
+    'version': '2.9.0',
+    'publicKey': 'empty',
+    'deviceType': 'cast_audio',
+    'brandDisplayName': 'google',
+    'modelDisplayName': 'Google_Home',
+    'libraryVersion': '5.44.1',
+    'resolverVersion': '1',
+    'groupStatus': 'NONE',
+    'tokenType': 'accesstoken',
+    'clientID': 'd7df0 ...',
+    'productID': 0,
+    'scope': 'streaming',
+    'availability': '',
+    'spotifyError': 0,
+    'status': 101,
+    'statusString': 'OK'
+  }
+}
+```
+
+### Chromecast Message Response - getInfoError
+Contains Spotify Connect Zeroconf error details if the `getInfo` request fails for any reason.
+```
+{ 'type': 'getInfoError',
+  'payload': { 
+    'status': 303,
+    'statusString': 'ERROR-INVALID-ARGUMENTS',
+    'spotifyError': 0
+  }
+}
+```
+
+### Chromecast Message Request - addUser
+Contains a request to log the user into Spotify via the Spotify Connect Zeroconf API.
+```
+{ 'type': 'addUser',
+  'payload': { 
+    'blob': 'BQAy0LBfFbZ ... P0f-iQ',
+    'tokenType': 'accesstoken'
+  }
+}
+```
+
+### Chromecast Message Response - addUserResponse
+Contains Spotify Connect Zeroconf API response for the `addUser` request.
+```
+{ 'type': 'addUserResponse',
+  'payload': { 
+    'status': 101,
+    'statusString': 'OK',
+    'spotifyError': 0,
+    'user': {
+      'id': '31l77y2al5lnn7mxfrmd4bpfhqke'
+    },
+    'deviceId': 'bddc76176455911f8d908c701012a3de'
+  }
+}
+```
+
+### Chromecast Message Response - addUserError
+Contains Spotify Connect Zeroconf error details if the `addUser` request fails for any reason.
+```
+{ 'type': 'addUserError',
+  'payload': { 
+    'status': 303,
+    'statusString': 'ERROR-INVALID-ARGUMENTS',
+    'spotifyError': 0
+  }
+}
+```
+
+### Chromecast Message Response - transferSuccess
+Indicates Spotify Player control was transferred to the cast device, and that content is currently playing on the device.
+```
+{ 'type': 'transferSuccess',
+  'payload': { 
+    'status': 101,
+    'statusString': 'OK',
+    'spotifyError': 0
+  }
+}
+```
+
+### Chromecast Message Response - transferError
+Indicates a failure occured while trying to transfer Spotify Player control to the cast device.  This can also be caused by failure to transfer control in a timely manner to the cast device, which usually occurs after 25 - 30 seconds.
+```
+{ 'type': 'transferError',
+  'payload': { 
+    'status': 402,
+    'statusString': 'ERROR-SPOTIFY-ERROR',
+    'spotifyError': 408
+  }
 }
 ```
 
