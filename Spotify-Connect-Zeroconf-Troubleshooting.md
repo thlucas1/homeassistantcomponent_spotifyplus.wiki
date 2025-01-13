@@ -53,7 +53,7 @@ So let's explore what Spotify Connect devices can be discovered on our network.
 
 To do this, we will issue a DNS-SD command to browse for all services that support the Spotify Connect Zeroconf API.  
 
-Issue the following command (from an MS-DOS prompt) to browse for Spotify Connect device instance names are available on the local network:  
+Windows users: Issue the following command (from an MS-DOS prompt) to browse for Spotify Connect device instance names are available on the local network:  
 `dns-sd -B _spotify-connect._tcp. local.`
 
 Linux users: Issue the following command (from a terminal) to browse for Spotify Connect device instance names are available on the local network:  
@@ -92,18 +92,29 @@ Per the command output, I have five different Spotify Connect device instance na
 
 Now that we have a list of device instance names, we can query each device for its specific details.  These details include the IP Alias of where the device can be reached on the network, the IP Port number that the device is listening on for Zeroconf API requests, as well as the CPath value that points to the ZeroConf implementation on the server.
 
-Issue the following command (from an MS-DOS prompt) to display the device instance details for instance name `Bose-ST10-1`:
-
+Windows users: Issue the following command (from an MS-DOS prompt) to display the device instance details for instance name `Bose-ST10-1`:
 `dns-sd -L "Bose-ST10-1" _spotify-connect._tcp local.`
+
+Linux users: Issue the following command (from a terminal) to display the device instance details for instance name `Bose-ST10-1`:
+`avahi-browse _spotify-connect._tcp -r`
 
 #### Command Output: DNS-SD Service Lookup
 ```
-C:\Users\thluc>dns-sd -L "Bose-ST10-1" _spotify-connect._tcp local.
+MS-DOS Output:
+C:\>dns-sd -L "Bose-ST10-1" _spotify-connect._tcp local.
 Lookup Bose-ST10-1._spotify-connect._tcp.local.
 14:44:38.719  Bose-ST10-1._spotify-connect._tcp.local. can be reached at Bose-SM2-341513fbeeae.local.:8200 (interface 5)
  CPath=/zc VERSION=1.0
-```
 
+avahi Output:
+$ avahi-browse _spotify-connect._tcp -r
++ enp6s18 IPv4 Bose-ST10-1                                   _spotify-connect._tcp local
+= enp6s18 IPv4 Bose-ST10-1                                   _spotify-connect._tcp local
+   hostname = [Bose-SM2-341513fbeeae.local.]
+   address = [192.168.1.81]
+   port = [8200]
+   txt = ["CPath=/zc" "VERSION=1.0"]
+```
 Per the command output, this device instance has the following attributes:
 - Instance Name = `Bose-ST10-1`
 - IP Alias = `Bose-SM2-341513fbeeae.local.`
