@@ -1458,6 +1458,54 @@ result:
   ... <data truncated for brevity - same results as Spotify Web API returns>
 ```
 
+#### Example HA Developer Tools Template
+```
+{%-
+set serviceResponse = {
+  "result": {
+    "date_last_refreshed": 1736969890.013509,
+    "currently_playing_type": "track",
+    "currently_playing": {
+      "image_url": "https://i.scdn.co/image/ab67616d0000b273e7bb179e33dbec634ef30d83",
+      "name": "Lovespeak",
+      "uri": "spotify:track:5yIBlwkGBxySQjpBsgKh0X"
+    },
+    "queue": [
+      {    
+        "id": "17GmwQ9Q3MTAz05OokmNNB",
+        "image_url": "https://i.scdn.co/image/ab67616d0000b273ec3db5825471d1c0f8bc3619",
+        "name": "Chain Breaker",
+        "uri": "spotify:track:17GmwQ9Q3MTAz05OokmNNB"
+      },
+      {
+        "id": "7MzEigadl6tP6TmaxagWNt",
+        "image_url": "https://i.scdn.co/image/ab67616d0000b273eff8c8570711e4d9b1382d5e",
+        "name": "Worthy Is The Lamb",
+        "uri": "spotify:track:7MzEigadl6tP6TmaxagWNt"
+      }
+    ]
+  }
+}
+-%}
+
+{%- set qiDateRefreshed = serviceResponse['result']['date_last_refreshed'] -%}
+{%- set qiPlaying = serviceResponse['result']['currently_playing'] -%}
+{%- set cpName = qiPlaying['name'] | default('') -%}
+{%- set cpUri = qiPlaying['uri'] | default('') -%}
+{%- set cpImageUrl = qiPlaying['image_url'] | default('') -%}
+{{"\n"}}
+Currently Playing - (refreshed on {{qiDateRefreshed}})
+- {{ cpName }} ({{ cpUri }}) 
+
+Queued Tracks: {{"\n"}}
+{%- for item in serviceResponse['result']['queue'] -%}
+  {%- set trackName = item['name'] | default('') -%}
+  {%- set trackImageUrl = item['image_url'] | default('') -%}
+  {%- set trackUri = item['uri'] | default('') -%}
+  - {{ trackName }} ({{trackUri}}) {{"\n"}}
+{%- endfor -%}
+```
+
 
 # Get Player Recent Tracks
 Get tracks from the current user's recently played tracks; currently doesn't support podcast episodes, and only 50 items may be returned due to spotify limits.
