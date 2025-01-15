@@ -1466,19 +1466,35 @@ set serviceResponse = {
     "date_last_refreshed": 1736969890.013509,
     "currently_playing_type": "track",
     "currently_playing": {
+      "artists": [
+        {
+          "name": "Resurrection Band",
+          "uri": "spotify:artist:3MAQykZ3MwPcviv5eIVqgb"
+        }
+      ],
       "image_url": "https://i.scdn.co/image/ab67616d0000b273e7bb179e33dbec634ef30d83",
       "name": "Lovespeak",
       "uri": "spotify:track:5yIBlwkGBxySQjpBsgKh0X"
     },
     "queue": [
-      {    
-        "id": "17GmwQ9Q3MTAz05OokmNNB",
+      {
+        "artists": [
+          {
+            "name": "Zach Williams",
+            "uri": "spotify:artist:6g10GEtmIVqIQBhPZh4ScQ"
+          }
+        ],
         "image_url": "https://i.scdn.co/image/ab67616d0000b273ec3db5825471d1c0f8bc3619",
         "name": "Chain Breaker",
         "uri": "spotify:track:17GmwQ9Q3MTAz05OokmNNB"
       },
       {
-        "id": "7MzEigadl6tP6TmaxagWNt",
+        "artists": [
+          {
+            "name": "Hillsong Worship",
+            "uri": "spotify:artist:3SgHzT552wy2W8pNLaLk24"
+          }
+        ],
         "image_url": "https://i.scdn.co/image/ab67616d0000b273eff8c8570711e4d9b1382d5e",
         "name": "Worthy Is The Lamb",
         "uri": "spotify:track:7MzEigadl6tP6TmaxagWNt"
@@ -1493,16 +1509,18 @@ set serviceResponse = {
 {%- set cpName = qiPlaying['name'] | default('') -%}
 {%- set cpUri = qiPlaying['uri'] | default('') -%}
 {%- set cpImageUrl = qiPlaying['image_url'] | default('') -%}
+{%- set cpArtist = qiPlaying['artists'][0]['name'] | default('') -%}
 {{"\n"}}
 Currently Playing - (refreshed on {{qiDateRefreshed}})
-- {{ cpName }} ({{ cpUri }}) 
+- {{ cpName }} ({{ cpUri }}) - {{ cpArtist }}
 
 Queued Tracks: {{"\n"}}
 {%- for item in serviceResponse['result']['queue'] -%}
   {%- set trackName = item['name'] | default('') -%}
   {%- set trackImageUrl = item['image_url'] | default('') -%}
   {%- set trackUri = item['uri'] | default('') -%}
-  - {{ trackName }} ({{trackUri}}) {{"\n"}}
+  {%- set trackArtist = item['artists'][0]['name'] | default('') -%}
+  - {{ trackName }} ({{trackUri}}) - {{ trackArtist }} {{"\n"}}
 {%- endfor -%}
 ```
 
