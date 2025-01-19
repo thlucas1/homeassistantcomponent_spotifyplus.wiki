@@ -450,8 +450,8 @@ Use any of the following operating-specific instructions to create a new virtual
 
 ##### Windows
 1) open a new MS-DOS prompt window (e.g. cmd.exe) using Administrator privileges. 
-    > [!NOTE]
-    > Be sure to use an Administrator console window; Some users have reported failure using a non-administrator console.  
+> [!NOTE]
+> Be sure to use an Administrator console window; Some users have reported failure using a non-administrator console.  
 2) execute the following command to create a new temporary directory:  
   -> `md tokengen`  
 3) execute the following command to switch to the temporary directory:  
