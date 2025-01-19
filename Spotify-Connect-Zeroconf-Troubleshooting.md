@@ -6,8 +6,10 @@ This page is fairly lengthy, so use the following index to get to where you want
 * [Discovering Devices on the Local Network]()
   * [DNS-SD Service Discovery Tool](#dns-sd-service-discovery-tool)
   * [DNS-SD Service Browse](#dns-sd-service-browse)
-  * [DNS-SD Service Lookup](#dns-sd-service-lookup)
-  * [DNS-SD Manually Registering Spotify Connect Service Instances](#dns-sd-manually-registering-spotify-connect-service-instances)
+    * [DNS-SD Service Lookup](#dns-sd-service-lookup)
+    * [DNS-SD Manually Registering Spotify Connect Service Instances](#dns-sd-manually-registering-spotify-connect-service-instances)
+  * [DNS-SD Service Browse - Google Cast](#dns-sd-service-browse---google-cast)
+    * [DNS-SD Service Lookup - Google Cast](#dns-sd-service-lookup---google-cast)
 
 * [Zeroconf API Services: Spotify Connect](#zeroconf-api-services-spotify-connect)
   * [Endpoint URL](#zeroconf-api-service-endpoint-url)
@@ -53,10 +55,10 @@ So let's explore what Spotify Connect devices can be discovered on our network.
 
 To do this, we will issue a DNS-SD command to browse for all services that support the Spotify Connect Zeroconf API.  
 
-Windows users: Issue the following command (from an MS-DOS prompt) to browse for Spotify Connect device instance names are available on the local network:  
+Windows users: Issue the following command (from an MS-DOS prompt) to browse for Spotify Connect device instance names that are available on the local network:  
 `dns-sd -B _spotify-connect._tcp. local.`
 
-Linux users: Issue the following command (from a terminal) to browse for Spotify Connect device instance names are available on the local network:  
+Linux users: Issue the following command (from a terminal) to browse for Spotify Connect device instance names that are available on the local network:  
 `avahi-browse _spotify-connect._tcp. -vv`
 
 #### Command Output: DNS-SD Service Browse
@@ -88,7 +90,7 @@ Per the command output, I have five different Spotify Connect device instance na
 - HAVM-SpotifyConnect
 
 
-## DNS-SD Service Lookup
+### DNS-SD Service Lookup
 
 Now that we have a list of device instance names, we can query each device for its specific details.  These details include the IP Alias of where the device can be reached on the network, the IP Port number that the device is listening on for Zeroconf API requests, as well as the CPath value that points to the ZeroConf implementation on the server.
 
@@ -127,7 +129,7 @@ You can then repeat the `dns-sd -L ...` command for each instance name found in 
 Armed with the above details about the device instance, we can now issue calls to the device to obtain more detailed information, logout of the device, and login to the device.  All of these actions are done via the Spotify Zeroconf API services that are hosted on the device itself.
 
 
-## DNS-SD Manually Registering Spotify Connect Service Instances
+### DNS-SD Manually Registering Spotify Connect Service Instances
 
 The `dns-sd` tool can be used to simulate Spotify Connect Zeroconf service entries.
 
@@ -197,6 +199,74 @@ Note that the following tests will not cause the instance name to appear in the 
     15:42:12.862  Add     2  4 local.      _spotify-connect._tcp.    MyTestSC1    
     15:48:12.108  Rmv     0  4 local.      _spotify-connect._tcp.    MyTestSC1
    ```
+
+
+## DNS-SD Service Browse - Google Cast
+
+So let's explore what Google Chromecast devices can be discovered on our network.  
+
+To do this, we will issue a DNS-SD command to browse for all services that support the Google Cast Zeroconf API.  
+
+Windows users: Issue the following command (from an MS-DOS prompt) to browse for Google Cast device instance names that are available on the local network:  
+`dns-sd -B _googlecast._tcp. local.`
+
+Linux users: Issue the following command (from a terminal) to browse for Spotify Connect device instance names that are available on the local network:  
+`avahi-browse _googlecast._tcp. -vv`
+
+#### Command Output: DNS-SD Service Browse - Google Cast
+```
+MS-DOS Output:
+C:\>dns-sd -B _googlecast._tcp. local.
+Browsing for _googlecast._tcp..local.
+Timestamp     A/R Flags if Domain                    Service Type              Instance Name
+13:21:44.919  Add     2  5 local.                    _googlecast._tcp.         Nest-Audio-8ad2e6fca165624583327c6a9cbc97df
+
+avahi Output:
+Server version: avahi 0.8; Host name: server.local
+E Ifce Prot Name                                          Type                 Domain
++ enp6s18 IPv4 Nest-Audio-8ad2e6fca165624583327c6a9cbc97df   _googlecast._tcp local
+```
+Per the command output, I have one Google Cast device instance name on my network:
+- Nest-Audio-8ad2e6fca165624583327c6a9cbc97df
+
+
+### DNS-SD Service Lookup - Google Cast
+
+Now that we have a list of device instance names, we can query each device for its specific details.  These details include the IP Alias of where the device can be reached on the network, the IP Port number that the device is listening on for Zeroconf API requests, as well as the CPath value that points to the ZeroConf implementation on the server.
+
+Windows users: Issue the following command (from an MS-DOS prompt) to display the device instance details for instance name `Bose-ST10-1`:
+`dns-sd -L "Nest-Audio-8ad2e6fca165624583327c6a9cbc97df" _googlecast._tcp local.`
+
+Linux users: Issue the following command (from a terminal) to display the device instance details for instance name `Bose-ST10-1`:
+`avahi-browse _googlecast._tcp -r`
+
+#### Command Output: DNS-SD Service Lookup - Google Cast
+```
+MS-DOS Output:
+C:\>dns-sd -L "Nest-Audio-8ad2e6fca165624583327c6a9cbc97df" _googlecast._tcp local.
+Lookup Nest-Audio-8ad2e6fca165624583327c6a9cbc97df._googlecast._tcp.local.
+13:30:31.295  Nest-Audio-8ad2e6fca165624583327c6a9cbc97df._googlecast._tcp.local. can be reached at 8ad2e6fc-a165-6245-8332-7c6a9cbc97df.local.:8009 (interface 5)
+ id=8ad2e6fca165624583327c6a9cbc97df cd=77AEA6098A4CFD170C6333FE84A74133 rm= ve=05 md=Nest\ Audio ic=/setup/icon.png fn=Nest\ Audio\ 01 ca=199172 st=0 bs=FA8FCA55E054 nf=1 rs=
+
+avahi Output:
+$ avahi-browse _spotify-connect._tcp -r
++ enp6s18 IPv4 Nest-Audio-8ad2e6fca165624583327c6a9cbc97df   _googlecast._tcp local
+= enp6s18 IPv4 Nest-Audio-8ad2e6fca165624583327c6a9cbc97df   _googlecast._tcp local
+   hostname = [8ad2e6fc-a165-6245-8332-7c6a9cbc97df.local.]
+   address = [192.168.1.91]
+   port = [8009]
+   txt = ["CPath=/zc" "VERSION=1.0"]
+```
+Per the command output, this device instance has the following attributes:
+- Instance Name = `Nest-Audio-8ad2e6fca165624583327c6a9cbc97df`
+- IP Alias = `8ad2e6fc-a165-6245-8332-7c6a9cbc97df.local.`
+- IP Port = `8009`
+- md = `Nest Audio`
+- fn = `Nest Audio 01`
+
+You can then repeat the `dns-sd -L ...` command for each instance name found in the [listed devices output](#command-output-dns-sd-service-browse---google-cast).
+
+Armed with the above details about the device instance, we can now issue calls to the device to obtain more detailed information, logout of the device, and login to the device.  All of these actions are done via PyChromecast.
 
 
 # Zeroconf API Services: Spotify Connect
