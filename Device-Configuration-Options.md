@@ -449,7 +449,7 @@ To be clear, this is an inconvenient work-around for this issue; but after much 
 Use any of the following operating-specific instructions to create a new virtual environment for Python on your machine.  This assumes that you already have Python 3.11 (or greater) installed and configured correctly.  Note that the script requires Python 3.11 or greater.  
 
 ##### Windows
-1) open a new MS-DOS prompt window (e.g. cmd.exe).
+1) open a new MS-DOS prompt window (e.g. cmd.exe) using Administrator privileges (some users have reported failure using non-admin console).
 2) execute the following command to create a new temporary directory:  
   -> `md tokengen`  
 3) execute the following command to switch to the temporary directory:  
