@@ -429,7 +429,7 @@ The SpotifyPlus integration uses OAuth2 secure token processing for Spotify Conn
 
 In order to accomodate this token type, you need to authorize the Spotify Desktop Application for access to your Spotify account via the Spotify Authorization URL.  This will create an OAuth2 authorization access token, which can then be used by SpotifyPlus to authenticate to the device.  This process only needs to be performed once (or when you change your Spotify password), as it will automatically refresh the access token when it expires.
 
-I have created a Python Script to do this for you, but it has to be executed (by you) on your local desktop.  It will open a default browser window and have you authorize the "Allow Spotify to connect to: Spotify for Desktop" request.  You may be prompted to login as part of the authorization if you have not logged in using your desktop before.  It should not matter what operating system you use to execute the script (e.g. Windows, Mac OS, Linux), just as long as it's a desktop and has a default browser available; that said, I have only tested this on Windows, so reach out if you have issues.
+I have created a Python Script to do this for you, but it has to be executed (by you) on your local desktop.  It will open a default browser window and have you authorize the "Allow Spotify to connect to: Spotify for Desktop" request.  You may be prompted to login as part of the authorization if you have not logged in using your desktop before.  It should not matter what operating system you use to execute the script (e.g. Windows, Mac OS, Linux), just as long as it's a desktop and has a default browser available; that said, I have only tested this on Windows, so reach out if you have issues.  Also if using Windows, you will want to use an Administrator MS-DOS Console window - some users have reported failures to run the script when using non-administrator MS-DOS console.
 
 You will need to repeat the python script execution process for each Spotify User account that you will be using with the HA SpotifyPlus integration.
 
@@ -449,7 +449,9 @@ To be clear, this is an inconvenient work-around for this issue; but after much 
 Use any of the following operating-specific instructions to create a new virtual environment for Python on your machine.  This assumes that you already have Python 3.11 (or greater) installed and configured correctly.  Note that the script requires Python 3.11 or greater.  
 
 ##### Windows
-1) open a new MS-DOS prompt window (e.g. cmd.exe) using Administrator privileges (some users have reported failure using non-admin console).
+1) open a new MS-DOS prompt window (e.g. cmd.exe) using Administrator privileges. 
+    > [!NOTE]
+    > Be sure to use an Administrator console window; Some users have reported failure using a non-administrator console.  
 2) execute the following command to create a new temporary directory:  
   -> `md tokengen`  
 3) execute the following command to switch to the temporary directory:  
