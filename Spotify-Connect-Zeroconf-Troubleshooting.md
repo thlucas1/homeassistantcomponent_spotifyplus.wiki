@@ -249,7 +249,7 @@ Lookup Nest-Audio-8ad2e6fca165624583327c6a9cbc97df._googlecast._tcp.local.
  id=8ad2e6fca165624583327c6a9cbc97df cd=77AEA6098A4CFD170C6333FE84A74133 rm= ve=05 md=Nest\ Audio ic=/setup/icon.png fn=Nest\ Audio\ 01 ca=199172 st=0 bs=FA8FCA55E054 nf=1 rs=
 
 avahi Output:
-$ avahi-browse _spotify-connect._tcp -r
+$ avahi-browse _googlecast._tcp -r
 + enp6s18 IPv4 Nest-Audio-8ad2e6fca165624583327c6a9cbc97df   _googlecast._tcp local
 = enp6s18 IPv4 Nest-Audio-8ad2e6fca165624583327c6a9cbc97df   _googlecast._tcp local
    hostname = [8ad2e6fc-a165-6245-8332-7c6a9cbc97df.local.]
