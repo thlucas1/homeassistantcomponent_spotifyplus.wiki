@@ -255,7 +255,7 @@ $ avahi-browse _googlecast._tcp -r
    hostname = [8ad2e6fc-a165-6245-8332-7c6a9cbc97df.local.]
    address = [192.168.1.91]
    port = [8009]
-   txt = ["CPath=/zc" "VERSION=1.0"]
+   txt = ["id=8ad2e6fca165624583327c6a9cbc97df" "cd=77AEA6098A4CFD170C6333FE84A74133" "rm=" "ve=05" "md=Nest\ Audio" "ic=/setup/icon.png" "fn=Nest\ Audio\ 01" "ca=199172" "st=0" "bs=FA8FCA55E054" "nf=1" "rs="]
 ```
 Per the command output, this device instance has the following attributes:
 - Instance Name = `Nest-Audio-8ad2e6fca165624583327c6a9cbc97df`
