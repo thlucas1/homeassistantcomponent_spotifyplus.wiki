@@ -33,6 +33,9 @@ This page is fairly lengthy, so use the following index to get to where you want
 * [OAuth2 Token for TokenType=Authorization_Code Devices](#oauth2-token-for-tokentypeauthorization_code-devices)
   * [Python Environment Setup Instructions](#python-environment-setup-instructions)
   * [Token Creation Instructions](#token-creation-instructions)
+* [Google Chromecast Device Support](#google-chromecast-device-support)
+  * [Google Chromecast User Credentials](#google-chromecast-user-credentials)
+  * [Spotify Web Player Authentication Credentials](#spotify-web-player-authentication-credentials)
 * [librespot Device Support](#librespot-device-support)
   * [Snapcast Server librespot Support](#snapcast-server-librespot-support)
   * [SpoCon Service librespot Support](#spocon-service-librespot-support)
@@ -556,6 +559,64 @@ data:
 It should transfer to the Sonos device, picking up where it left off from the source player.  You can verify that Spotify Connect is the music source by starting the Sonos Dekstop App, and verifying that the device local queue is not in use - e.g. "Queue (not in use)".
 
 
+## Google Chromecast Device Support
+You can ignore this section if you don't utilize Google Chromecast devices.
+
+As of v1.0.86, the integration supports Spotify Connect devices that are hosted by Google Chromecast devices.  This includes transferring playback to idle Chromecast devices, media control (pause, resume, volume changes, etc), as well as supporting multiple Spotify user accounts.  
+
+Note that the device must still be discoverable via Zeroconf / MDNS advertisement in order to be detected (even if it's idle).  If the device is physically powered off, it will NOT be detected.
+
+### Google Chromecast User Credentials
+The SpotifyPlus integration utilizes Spotify Web Player authentication credentials to control the Chromecast device.  These authentication credentials are stored in a session cookie that is loaded when you open a browser to the [Spotify Web Player](https://open.spotify.com), and successfully authenticate / login to the Spotify application.  The authentication credentials are stored in the browser session cookie under the `sp_dc` and `sp_key` values.  
+
+The SpotifyPlus integration cannot read the authentication credentials that are stored in the browser session cookie, so they need to be manually copied (by you) and placed in the SpotifyPlus Token Cache File (e.g. `spotifyplus_tokens.json`).  This allows SpotifyPlus to read the contents of the credentials, and use them in the authentication process to the Spotify Cast Application that runs on the Chromecast device.
+
+> [!NOTE]
+> The SpotifyPlus Token Cache File credentials are NOT updated automatically when you change your Spotify password.  You must manually update the `sp_dc` and `sp_key` settings in the Token Cache File if you change your Spotify password.
+
+Use the [Spotify Web Player Authentication Credentials](#spotify-web-player-authentication-credentials) instructions below to obtain the `sp_dc` and `sp_key` values.  Once you have the values, come back to this point to create the SpotifyPlus Token Cache File entry.
+
+The following entry must be added to the SpotifyPlus Token Cache File to enable Chromecast device support.
+
+Figure 1 - _`<config>/.storage/spotifyplus_tokens.json`_
+```
+    "SpotifyWebPlayerCookieCredentials/Shared/<your_spotify_loginid>": {
+        "sp_dc": "<sp_dc>",
+        "sp_key": "<sp_key>",
+        "token_type": "CookieCredentials"
+    }
+```
+Make the following adjustments to the above entry with your equivalent values:
+* `<your_spotify_loginid>` - contains your [Spotify Connect Device LoginId](#spotify-connect-device-loginid) value.  
+* `<sp_dc>` - contains the `sp_dc` authentication credential value.  
+* `<sp_key>` - contains the `sp_key` authentication credential value.  
+
+Once you have made the adjustments, add the entry to the SpotifyPlus Token Cache File located in the `.storage` sub-directory of your Home Assistant server configuration directory.
+
+Use the [How to find the HA configuration directory](https://www.home-assistant.io/docs/configuration/#to-find-the-configuration-directory) instructions for how to locate the Home Assistant configuration directory, then the `.storage` directory will be located beneath it.  Here are a few examples of where that may be located on your installation of HA:  
+  - Home Assistant Operating System (config directory of the installation)  
+    `/config/.storage/`
+  - Home Assistant Container (config directory that you mounted in your container)  
+    `/mnt/data/supervisor/homeassistant/.storage/`
+  - Home Assistant Core (config directory passed to the `hass` command)  
+    `~/.homeassistant/.storage/`
+
+If the Token Cache File does not exist in that location then you will need to create it.  Note that file paths are case-sensitive on some operating systems.  The [Home Assistant File Editor add-on](https://github.com/home-assistant/addons/blob/master/configurator/README.md) can be used to create / edit the Token Cache File.
+
+### Spotify Web Player Authentication Credentials
+Use the following instructions to obtain the `sp_dc` and `sp_key` authentication credential values.
+
+__If using Chrome-based or Firefox Browser__
+1) Open a new Incognito browser window to [Spotify.com](https://open.spotify.com) and login to Spotify.  You may not have to login if you have previously logged in.
+2) Open Developer Tools menu of the browser by pressing `F12`, or `Command+Option+I` (Mac), or `Control+Shift+I`.
+3) Display Application section settings.
+4) In the menu on the left go into `Storage` / `Cookies` / `https://open.spotify.com`.
+5) Find the `sp_dc` and `sp_key` entries, and copy the values to a temporary.
+6) Close the window without logging out; IMPORTANT - do not logout, as it will destroy the cookies, and you will have to do this all over again.
+
+Once you have the `sp_dc` and `sp_key` values, you can then paste them into the SpotifyPlus Token Cache File entry for the specified user.
+
+
 ## librespot Device Support
 You can ignore this section if you don't utilize librespot, spotifyD, or Spotify Connect AddOn services.
 
@@ -844,8 +905,9 @@ Use the following checklist when updating your Spotify Password.  These are vari
 
 - [Spotify.com](https://open.spotify.com/)
 
-- Home Assistant Integrations
-  - [SpotifyPlus configuration options](http://homeassistant.local:8123/config/integrations/integration/spotifyplus)
+- Home Assistant Integrations  
+  - [SpotifyPlus configuration options](http://homeassistant.local:8123/config/integrations/integration/spotifyplus)  
+  - [Spotify Web Player Authentication Credentials](#spotify-web-player-authentication-credentials) (e.g. `sp_dc` and `sp_key` values)  
   - [Application Credentials](http://homeassistant.local:8123/config/application_credentials) (do you need to re-authorize?)
   - librespot cached credentials
    `/config/.storage/SpotifyWebApiPython_librespot_credentials.json`
