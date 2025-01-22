@@ -202,6 +202,10 @@ The following custom state variables have been added (see [_Figure 1_](#state-en
   Spotify device name that is currently active (e.g. "Bose-ST10-2").  This _normally_ matches the `source` state attribute value, but can be different when the player is not playing active content.
 - `sp_device_is_brand_sonos`: Device Brand Sonos Indicator  
   Denotes if the source device is a Sonos brand device (true) or not (false).
+- `sp_device_is_chromecast`: Device Brand Chromecast Indicator  
+  Denotes if the source device is a Google Chromecast device (true) or not (false).
+- `sp_device_music_source`: Device Music Source  
+  Music source currently selected on the source device; brand specific value.
 - `sp_item_type`: Item Type  
   Denotes the type of item being played: `track`, `podcast`, or `audiobook`.
 - `sp_playing_type`: Currently Playing Type  

@@ -2778,6 +2778,9 @@ Transfer playback to a new Spotify Connect Player device and optionally begin pl
 The following log message will be generated if the `device_id` was supplied, but could not be resolved to a Spotify Connect device.
 _Device value 'X' could not be resolved to an active Spotify Connect device, which denotes subsequent operations for the device will probably fail; please ensure that the specified device is available on the network_.  
 
+The `device_id_from` argument is not part of the Spotify Web API specification.  If a value
+was supplied, then it will attempt to stop play on the device if it's needed.  This is required if transferring playback from a Sonos device that is playing content on its local queue; if you don't stop playback on it, then it and the target device will both be playing!
+
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
@@ -2786,6 +2789,7 @@ All parameters are required unless otherwise noted.
 - `delay` (optional) - Time delay (in seconds) to wait AFTER issuing the command to the player.  This delay will give the spotify web api time to process the change before another command is issued.  Default is 0.50; value range is 0 - 10.
 - `refresh_device_list` (optional) - True to refresh the Spotify Connect device list; otherwise, False to use the Spotify Connect device list cache.  Default is True.  
 - `force_activate_device` (optional) - True to issue a Spotify Connect Disconnect call prior to transfer, which will force the device to reconnect to Spotify Connect; otherwise, False to not disconnect. Default is True.  
+- `device_id_from` - The id or name of the Spotify Connect Player device where play is being transferred from.
   
 #### Example YAML
 Transfer playback to the "Bose-ST300" Spotify Connect Player device id.
