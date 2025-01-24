@@ -299,10 +299,10 @@ The following are required in order to use this dashboard:
 The returned list of items will be truncated if the size of the list exceeds 16k in length.  This should not be a problem, unless you start adding more track fields to the data that is stored for each track.  This is due to the fact that the HA trigger sensor can only store a maximum of 16k of data in the HA state database entry.
 
 ### configuration.yaml Changes
-The following must be added to your `configuration.yaml` (or equivalent `template` definitions file).  It is a trigger that detects when the track `media_content_id` changes on the device, and updates a template sensor with the current queue info.
+The following must be added to your `configuration.yaml` (or equivalent `template` definitions file).  It is a trigger that detects when the track `media_content_id` changes on the media player, and updates a template sensor with the current queue info.
 
 You will need to make the following changes to the yaml:
-- change `media_player.YOUR_SPOTIFYPLUS_ENTITY_ID` to your SpotifyPlus device entity_id (e.g. `media_player.spotifyplus_username`)
+- change `media_player.YOUR_SPOTIFYPLUS_ENTITY_ID` to your SpotifyPlus media player entity_id (e.g. `media_player.spotifyplus_username`)
 
 ```
 # SpotifyPlus Queue Info Update Template Sensor.
@@ -350,7 +350,7 @@ Add the following YAML to a dashboard of your choice.  I chose a View Type of `P
 This will dynamically build and format the queue info list into a grid with cover artwork and titles. 
 
 You will need to make the following changes to the yaml:
-- change `media_player.YOUR_SPOTIFYPLUS_ENTITY_ID` to your SpotifyPlus device entity_id (e.g. `media_player.spotifyplus_username`)
+- change `media_player.YOUR_SPOTIFYPLUS_ENTITY_ID` to your SpotifyPlus media player entity_id (e.g. `media_player.spotifyplus_username`)
 - change `YOUR_DEVICE_ID` to the Spotify Connect device id you want to play the track on (e.g. `Office Speaker`)
 
 ```
