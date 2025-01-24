@@ -6,7 +6,7 @@ The following dashboards are useful to me in my environment, so I thought I woul
   * [Add Track to Playlist](#add-track-to-playlist)
   * [Browse Media Library](#browse-media-library)
 * [Standard Media Player](#standard-media-player)
-
+* [Queue Info List Dashboard](#queue-info-list-dashboard)
 
 ## Mini Media Player
 Configuration using the [Mini Media Player](https://github.com/kalkih/mini-media-player) custom card by kalkih.
@@ -269,4 +269,143 @@ You will need to make the following changes to the yaml:
 ```
 type: media-control
 entity: media_player.YOUR_SPOTIFYPLUS_PLAYER_ENTITY_ID
+```
+
+
+## Queue Info List Dashboard
+
+Displays the Spotify Queue Info list for a given SpotifyPlus media player.  
+
+This will allow you to select a queue item for play on the media player by tapping on a track image.  
+
+### How it Looks
+<img src="images/UIDashboards/Template_Queue_Info_List.png?v01_20240225">   
+
+### How it Works
+A template trigger is defined (via `configuration.yaml`) that will fire when the integration updates its `media_content_id` attribute (e.g. a Spotify track uri value).  The integration updates this attribute whenever the current track ends, and a new track begins.
+
+The template trigger action calls the integrations' [get_player_queue_info](./Services-Provided#get-player-queue-info) service to retrieve the current list of Spotify queue entries.  The queue list is returned as service response data, which gets stored to a variable named `service_response`.
+
+The template trigger sensor step updates the `sensor.spotifyplus_queue_info` template sensor state to the current datetime value.  It also sets the `tracks` attribute with a summarized list of queue info track data: `name`, `uri`, `image_url`, and `artist`.
+
+The template sensor can then be referenced in Lovelace UI cards that support templates.
+
+### Requirements
+The following are required in order to use this dashboard:
+- `configuration.yaml` trigger definitions (see below).
+- `input_boolean.always_enabled_helper` must be defined as an 'always on' toggle switch.  This is defined in the [HA Configuration Helpers](http://homeassistantvm:8123/config/helpers) page as a toggle switch named `always_enabled_helper`.  Once it is defined set it to `On` and leave it on.
+
+### Limitations
+The returned list of items will be truncated if the size of the list exceeds 16k in length.  This should not be a problem, unless you start adding more track fields to the data that is stored for each track.  This is due to the fact that the HA trigger sensor can only store a maximum of 16k of data in the HA state database entry.
+
+### configuration.yaml Changes
+The following must be added to your `configuration.yaml` (or equivalent `template` definitions file).  It is a trigger that detects when the track `media_content_id` changes on the device, and updates a template sensor with the current queue info.
+
+You will need to make the following changes to the yaml:
+- change `media_player.YOUR_SPOTIFYPLUS_ENTITY_ID` to your SpotifyPlus device entity_id (e.g. `media_player.spotifyplus_username`)
+
+```
+# SpotifyPlus Queue Info Update Template Sensor.
+# Triggered when the 'media_content_id' state changes (or when HA starts).
+# IMPORTANT - Always set the sensor name and unique_id to match
+template:
+  - trigger:
+      - platform: state
+        entity_id:
+          - media_player.YOUR_SPOTIFYPLUS_ENTITY_ID 
+        attribute: media_content_id
+      - platform: homeassistant
+        event: start
+    action:
+      - service: system_log.write
+        data:
+          level: info
+          logger: my_templates_automation
+          message: "Automation triggered: SpotifyPlus Queue Info Update Trigger"
+      - service: spotifyplus.get_player_queue_info
+        data:
+          entity_id: media_player.YOUR_SPOTIFYPLUS_ENTITY_ID
+        response_variable: service_response
+    sensor:
+      - name: spotifyplus_queue_info
+        unique_id: spotifyplus_queue_info
+        state: "{{ now().strftime('%Y-%m-%d %H:%M:%S') }}"
+        attributes:
+          tracks: >
+            {% set ns = namespace(tracks=[]) %}
+            {%- for item in service_response['result']['queue'] -%}
+              {%- set trackName = item['name'] | default('') -%}
+              {%- set trackImageUrl = item['image_url'] | default('') -%}
+              {%- set trackUri = item['uri'] | default('') -%}
+              {%- set trackArtist = item['artists'][0]['name'] | default('') -%}
+              {%- set track = {'name': trackName, 'uri': trackUri, 'image_url': trackImageUrl, 'artist': trackArtist} -%}
+              {%- set ns.tracks = ns.tracks + [track]  -%}
+            {%- endfor -%}
+            {{ ns.tracks|to_json(sort_keys=True,ensure_ascii=True,pretty_print=True) }}
+```
+
+### Lovelace UI Card Definition
+Add the following YAML to a dashboard of your choice.  I chose a View Type of `Panel (1 card)` for my recently played dashboard, so it covers the entire width of the viewport.  
+
+This will dynamically build and format the queue info list into a grid with cover artwork and titles. 
+
+You will need to make the following changes to the yaml:
+- change `media_player.YOUR_SPOTIFYPLUS_ENTITY_ID` to your SpotifyPlus device entity_id (e.g. `media_player.spotifyplus_username`)
+- change `YOUR_DEVICE_ID` to the Spotify Connect device id you want to play the track on (e.g. `Office Speaker`)
+
+```
+type: vertical-stack
+cards:
+  - type: markdown
+    content: |-
+      # SpotifyPlus Queue List
+      Tap an item to play the content.
+      Last refreshed on: {{ states('sensor.spotifyplus_queue_info') }}
+  - type: custom:auto-entities
+    card:
+      type: grid
+      columns: 8
+    card_param: cards
+    filter:
+      template: >-
+        {% set serviceResponse = None -%} 
+
+        {%- set itmMediaPlayerEntityId = 'media_player.YOUR_SPOTIFYPLUS_ENTITY_ID' -%}
+
+        {%- set itmDeviceId = 'YOUR_DEVICE_ID' -%}
+
+        {%- if has_value('sensor.spotifyplus_queue_info') -%}
+
+        {%-   set serviceResponse =
+        state_attr('sensor.spotifyplus_queue_info','tracks') -%}
+
+        {%- endif -%}
+
+        {%- if serviceResponse != None -%}
+          {%- for track in serviceResponse -%}
+          
+            {%- set trackImageUrl = track['image_url'] | default('/local/images/soundtouchplus_no_image.png') -%}
+            {%- set trackName = track['name'] | default('unknown') -%}
+            {%- set trackUri = track['uri'] | default('') -%}
+            {{
+              {
+        'type': 'picture-entity',
+        'entity': 'input_boolean.always_enabled_helper',
+        'image': trackImageUrl,
+        'show_state': false,
+        'show_name': true,
+        'name': trackName, 
+        'tap_action': {
+          'action': 'perform-action',
+          'perform_action': 'spotifyplus.player_media_play_tracks',
+          'data': {
+            'entity_id': itmMediaPlayerEntityId,
+            'uris': trackUri,
+            'device_id': itmDeviceId
+            }
+          }
+              }
+            }},
+          {%- endfor -%}
+        {%- endif -%}
 ```
