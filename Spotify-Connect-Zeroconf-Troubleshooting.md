@@ -94,10 +94,10 @@ Per the command output, I have five different Spotify Connect device instance na
 
 Now that we have a list of device instance names, we can query each device for its specific details.  These details include the IP Alias of where the device can be reached on the network, the IP Port number that the device is listening on for Zeroconf API requests, as well as the CPath value that points to the ZeroConf implementation on the server.
 
-Windows users: Issue the following command (from an MS-DOS prompt) to display the device instance details for instance name `Bose-ST10-1`:
+Windows users: Issue the following command (from an MS-DOS prompt) to display the device instance details for instance name `Bose-ST10-1`:  
 `dns-sd -L "Bose-ST10-1" _spotify-connect._tcp local.`
 
-Linux users: Issue the following command (from a terminal) to display the device instance details for instance name `Bose-ST10-1`:
+Linux users: Issue the following command (from a terminal) to display the device instance details for ALL instance names:  
 `avahi-browse _spotify-connect._tcp -r`
 
 #### Command Output: DNS-SD Service Lookup
