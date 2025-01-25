@@ -37,6 +37,7 @@ This page is fairly lengthy, so use the following index to get to where you want
   * [Google Chromecast User Credentials](#google-chromecast-user-credentials)
   * [Spotify Web Player Authentication Credentials](#spotify-web-player-authentication-credentials)
 * [librespot Device Support](#librespot-device-support)
+  * [raspotify Service librespot Support](#raspotify-service-librespot-support)
   * [Snapcast Server librespot Support](#snapcast-server-librespot-support)
   * [SpoCon Service librespot Support](#spocon-service-librespot-support)
   * [SpotifyPlus librespot Credentials File](#spotifyplus-librespot-credentials-file-format)
@@ -627,6 +628,7 @@ The application must utilize librespot `discovery mode`, so that it will adverti
 You must also generate a librespot `credentials.json` file that contains cached Spotify credentials.  The contents of this file will not change, unless you change your Spotify password.  
 
 The location of the file can vary depending on the application that you are using - refer to the following topics for application-specific details:
+* [raspotify Service librespot Support](#raspotify-service-librespot-support)
 * [Snapcast Server librespot Support](#snapcast-server-librespot-support)
 * [SpoCon Service librespot Support](#spocon-service-librespot-support)
 * [spotifyd Service librespot Support](#spotifyd-service-librespot-support)
@@ -711,6 +713,74 @@ With this format, you can add as many user credentials that you need.
 The following topics discuss how to generate the `credentials.json` file for various applications that utilize librespot.
 
 
+### raspotify Service librespot Support
+The `raspotify` Service uses librespot to authenticate to Spotify and control the player.  The service must be ran in "discovery mode", which will advertise itself as a Spotify Connect device to the local network (e.g. `#LIBRESPOT_DISABLE_DISCOVERY=off`).  This means that you cannot use the following options in the service configuration: `LIBRESPOT_USERNAME`, `LIBRESPOT_PASSWORD`.  If configured correctly, you should see the line `Zeroconf server listening on 0.0.0.0:nnnn` in the raspotify service logs (`nnnn` is the LIBRESPOT_ZEROCONF_PORT port).
+
+After you generate the librespot credentials file, you must make a copy of it and place it in the Home Assistant storage directory so that the SpotifyPlus integration can access it.  This is required, as the SpotifyPlus integration is not able to access the librespot credentials file from where it resides on whatever server is hosting your raspotify service.  
+
+Use the following steps to generate the librespot credentials file for the `raspotify` service (process steps were copied from the [librespot OAuth](https://github.com/librespot-org/librespot/wiki/Options#oauth) github wiki page).
+
+> [!NOTE]
+> You will need to re-run the following steps if you change your Spotify password in the future.
+
+  1. Open a terminal window, and run the following command to initiate the librespot OAuth process.
+    `librespot --cache ./ --enable-oauth`
+
+  2. If there is no existing cached credentials in the specified directory, you will see a message similar to this:  
+      ```
+      [INFO  librespot] librespot 0.5.0-dev b68516c (Built on 1980-01-01, Build ID: 315532800, Profile: debug)
+      Browse to: https://accounts.spotify.com/authorize?response_type=code&client_id=...
+      ```
+  3. Copy / paste the provided `Browse to:` URL in your web browser to complete the login process.  You will basically login to Spotify with your user-id and password, and click on the "Accept" button to authorize the access.
+
+At this point, you should have a valid librespot `credentials.json` file, located in the cache path; in this example it's `./credentials.json`.  
+
+Please refer to the [SpotifyPlus librespot Credentials File](#spotifyplus-librespot-credentials-file) topic for further instructions on how to utilize the librespot credentials with the SpotifyPlus integration.
+
+#### raspotify Service Helpful Commands
+- `sudo journalctl -u raspotify`  
+  Displays system log entries for the service.
+- `sudo systemctl status raspotify`  
+  Displays current status of the service, as well as the last 10 log lines.
+- `sudo systemctl restart raspotify`  
+  Restarts the raspotify service.
+- `/etc/raspotify/conf`  
+  Location of the raspotify configuration file.  
+  The following are settings I used in my Windows 11 Pro WSL environment.  Note that I could not get audio to play as I did not have audio set up in the WSL environment.  It did show the device name in the Spotify Connect device list though, which indicates that Spotify authentication was working correctly.
+  ```
+  LIBRESPOT_NAME="raspotify-Debian-Linux03"
+  LIBRESPOT_ZEROCONF_PORT="8670"
+  #LIBRESPOT_USERNAME=""
+  #LIBRESPOT_PASSWORD=""
+  #LIBRESPOT_DISABLE_DISCOVERY=off
+  LIBRESPOT_DISABLE_AUDIO_CACHE=on
+  LIBRESPOT_DISABLE_CREDENTIAL_CACHE=on
+  LIBRESPOT_ENABLE_VOLUME_NORMALISATION=on
+  LIBRESPOT_VERBOSE=off
+  LIBRESPOT_QUIET=off
+  LIBRESPOT_BITRATE="160"
+  LIBRESPOT_FORMAT="S16"
+  LIBRESPOT_DEVICE_TYPE="speaker"
+  LIBRESPOT_CACHE_SIZE_LIMIT="1M"
+  LIBRESPOT_BACKEND="alsa"
+  LIBRESPOT_DEVICE="pulse"
+  LIBRESPOT_INITIAL_VOLUME="20"
+  LIBRESPOT_VOLUME_CTRL="log"
+  #LIBRESPOT_VOLUME_RANGE="60.0"
+  #LIBRESPOT_NORMALISATION_PREGAIN="0.0"
+  #LIBRESPOT_NORMALISATION_THRESHOLD="-2.0"
+  #LIBRESPOT_PROXY=""
+  TMPDIR=/home/thlucas/.cache/raspotify
+  ```
+
+#### raspotify Service Helpful Links
+- [GitHub Repository](https://github.com/dtcooper/raspotify)
+- [Configuration File Options](https://github.com/dtcooper/raspotify/wiki/Configuration)
+- [Basic Setup Guide](https://github.com/dtcooper/raspotify/wiki/Basic-Setup-Guide)
+- [WSL TCP Network Forwarding](https://github.com/microsoft/WSL/issues/4150#issuecomment-504209723) - if running raspotify on Windows 11 WSL Debian Linux
+- [librespot-auth Credentials Generator](#librespot-credentials-generator)
+
+
 ### Snapcast Server librespot Support
 Snapcast can use the librespot stream source to authenticate to Spotify and control the player.  These instructions are for the `librespot` stream source, and will not work for other Snapcast server stream sources.
 
@@ -792,7 +862,7 @@ At this point, you should have a valid librespot `credentials.json` file, locate
 
 Please refer to the [SpotifyPlus librespot Credentials File](#spotifyplus-librespot-credentials-file) topic for further instructions on how to utilize the librespot credentials with the integration.
 
-#### Snapcast Server Helpful Links
+#### SpoCon Service Helpful Links
 - [SpoCon Configuration Options](https://spocon.github.io/spocon/)
 - [librespot-java GitHub Repository](https://github.com/librespot-org/librespot-java)
 - [librespot-auth Credentials Generator](#librespot-credentials-generator)
