@@ -575,11 +575,10 @@ The SpotifyPlus integration cannot read the authentication credentials that are 
 > [!NOTE]
 > The SpotifyPlus Token Cache File credentials are NOT updated automatically when you change your Spotify password.  You must manually update the `sp_dc` and `sp_key` settings in the Token Cache File if you change your Spotify password.
 
-Use the [Spotify Web Player Authentication Credentials](#spotify-web-player-authentication-credentials) instructions below to obtain the `sp_dc` and `sp_key` values.  Once you have the values, come back to this point to create the SpotifyPlus Token Cache File entry.
+Use the [Spotify Web Player Authentication Credentials](#spotify-web-player-authentication-credentials) instructions below to obtain the `sp_dc` and `sp_key` values.  Once you have the values, come back to this point to create (or update) the SpotifyPlus Token Cache File entry.
 
-The following entry must be added to the SpotifyPlus Token Cache File to enable Chromecast device support.
+The following entry must be added to the SpotifyPlus Token Cache File to enable Chromecast device support.  The file uses the standard JSON format, so JSON formatting rules apply.
 
-Figure 1 - _`<config>/.storage/spotifyplus_tokens.json`_
 ```
     "SpotifyWebPlayerCookieCredentials/Shared/<your_spotify_loginid>": {
         "sp_dc": "<sp_dc>",
@@ -587,12 +586,39 @@ Figure 1 - _`<config>/.storage/spotifyplus_tokens.json`_
         "token_type": "CookieCredentials"
     }
 ```
+
 Make the following adjustments to the above entry with your equivalent values:
 * `<your_spotify_loginid>` - contains your [Spotify Connect Device LoginId](#spotify-connect-device-loginid) value.  
 * `<sp_dc>` - contains the `sp_dc` authentication credential value.  
 * `<sp_key>` - contains the `sp_key` authentication credential value.  
 
-Once you have made the adjustments, add the entry to the SpotifyPlus Token Cache File located in the `.storage` sub-directory of your Home Assistant server configuration directory.
+Once you have made the adjustments, add the entry to the SpotifyPlus Token Cache File located in the `.storage` sub-directory of your Home Assistant server configuration directory.  You do not have to reboot when making changes to the SpotifyPlus Token Cache File.
+
+Figure 1 - _`<config>/.storage/spotifyplus_tokens.json`_  
+If the file is empty, just add the entry with the beginning `{` bracket and ending `}` bracket, like so:
+```
+{
+    "SpotifyWebPlayerCookieCredentials/Shared/<your_spotify_loginid>": {
+        "sp_dc": "<sp_dc>",
+        "sp_key": "<sp_key>",
+        "token_type": "CookieCredentials"
+    }
+}
+```
+If there are other token entries in the file, add a comma after the closing `}` bracket of the final entry and add the new token entry after it.  Like so:
+```
+{
+    "last token entry": {
+    }, <----- add comma after last entry closing bracket
+    "SpotifyWebPlayerCookieCredentials/Shared/<your_spotify_loginid>": {
+        "sp_dc": "<sp_dc>",
+        "sp_key": "<sp_key>",
+        "token_type": "CookieCredentials"
+    }
+}
+```
+
+
 
 Use the [How to find the HA configuration directory](https://www.home-assistant.io/docs/configuration/#to-find-the-configuration-directory) instructions for how to locate the Home Assistant configuration directory, then the `.storage` directory will be located beneath it.  Here are a few examples of where that may be located on your installation of HA:  
   - Home Assistant Operating System (config directory of the installation)  
