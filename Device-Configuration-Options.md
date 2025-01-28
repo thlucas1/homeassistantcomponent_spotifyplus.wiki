@@ -605,20 +605,21 @@ If the file is empty, just add the entry with the beginning `{` bracket and endi
     }
 }
 ```
-If there are other token entries in the file, add a comma after the closing `}` bracket of the final entry and add the new token entry after it.  Like so:
+If you have multiple accounts that you want to add (or if there are other token entries in the file), add a comma after the closing `}` bracket of the final entry and add the new token entry after it.  Like so:
 ```
 {
-    "last token entry": {
-    }, <----- add comma after last entry closing bracket
-    "SpotifyWebPlayerCookieCredentials/Shared/<your_spotify_loginid>": {
+    "SpotifyWebPlayerCookieCredentials/Shared/<your_spotify_loginid_01>": {
+        "sp_dc": "<sp_dc>",
+        "sp_key": "<sp_key>",
+        "token_type": "CookieCredentials"
+    },  <----- add comma after last entry closing bracket
+    "SpotifyWebPlayerCookieCredentials/Shared/<your_spotify_loginid_02>": {
         "sp_dc": "<sp_dc>",
         "sp_key": "<sp_key>",
         "token_type": "CookieCredentials"
     }
 }
 ```
-
-
 
 Use the [How to find the HA configuration directory](https://www.home-assistant.io/docs/configuration/#to-find-the-configuration-directory) instructions for how to locate the Home Assistant configuration directory, then the `.storage` directory will be located beneath it.  Here are a few examples of where that may be located on your installation of HA:  
   - Home Assistant Operating System (config directory of the installation)  
