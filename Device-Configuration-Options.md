@@ -588,7 +588,7 @@ The following entry must be added to the SpotifyPlus Token Cache File to enable 
 ```
 
 Make the following adjustments to the above entry with your equivalent values:
-* `<your_spotify_loginid>` - contains your [Spotify Connect Device LoginId](#spotify-connect-device-loginid) value.  
+* `<your_spotify_loginid>` - contains your Spotify canonical loginid value; it must exactly match the value contained in the [Spotify Connect Device LoginId](#spotify-connect-device-loginid) configuration option entry.  
 * `<sp_dc>` - contains the `sp_dc` authentication credential value.  
 * `<sp_key>` - contains the `sp_key` authentication credential value.  
 
