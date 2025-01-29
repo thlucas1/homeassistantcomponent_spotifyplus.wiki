@@ -2,12 +2,12 @@ Welcome to the SpotifyPlus Integration custom component for Home Assistant wiki.
 
 Here are a few helpful links to get you started:
 * [Installation Instructions](./Installation-Instructions)
+* [Device Configuration Options](./Device-Configuration-Options)
+* [Frequently Asked Questions](./Frequently-Asked-Questions)
 * [Services Provided by the Integration](./Services-Provided)
 * [Media Player Service Enhancements](./Media-Player-Service-Enhancements)
 * [Media Library Browser](./Media-Library-Browser)
 * [UI Dashboards](./UI-Dashboards)
-* [Device Configuration Options](./Device-Configuration-Options)
-* [Frequently Asked Questions](./Frequently-Asked-Questions)
 * [Script Examples](./UI-Scripts)
 * [Spotify Connect Zeroconf Troubleshooting](./Spotify-Connect-Zeroconf-Troubleshooting)
 * [Spotify Connect Brand Notes](./Spotify-Connect-Brand-Notes)
