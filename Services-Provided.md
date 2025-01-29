@@ -1700,11 +1700,18 @@ All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
 - `playlist_id` (optional) - The Spotify ID of the playlist (e.g. `5v5ETK9WFXAnGQ3MRubKuE`).  If null, the currently playing playlist uri id value is used.
 - `limit` (optional) - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
-- `offset` (optional) - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
+- `offset` (optional) - The page index offset of the first item to return.  Use with limit to get the next set of items (see notes below).  Default is 0 (the first item).  
 - `market` (optional) - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.
 - `fields` (optional) - Filters for the query; a comma-separated list of the fields to return. If omitted, all fields are returned. For example, specify 'items(track(name,uri))' to get just the playlist's track names and URIs.
 - `additional_types` (optional) - A comma-separated list of item types that your client supports besides the default track type.  Valid types are 'track' and 'episode'.
-- `limit_total` (optional) - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `limit_total` (optional) - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total (see notes below).  
+
+> [!WARNING]
+> There appears to be a bug in the Spotify Web API that forces you to use manual paging if 
+utilizing the `fields` argument.  It has been found that the API will only return a value
+of 50 (maximum) or less in the page `total` value if the `fields` argument is supplied.  The API will return the total number of playlist items in the page `total` value if the `fields` 
+argument is NOT supplied.  A good playlist id to test this on is `1XhVM7jWPrGLTiNiAy97Za`,
+which is the largest playlist on spotify (4700+ items).
 
 #### Example YAML
 ```
