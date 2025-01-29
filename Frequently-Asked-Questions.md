@@ -1,11 +1,11 @@
 Welcome to the SpotifyPlus custom component integration for Home Assistant frequently asked questions (FAQ) wiki.
 
 Use the following index to quickly find what you are looking for.
+* [How can I play music on my Chromecast Devices?](#how-can-i-play-music-on-my-chromecast-devices)
 * [Why does the media player support turn_on / turn_off?](#why-does-the-media-player-support-turn_on--turn_off)
 * [What is a `SAM1010E` Deprecated Error Message?](#sam1010e-deprecated-error-messages)
 * [How do I find the device_id value required by various service calls?](#how-do-i-find-the-device_id-value-required-by-various-service-calls)
 * [How do I find the Spotify "Daily Mix n" playlist id?](#how-do-i-find-the-spotify-daily-mix-n-playlist-id)
-* [How can I play music on my Chromecast Devices?](#how-can-i-play-music-on-my-chromecast-devices)
 
 
 ## How can I play music on my Chromecast Devices?
