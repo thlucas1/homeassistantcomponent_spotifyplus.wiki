@@ -107,7 +107,7 @@ All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
 - `uris` - A list of Spotify track or episode URIs to add to the queue (`spotify:track:6zd8T1PBe9JFHmuVnurdRp, spotify:track:1kWUud3vY5ij5r62zxpTRy`); values can be track or episode URIs.  All URIs must be of the same type - you cannot mix and match tracks and episodes.  An unlimited number of items can be added in one request, but the more items the longer it will take.
 - `device_id` (optional) - The id or name of the Spotify Connect Player device this command is targeting.  If not supplied, the user's currently active device is the target.  If no device is active (or an '*' is specified), then the SpotifyPlus default device is activated.
-- `verify_device_id` (optional) - True to verify a device id is active; otherwise, false to assume that a device id is already active. Default is True.
+- `verify_device_id` (DEPRECATED) - no longer used, but left here to maintain compatibility.  
 - `delay` (optional) - Time delay (in seconds) to wait AFTER issuing the add request (if necessary). This delay will give the spotify web api time to process the change before another command is issued.  Default is 0.15; value range is 0 - 10.
   
 #### Example YAML
@@ -1927,9 +1927,9 @@ This service will return service response data.
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
 - `device_value` - The device id (e.g. '0d1841b0976bae2a3a310dd74c0f337465899bc8') or name (e.g. 'Bose-ST10-1') value to resolve.
-- `verify_user_context` (optional) - If True, the active user context of the resolved device is checked to ensure it matches the user context specified on the class constructor.  If False, the user context will not be checked.  Default is True.  
+- `verify_user_context` (DEPRECATED) - no longer used, but left here to maintain compatibility.  
 - `verify_timeout` (optional) - Maximum time to wait (in seconds) for the device to become active in the Spotify Connect device list.  This value is only used if a Connect command has to be issued to activate the device.  Default is 5; value range is 0 - 10.  
-- `refresh_device_list` (optional) - True to refresh the Spotify Connect device list; otherwise, False to use the Spotify Connect device list cache.  
+- `refresh_device_list` (DEPRECATED) - no longer used, but left here to maintain compatibility.  
 - `activate_device` (optional) - True to activate the device if necessary; otherwise, False.
 - `delay` (optional) - Time delay (in seconds) to wait AFTER issuing any command to the device. This delay will give the spotify zeroconf api time to process the change before another command is issued.  Default is 0.25; value range is 0 - 10.  
 
@@ -1939,9 +1939,7 @@ service: spotifyplus.get_spotify_connect_device
 data:
   entity_id: media_player.spotifyplus_john_s
   device_value: Bose-ST10-1
-  verify_user_context: true
   verify_timeout: 0.5
-  refresh_device_list: false
   activate_device: true  
 ```
 
@@ -2038,7 +2036,7 @@ This service will return service response data.
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
 - `refresh` (optional) - True (default) to return real-time information from the spotify zeroconf api and update the cache; otherwise, False to just return the cached value.
-- `sort_result` (optional) - True to sort the items by name; otherwise, False to leave the items in the same order they were returned in by the Spotify Web API.  Default is True.
+- `sort_result` (DEPRECATED) - no longer used, but left here to maintain compatibility.  
 
 #### Example YAML
 ```
@@ -2488,7 +2486,8 @@ All parameters are required unless otherwise noted.
 - `offset_position` - Indicates from what position in the context playback should start.  The value is zero-based, and can't be negative.  Only available when contextUri corresponds to an album or playlist.  Example: 3
 - `position_ms` - The position (in milliseconds) to seek to; must be a positive number.  Passing in a position that is greater than the length of the track will cause the player to start playing the next track.  Example: 0
 - `device_id` - The id of the device this command is targeting.  If not supplied, the user's currently active device is the target.  If no device is active (or an "*" is specified), then the SpotifyPlus default device is activated.
-- `delay` (optional) - Time delay (in seconds) to wait AFTER issuing the command to the player.  This delay will give the spotify web api time to process the change before another command is issued.  Default is 0.50; value range is 0 - 10.
+- `delay` (optional) - Time delay (in seconds) to wait AFTER issuing the command to the player.  This delay will give the spotify web api time to process the change before another command is issued.  Default is 0.50; value range is 0 - 10.  
+- `resolve_device_id` (DEPRECATED) - no longer used, but left here to maintain compatibility.  
   
 #### Example YAML
 Play the specified album, starting at the first track (zero offset) on the SpotifyPlus default device. 
@@ -2549,7 +2548,8 @@ All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
 - `device_id` (optional) - The id of the device this command is targeting.  If not supplied, the user's currently active device is the target.  If no device is active (or an "*" is specified), then the SpotifyPlus default device is activated.
 - `shuffle` (optional) - True to set player shuffle mode to on; otherwise, False for no shuffle.  Default is True.
-- `delay` (optional) - Time delay (in seconds) to wait AFTER issuing the command to the player.  This delay will give the spotify web api time to process the change before another command is issued.  Default is 0.50; value range is 0 - 10.
+- `delay` (optional) - Time delay (in seconds) to wait AFTER issuing the command to the player.  This delay will give the spotify web api time to process the change before another command is issued.  Default is 0.50; value range is 0 - 10.  
+- `resolve_device_id` (DEPRECATED) - no longer used, but left here to maintain compatibility.  
   
 #### Example YAML
 Play the specified tracks.
@@ -2576,7 +2576,8 @@ All parameters are required unless otherwise noted.
 - `uris` - A list of Spotify track URIs to play; can be track or episode URIs.  Example: "spotify:track:4iV5W9uYEdYUVa79Axb7Rh,spotify:episode:512ojhOuo1ktJprKbVcKyQ". 
 - `position_ms` - The position (in milliseconds) to seek to; must be a positive number.  Passing in a position that is greater than the length of the track will cause the player to start playing the next track.  Example: 0
 - `device_id` - The id of the device this command is targeting.  If not supplied, the user's currently active device is the target.  If no device is active (or an "*" is specified), then the SpotifyPlus default device is activated.
-- `delay` (optional) - Time delay (in seconds) to wait AFTER issuing the command to the player.  This delay will give the spotify web api time to process the change before another command is issued.  Default is 0.50; value range is 0 - 10.
+- `delay` (optional) - Time delay (in seconds) to wait AFTER issuing the command to the player.  This delay will give the spotify web api time to process the change before another command is issued.  Default is 0.50; value range is 0 - 10.  
+- `resolve_device_id` (DEPRECATED) - no longer used, but left here to maintain compatibility.  
   
 #### Example YAML
 Play the specified tracks.
@@ -2793,8 +2794,8 @@ All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
 - `device_id` - The id or name of the Spotify Connect Player device on which playback should be started/transferred.  If no device is specified, then the SpotifyPlus default device is activated.  For Sonos devices, use the device name instead of the device id.
 - `play` (optional) - True (default) to start playback on the new device; otherise, False to keep the current playback state on the existing device.
-- `delay` (optional) - Time delay (in seconds) to wait AFTER issuing the command to the player.  This delay will give the spotify web api time to process the change before another command is issued.  Default is 0.50; value range is 0 - 10.
-- `refresh_device_list` (optional) - True to refresh the Spotify Connect device list; otherwise, False to use the Spotify Connect device list cache.  Default is True.  
+- `delay` (optional) - Time delay (in seconds) to wait AFTER issuing the command to the player.  This delay will give the spotify web api time to process the change before another command is issued.  Default is 0.50; value range is 0 - 10.  
+- `refresh_device_list` (DEPRECATED) - no longer used, but left here to maintain compatibility.  
 - `force_activate_device` (optional) - True to issue a Spotify Connect Disconnect call prior to transfer, which will force the device to reconnect to Spotify Connect; otherwise, False to not disconnect. Default is True.  
 - `device_id_from` - The id or name of the Spotify Connect Player device where play is being transferred from.
   
