@@ -6,17 +6,27 @@ Use the following index to quickly find what you are looking for.
 * [What is a `SAM1010E` Deprecated Error Message?](#sam1010e-deprecated-error-messages)
 * [How do I find the device_id value required by various service calls?](#how-do-i-find-the-device_id-value-required-by-various-service-calls)
 * [How do I find the Spotify "Daily Mix n" playlist id?](#how-do-i-find-the-spotify-daily-mix-n-playlist-id)
+* [OAuth Redirect Errors - INVALID_CLIENT: Invalid client](#oauth-redirect-errors---invalid_client-invalid-client)
+
+
+## OAuth Redirect Errors - INVALID_CLIENT: Invalid client
+This error can occur sometimes when initially installing the SpotifyPlus (or even Spotify) integration.  I believe it's due to a malformed Redirect URI value in the Spotify Developer Application details.
+
+To fix this, you need to do ALL of the following:
+1) verify that the `https://my.home-assistant.io/redirect/oauth` uri is listed in the [Spotify Developer Application](https://developer.spotify.com/dashboard) settings "Redirect URIs" list.  This is an internal url that Home Assistant uses to intercept the OAuth2 request redirect result.  The entry must be listed exactly as it is spelled (case-sensitive), and without the ending slash.  
+
+2) Go to the Home Assistant Application Credentials settings (under Settings \ Devices, click on 3 vertical dots menu in upper right and select Application Credentials) and see if it created any OAuth application credentials related to SpotifyPlus (or Spotify if you're installing Spotify).  If so, delete them.
+
+3) Open the [Spotify Web Player](https://open.spotify.com) in a new browser window and logout of Spotify.  This will force you into a logon screen the next time you try to authorize the OAuth request.
 
 
 ## How can I play music on my Chromecast Devices?
-
 Follow the [SpotifyPlus Device Configuration - Google Chromecast Device Support](Device-Configuration-Options#google-chromecast-device-support) instructions to setup your Spotify Web Player Authentication Credentials token.
 
 Then just select the Chromecast device as your source in your favorite media player and it should play.
 
 
 ## Why does the media player support turn_on / turn_off?
-
 There are a few reasons why the integration supports the `turn_on` / `turn_off` features by default.  
 
 - The Spotify Web API will not be queried when the media player is turned off - this is by design. It reduces traffic on your local network, as well as the extra load placed on [Spotify Web API](https://developer.spotify.com/documentation/web-api) servers (and your Home Assistant instance) that service the request.
@@ -29,7 +39,6 @@ If you prefer "always on" functionality, you can disable the turn on / off featu
 
 
 ## SAM1010E Deprecated Error Messages
-
 The following error message is displayed when trying to retrieve information from various [Spotify Web API](https://developer.spotify.com/documentation/web-api) endpoints:
 
 `SAM1010E - The "x" endpoint has been deprecated by Spotify without prior notice as of November 27th 2024, and the supporting functionality is no longer available.`
