@@ -60,10 +60,10 @@ which will result in an error that looks like this:
 Error rendering data template: UndefinedError: builtin_function_or_method object has no element 0.
 ```
 
-Keep in mind that you are processing data that is returned in a Python dictionary; a Python dictionary has a METHOD named `items`, which is not to be confused with the `items` KEY that is returned in the `result` property.  The `result.items[0].name` statement is trying to call the `items` METHOD, which results in the `builtin_function_or_method object has no element 0` error.
+Keep in mind that you are processing data that is returned in a dictionary using Python; the Python dictionary class has a METHOD named `items`, which is not to be confused with the `items` KEY that is returned in the dictionary.  The `result.items[0].name` statement is trying to call the Python `items` METHOD, which results in the `builtin_function_or_method object has no element 0` error.
 
 __The Solution__  
-You have to reference `items` as a dictionary KEY like so:
+You have to reference `items` as a dictionary KEY so that it's not inferred as a METHOD, like so:
 ```
 artist_name: "{{serviceResponse.result['items'][0].name}}"
 ```
