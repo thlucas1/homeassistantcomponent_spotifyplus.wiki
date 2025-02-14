@@ -755,6 +755,52 @@ result:
   ... <data truncated for brevity - same results as Spotify Web API returns>
 ```
 
+#### Example HA Developer Tools Template
+```
+{%-
+set serviceResponse = {
+  "result": {
+    "date_last_refreshed": 1736969890.013509,
+    "items": [
+      {
+        "artists": [
+          {
+            "name": "MercyMe",
+            "uri": "spotify:artist:6APm8EjxOHSYM5B4i3vT3q"
+          }
+        ],
+        "image_url": "https://i.scdn.co/image/ab67616d0000b2732e7368a96604933f6a87b97a",
+        "name": "10",
+        "uri": "spotify:album:2ezUrMWSvn9nYsI6DvdCgW"
+      },
+      {
+        "artists": [
+          {
+            "name": "MercyMe",
+            "uri": "spotify:artist:6APm8EjxOHSYM5B4i3vT3q"
+          }
+        ],
+        "image_url": "https://i.scdn.co/image/ab67616d0000b2733e8dc4e2eb7551afa8db3339",
+        "name": "All That Is Within Me",
+        "uri": "spotify:album:4nZS59zzTABfnSPq7a9iP1"
+      }
+    ]
+  }
+}
+-%}
+
+{%- set dateRefreshed = serviceResponse['result']['date_last_refreshed'] -%}
+
+Artist Albums: {{"\n"}}
+{%- for item in serviceResponse['result']['items'] -%}
+  {%- set trackName = item['name'] | default('') -%}
+  {%- set trackImageUrl = item['image_url'] | default('') -%}
+  {%- set trackUri = item['uri'] | default('') -%}
+  {%- set trackArtist = item['artists'][0]['name'] | default('') -%}
+  - {{ trackName }} ({{trackUri}}) - {{ trackArtist }} {{"\n"}}
+{%- endfor -%}
+```
+
 
 # Get Artist Info
 Get artist about information from the Spotify Artist Biography page for the specified Spotify artist ID.
