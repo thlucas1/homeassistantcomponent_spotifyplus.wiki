@@ -34,7 +34,7 @@ This page is fairly lengthy, so use the following index to get to where you want
   * [Python Environment Setup Instructions](#python-environment-setup-instructions)
   * [Token Creation Instructions](#token-creation-instructions)
 * [Google Chromecast Device Support](#google-chromecast-device-support)
-* [Spotify Web Player Authentication](#spotify-web-player-authentication)
+* [Spotify Web Player Authentication Setup](#spotify-web-player-authentication-setup)
   * [Spotify Web Player Authentication Credentials](#spotify-web-player-authentication-credentials)
 * [librespot Device Support](#librespot-device-support)
   * [raspotify Service librespot Support](#raspotify-service-librespot-support)
@@ -441,6 +441,8 @@ It is important to note that your Spotify login credentials are NOT saved as par
 
 To be clear, this is an inconvenient work-around for this issue; but after much trial and error, this is the only way that I could find to do this.  I would much prefer to just login to Spotiify using the supplied username and password, but it seems that Spotify is transitioning away from username / password authentication to using OAuth2 authorization for third-party apps.
 
+Use the [Spotify Web Player Authentication Setup](#spotify-web-player-authentication-setup) instructions to also configure support for Spotify Connect play; the Sonos Local Queue will be used for playing content if the Spotify Web Player Authentication Setup is not completed.
+
 #### Requirements
 - [SpotifyPlus integration (>= 1.0.65) is installed](Device-Configuration-Options#pre-installation-requirements) and properly configured.  
 - the device in question natively supports the Spotify Connect ZeroConf API and utilizes the `authorization_code` token type.
@@ -567,10 +569,10 @@ As of v1.0.86, the integration supports Spotify Connect devices that are hosted 
 
 Note that the device must still be discoverable via Zeroconf / MDNS advertisement in order to be detected (even if it's idle).  If the device is physically powered off, it will NOT be detected.
 
-Use the [Spotify Web Player Authentication](#spotify-web-player-authentication) instructions below to configure support for Chromecast devices.
+Use the [Spotify Web Player Authentication Setup](#spotify-web-player-authentication-setup) instructions below to configure support for Chromecast devices.
 
 
-## Spotify Web Player Authentication
+## Spotify Web Player Authentication Setup
 The SpotifyPlus integration utilizes Spotify Web Player authentication credentials to control restricted devices (e.g. Chromecast, Sonos, etc).  These authentication credentials are stored in a session cookie that is loaded when you open a browser to the [Spotify Web Player](https://open.spotify.com), and successfully authenticate / login to the Spotify application.  The authentication credentials are stored in the browser session cookie under the `sp_dc` and `sp_key` values.  
 
 The SpotifyPlus integration cannot read the authentication credentials that are stored in the browser session cookie, so they need to be manually copied (by you) and placed in the SpotifyPlus Token Cache File (e.g. `spotifyplus_tokens.json`).  This allows SpotifyPlus to read the contents of the credentials, and use them in the authentication process to the Spotify Web API player.
