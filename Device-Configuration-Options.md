@@ -34,7 +34,7 @@ This page is fairly lengthy, so use the following index to get to where you want
   * [Python Environment Setup Instructions](#python-environment-setup-instructions)
   * [Token Creation Instructions](#token-creation-instructions)
 * [Google Chromecast Device Support](#google-chromecast-device-support)
-  * [Google Chromecast User Credentials](#google-chromecast-user-credentials)
+* [Spotify Web Player Authentication](#spotify-web-player-authentication)
   * [Spotify Web Player Authentication Credentials](#spotify-web-player-authentication-credentials)
 * [librespot Device Support](#librespot-device-support)
   * [raspotify Service librespot Support](#raspotify-service-librespot-support)
@@ -567,13 +567,16 @@ As of v1.0.86, the integration supports Spotify Connect devices that are hosted 
 
 Note that the device must still be discoverable via Zeroconf / MDNS advertisement in order to be detected (even if it's idle).  If the device is physically powered off, it will NOT be detected.
 
-### Google Chromecast User Credentials
-The SpotifyPlus integration utilizes Spotify Web Player authentication credentials to control the Chromecast device.  These authentication credentials are stored in a session cookie that is loaded when you open a browser to the [Spotify Web Player](https://open.spotify.com), and successfully authenticate / login to the Spotify application.  The authentication credentials are stored in the browser session cookie under the `sp_dc` and `sp_key` values.  
+Use the [Spotify Web Player Authentication](#spotify-web-player-authentication) instructions below to configure support for Chromecast devices.
 
-The SpotifyPlus integration cannot read the authentication credentials that are stored in the browser session cookie, so they need to be manually copied (by you) and placed in the SpotifyPlus Token Cache File (e.g. `spotifyplus_tokens.json`).  This allows SpotifyPlus to read the contents of the credentials, and use them in the authentication process to the Spotify Cast Application that runs on the Chromecast device.
+
+## Spotify Web Player Authentication
+The SpotifyPlus integration utilizes Spotify Web Player authentication credentials to control restricted devices (e.g. Chromecast, Sonos, etc).  These authentication credentials are stored in a session cookie that is loaded when you open a browser to the [Spotify Web Player](https://open.spotify.com), and successfully authenticate / login to the Spotify application.  The authentication credentials are stored in the browser session cookie under the `sp_dc` and `sp_key` values.  
+
+The SpotifyPlus integration cannot read the authentication credentials that are stored in the browser session cookie, so they need to be manually copied (by you) and placed in the SpotifyPlus Token Cache File (e.g. `spotifyplus_tokens.json`).  This allows SpotifyPlus to read the contents of the credentials, and use them in the authentication process to the Spotify Web API player.
 
 > [!NOTE]
-> The SpotifyPlus Token Cache File credentials are NOT updated automatically when you change your Spotify password.  You must manually update the `sp_dc` and `sp_key` settings in the Token Cache File if you change your Spotify password.
+> The SpotifyPlus Token Cache File credentials are NOT updated automatically when you change your Spotify password.  You must manually update the `sp_dc` and `sp_key` settings in the Token Cache File if you change your Spotify password via the Spotify Web UI.
 
 Use the [Spotify Web Player Authentication Credentials](#spotify-web-player-authentication-credentials) instructions below to obtain the `sp_dc` and `sp_key` values.  Once you have the values, come back to this point to create (or update) the SpotifyPlus Token Cache File entry.
 
