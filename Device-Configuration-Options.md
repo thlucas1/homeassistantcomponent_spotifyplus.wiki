@@ -580,7 +580,7 @@ The SpotifyPlus integration cannot read the authentication credentials that are 
 
 Use the [Spotify Web Player Authentication Credentials](#spotify-web-player-authentication-credentials) instructions below to obtain the `sp_dc` and `sp_key` values.  Once you have the values, come back to this point to create (or update) the SpotifyPlus Token Cache File entry.
 
-The following entry must be added to the SpotifyPlus Token Cache File to enable Chromecast device support.  The file uses the standard JSON format, so JSON formatting rules apply.
+The following entry must be added to the SpotifyPlus Token Cache File to enable restricted device support (e.g. Chromecast, Sonos, etc).  The file uses the standard JSON format, so JSON formatting rules apply.
 
 ```
     "SpotifyWebPlayerCookieCredentials/Shared/<your_spotify_loginid>": {
