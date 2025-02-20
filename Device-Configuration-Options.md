@@ -179,7 +179,7 @@ _Figure 3a - Home Assistant Application Credentials Form_
 For multiple Spotify User support, repeat the above step for each of the Spotify Developer Applications that you created.  Once you are done, your Application Credentials list should contain all of your SpotifyPlus credential entries (see Figure 3b).
 
 _Figure 3b - Home Assistant Application Credentials List_  
-<img src="images/DeviceConfig/AppCredentials_List.png?v01_20250220">
+<img src="images/DeviceConfig/AppCredentials_List.png?v01_20250221">
 
 We are now ready to add the SpotifyPlus integration.
 
