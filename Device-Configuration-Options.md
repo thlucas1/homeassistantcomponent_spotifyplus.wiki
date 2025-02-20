@@ -176,7 +176,7 @@ Fill in the Credential Form fields (see Figure 3a):
 _Figure 3a - Home Assistant Application Credentials Form_  
 <img src="images/DeviceConfig/AppCredentials_Add.png?v01_20240225">
 
-For multiple Spotify User support, repeat the above step for each of the Spotify Developer Applications that you created.  Once you are done, your Application Credentials list should look something like this:
+For multiple Spotify User support, repeat the above step for each of the Spotify Developer Applications that you created.  Once you are done, your Application Credentials list should contain all of your SpotifyPlus credential entries (see Figure 3b).
 
 _Figure 3b - Home Assistant Application Credentials List_  
 <img src="images/DeviceConfig/AppCredentials_List.png?v01_20250220">
