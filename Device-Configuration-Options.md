@@ -214,20 +214,20 @@ _Figure 4b - Select SpotifyPlus OAuth Credential Form_
 
 ### Step 4c - Spotify Login
 
-Home Assistant OAuth2 security will now open a secure browser window to the Spotify authorization web-site, prompting you for your Spotify login credentials (see Figure 4c).  
+Home Assistant OAuth2 security will now open a secure browser window to the Spotify authorization web-site, prompting you for the Spotify login credentials of the user account to be added (see Figure 4c).  
 
 Note that the Spotify login prompt may be bypassed if you have logged into Spotify before and are using cached credentials.  If that is the case, you will see the Authorization Form instead (see Figure 4d).  If this happens, MAKE SURE that the Spotify user display name is the same Spotify account that you entered Application Credentials for!
 
-Enter your Spotify username and password credentials.  
+Enter the Spotify username and password credentials for the user account being added.  
 
 _Figure 4c - Spotify Login Form_  
 <img src="images/DeviceConfig/AddService_02SpotifyLogin.png?v01_20240225">  
 
 ### Step 4d - Spotify Authorization
 
-Verify that the Spotify account logged in is you (it will display your account avatar and name above the "Not You?" text just above the agreement text. If that is NOT your account, then click the "Not You?" link, which will prompt you to login to Spotify.com with the correct user account.
+Verify that the Spotify account logged in is correct (it will display the account avatar and name above the "Not You?" text just above the agreement text).  If that is NOT the correct account, then click the "Not You?" link, which will prompt you to login to Spotify.com with the correct user account.
 
-Click on `Agree` on the Spotify Authorization Access Form (see Figure 4d) to allow Home Assistant to access Spotify resources on your behalf.  
+Click on `Agree` on the Spotify Authorization Access Form (see Figure 4d) to allow Home Assistant to access Spotify resources on behalf of the specified user account.  
 
 _Figure 4d - Spotify Authorization Access Form_  
   <img src="images/DeviceConfig/AddService_03SpotifyAccessApprove.png?v01_20240225">  
