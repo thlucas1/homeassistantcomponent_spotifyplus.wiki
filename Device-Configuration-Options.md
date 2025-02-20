@@ -216,7 +216,7 @@ _Figure 4b - Select SpotifyPlus OAuth Credential Form_
 
 Home Assistant OAuth2 security will now open a secure browser window to the Spotify authorization web-site, prompting you for your Spotify login credentials (see Figure 4c).  
 
-Note that the Spotify login prompt may be bypassed if you have logged into Spotify before and are using cached credentials.  If that is the case, you will see the Authorization Form instead.  If this happens, MAKE SURE that the Spotify user display name is the same Spotify account that you entered Application Credentials for!
+Note that the Spotify login prompt may be bypassed if you have logged into Spotify before and are using cached credentials.  If that is the case, you will see the Authorization Form instead (see Figure 4d).  If this happens, MAKE SURE that the Spotify user display name is the same Spotify account that you entered Application Credentials for!
 
 Enter your Spotify username and password credentials.  
 
