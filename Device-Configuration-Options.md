@@ -182,7 +182,7 @@ We are now ready to add the SpotifyPlus integration.
 
 ## Integration Install
 
-Use the following steps to install and configure the integration.
+Use the following steps to install / configure the integration.
 
 __*** IMPORTANT ***__   
 Please restart Home Assistant and clear your browser cache (including files, cookies, and images) prior to executing the following steps!  There have been quite a few issues with HA OAuth2 Authorization with Spotify and cached pages of late, so just to save you (and me) some headaches: clear your browser cache before installing the integration.
@@ -199,7 +199,7 @@ Look for the `SpotifyPlus` integration in the list.
   <img src="images/DeviceConfig/AddService.png?v01_20240225">  
 
   Click on the `ADD SERVICE` button to add service for another Spotify user.
-  
+
 ### Step 4b - Select Application Credential
 
 The OAuth Application Credential selection form (see Figure 4b) should be displayed at this point.  This will allow you to select the Application Credential that was defined earlier for the Spotify user you wish to add access for.
