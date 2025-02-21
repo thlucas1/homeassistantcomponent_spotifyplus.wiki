@@ -6,6 +6,7 @@ The following dashboards are useful to me in my environment, so I thought I woul
   * [Add Track to Playlist](#add-track-to-playlist)
   * [Browse Media Library](#browse-media-library)
 * [Standard Media Player](#standard-media-player)
+* [Playing Track Favorite Status](#playing-track-favorite-status)
 * [Queue Info List Dashboard](#queue-info-list-dashboard)
 
 ## Mini Media Player
@@ -269,6 +270,83 @@ You will need to make the following changes to the yaml:
 ```
 type: media-control
 entity: media_player.YOUR_SPOTIFYPLUS_PLAYER_ENTITY_ID
+```
+
+
+## Playing Track Favorite Status
+
+Displays the Spotify currently playing track favorite status for a given SpotifyPlus media player.  
+
+### How it Looks
+<img src="images/UIDashboards/Template_Playing_Track_Favorite_Status.png?v01_20250221">   
+
+### How it Works
+A template trigger is defined (via `configuration.yaml`) that will fire when the integration updates its `media_content_id` attribute (e.g. a Spotify track uri value).  The integration updates this attribute whenever the current track ends, and a new track begins.
+
+The template trigger action calls the integrations' [check_track_favorites](./Services-Provided#check-track-favorites) service to retrieve the favorite status of the currently playing media item.  The favorite status and track id are returned as service response data, which gets stored to a variable named `service_response`.
+
+The template trigger sensor step updates the `sensor.spotifyplus_playing_favorite_track` template sensor state to the current datetime value.  It also sets the following attributes with favorite details:
+- `is_favorite` contains True if the playing track is a favorite; otherwise, False.  
+- `favorite_id` contains the Spotify ID of the track (e.g. `4eoYKv2kDwJS7gRGh5q6SK`).  
+
+The template sensor can then be referenced in Lovelace UI cards that support templates.
+
+### Requirements
+The following are required in order to use this dashboard:
+- `configuration.yaml` trigger definitions (see below).
+
+### configuration.yaml Changes
+The following must be added to your `configuration.yaml` (or equivalent `template` definitions file).  It is a trigger that detects when the track `media_content_id` changes on the media player, and updates a template sensor with favorite details.
+
+You will need to make the following changes to the yaml:
+- change `media_player.YOUR_SPOTIFYPLUS_ENTITY_ID` to your SpotifyPlus media player entity_id (e.g. `media_player.spotifyplus_username`)
+
+```
+# SpotifyPlus Queue Info Update Template Sensor.
+# Triggered when the 'media_content_id' state changes (or when HA starts).
+# IMPORTANT - Always set the sensor name and unique_id to match
+template:
+  - trigger:
+      - platform: state
+        entity_id:
+          - media_player.YOUR_SPOTIFYPLUS_ENTITY_ID
+        attribute: media_content_id
+    action:
+      - service: system_log.write
+        data:
+          level: info
+          logger: my_templates_automation
+          message: "Automation triggered: SpotifyPlus playing_is_favorite_track Update Trigger"
+      - service: spotifyplus.check_track_favorites
+        data:
+          entity_id: media_player.YOUR_SPOTIFYPLUS_ENTITY_ID
+        response_variable: service_response
+    sensor:
+      - name: spotifyplus_playing_favorite_track
+        unique_id: spotifyplus_playing_favorite_track
+        state: "{{ now().strftime('%Y-%m-%d %H:%M:%S') }}"
+        attributes:
+          is_favorite: >
+            {{ service_response['result'].values()|first }}
+          favorite_id: >
+            {{ service_response['result'].keys()|first }}
+```
+
+### Lovelace UI Card Definition
+Add the following YAML to a dashboard of your choice.  
+
+This will build a simple favorite status display of the currently playing track.
+
+You will need to make the following changes to the yaml:
+- change `media_player.YOUR_SPOTIFYPLUS_ENTITY_ID` to your SpotifyPlus media player entity_id (e.g. `media_player.spotifyplus_username`)
+
+```
+type: markdown
+content: |-
+  # Track Favorite Status
+  Last refreshed on: {{ states('sensor.spotifyplus_playing_favorite_track') }}
+  Is Favorite? {{ state_attr('sensor.spotifyplus_playing_favorite_track','is_favorite') }}
+  Track ID: {{ state_attr('sensor.spotifyplus_playing_favorite_track', 'favorite_id') }}
 ```
 
 
