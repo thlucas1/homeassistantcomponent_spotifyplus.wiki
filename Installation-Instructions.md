@@ -4,15 +4,13 @@ If you do not want to use HACS, you can also install the integration manually by
 
 Both installation types are covered below.
 
+
 ## Limitations
 The following limitations are imposed if you choose to install the SpotifyPlus Integration.
 
 * A Spotify Premium level membership is required in order to control the Spotify Player (e.g. pause, resume, volume changes, etc) as well as retrieve player queue info.  
 
-  A Spotify Free level membership will work fine if you want to retrieve data, set / reset / check favorites, etc.  Any changes to the Spotify Player must be made using a Spotify client (e.g. mobile, desktop, etc).
-
-
-* Limited control of Chromecast devices.  Chromecast devices are currently not fully supported by the SpotifyPlus integration. You can perform player functions (e.g. pause, resume, next track, etc) if the device is the currently active player, but you can’t wake up a device or initiate play of tracks / context.
+* A Spotify Free level membership will work fine if you want to retrieve data, set / reset / check favorites, etc.  Any changes to the Spotify Player must be made using a Spotify client (e.g. mobile, desktop, etc).
 
 
 ## HACS Installation Instructions
@@ -39,4 +37,21 @@ The following limitations are imposed if you choose to install the SpotifyPlus I
 
 ## Configuration 
 
-All configuration of the integration is done in the UI; check out the [Device Configuration Options](./Device-Configuration-Options) wiki page for more details.
+Most configuration of the integration is done in the UI; check out the [Device Configuration Options](./Device-Configuration-Options) wiki page for more details.
+
+
+## Extra Steps for Sonos Users
+There are a couple of extra setup steps for Sonos environments.  Sonos devices are considered "restricted" by Spotify Connect, so they require more powerful authorization tokens to transfer playback / start playback of media.
+
+Check out the following wiki docs for more information:
+- [OAuth2 Token for TokenType=Authorization_Code Devices](./Device-Configuration-Options#oauth2-token-for-tokentypeauthorization_code-devices)
+- [Spotify Web Player Authentication Setup](./Device-Configuration-Options#spotify-web-player-authentication-setup)
+
+
+## Extra Steps for Chromecast Users
+There is an extra setup step for Chromecast environments, which enables HA to transfer playback to idle Chromecast devices as well as support multiple Spotify user accounts.  
+
+Check out the following wiki docs for more information:
+- [Google Chromecast Device Support](./Device-Configuration-Options#google-chromecast-device-support)
+
+
