@@ -41,7 +41,7 @@ Most configuration of the integration is done in the UI; check out the [Device C
 
 
 ## Extra Steps for Sonos Users
-There are a couple of extra setup steps for Sonos environments.  Sonos devices are considered "restricted" by Spotify Connect, so they require more powerful authorization tokens to transfer playback / start playback of media.
+There are a couple of extra SpotifyPlus configuration steps for Sonos environments.  Sonos devices are considered "restricted" by Spotify Connect, so they require more powerful authorization tokens to transfer playback / start playback of media.
 
 Check out the following wiki docs for more information:
 - [OAuth2 Token for TokenType=Authorization_Code Devices](./Device-Configuration-Options#oauth2-token-for-tokentypeauthorization_code-devices)
@@ -49,7 +49,7 @@ Check out the following wiki docs for more information:
 
 
 ## Extra Steps for Chromecast Users
-There is an extra setup step for Chromecast environments, which enables HA to transfer playback to idle Chromecast devices as well as support multiple Spotify user accounts.  
+There is an extra SpotifyPlus configuration step for Chromecast environments, which enables HA to transfer playback to idle Chromecast devices as well as support multiple Spotify user accounts.  
 
 Check out the following wiki docs for more information:
 - [Google Chromecast Device Support](./Device-Configuration-Options#google-chromecast-device-support)
