@@ -15,6 +15,10 @@ SmartInspect logging is controlled for the integration by creating a configurati
 
 SmartInspect logging CANNOT log data from other applications or Home Assistant base code.  The information logged by the integration is controlled by lines of code embedded in the integration source code.  It's the same thing as using a standard Python logger - it won't log anything unless you tell it to via coding.
 
+> [!WARNING]
+> The resulting logs could contain sensitive information that is logged by the integration: login credentials, authentication tokens, etc.  Just be aware of this prior to attaching the file to a public forum.  I also recommend using the supported `encrypt=true` option to ensure the file contents are encrypted.
+
+
 ## SmartInspect Redistributable Console Viewer
 
 A SmartInspect Console Viewer is required to view SmartInspect Log (.sil) formatted log files, as well capture packets that are sent over the network.  The SI Console Viewer can accept connections from multiple machines, so you can capture logging information from many sources simultaneously.  Note that a Console Viewer is NOT required to view plain text (non .sil) formatted log files.
@@ -126,9 +130,9 @@ Connections = file(filename="/config/smartinspect.sil", encrypt=true, key="12345
 
 ; SmartInspect Logging Configuration General settings.
 Enabled = True
-Level = Verbose
+Level = Debug
 DefaultLevel = Debug
-AppName = HA
+AppName = MyHA
         
 ; set defaults for new sessions
 ; session defaults only apply to newly added sessions and do not affect existing sessions.
