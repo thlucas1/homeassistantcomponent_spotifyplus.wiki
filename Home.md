@@ -13,6 +13,8 @@ Here are a few helpful links to get you started:
 * [Spotify Connect Brand Notes](./Spotify-Connect-Brand-Notes)
 * [Advanced Logging using SmartInspect](./SmartInspect-Logging-Configuration)
 
+Also, check out the SpotifyPlus Card for an enhanced Spotify UI experience to your HA dashboards:
+* [SpotifyPlus Card](https://github.com/thlucas1/spotifyplus_card/wiki)
 
 ## Report a Problem
 Are you having a problem with the integration?  Submit a [Bug Report](https://github.com/thlucas1/homeassistantcomponent_spotifyplus/issues/new?assignees=&labels=bug&projects=&template=bug.yml) to bring the issue to my attention.  I receive a notification when a new issue is opened, and will do my best to address it in a prompt and professional manner.
