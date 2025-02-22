@@ -1614,7 +1614,7 @@ result:
 Get a playlist owned by a Spotify user.
 
 > [!NOTE]
-> The [Spotify Web Player Authentication Setup](./Device-Configuration-Options/#spotify-web-player-authentication-setup) must be enabled in the SpotifyPlus Integration configuration in order to return Spotify Algorithmic playlists (e.g. “Daily Mix 1”, “Discover Weekly”, and other “Made For You” playlists); otherwise, an exception of `404 Resource Not Found` will be raised.  More information about the deprecated functionality can be found on the [FAQ wiki page](./Frequently-Asked-Questions/#sam1010e-deprecated-error-messages).
+> The [Spotify Web Player Authentication Setup](./Device-Configuration-Options/#spotify-web-player-authentication-setup) must be enabled in the SpotifyPlus Integration configuration in order to return Spotify Algorithmic playlists (e.g. “Daily Mix 1”, “Discover Weekly”, and other “Made For You” playlists); otherwise, an exception of `404 Resource Not Found` will be raised if accessing Spotify Algorithmic playlists.  More information about the deprecated functionality can be found on the [FAQ wiki page](./Frequently-Asked-Questions/#sam1010e-deprecated-error-messages).
 
 This service will return service response data.
 
