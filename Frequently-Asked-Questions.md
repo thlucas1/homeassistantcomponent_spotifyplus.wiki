@@ -4,7 +4,7 @@ Use the following index to quickly find what you are looking for.
 * [How do I access dictionary items from a Service Response?](#how-do-i-access-dictionary-items-from-a-service-response)
 * [How can I play music on my Chromecast Devices?](#how-can-i-play-music-on-my-chromecast-devices)
 * [Why does the media player support turn_on / turn_off?](#why-does-the-media-player-support-turn_on--turn_off)
-* [What is a `SAM1010E` Deprecated Error Message?](#sam1010e-deprecated-error-messages)
+* [SAM1010E Deprecated Error Message](#sam1010e-deprecated-error-messages)
 * [How do I find the device_id value required by various service calls?](#how-do-i-find-the-device_id-value-required-by-various-service-calls)
 * [How do I find the Spotify "Daily Mix n" playlist id?](#how-do-i-find-the-spotify-daily-mix-n-playlist-id)
 * [OAuth Redirect Errors - INVALID_CLIENT: Invalid client](#oauth-redirect-errors---invalid_client-invalid-client)
@@ -168,9 +168,9 @@ What these changes mean for [SpotifyPlus Integration](https://github.com/thlucas
 Unfortunately, this is out of my control as the Spotify developers just decided to make the change to their API without prior notice, and my (and many other) complaints fall on deaf ears.  Let's just say I lost a LOT of respect for the Spotify platform after over the past few days after realizing what they did and their lack of communication!
 
 ### How do I fix it?
-You don't.  However ...  
+Try enabling the [Spotify Web Player Authentication Setup](./Device-Configuration-Options#spotify-web-player-authentication-setup) configuration.  This will cause the integration to utilize the Spotify Web Player elevated access token for the functionality in question.
 
-You can make your voice and opinion heard by posting a reply on the [Spotify Community Forum](https://community.spotify.com/t5/Spotify-for-Developers/Changes-to-Web-API/td-p/6540414).  Let them know that this change is not acceptable and how disappointed you are.  Please be respectful in the process; scream and shout with your internal voice if you have to (like I did).  
+Also, you can make your voice and opinion heard by posting a reply on the [Spotify Community Forum](https://community.spotify.com/t5/Spotify-for-Developers/Changes-to-Web-API/td-p/6540414).  Let them know that this change is not acceptable and how disappointed you are.  Please be respectful in the process; scream and shout with your internal voice if you have to (like I did).  
 
 
 
