@@ -1613,7 +1613,8 @@ result:
 # Get Playlist
 Get a playlist owned by a Spotify user.
 
-A call made to this service will return an exception of `404 Resource Not Found` if the specified playlist id is a Spotify-owned algorithmic playlist (e.g. "Daily Mix 1", etc).  This is due to the changes made by the Spotify Development team to no longer return information for Spotify-owned algorithmic playlists.  This was a completely unannounced change that they implemented on 2024/11/27.
+> [!NOTE]
+> The [Spotify Web Player Authentication Setup](./Device-Configuration-Options/#spotify-web-player-authentication-setup) must be enabled in the SpotifyPlus Integration configuration in order to return Spotify Algorithmic playlists (e.g. “Daily Mix 1”, “Discover Weekly”, and other “Made For You” playlists); otherwise, an exception of `404 Resource Not Found` will be raised.  More information about the deprecated functionality can be found on the [FAQ wiki page](./Frequently-Asked-Questions/#sam1010e-deprecated-error-messages).
 
 This service will return service response data.
 
@@ -1739,6 +1740,9 @@ result:
 
 # Get Playlist Items
 Get full details of the items of a playlist owned by a Spotify user.
+
+> [!NOTE]
+> The [Spotify Web Player Authentication Setup](./Device-Configuration-Options/#spotify-web-player-authentication-setup) must be enabled in the SpotifyPlus Integration configuration in order to return Spotify Algorithmic playlists (e.g. “Daily Mix 1”, “Discover Weekly”, and other “Made For You” playlists); otherwise, Spotify Algorithmic playlists will not be included in the returned results. More information about the deprecated functionality can be found on the [FAQ wiki page](./Frequently-Asked-Questions/#sam1010e-deprecated-error-messages).
 
 This service will return service response data.
 
