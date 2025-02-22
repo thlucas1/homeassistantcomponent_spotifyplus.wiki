@@ -889,8 +889,8 @@ result:
 # Get Artist Related Artists
 Get Spotify catalog information about artists similar to a given artist.  Similarity is based on analysis of the Spotify community's listening history.
 
-> [!CAUTION]
-> As of 2024/11/27, this service was deprecated by Spotify and is no longer supported by the Spotify Web API for unauthorized Spotify Developer Applications; however, this service IS still supported for authorized Spotify Developer Applications.  The [Spotify Web Player Authentication Setup](./Device-Configuration-Options#spotify-web-player-authentication-setup) must be configured in order to access the service as an authorized application; otherwise, a `SAM1010E` exception will be raised.  More information about the exception and the deprecated functionality can be found on the [FAQ wiki page](Frequently-Asked-Questions/#sam1010e-deprecated-error-messages).
+> [!NOTE]
+> As of 2024/11/27, this service was deprecated by Spotify and is no longer supported by the Spotify Web API for unauthorized Spotify Developer Applications; however, this service IS still supported for authorized Spotify Developer Applications.  The [Spotify Web Player Authentication Setup](./Device-Configuration-Options/#spotify-web-player-authentication-setup) must be configured in order to access the service as an authorized application; otherwise, a `SAM1010E` exception will be raised.  More information about the exception and the deprecated functionality can be found on the [FAQ wiki page](Frequently-Asked-Questions/#sam1010e-deprecated-error-messages).
 
 This service will return service response data.
 
@@ -1129,8 +1129,8 @@ result:
 # Get Category Playlists
 Get a list of Spotify playlists tagged with a particular category.
 
-> [!CAUTION]
-> As of 2024/11/27, this service was deprecated by Spotify and is no longer supported by the Spotify Web API for unauthorized Spotify Developer Applications; however, this service IS still supported for authorized Spotify Developer Applications.  The [Spotify Web Player Authentication Setup](./Device-Configuration-Options#spotify-web-player-authentication-setup) must be configured in order to access the service as an authorized application; otherwise, a `SAM1010E` exception will be raised.  More information about the exception and the deprecated functionality can be found on the [FAQ wiki page](Frequently-Asked-Questions/#sam1010e-deprecated-error-messages).
+> [!NOTE]
+> As of 2024/11/27, this service was deprecated by Spotify and is no longer supported by the Spotify Web API for unauthorized Spotify Developer Applications; however, this service IS still supported for authorized Spotify Developer Applications.  The [Spotify Web Player Authentication Setup](./Device-Configuration-Options/#spotify-web-player-authentication-setup) must be configured in order to access the service as an authorized application; otherwise, a `SAM1010E` exception will be raised.  More information about the exception and the deprecated functionality can be found on the [FAQ wiki page](Frequently-Asked-Questions/#sam1010e-deprecated-error-messages).
 
 This service will return service response data.
 
@@ -1316,8 +1316,8 @@ result:
 # Get Featured Playlists
 Get a list of Spotify featured playlists.
 
-> [!CAUTION]
-> As of 2024/11/27, this service was deprecated by Spotify and is no longer supported by the Spotify Web API for unauthorized Spotify Developer Applications; however, this service IS still supported for authorized Spotify Developer Applications.  The [Spotify Web Player Authentication Setup](./Device-Configuration-Options#spotify-web-player-authentication-setup) must be configured in order to access the service as an authorized application; otherwise, a `SAM1010E` exception will be raised.  More information about the exception and the deprecated functionality can be found on the [FAQ wiki page](Frequently-Asked-Questions/#sam1010e-deprecated-error-messages).
+> [!NOTE]
+> As of 2024/11/27, this service was deprecated by Spotify and is no longer supported by the Spotify Web API for unauthorized Spotify Developer Applications; however, this service IS still supported for authorized Spotify Developer Applications.  The [Spotify Web Player Authentication Setup](./Device-Configuration-Options/#spotify-web-player-authentication-setup) must be configured in order to access the service as an authorized application; otherwise, a `SAM1010E` exception will be raised.  More information about the exception and the deprecated functionality can be found on the [FAQ wiki page](Frequently-Asked-Questions/#sam1010e-deprecated-error-messages).
 
 This service will return service response data.
 
@@ -1697,7 +1697,7 @@ result:
 Get a list of the playlists owned or followed by the current Spotify user.
 
 > [!NOTE]
-> The [Spotify Web Player Authentication Setup](./Device-Configuration-Options#spotify-web-player-authentication-setup) must be enabled in the SpotifyPlus Integration configuration in order to return Spotify Algorithmic playlists (e.g. “Daily Mix 1”, “Discover Weekly”, and other “Made For You” playlists); otherwise, Spotify Algorithmic playlists will not be included in the returned results. More information about the deprecated functionality can be found on the [FAQ wiki page](./Frequently-Asked-Questions/#sam1010e-deprecated-error-messages).
+> The [Spotify Web Player Authentication Setup](./Device-Configuration-Options/#spotify-web-player-authentication-setup) must be enabled in the SpotifyPlus Integration configuration in order to return Spotify Algorithmic playlists (e.g. “Daily Mix 1”, “Discover Weekly”, and other “Made For You” playlists); otherwise, Spotify Algorithmic playlists will not be included in the returned results. More information about the deprecated functionality can be found on the [FAQ wiki page](./Frequently-Asked-Questions/#sam1010e-deprecated-error-messages).
 
 Spotify Playlist folders cannot be listed, as they are not part of the Spotify Web API specification.
 
@@ -2260,8 +2260,8 @@ result:
 # Get Track Recommendations
 Get track recommendations for specified criteria.
 
-> [!CAUTION]
-> As of 2024/11/27, this service was deprecated by Spotify and is no longer supported by the Spotify Web API for unauthorized Spotify Developer Applications; however, this service IS still supported for authorized Spotify Developer Applications.  The [Spotify Web Player Authentication Setup](./Device-Configuration-Options#spotify-web-player-authentication-setup) must be configured in order to access the service as an authorized application; otherwise, a `SAM1010E` exception will be raised.  More information about the exception and the deprecated functionality can be found on the [FAQ wiki page](Frequently-Asked-Questions/#sam1010e-deprecated-error-messages).
+> [!NOTE]
+> As of 2024/11/27, this service was deprecated by Spotify and is no longer supported by the Spotify Web API for unauthorized Spotify Developer Applications; however, this service IS still supported for authorized Spotify Developer Applications.  The [Spotify Web Player Authentication Setup](./Device-Configuration-Options/#spotify-web-player-authentication-setup) must be configured in order to access the service as an authorized application; otherwise, a `SAM1010E` exception will be raised.  More information about the exception and the deprecated functionality can be found on the [FAQ wiki page](Frequently-Asked-Questions/#sam1010e-deprecated-error-messages).
 
 This service will return service response data.
 
@@ -2364,8 +2364,8 @@ result:
 # Get Tracks Audio Features
 Get audio features for multiple tracks based on their Spotify IDs.
 
-> [!CAUTION]
-> As of 2024/11/27, this service was deprecated by Spotify and is no longer supported by the Spotify Web API for unauthorized Spotify Developer Applications; however, this service IS still supported for authorized Spotify Developer Applications.  The [Spotify Web Player Authentication Setup](./Device-Configuration-Options#spotify-web-player-authentication-setup) must be configured in order to access the service as an authorized application; otherwise, a `SAM1010E` exception will be raised.  More information about the exception and the deprecated functionality can be found on the [FAQ wiki page](Frequently-Asked-Questions/#sam1010e-deprecated-error-messages).
+> [!NOTE]
+> As of 2024/11/27, this service was deprecated by Spotify and is no longer supported by the Spotify Web API for unauthorized Spotify Developer Applications; however, this service IS still supported for authorized Spotify Developer Applications.  The [Spotify Web Player Authentication Setup](./Device-Configuration-Options/#spotify-web-player-authentication-setup) must be configured in order to access the service as an authorized application; otherwise, a `SAM1010E` exception will be raised.  More information about the exception and the deprecated functionality can be found on the [FAQ wiki page](Frequently-Asked-Questions/#sam1010e-deprecated-error-messages).
 
 This service will return service response data.
 
