@@ -16,6 +16,8 @@ Here are a few helpful links to get you started:
 Also, check out the SpotifyPlus Card for an enhanced Spotify UI experience to your HA dashboards:
 * [SpotifyPlus Card](https://github.com/thlucas1/spotifyplus_card/wiki)
 
+Thanks for checking out the wiki - make it a great day!
+
 
 ## Limitations
 The following limitations are imposed if you choose to install the SpotifyPlus Integration.
