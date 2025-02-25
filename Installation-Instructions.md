@@ -5,14 +5,6 @@ If you do not want to use HACS, you can also install the integration manually by
 Both installation types are covered below.
 
 
-## Limitations
-The following limitations are imposed if you choose to install the SpotifyPlus Integration.
-
-* A Spotify Premium level membership is required in order to control the Spotify Player (e.g. pause, resume, volume changes, etc) as well as retrieve player queue info.  
-
-* A Spotify Free level membership will work fine if you want to retrieve data, set / reset / check favorites, etc.  Any changes to the Spotify Player must be made using a Spotify client (e.g. mobile, desktop, etc).
-
-
 ## HACS Installation Instructions
 
 - go to HACS main menu.
