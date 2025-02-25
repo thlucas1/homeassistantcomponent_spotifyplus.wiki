@@ -5,6 +5,13 @@ If you do not want to use HACS, you can also install the integration manually by
 Both installation types are covered below.
 
 
+## Requirements
+The following requirements must be met prior to installing the SpotifyPlus Integration.
+
+* A Spotify Premium account is recommended, but not required; Free accounts will work, but are limited just as they are in the Spotify official apps (see [limitations](./Home/#limitations) for more details).
+* Home Assistant 2024.10+ release. 
+
+
 ## HACS Installation Instructions
 
 - go to HACS main menu.
@@ -26,6 +33,7 @@ Both installation types are covered below.
 - place the files you downloaded in the new directory (folder) you created.
 - restart Home Assistant; I would also suggest clearing your browser cache prior to restart.
 - in the Home Assistant UI go to "Configuration" -> "Integrations" click "+" and search for "SpotifyPlus"
+
 
 ## Configuration 
 
