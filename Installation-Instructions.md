@@ -55,3 +55,7 @@ Check out the following wiki docs for more information:
 - [Google Chromecast Device Support](./Device-Configuration-Options#google-chromecast-device-support)
 
 
+## Extra Steps for Spotify FREE Accounts
+It is recommended that you configure the [Spotify Web Player Authentication Credentials](./Device-Configuration-Options/#spotify-web-player-authentication-setup) for the best experience.
+
+- [Spotify Web Player Authentication Setup](./Device-Configuration-Options#spotify-web-player-authentication-setup)

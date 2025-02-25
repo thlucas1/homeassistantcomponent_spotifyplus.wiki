@@ -29,7 +29,7 @@ This page is fairly lengthy, so use the following index to get to where you want
   * [Turn Off Script](#turn-off-script)
   * [Hide Source List Devices](#hide-source-list-devices)
   * [Always On](#always-on)
-* [Integration Log Filtering](#integration-log-filtering)
+* [Integration Log Filtering](#integration-log-filtering)  
 * [OAuth2 Token for TokenType=Authorization_Code Devices](#oauth2-token-for-tokentypeauthorization_code-devices)
   * [Python Environment Setup Instructions](#python-environment-setup-instructions)
   * [Token Creation Instructions](#token-creation-instructions)
