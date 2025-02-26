@@ -279,13 +279,13 @@ I would suggest keeping them if you are going to re-install the integration late
 _Figure 5b - Application Credential Remove Confirm Form_  
 <img src="images/DeviceConfig/RemoveService_03ApplicationCredentials.png?v01_20240225">  
 
-
 ## Integration Options
 
 The SpotifyPlus Service Options Form (Figure 6) allows you to customize various aspects of the integration.  Adjust the settings to your taste.  Click the `Save` button once you are finished to save your changes, or the `X` button at the top right to cancel without saving.
 
 _Figure 6 - SpotifyPlus Service Options Form_  
 <img src="images/DeviceConfig/ServiceOptions_01Main.png?v01_20250226a">   
+ ![](./images/DeviceConfig/ServiceOptions_01Main.png?v01_20250226b)
 
 The following fields are available for this form:
 
