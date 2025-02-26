@@ -307,7 +307,7 @@ Some Spotify Connect capable devices retain the device id for the life of the se
 __Disappearing Device ID's__  
 Regardless of whether you have a dynamic or static device id, the device id WILL disappear from the Spotify Web API available device list once the session or application has been shut down or a period of inactivity has passed (e.g. approximately 10 minutes).  In this case, you need a way of "waking up" the device so that it is re-discovered by the Spotify Web API as an available device.  You can utilize the SpoytifyPlus [Turn On Script](#turn-on-script) configuration option to accomplish this.
 
-_Figure 6a - Default Device ID Selection_  
+_Figure 6a - Default Device ID Selection_   
 <img src="images/DeviceConfig/ServiceOptions_02DefaultDevice.png?v01_20250226">  
 
 ### Spotify Connect Device LoginId
