@@ -311,7 +311,7 @@ Regardless of whether you have a dynamic or static device id, the device id WILL
 
 _Figure 6a - Default Device ID Selection_  
 
-<img src="images/DeviceConfig/ServiceOptions_02DefaultDevice.png?v01_20250226">  
+<img src="./images/DeviceConfig/ServiceOptions_02DefaultDevice.png?v01_20250226">  
 
 ### Spotify Connect Device LoginId
 This option contains the Spotify Connect canonical login ID (e.g. `3758dfdsfjk435hjk6k79lm0n3c4`, `1257898300`, etc) used to login to a Spotify Connect device.  This MUST be the canonical equivalent value of the `spotifyConnectUsername` value.  Note that for some Spotify accounts, the LoginId and Username values are the same.  Not sure why that is, as it's a Spotify internals kind of thing.
