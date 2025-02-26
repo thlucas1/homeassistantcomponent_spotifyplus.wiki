@@ -285,7 +285,6 @@ _Figure 5b - Application Credential Remove Confirm Form_
 The SpotifyPlus Service Options Form (Figure 6) allows you to customize various aspects of the integration.  Adjust the settings to your taste.  Click the `Save` button once you are finished to save your changes, or the `X` button at the top right to cancel without saving.
 
 _Figure 6 - SpotifyPlus Service Options Form_  
-[[images/DeviceConfig/ServiceOptions_01Main.png?v01_20250226a]]
 <img src="images/DeviceConfig/ServiceOptions_01Main.png?v01_20250226a">   
 
 The following fields are available for this form:
