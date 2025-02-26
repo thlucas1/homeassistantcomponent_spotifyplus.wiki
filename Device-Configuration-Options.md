@@ -285,8 +285,7 @@ The SpotifyPlus Service Options Form (Figure 6) allows you to customize various 
 
 _Figure 6 - SpotifyPlus Service Options Form_  
 <img src="images/DeviceConfig/ServiceOptions_01Main.png?v01_20250226a">   
- ![](./images/DeviceConfig/ServiceOptions_01Main.png?v01_20250226b)
-
+ 
 The following fields are available for this form:
 
 ### Default Player Device ID
