@@ -37,7 +37,7 @@ The following requirements must be met prior to installing the SpotifyPlus Integ
 
 ## Configuration 
 
-Most configuration of the integration is done in the UI; check out the [Device Configuration Options](./Device-Configuration-Options) wiki page for more details.
+Most configuration of the integration is done in the UI, but not ALL of it; check out the [Device Configuration Options](./Device-Configuration-Options) wiki page for more details.
 
 
 ## Extra Steps for Sonos Users
