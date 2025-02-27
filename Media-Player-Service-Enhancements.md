@@ -6,7 +6,7 @@ The following enhancements were made to built-in services that are supported by 
 - [Play Media (Enqueue Support)](#play-media-enqueue)
   - [Play By Content Type](#play-media-content-types)
 - [Turn On / Turn Off](#turn-on--turn-off)
-* [Volume Set Step Level](#volume-set-step-level)
+- [Volume Set Step Level](#volume-set-step-level)
 - [State Custom Variables](#state-custom-variables)
 
 The integration also supports a number of custom services.  Check out the [Services Provided](./Services-Provided) wiki document for a complete list.
