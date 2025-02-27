@@ -6,6 +6,7 @@ The following enhancements were made to built-in services that are supported by 
 - [Play Media (Enqueue Support)](#play-media-enqueue)
   - [Play By Content Type](#play-media-content-types)
 - [Turn On / Turn Off](#turn-on--turn-off)
+* [Volume Set Step Level](#volume-set-step-level)
 - [State Custom Variables](#state-custom-variables)
 
 The integration also supports a number of custom services.  Check out the [Services Provided](./Services-Provided) wiki document for a complete list.
@@ -190,6 +191,33 @@ You can transfer control to another Spotify Connect Device via the media player 
 Spotify content can also be played via the HA media browser.  The selected content will be played on the Spotify Connect Device that is selected in the media player source list.  If the integration is powered off, then it will be powered on and the default device selected automatically.
 
 
+## Volume Set Step Level
+
+Set level used for volume step services.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will process the request.  
+- `level` - Level percentage to adjust the volume by. Default is 0.1, range is 0.1 to 1.0.
+  
+#### Example YAML
+Set volume step level to 20 percent, and increase / decrease the volume.
+```
+action: spotifyplus.volume_set_step
+data:
+  entity_id: media_player.spotifyplus_todd_l
+  level: 0.25
+
+action: media_player.volume_up
+data:
+  entity_id: media_player.spotifyplus_todd_l
+
+action: media_player.volume_down
+data:
+  entity_id: media_player.spotifyplus_todd_l
+```
+
+
 ## State Custom Variables
 
 The following custom state variables have been added (see [_Figure 1_](#state-enhancement-screenshot) below):
@@ -223,12 +251,16 @@ The following custom state variables have been added (see [_Figure 1_](#state-en
   Display name for the active Spotify user account (e.g. "Todd L").
 - `sp_user_email`: User EMail Address  
   Email address for the active Spotify user account (e.g. "youremail@gmail.com").
+- `sp_user_has_web_player_credentials`: User Has Spotify Web player Credentials Indicator
+  True if user has Spotify Web player Credentials configured for their Spotify user account; otherwise, false.
 - `sp_user_id`: User ID  
   User-id for the active Spotify user account (e.g. "31l77y75hfnhk79f7gk6jkk878mg").
 - `sp_user_product`: User Product Level  
   Product code for the active Spotify user account (e.g. "premium", "free", "unknown").
 - `sp_user_uri`: User URI  
   Uri for the active Spotify user account (e.g. "spotify:user:31l77y75hfnhk79f7gk6jkk878mg").
+- `volume_step`: Volume Step Level
+  Level percentage to adjust the volume by when using volume step services (e.g. 0.1). Default is 0.1, range is 0.1 to 1.0.
 
 ## State Enhancement Screenshot
 
