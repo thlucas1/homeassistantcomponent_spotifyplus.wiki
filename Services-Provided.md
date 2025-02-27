@@ -3920,7 +3920,7 @@ Set volume step level to 20 percent, and increase / decrease the volume.
 action: spotifyplus.volume_set_step
 data:
   entity_id: media_player.spotifyplus_todd_l
-  level: 0.25
+  level: 0.20
 
 action: media_player.volume_up
 data:
