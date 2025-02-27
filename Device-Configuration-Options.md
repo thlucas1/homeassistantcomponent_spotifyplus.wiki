@@ -29,13 +29,14 @@ This page is fairly lengthy, so use the following index to get to where you want
   * [Turn Off Script](#turn-off-script)
   * [Hide Source List Devices](#hide-source-list-devices)
   * [Always On](#always-on)
-* [Integration Log Filtering](#integration-log-filtering)  
+* [Spotify Web Player Authentication Configuration](#spotify-web-player-authentication-configuration)
+  * [Spotify Web Player Authentication Setup](#spotify-web-player-authentication-setup)
+  * [Spotify Web Player Authentication Credentials](#spotify-web-player-authentication-credentials)
+* [Google Chromecast Device Support](#google-chromecast-device-support)
 * [OAuth2 Token for TokenType=Authorization_Code Devices](#oauth2-token-for-tokentypeauthorization_code-devices)
   * [Python Environment Setup Instructions](#python-environment-setup-instructions)
   * [Token Creation Instructions](#token-creation-instructions)
-* [Google Chromecast Device Support](#google-chromecast-device-support)
-* [Spotify Web Player Authentication Setup](#spotify-web-player-authentication-setup)
-  * [Spotify Web Player Authentication Credentials](#spotify-web-player-authentication-credentials)
+* [Integration Log Filtering](#integration-log-filtering)  
 * [librespot Device Support](#librespot-device-support)
   * [raspotify Service librespot Support](#raspotify-service-librespot-support)
   * [Snapcast Server librespot Support](#snapcast-server-librespot-support)
@@ -580,10 +581,39 @@ Note that the device must still be discoverable via Zeroconf / MDNS advertisemen
 Use the [Spotify Web Player Authentication Setup](#spotify-web-player-authentication-setup) instructions below to configure support for Chromecast devices.
 
 
-## Spotify Web Player Authentication Setup
-The SpotifyPlus integration utilizes Spotify Web Player authentication credentials to control restricted devices (e.g. Chromecast, Sonos, etc).  These authentication credentials are stored in a session cookie that is loaded when you open a browser to the [Spotify Web Player](https://open.spotify.com), and successfully authenticate / login to the Spotify application.  The authentication credentials are stored in the browser session cookie under the `sp_dc` and `sp_key` values.  
+## Spotify Web Player Authentication Configuration
+The Spotify Web Player Authentication Credentials configuration options give the integration the same access as the Spotify Web Player.  The calls to the Spotify Web API are still using your user credentials just like the Spotify Web Player does; there is no extra access that is allowed, and you still have to authorize the access via OAuth2 security (which happens when you login to the Spotify Web Player).  Why this works like this is fully controlled by the underlying Spotify Web API endpoint source code, with the only difference being the authorization access token that is used. 
 
-The SpotifyPlus integration cannot read the authentication credentials that are stored in the browser session cookie, so they need to be manually copied (by you) and placed in the SpotifyPlus Token Cache File (e.g. `spotifyplus_tokens.json`).  This allows SpotifyPlus to read the contents of the credentials, and use them in the authentication process to the Spotify Web API player.
+The (SpotifyPlus integration) need for this configuration arose after the Spotify Developer Team [deprecated various functionality](https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api) of their Spotify Web API for third-party applications.  This caused various functionality to return different results, or worst case stop working altogether.  Note that applications with existing extended mode Web API access that were relying on these endpoints remain unaffected by this change.  
+
+__Advantages To Configuring These Credentials__
+
+1) Player-related services run under the Spotify Web Player access token, which give them the same access that they have when using them from the Spotify Web Player via a browser.  Chromecast devices that have dropped off the Spotify Player active device list can be re-activated and added back into the device list; Sonos devices will transfer playback under Spotify Connect control.
+
+2) [Previously deprecated functions](https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api) for accessing Spotify algorithmic content are re-enabled: `GetArtistRelatedArtists`, `GetTrackRecommendations`, `GetTracksAudioFeatures`, `GetFeaturedPlaylists`, `GetCategoryPlaylists`, `GetGenres`.  
+
+3) [Previously deprecated functions](https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api) for retrieving Spotify music catalog information will now return Spotify algorithmic data: `GetPlaylist`, `GetPlaylistItems`, and `GetPlaylistFavorites`.  
+
+4) For Spotify Free accounts, basic player controls are enabled (pause, resume, next track, volume up / down / mute).
+
+__Disadvantages To NOT Configuring These Credentials__
+
+1) Player-related services run under the Spotify Web API access token, which give them less access than what they have when using them from the Spotify Web Player via a browser.  Chromecast devices that have dropped off the Spotify Player active device list cannot be accessed nor added back into the device list;  Sonos devices will transfer playback control to the Sonos Local Queue, and player functions are controlled via the Sonos Controller API - this happens outside of Spotify Connect control, which causes incorrect information to be displayed on what's really playing on the Sonos device (it's Local Queue) versus what Spotify Connect reports its playing.
+
+2) [Previously deprecated functions](https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api) for accessing Spotify algorithmic content are disabled, and will raise a `deprecated` exception if called: `GetArtistRelatedArtists`, `GetTrackRecommendations`, `GetTracksAudioFeatures`, `GetFeaturedPlaylists`, `GetCategoryPlaylists`, `GetGenres`.  
+
+3) [Previously deprecated functions](https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api) for retrieving Spotify music catalog information will not return Spotify algorithmic data: `GetPlaylist`, `GetPlaylistItems`, and `GetPlaylistFavorites`.    This means that items cannot be retrieved for Spotify algorithmic playlists (e.g. "Made For You" content, "Daily Mix n", "Discover Weekly", etc); The `GetPlaylist` function will return a `404 - Resource not found` error if accessing a Spotify algorithmic playlist.
+
+4) For Spotify Free accounts, basic player controls are completely disabled (pause, resume, next track, volume up / down / mute).  You have to use the Spotify Apps (desktop / mobile / web) to control the player.
+
+__Do I Need To Configure These Credentials?__
+
+If things are working for you without configuring them, then I would suggest you not configure them.  Note that the [deprecated functions](https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api) will return exceptions / limited data, but if you are not utilizing them then no worries.
+
+## Spotify Web Player Authentication Setup
+The Spotify Web Player authentication credentials are stored in a session cookie that is loaded when you open a browser to the [Spotify Web Player](https://open.spotify.com), and successfully authenticate / login to the Spotify Web Player application.  The authentication credentials are stored in the browser session cookie under the `sp_dc` and `sp_key` values.  
+
+The SpotifyPlus integration cannot read the authentication credentials that are stored in the browser session cookie, so they need to be manually copied (by you) and placed in the SpotifyPlus Token Cache File (e.g. `spotifyplus_tokens.json`).  This allows SpotifyPlus to read the contents of the credentials, and use them in the authentication process to the Spotify Web API endpoints.
 
 > [!NOTE]
 > The SpotifyPlus Token Cache File credentials are NOT updated automatically when you change your Spotify password.  You must manually update the `sp_dc` and `sp_key` settings in the Token Cache File if you change your Spotify password via the Spotify Web UI.
