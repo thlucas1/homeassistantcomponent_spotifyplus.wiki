@@ -93,7 +93,7 @@ The following custom services are provided by this integration.
 * [Unfollow Artists](#unfollow-artists)
 * [Unfollow Playlist](#unfollow-playlist)
 * [Unfollow Users](#unfollow-users)
-- [Volume Set Step Level](#volume-set-step-level)
+* [Volume Set Step Level](#volume-set-step-level)
 * [ZeroConf Device Connect](#zeroconf-device-connect)
 * [ZeroConf Device Disconnect](#zeroconf-device-disconnect)
 * [ZeroConf Device GetInformation](#zeroconf-device-getinformation)
