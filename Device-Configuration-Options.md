@@ -635,7 +635,7 @@ Make the following adjustments to the above entry with your equivalent values:
 * `<sp_dc>` - contains the `sp_dc` authentication credential value.  
 * `<sp_key>` - contains the `sp_key` authentication credential value.  
 
-Once you have made the adjustments, add the entry to the SpotifyPlus Token Cache File located in the `.storage` sub-directory of your Home Assistant server configuration directory.  You do not have to reboot when making changes to the SpotifyPlus Token Cache File.
+Once you have made the adjustments, add the entry to the SpotifyPlus Token Cache File located in the `.storage` sub-directory of your Home Assistant server configuration directory.  
 
 Figure 1 - _`<config>/.storage/spotifyplus_tokens.json`_  
 If the file is empty, just add the entry with the beginning `{` bracket and ending `}` bracket, like so:
@@ -673,6 +673,14 @@ Use the [How to find the HA configuration directory](https://www.home-assistant.
     `~/.homeassistant/.storage/`
 
 If the Token Cache File does not exist in that location then you will need to create it.  Note that file paths are case-sensitive on some operating systems.  The [Home Assistant File Editor add-on](https://github.com/home-assistant/addons/blob/master/configurator/README.md) can be used to create / edit the Token Cache File.
+
+### Spotify Web Player Authentication Credential Verification
+
+The final step is to verify the authentication credentials are setup correctly.
+
+Before verifying, the SpotifyPlus integration must be reloaded in order to update its state.  Use the HA `Settings \ Devices and Services \ SpotifyPlus` integration form, click the 3 dots menu next to the SpotifyPlus service entry, and click `Reload` to force the service instance to restart.  You can also restart HA if you wish (reload service is faster though).
+
+To verify that your credentials are setup correctly, go to the HA `Settings \ Developer Tools \ States` UI and select the SpotifyPlus media player entry for the user. Look for a state attribute of `sp_user_has_web_player_credentials`, and ensure its value is `true`.  If the attribute value is `false`, then the credentials are not setup properly.
 
 ### Spotify Web Player Authentication Credentials
 Use the following instructions to obtain the `sp_dc` and `sp_key` authentication credential values.
