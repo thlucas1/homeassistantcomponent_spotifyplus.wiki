@@ -31,6 +31,7 @@ This page is fairly lengthy, so use the following index to get to where you want
   * [Always On](#always-on)
 * [Spotify Web Player Authentication Configuration](#spotify-web-player-authentication-configuration)
   * [Spotify Web Player Authentication Setup](#spotify-web-player-authentication-setup)
+  * [Spotify Web Player Authentication Setup Verification](#spotify-web-player-authentication-setup-verification)
   * [Spotify Web Player Authentication Credentials](#spotify-web-player-authentication-credentials)
 * [Google Chromecast Device Support](#google-chromecast-device-support)
 * [OAuth2 Token for TokenType=Authorization_Code Devices](#oauth2-token-for-tokentypeauthorization_code-devices)
@@ -674,7 +675,7 @@ Use the [How to find the HA configuration directory](https://www.home-assistant.
 
 If the Token Cache File does not exist in that location then you will need to create it.  Note that file paths are case-sensitive on some operating systems.  The [Home Assistant File Editor add-on](https://github.com/home-assistant/addons/blob/master/configurator/README.md) can be used to create / edit the Token Cache File.
 
-### Spotify Web Player Authentication Credential Verification
+### Spotify Web Player Authentication Setup Verification
 
 The final step is to verify the authentication credentials are setup correctly.
 
