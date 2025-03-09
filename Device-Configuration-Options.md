@@ -20,15 +20,18 @@ This page is fairly lengthy, so use the following index to get to where you want
   * [Remove Integration](#step-5a---remove-integration)
   * [Remove Application Credential](#step-5b---remove-application-credential)
 * [Integration Options](#integration-options)
-  * [Default Player Device ID](#default-player-device-id)
-  * [Spotify Connect Device LoginId](#spotify-connect-device-loginid)
-  * [Spotify Connect Device Username](#spotify-connect-device-username)
-  * [Spotify Connect Device Password](#spotify-connect-device-password)
-  * [Spotify Polling Scan Interval](#spotify-polling-scan-interval)
-  * [Turn On Script](#turn-on-script)
-  * [Turn Off Script](#turn-off-script)
-  * [Hide Source List Devices](#hide-source-list-devices)
-  * [Always On](#always-on)
+  * [Integration Options - Basic](#integration-options---basic)
+    * [Default Player Device ID](#default-player-device-id)
+    * [Hide Source List Devices](#hide-source-list-devices)
+    * [Turn On Script](#turn-on-script)
+    * [Turn Off Script](#turn-off-script)
+    * [Spotify Polling Scan Interval](#spotify-polling-scan-interval)
+    * [Always On](#always-on)
+  * [Integration Options - Player](#integration-options---player)
+    * [Spotify Connect Device LoginId](#spotify-connect-device-loginid)
+    * [Spotify Connect Device Username](#spotify-connect-device-username)
+    * [Spotify Connect Device Password](#spotify-connect-device-password)
+    * [Spotify Web Player Cookie Credentials SP_DC, SP_KEY](#spotify-web-player-cookie-credentials-sp_dc-sp_key)
 * [Spotify Web Player Authentication Configuration](#spotify-web-player-authentication-configuration)
   * [Spotify Web Player Authentication Setup](#spotify-web-player-authentication-setup)
   * [Spotify Web Player Authentication Setup Verification](#spotify-web-player-authentication-setup-verification)
@@ -281,13 +284,21 @@ I would suggest keeping them if you are going to re-install the integration late
 _Figure 5b - Application Credential Remove Confirm Form_  
 <img src="images/DeviceConfig/RemoveService_03ApplicationCredentials.png?v01_20240225">  
 
+
 ## Integration Options
 
-The SpotifyPlus Service Options Form (Figure 6) allows you to customize various aspects of the integration.  Adjust the settings to your taste.  Click the `Save` button once you are finished to save your changes, or the `X` button at the top right to cancel without saving.
+The SpotifyPlus Service Options Forms allow you to customize various aspects of the integration.  Adjust the settings to your taste.  Click the `Save` button once you are finished to save your changes, or the `X` button at the top right to cancel without saving.
 
-_Figure 6 - SpotifyPlus Service Options Form_  
-<img src="images/DeviceConfig/ServiceOptions_01Main.png?v01_20250226a">   
- 
+The integration options span 2 different dialog forms, as there are quite a few options that are customizable.
+
+### Integration Options - Basic
+
+The Basic Options Form (Figure 6a) allows you to customize basic functionality of the integration.  Adjust the settings to your taste.  Click the `Next` button once you are finished to save your changes and advance to the next options form, or the `X` button at the top right to cancel without saving.
+
+_Figure 6a - SpotifyPlus Service Basic Options Form_  
+
+<img src="images/DeviceConfig/ServiceOptions_01_options_basic.png?v01_20250308">   
+  
 The following fields are available for this form:
 
 ### Default Player Device ID
@@ -309,42 +320,12 @@ Some Spotify Connect capable devices retain the device id for the life of the se
 __Disappearing Device ID's__  
 Regardless of whether you have a dynamic or static device id, the device id WILL disappear from the Spotify Web API available device list once the session or application has been shut down or a period of inactivity has passed (e.g. approximately 10 minutes).  In this case, you need a way of "waking up" the device so that it is re-discovered by the Spotify Web API as an available device.  You can utilize the SpoytifyPlus [Turn On Script](#turn-on-script) configuration option to accomplish this.
 
-_Figure 6a - Default Device ID Selection_   
-<img src="images/DeviceConfig/ServiceOptions_02DefaultDevice.png?v01_20250226">  
+### Hide Source List Devices
+This option allows you to specify a list of device names (semi-colon delimited) that will be hidden from the HA media player UI source list.  The device names listed here will not be displayed in the HA media player UI `source_list` attribute of device names.  Note that hidden device names are still accessible via the various integration custom service calls though.  
 
-### Spotify Connect Device LoginId
-This option contains the Spotify Connect canonical login ID (e.g. `3758dfdsfjk435hjk6k79lm0n3c4`, `1257898300`, etc) used to login to a Spotify Connect device.  This MUST be the canonical equivalent value of the `spotifyConnectUsername` value.  Note that for some Spotify accounts, the LoginId and Username values are the same.  Not sure why that is, as it's a Spotify internals kind of thing.
+The device names can be specified case-insensitive (e.g. "bose-st10-1" and "Bose-ST10-1" specify the same device), and have leading / trailing spaces; all comparisons are done with lower-case, and leading / trailing spaces removed.
 
-The LoginId value can easily be found using the Spotify Developer Web portal, using the [Get Current Users profile](https://developer.spotify.com/documentation/web-api/reference/get-current-users-profile) service.  Click on the `Try It` button, then find the `id` response value.
-
-This option is required when activating Spotify Connect devices (including `librespot`).
-
-### Spotify Connect Device Username
-This option contains the Spotify Connect user name (e.g. `yourusername@mail.com`) used to login to a Spotify Connect device.  This MUST match the account name (or one of them) that was used to configure Spotify Connect on a manufacturer device. Note that for some Spotify accounts, the LoginId and Username values are the same.  Not sure why that is, as it's a Spotify internals kind of thing.
-
-This option is required when activating Spotify Connect devices that utilize a user-id and password authorization parameters.
-
-This option is not required when activating Spotify Connect devices that utilize the `librespot` application.
-
-### Spotify Connect Device Password
-This option contains the Spotify Connect password used to login to a Spotify Connect device.
-
-This option is required when activating Spotify Connect devices that utilize a user-id and password authorization parameters.
-
-This option is not required when activating Spotify Connect devices that utilize the `librespot` application.
-
-Note that if you don't have a password setup for your Spotify account (e.g. you utilize the "Continue with Google" or other non-password methods for login), then you will need to define a "device password" in order to use the ZeroConf Connect service; use the [Spotify Set Device Password](https://www.spotify.com/uk/account/set-device-password/) page to define a device password.  You will then use your Spotify username and the device password as your 
-Spotify Connect credentials.
-
-### Spotify Polling Scan Interval
-This option specifies the polling scan interval (in seconds) used to query Spotify Player playstate.  Value entered must be in the range of 4 to 60 (seconds).  If not specified, the polling interval is set to 30 seconds.  It is highly recommended that you use the default value (e.g. 30 seconds) for this option; use a lower value (e.g. 5 seconds) if you control the Spotify Player from another application besides Home Assistant (e.g. Spotify Mobile) and want Home Assistant to recognize Spotify Player state changes faster.
-
-A higher value equates to slower detection of Spotify player updates made outside of Home Assistant, but also decreases network bandwidth.  As an example, let's say you set the value to 30 seconds.  This would generate 2,880 requests per day to the Spotify Web API for player updates (e.g. 2 requests per minute; 120 requests per hour; 2,880 requests per day).
-
-A lower value equates to faster detection of Spotify player updates made outside of Home Assistant, but also increases network bandwidth.  It could also get you [rate-limited by Spotify](https://developer.spotify.com/documentation/web-api/concepts/rate-limits), depending on how much other data you are retrieving via the Spotify Web API.  As an example, let's say you set the polling scan interval to 5 seconds.  This would generate 17,280 requests per day to the Spotify Web API for player updates (e.g. 12 requests per minute; 720 requests per hour; 17,280 requests per day).
-
-> [!NOTE]
-> The Spotify Web API will not be polled when the media player is turned off - this is by design. It reduces traffic on your local network, as well as the extra load placed on [Spotify Web API](https://developer.spotify.com/documentation/web-api) servers (and your Home Assistant instance) that service the polling request.
+This option was introduced with integration v1.0.47.
 
 ### Turn On Script
 This option allows you to specify a script that will be executed when a `turn_on` service request is made to power on the integration.  The script can be used to prepare the audio output device(s) (e.g. speaker, AV receiver, etc) for playing Spotify Connect Player content.  For example, you could have a script that performs the following actions:
@@ -397,12 +378,15 @@ mode: single
 icon: mdi:power
 ```
 
-### Hide Source List Devices
-This option allows you to specify a list of device names (semi-colon delimited) that will be hidden from the HA media player UI source list.  The device names listed here will not be displayed in the HA media player UI `source_list` attribute of device names.  Note that hidden device names are still accessible via the various integration custom service calls though.  
+### Spotify Polling Scan Interval
+This option specifies the polling scan interval (in seconds) used to query Spotify Player playstate.  Value entered must be in the range of 4 to 60 (seconds).  If not specified, the polling interval is set to 30 seconds.  It is highly recommended that you use the default value (e.g. 30 seconds) for this option; use a lower value (e.g. 5 seconds) if you control the Spotify Player from another application besides Home Assistant (e.g. Spotify Mobile) and want Home Assistant to recognize Spotify Player state changes faster.
 
-The device names can be specified case-insensitive (e.g. "bose-st10-1" and "Bose-ST10-1" specify the same device), and have leading / trailing spaces; all comparisons are done with lower-case, and leading / trailing spaces removed.
+A higher value equates to slower detection of Spotify player updates made outside of Home Assistant, but also decreases network bandwidth.  As an example, let's say you set the value to 30 seconds.  This would generate 2,880 requests per day to the Spotify Web API for player updates (e.g. 2 requests per minute; 120 requests per hour; 2,880 requests per day).
 
-This option was introduced with integration v1.0.47.
+A lower value equates to faster detection of Spotify player updates made outside of Home Assistant, but also increases network bandwidth.  It could also get you [rate-limited by Spotify](https://developer.spotify.com/documentation/web-api/concepts/rate-limits), depending on how much other data you are retrieving via the Spotify Web API.  As an example, let's say you set the polling scan interval to 5 seconds.  This would generate 17,280 requests per day to the Spotify Web API for player updates (e.g. 12 requests per minute; 720 requests per hour; 17,280 requests per day).
+
+> [!NOTE]
+> The Spotify Web API will not be polled when the media player is turned off - this is by design. It reduces traffic on your local network, as well as the extra load placed on [Spotify Web API](https://developer.spotify.com/documentation/web-api) servers (and your Home Assistant instance) that service the polling request.
 
 ### Always On
 This option will keep the player in an "always on" state, similar to the HA Spotify integration.
@@ -412,6 +396,86 @@ If enabled, the TURN_ON / TURN_OFF features of the media player are disabled and
 If disabled (default), the TURN_ON / TURN_OFF features of the media player are enabled and the corresponding `turn_on` / `turn_off` services may be called.  The Spotify Web API will only be polled when the player state is not set to OFF (e.g. ON, PLAYING, IDLE, etc).
 
 This option was introduced with integration v1.0.85.
+
+### Integration Options - Player
+
+The Player Options Form (Figure 6b) allows you to customize Spotify Connect Player functionality of the integration.  Adjust the settings to your taste.  Click the `Submit` button once you are finished to save your changes, or the `X` button at the top right to cancel without saving.
+
+_Figure 6a - SpotifyPlus Service Player Options Form_  
+
+<img src="images/DeviceConfig/ServiceOptions_02_options_player.png?v01_20250308">   
+  
+The following fields are available for this form:
+
+### Spotify Connect Device LoginId
+This option contains the Spotify Connect canonical login ID (e.g. `3758dfdsfjk435hjk6k79lm0n3c4`, `1257898300`, etc) used to login to a Spotify Connect device.  This MUST be the canonical equivalent value of the `spotifyConnectUsername` value.  Note that for some Spotify accounts, the LoginId and Username values are the same.  Not sure why that is, as it's a Spotify internals kind of thing.
+
+The LoginId value can easily be found using the Spotify Developer Web portal, using the [Get Current Users profile](https://developer.spotify.com/documentation/web-api/reference/get-current-users-profile) service.  Click on the `Try It` button, then find the `id` response value.
+
+This option is required when activating Spotify Connect devices (including `librespot`).
+
+If not specified, this option will default to the loginId of the user profile that is established from the Spotify OAuth2 Authorization token.
+
+### Spotify Connect Device Username
+This option contains the Spotify Connect user name (e.g. `yourusername@mail.com`) used to login to a Spotify Connect device.  This MUST match the account name (or one of them) that was used to configure Spotify Connect on a manufacturer device. Note that for some Spotify accounts, the LoginId and Username values are the same.  Not sure why that is, as it's a Spotify internals kind of thing.
+
+This option is required when activating Spotify Connect devices that utilize a user-id and password authorization parameters.
+
+This option is not required when activating Spotify Connect devices that utilize the `librespot` application.
+
+### Spotify Connect Device Password
+This option contains the Spotify Connect password used to login to a Spotify Connect device.
+
+This option is required when activating Spotify Connect devices that utilize a user-id and password authorization parameters.
+
+This option is not required when activating Spotify Connect devices that utilize the `librespot` application.
+
+Note that if you don't have a password setup for your Spotify account (e.g. you utilize the "Continue with Google" or other non-password methods for login), then you will need to define a "device password" in order to use the ZeroConf Connect service; use the [Spotify Set Device Password](https://www.spotify.com/uk/account/set-device-password/) page to define a device password.  You will then use your Spotify username and the device password as your 
+Spotify Connect credentials.
+
+### Spotify Web Player Cookie Credentials SP_DC, SP_KEY
+These options contain the Spotify Web Player Cookie credentials `sp_dc` and `sp_key` values.
+
+Refer to the [Spotify Web Player Authentication Credentials](#spotify-web-player-authentication-credentials) topic for how to obtain the `sp_dc` and `sp_key` values.  Once you have the values, come back to this point to update the configuration option values.
+
+> [!NOTE]
+> The `sp_dc` and `sp_key` options credentials are NOT updated automatically when you change your Spotify password.  You must manually update the `sp_dc` and `sp_key` options on this form if you change your Spotify password via the Spotify Web UI.
+
+__How Do These Credentials Work?__
+
+The Spotify Web Player Authentication Credentials configuration options give the integration the same access as the Spotify Web Player.  The calls to the Spotify Web API are still using your user credentials just like the Spotify Web Player does; there is no extra access that is allowed, and you still have to authorize the access via OAuth2 security (which happens when you login to the Spotify Web Player).  Why this works like this is fully controlled by the underlying Spotify Web API endpoint source code, with the only difference being the authorization access token that is used. 
+
+The (SpotifyPlus integration) need for this configuration arose after the Spotify Developer Team [deprecated various functionality](https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api) of their Spotify Web API for third-party applications.  This caused various functionality to return different results, or worst case stop working altogether.  Note that applications with existing extended mode Web API access that were relying on these endpoints remain unaffected by this change.  
+
+__Advantages To Configuring These Credentials__
+
+1) Player-related services run under the Spotify Web Player access token, which give them the same access that they have when using them from the Spotify Web Player via a browser.  Chromecast devices that have dropped off the Spotify Player active device list can be re-activated and added back into the device list; Sonos devices will transfer playback under Spotify Connect control.
+
+2) [Previously deprecated functions](https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api) for accessing Spotify algorithmic content are re-enabled: `GetArtistRelatedArtists`, `GetTrackRecommendations`, `GetTracksAudioFeatures`, `GetFeaturedPlaylists`, `GetCategoryPlaylists`, `GetGenres`.  
+
+3) [Previously deprecated functions](https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api) for retrieving Spotify music catalog information will now return Spotify algorithmic data: `GetPlaylist`, `GetPlaylistItems`, and `GetPlaylistFavorites`.  
+
+4) For Spotify Free accounts, basic player controls are enabled (pause, resume, next track, volume up / down / mute).
+
+__Disadvantages To NOT Configuring These Credentials__
+
+1) Player-related services run under the Spotify Web API access token, which give them less access than what they have when using them from the Spotify Web Player via a browser.  Chromecast devices that have dropped off the Spotify Player active device list cannot be accessed nor added back into the device list;  Sonos devices will transfer playback control to the Sonos Local Queue, and player functions are controlled via the Sonos Controller API - this happens outside of Spotify Connect control, which causes incorrect information to be displayed on what's really playing on the Sonos device (it's Local Queue) versus what Spotify Connect reports its playing.
+
+2) [Previously deprecated functions](https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api) for accessing Spotify algorithmic content are disabled, and will raise a `deprecated` exception if called: `GetArtistRelatedArtists`, `GetTrackRecommendations`, `GetTracksAudioFeatures`, `GetFeaturedPlaylists`, `GetCategoryPlaylists`, `GetGenres`.  
+
+3) [Previously deprecated functions](https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api) for retrieving Spotify music catalog information will not return Spotify algorithmic data: `GetPlaylist`, `GetPlaylistItems`, and `GetPlaylistFavorites`.    This means that items cannot be retrieved for Spotify algorithmic playlists (e.g. "Made For You" content, "Daily Mix n", "Discover Weekly", etc); The `GetPlaylist` function will return a `404 - Resource not found` error if accessing a Spotify algorithmic playlist.
+
+4) For Spotify Free accounts, basic player controls are completely disabled (pause, resume, next track, volume up / down / mute).  You have to use the Spotify Apps (desktop / mobile / web) to control the player.
+
+__Do I Need To Configure These Credentials?__
+
+If things are working for you without configuring them, then I would suggest you not configure them.  Note that the [deprecated functions](https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api) will return exceptions / limited data, but if you are not utilizing them then no worries.
+
+__Are My Credentials Setup Correctly?__
+
+Before verifying, the SpotifyPlus integration options must be saved; the integration will reload at that point, and subsaequently update its state.  
+
+To verify that your credentials are setup correctly, go to the HA `Settings \ Developer Tools \ States` UI and select the SpotifyPlus media player entry for the user. Look for a state attribute of `sp_user_has_web_player_credentials`, and ensure its value is `true`.  If the attribute value is `false`, then the credentials are NOT setup properly.
 
 
 ## Integration Log Filtering
@@ -579,7 +643,7 @@ As of v1.0.86, the integration supports Spotify Connect devices that are hosted 
 
 Note that the device must still be discoverable via Zeroconf / MDNS advertisement in order to be detected (even if it's idle).  If the device is physically powered off, it will NOT be detected.
 
-Use the [Spotify Web Player Authentication Setup](#spotify-web-player-authentication-setup) instructions below to configure support for Chromecast devices.
+Use the [Integration Options - Player](#integration-options---player) configuration options UI to enable this functionality.
 
 
 ## Spotify Web Player Authentication Configuration
@@ -612,6 +676,8 @@ __Do I Need To Configure These Credentials?__
 If things are working for you without configuring them, then I would suggest you not configure them.  Note that the [deprecated functions](https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api) will return exceptions / limited data, but if you are not utilizing them then no worries.
 
 ## Spotify Web Player Authentication Setup
+As of release v1.0.101, use the [integration configuration options](#spotify-web-player-cookie-credential-sp_dc) to configure the `sp_dc` and `sp_key` values.  The Token Cache File method is still supported, but is a little harder to setup.
+
 The Spotify Web Player authentication credentials are stored in a session cookie that is loaded when you open a browser to the [Spotify Web Player](https://open.spotify.com), and successfully authenticate / login to the Spotify Web Player application.  The authentication credentials are stored in the browser session cookie under the `sp_dc` and `sp_key` values.  
 
 The SpotifyPlus integration cannot read the authentication credentials that are stored in the browser session cookie, so they need to be manually copied (by you) and placed in the SpotifyPlus Token Cache File (e.g. `spotifyplus_tokens.json`).  This allows SpotifyPlus to read the contents of the credentials, and use them in the authentication process to the Spotify Web API endpoints.
