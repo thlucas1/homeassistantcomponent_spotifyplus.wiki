@@ -35,7 +35,7 @@ This page is fairly lengthy, so use the following index to get to where you want
 * [Spotify Web Player Authentication Configuration](#spotify-web-player-authentication-configuration)
   * [Spotify Web Player Authentication Setup](#spotify-web-player-authentication-setup)
   * [Spotify Web Player Authentication Setup Verification](#spotify-web-player-authentication-setup-verification)
-  * [Spotify Web Player Authentication Credentials](#spotify-web-player-authentication-credentials)
+* [Spotify Web Player Authentication Credentials](#spotify-web-player-authentication-credentials)
 * [Google Chromecast Device Support](#google-chromecast-device-support)
 * [OAuth2 Token for TokenType=Authorization_Code Devices](#oauth2-token-for-tokentypeauthorization_code-devices)
   * [Python Environment Setup Instructions](#python-environment-setup-instructions)
@@ -511,9 +511,9 @@ You will need to repeat the python script execution process for each Spotify Use
 
 It is important to note that your Spotify login credentials are NOT saved as part of this process; only the token information returned by the Spotify OAuth2 authorization server is stored in the SpotifyPlus Token Cache File.  This file will then be moved to your Home Assistant server once you have authorized all Spotify Login ID's that are used with SpotifyPlus.
 
-To be clear, this is an inconvenient work-around for this issue; but after much trial and error, this is the only way that I could find to do this.  I would much prefer to just login to Spotiify using the supplied username and password, but it seems that Spotify is transitioning away from username / password authentication to using OAuth2 authorization for third-party apps.
+To be clear, this is an inconvenient work-around for this issue; but after much trial and error, this is the only way that I could find to do this.  I would much prefer to just login to Spotify using the supplied username and password, but it seems that Spotify is transitioning away from username / password authentication to using OAuth2 authorization for third-party apps.
 
-Use the [Spotify Web Player Authentication Setup](#spotify-web-player-authentication-setup) instructions to also configure support for Spotify Connect play; the Sonos Local Queue will be used for playing content if the Spotify Web Player Authentication Setup is not completed.
+Use the [Spotify Web Player Cookie Credentials SP_DC, SP_KEY](#spotify-web-player-cookie-credentials-sp_dc-sp_key) integration configuration options UI to configure support for Spotify Connect player control; the Sonos Local Queue will be used for playing content if the credentials setup is not completed.
 
 #### Requirements
 - [SpotifyPlus integration (>= 1.0.65) is installed](Device-Configuration-Options#pre-installation-requirements) and properly configured.  
@@ -673,8 +673,9 @@ __Do I Need To Configure These Credentials?__
 
 If things are working for you without configuring them, then I would suggest you not configure them.  Note that the [deprecated functions](https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api) will return exceptions / limited data, but if you are not utilizing them then no worries.
 
+
 ## Spotify Web Player Authentication Setup
-As of release v1.0.101, use the [integration configuration options](#spotify-web-player-cookie-credential-sp_dc) to configure the `sp_dc` and `sp_key` values.  The Token Cache File method is still supported, but is a little harder to setup.
+As of release v1.0.101, use the [Integration Options - Player](#integration-options---player) configuration options UI to enable this functionality.  The Token Cache File setup method is still supported, but takes more effort to setup.
 
 The Spotify Web Player authentication credentials are stored in a session cookie that is loaded when you open a browser to the [Spotify Web Player](https://open.spotify.com), and successfully authenticate / login to the Spotify Web Player application.  The authentication credentials are stored in the browser session cookie under the `sp_dc` and `sp_key` values.  
 
@@ -747,7 +748,8 @@ Before verifying, the SpotifyPlus integration must be reloaded in order to updat
 
 To verify that your credentials are setup correctly, go to the HA `Settings \ Developer Tools \ States` UI and select the SpotifyPlus media player entry for the user. Look for a state attribute of `sp_user_has_web_player_credentials`, and ensure its value is `true`.  If the attribute value is `false`, then the credentials are not setup properly.
 
-### Spotify Web Player Authentication Credentials
+
+## Spotify Web Player Authentication Credentials
 Use the following instructions to obtain the `sp_dc` and `sp_key` authentication credential values.
 
 __If using Chrome-based or Firefox Browser__
