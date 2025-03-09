@@ -291,7 +291,7 @@ The SpotifyPlus Service Options Forms allow you to customize various aspects of 
 
 ### Integration Options - Basic
 
-The Basic Options Form (Figure 6a) allows you to customize basic functionality of the integration.  Adjust the settings to your taste.  Click the `Next` button once you are finished to save your changes and advance to the next options form, or the `X` button at the top right to cancel without saving.
+The Basic Options Form (Figure 6a) allows you to customize basic functionality of the integration.  Adjust the settings to your taste.  Click the `Next` button once you are finished to advance to the next options form, or the `X` button at the top right to cancel without saving.
 
 _Figure 6a - SpotifyPlus Service Basic Options Form_  
 
@@ -397,22 +397,22 @@ This option was introduced with integration v1.0.85.
 
 ### Integration Options - Player
 
-The Player Options Form (Figure 6b) allows you to customize Spotify Connect Player functionality of the integration.  Adjust the settings to your taste.  Click the `Submit` button once you are finished to save your changes, or the `X` button at the top right to cancel without saving.
+The Player Options Form (Figure 6b) allows you to customize Spotify Connect Player functionality of the integration.  Adjust the settings to your taste.  Click the `Save` button once you are finished to save your changes, or the `X` button at the top right to cancel without saving.
 
-_Figure 6a - SpotifyPlus Service Player Options Form_  
+_Figure 6b - SpotifyPlus Service Player Options Form_  
 
 <img src="images/DeviceConfig/ServiceOptions_02_options_player.png?v01_20250308">   
   
 The following fields are available for this form:
 
 ### Spotify Connect Device LoginId
-This option contains the Spotify Connect canonical login ID (e.g. `3758dfdsfjk435hjk6k79lm0n3c4`, `1257898300`, etc) used to login to a Spotify Connect device.  This MUST be the canonical equivalent value of the `spotifyConnectUsername` value.  Note that for some Spotify accounts, the LoginId and Username values are the same.  Not sure why that is, as it's a Spotify internals kind of thing.
+This option contains the Spotify Connect canonical login ID (e.g. `3758dfdsfjk435hjk6k79lm0n3c4`, `1257898300`, etc) used to login to a Spotify Connect device.  If specified, this MUST be the canonical equivalent value of the `spotifyConnectUsername` value.  Note that for some Spotify accounts, the LoginId and Username values are the same.  Not sure why that is, as it's a Spotify internals kind of thing.
+
+If not specified, this option will default to the loginId of the user profile that is established from the Spotify OAuth2 Authorization token.  
 
 The LoginId value can easily be found using the Spotify Developer Web portal, using the [Get Current Users profile](https://developer.spotify.com/documentation/web-api/reference/get-current-users-profile) service.  Click on the `Try It` button, then find the `id` response value.
 
 This option is required when activating Spotify Connect devices (including `librespot`).
-
-If not specified, this option will default to the loginId of the user profile that is established from the Spotify OAuth2 Authorization token.
 
 ### Spotify Connect Device Username
 This option contains the Spotify Connect user name (e.g. `yourusername@mail.com`) used to login to a Spotify Connect device.  This MUST match the account name (or one of them) that was used to configure Spotify Connect on a manufacturer device. Note that for some Spotify accounts, the LoginId and Username values are the same.  Not sure why that is, as it's a Spotify internals kind of thing.
