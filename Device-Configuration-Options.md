@@ -471,7 +471,7 @@ If things are working for you without configuring them, then I would suggest you
 
 __Are My Credentials Setup Correctly?__
 
-Before verifying, the SpotifyPlus integration options must be saved; the integration will reload at that point, and subsaequently update its state.  
+Before verifying, the SpotifyPlus integration options must be saved; the integration will reload at that point, and subsequently updates its state.  
 
 To verify that your credentials are setup correctly, go to the HA `Settings \ Developer Tools \ States` UI and select the SpotifyPlus media player entry for the user. Look for a state attribute of `sp_user_has_web_player_credentials`, and ensure its value is `true`.  If the attribute value is `false`, then the credentials are NOT setup properly.
 
