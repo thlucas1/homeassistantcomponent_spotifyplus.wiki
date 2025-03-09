@@ -287,9 +287,7 @@ _Figure 5b - Application Credential Remove Confirm Form_
 
 ## Integration Options
 
-The SpotifyPlus Service Options Forms allow you to customize various aspects of the integration.  Adjust the settings to your taste.  Click the `Save` button once you are finished to save your changes, or the `X` button at the top right to cancel without saving.
-
-The integration options span 2 different dialog forms, as there are quite a few options that are customizable.
+The SpotifyPlus Service Options Forms allow you to customize various aspects of the integration.  Adjust the settings to your taste.  The integration options span 2 different dialog forms, as there are quite a few options that are customizable.
 
 ### Integration Options - Basic
 
