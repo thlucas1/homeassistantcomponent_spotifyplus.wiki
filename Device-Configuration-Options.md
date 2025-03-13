@@ -319,9 +319,9 @@ __Disappearing Device ID's__
 Regardless of whether you have a dynamic or static device id, the device id WILL disappear from the Spotify Web API available device list once the session or application has been shut down or a period of inactivity has passed (e.g. approximately 10 minutes).  In this case, you need a way of "waking up" the device so that it is re-discovered by the Spotify Web API as an available device.  You can utilize the SpoytifyPlus [Turn On Script](#turn-on-script) configuration option to accomplish this.
 
 ### Hide Source List Devices
-This option allows you to specify a list of device names (semi-colon delimited) that will be hidden from the HA media player UI source list.  The device names listed here will not be displayed in the HA media player UI `source_list` attribute of device names.  Note that hidden device names are still accessible via the various integration custom service calls though.  
+This option allows you to specify a list of device names / id's (semi-colon delimited) that will be hidden from the HA media player UI source list.  The device names / id's listed here will not be displayed in the HA media player UI `source_list` attribute of device names.  Note that hidden device names / id's are still accessible via the various integration custom service calls though.  
 
-The device names can be specified case-insensitive (e.g. "bose-st10-1" and "Bose-ST10-1" specify the same device), and have leading / trailing spaces; all comparisons are done with lower-case, and leading / trailing spaces removed.
+The device names / id's can be specified case-insensitive (e.g. "bose-st10-1" and "Bose-ST10-1" specify the same device), and have leading / trailing spaces; all comparisons are done with lower-case, and leading / trailing spaces removed.
 
 This option was introduced with integration v1.0.47.
 
