@@ -3911,10 +3911,12 @@ data:
 
 Set level used for volume step services.
 
+A system log warning is issued if specified `level` value is less than 0.01 or greater than 1.0, and the level is defaulted to 0.10.
+
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will process the request.  
-- `level` - Level percentage to adjust the volume by. Default is 0.1, range is 0.1 to 1.0.
+- `level` - Level percentage to adjust the volume by. Default is 0.10 (e.g. 10 percent), range is 0.01 to 1.00 (e.g. 1 - 100 percent).
   
 #### Example YAML
 Set volume step level to 20 percent, and increase / decrease the volume.
