@@ -3913,7 +3913,7 @@ Set level used for volume step services.
 
 A system log warning is issued if specified `level` value is less than 0.01 or greater than 1.0, and the level is defaulted to 0.10.
 
-Note that some devices require certain levels in volume adjustments.  For example, the Bose SoundTouch devices require step increments of 10 percent and will raise exceptions if not specified in those increments.  Consult your device manufacturer for their limitations and adjust accordingly.
+Note that some devices require certain step / increment levels in volume adjustments.  For example, the Bose SoundTouch devices require step increments of 10 percent and will raise exceptions if not specified in those increments.  Consult your device manufacturer for their limitations and adjust accordingly.
 
 #### Parameters
 All parameters are required unless otherwise noted.
