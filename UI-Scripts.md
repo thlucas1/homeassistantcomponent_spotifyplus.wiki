@@ -29,7 +29,7 @@ triggers:
 conditions:
   - alias: If SpotifyPlus is playing something
     condition: state
-    entity_id: media_player.spotify_todd_l
+    entity_id: media_player.YOUR_SPOTIFYPLUS_ENTITY
     state: playing
   - alias: If SpotifyPlus is playing track content
     condition: state
