@@ -67,15 +67,21 @@ Check out the following Template Editor test to watch the `sp_play_time_remainin
 ```
 {% set mediaPlayer = 'media_player.YOUR_SPOTIFYPLUS_ENTITY' %}
 {% set playDuration = (state_attr(mediaPlayer, 'media_duration') | int(0)) %}
-{% set playPosition = int(state_attr(mediaPlayer, 'media_position') | int(0)) %}
+{% set playPosition = (state_attr(mediaPlayer, 'media_position') | int(0)) %}
 {% set playRemaining = (state_attr(mediaPlayer, 'sp_play_time_remaining_est') | int(0)) %}
 
+Player State:         {{ states(mediaPlayer) }}
+Media Duration Raw:   {{ state_attr(mediaPlayer, 'media_duration') }}
+Media Position Raw:   {{ state_attr(mediaPlayer, 'media_position') }}
+SP+ Remaining Raw:    {{ state_attr(mediaPlayer, 'sp_play_time_remaining_est')  }}
+
+** only updates at scan interval / 30 seconds:
 Media Duration:       {{ playDuration }}
 Media Position:       {{ playPosition }}
-
 Media Difference:     {{ int(playDuration - playPosition) }}
 
-SP+ Remaining Est:    {{ playRemaining }}
+** updates at scan interval / 30 secs initially, then every second on last 30 sec scan interval:
+SP+ Time Remaining:   {{ playRemaining }}
 
 Within 90 seconds of end? {{ playRemaining <= 90 }}
 Within 60 seconds of end? {{ playRemaining <= 60 }}
@@ -88,6 +94,8 @@ Within 03 seconds of end? {{ playRemaining <= 3 }}
 Within 02 seconds of end? {{ playRemaining <= 2 }}
 Within 01 seconds of end? {{ playRemaining <= 1 }}
 Within 00 seconds of end? {{ playRemaining <= 0 }}
+
+Template: Less Than 10 Seconds? {{ ((state_attr('media_player.YOUR_SPOTIFYPLUS_ENTITY', 'sp_play_time_remaining_est') | int(0)) < 10) }}
 ```
 
 
