@@ -1,9 +1,67 @@
 The following scripts have been created for various user requests, so I thought I would post them here in case anyone else finds them useful.
 
 # Index
+* [Pause Podcast within 10 seconds of end](#pause-podcast-within-10-seconds-of-end)
 * [Play First Context of Category Playlists](#play-first-context-of-category-playlists)
 * [Play Spotify Discover Weekly](#play-spotify-discover-weekly)
 * [Search Spotify Tracks and Play First Match](#search-spotify-tracks-and-play-first-match)
+
+Script examples follow this line.
+
+
+## Pause Podcast within 10 seconds of end
+Pauses the SpotifyPlus media player when podcast episode estimated play time remaining is less than 10 seconds.
+
+_Example_
+Change the following script details for your environment:
+- `YOUR_SPOTIFYPLUS_ENTITY` - your SpotifyPlus entity_id.
+```
+alias: SpotifyPlus Media Player Podcast Pause Player at End
+description: >-
+  Pauses the SpotifyPlus media player when podcast episode estimated play time
+  remaining is less than 10 seconds.
+triggers:
+  - trigger: state
+    entity_id:
+      - media_player.YOUR_SPOTIFYPLUS_ENTITY
+    attribute: sp_play_time_remaining_est
+    alias: When SpotifyPlus estimated play time remaining changes
+conditions:
+  - alias: If SpotifyPlus is playing something
+    condition: state
+    entity_id: media_player.spotify_todd_l
+    state: playing
+  - alias: If SpotifyPlus is playing track content
+    condition: state
+    entity_id: media_player.YOUR_SPOTIFYPLUS_ENTITY
+    attribute: sp_item_type
+    state: track
+    enabled: false
+  - alias: If SpotifyPlus is playing podcast content
+    condition: state
+    entity_id: media_player.YOUR_SPOTIFYPLUS_ENTITY
+    attribute: sp_item_type
+    state: podcast
+    enabled: true
+  - alias: If SpotifyPlus is playing an episode
+    condition: state
+    entity_id: media_player.YOUR_SPOTIFYPLUS_ENTITY
+    attribute: sp_playing_type
+    state: episode
+    enabled: true
+  - condition: numeric_state
+    entity_id: media_player.YOUR_SPOTIFYPLUS_ENTITY
+    attribute: sp_play_time_remaining_est
+    below: 10
+    alias: If less than 10 seconds remain of playing media content
+actions:
+  - action: media_player.media_pause
+    alias: Pause SpotifyPlus media player
+    data:
+      entity_id: media_player.YOUR_SPOTIFYPLUS_ENTITY
+    enabled: true
+mode: single
+```
 
 
 ## Play First Context of Category Playlists

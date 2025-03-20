@@ -209,7 +209,7 @@ The following custom state variables have been added (see [_Figure 1_](#state-en
 - `sp_item_type`: Item Type  
   Denotes the type of item being played: `track`, `podcast`, or `audiobook`.
 - `sp_play_time_remaining_est`: Play Time Remaining Estimate
-  Contains the number of seconds remaining to be played in the currently playing track or episode, or `notset` if nothing is playing.  The value is only updated at every scan interval (e.g. 30 seconds), or every second for the final scan interval of the playing track.  This allows you to create automations that can reliably detect when the track is nearing end of play.
+  Contains the number of seconds remaining to be played in the currently playing track or episode, or `null` if nothing is playing.  The value is only updated at every scan interval (e.g. 30 seconds) initially, but then reverts to updating every second for the final scan interval of the playing track.  This allows you to create automations that can reliably detect when the track is nearing (within 30 seconds of) end of play.
 - `sp_playing_type`: Currently Playing Type  
   The object type of the currently playing item, or null if nothing is playing.  If not null, it can be one of `track`, `episode`, `ad` or `unknown`.
 - `sp_playlist_name`: Playlist Context Name  
