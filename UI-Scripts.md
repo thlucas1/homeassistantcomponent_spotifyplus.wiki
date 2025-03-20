@@ -63,6 +63,33 @@ actions:
 mode: single
 ```
 
+Check out the following Template Editor test to watch the `sp_play_time_remaining_est` attribute in action.  Just copy / paste the following into the `Developer Tools \ Template editor` tool.
+```
+{% set mediaPlayer = 'media_player.YOUR_SPOTIFYPLUS_ENTITY' %}
+{% set playDuration = (state_attr(mediaPlayer, 'media_duration') | int(0)) %}
+{% set playPosition = int(state_attr(mediaPlayer, 'media_position') | int(0)) %}
+{% set playRemaining = (state_attr(mediaPlayer, 'sp_play_time_remaining_est') | int(0)) %}
+
+Media Duration:       {{ playDuration }}
+Media Position:       {{ playPosition }}
+
+Media Difference:     {{ int(playDuration - playPosition) }}
+
+SP+ Remaining Est:    {{ playRemaining }}
+
+Within 90 seconds of end? {{ playRemaining <= 90 }}
+Within 60 seconds of end? {{ playRemaining <= 60 }}
+Within 30 seconds of end? {{ playRemaining <= 30 }}
+Within 20 seconds of end? {{ playRemaining <= 30 }}
+Within 10 seconds of end? {{ playRemaining <= 10 }}
+Within 05 seconds of end? {{ playRemaining <= 5 }}
+Within 04 seconds of end? {{ playRemaining <= 4 }}
+Within 03 seconds of end? {{ playRemaining <= 3 }}
+Within 02 seconds of end? {{ playRemaining <= 2 }}
+Within 01 seconds of end? {{ playRemaining <= 1 }}
+Within 00 seconds of end? {{ playRemaining <= 0 }}
+```
+
 
 ## Play First Context of Category Playlists
 Gets the Spotify Jazz Category Playlists and plays the context returned from the first returned result.
