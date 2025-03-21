@@ -75,12 +75,12 @@ Media Duration Raw:   {{ state_attr(mediaPlayer, 'media_duration') }}
 Media Position Raw:   {{ state_attr(mediaPlayer, 'media_position') }}
 SP+ Remaining Raw:    {{ state_attr(mediaPlayer, 'sp_play_time_remaining_est')  }}
 
-** only updates at scan interval / 30 seconds:
+** HA Spotify attrs only update at scan interval (30 secs):
 Media Duration:       {{ playDuration }}
 Media Position:       {{ playPosition }}
-Media Difference:     {{ int(playDuration - playPosition) }}
+Media Difference:     {{ playDuration - playPosition }}
 
-** updates at scan interval / 30 secs initially, then every second on last 30 sec scan interval:
+** SP+ attr updates at scan interval (30 secs) initially, then every second on last scan interval:
 SP+ Time Remaining:   {{ playRemaining }}
 
 Within 90 seconds of end? {{ playRemaining <= 90 }}
