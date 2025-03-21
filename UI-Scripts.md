@@ -22,21 +22,16 @@ description: >-
   remaining is less than 10 seconds.
 triggers:
   - trigger: state
+    alias: When SpotifyPlus estimated play time remaining changes
     entity_id:
       - media_player.YOUR_SPOTIFYPLUS_ENTITY
     attribute: sp_play_time_remaining_est
-    alias: When SpotifyPlus estimated play time remaining changes
 conditions:
   - alias: If SpotifyPlus is playing something
     condition: state
     entity_id: media_player.YOUR_SPOTIFYPLUS_ENTITY
     state: playing
-  - alias: If SpotifyPlus is playing track content
-    condition: state
-    entity_id: media_player.YOUR_SPOTIFYPLUS_ENTITY
-    attribute: sp_item_type
-    state: track
-    enabled: false
+    enabled: true
   - alias: If SpotifyPlus is playing podcast content
     condition: state
     entity_id: media_player.YOUR_SPOTIFYPLUS_ENTITY
@@ -49,11 +44,15 @@ conditions:
     attribute: sp_playing_type
     state: episode
     enabled: true
-  - condition: numeric_state
-    entity_id: media_player.YOUR_SPOTIFYPLUS_ENTITY
-    attribute: sp_play_time_remaining_est
-    below: 10
-    alias: If less than 10 seconds remain of playing media content
+  - alias: If less than 10 seconds remain of playing media content
+    condition: template
+    value_template: >-
+      {% if ((state_attr('media_player.YOUR_SPOTIFYPLUS_ENTITY','sp_play_time_remaining_est') | int(0)) < 10) %}
+      true 
+      {% else %} 
+      false 
+      {% endif %}
+    enabled: true
 actions:
   - action: media_player.media_pause
     alias: Pause SpotifyPlus media player
