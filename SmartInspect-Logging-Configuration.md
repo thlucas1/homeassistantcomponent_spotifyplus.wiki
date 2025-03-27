@@ -122,10 +122,13 @@ Using your editor of choice, create a new file in the HA configuration folder pa
 ``` ini
 ; smartinspect.cfg
 ; SmartInspect Configuration File settings.
+; Used by the following custom integrations:
+; - SpotifyPlus
+; - SoundTouchPlus
 
 ; SmartInspect Logging output settings.
-; - Log to a encrypted file, keeping 3 days worth of logs, with a new log file created each day.
-Connections = file(filename="/config/smartinspect.sil", encrypt=true, key="123456", rotate=daily, maxparts=3, append=true)
+; - Log to an unencrypted file, keeping 3 days worth of logs, with a new log file created each day.
+Connections = file(filename="/config/smartinspect.sil", encrypt=false, key="123456", rotate=daily, maxparts=3, append=true)
 
 ; SmartInspect Logging Configuration General settings.
 Enabled = True
@@ -140,11 +143,11 @@ SessionDefaults.Level = Verbose
 SessionDefaults.ColorBG = 0xFFFFFF
 ```
 
-You can select your own encryption key by changing the `key="123456"` value to the key of your choice (e.g. key="8675309").  The `key` value cannot exceed 16 characters.
+You can encrypt the log file if you wish, but it will create multiple log files depending on how many integration instances you have setup.  You can select your own encryption key by changing the `key="123456"` value to the key of your choice (e.g. key="8675309").  The `key` value cannot exceed 16 characters.
 
 Restart Home Assistant, waiting for the "Home Assistant has started" message to appear in the browser window (e.g. restarted fully).  This will allow the integration you are tracing time to fully start.
 
-This should generate a new (encrypted) trace file in the config folder with a date stamp suffix (e.g. `/config/smartinspect-yyyy-mm-dd-hh-mm-ss.sil`).  I will then ask you to send me that file for diagnosis, as well as the encryption key value you specified.
+This should generate a new trace file(s) in the config folder with a date stamp suffix (e.g. `/config/smartinspect-yyyy-mm-dd-hh-mm-ss.sil`).  I will then ask you to send me that file(s) for diagnosis, as well as the encryption key value you specified (if encryption was enabled).
 
 
 # More Information
