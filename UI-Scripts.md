@@ -25,7 +25,6 @@ sequence:
       entity_id: media_player.YOUR_SPOTIFYPLUS_ENTITY
       device_id: Bose-ST10-1
       play: false
-      force_activate_device: true
   - action: spotifyplus.player_set_shuffle_mode
     alias: Enable Shuffle mode
     data:
