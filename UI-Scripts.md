@@ -3,10 +3,43 @@ The following scripts have been created for various user requests, so I thought 
 # Index
 * [Pause Podcast within 10 seconds of end](#pause-podcast-within-10-seconds-of-end)
 * [Play First Context of Category Playlists](#play-first-context-of-category-playlists)
+* [Play Playlist with Shuffle]()
 * [Play Spotify Discover Weekly](#play-spotify-discover-weekly)
 * [Search Spotify Tracks and Play First Match](#search-spotify-tracks-and-play-first-match)
 
 Script examples follow this line.
+
+
+## Play Playlist with Shuffle
+Transfers control to the specified Spotify Connect device, enables shuffle mode, and starts playing the specified playlist.
+
+_Example_
+Change the following script details for your environment:
+- `YOUR_SPOTIFYPLUS_ENTITY` - your SpotifyPlus entity_id.
+```
+sequence:
+  - action: spotifyplus.player_transfer_playback
+    alias: Transfer Control to specified device
+    data:
+      entity_id: media_player.YOUR_SPOTIFYPLUS_ENTITY
+      device_id: Bose-ST10-1
+      play: false
+      force_activate_device: true
+  - action: spotifyplus.player_set_shuffle_mode
+    alias: Enable Shuffle mode
+    data:
+      entity_id: media_player.YOUR_SPOTIFYPLUS_ENTITY
+      device_id: Bose-ST10-1
+      state: true
+      delay: 2
+  - action: spotifyplus.player_media_play_context
+    alias: Start playing the specified Playlist
+    data:
+      entity_id: media_player.YOUR_SPOTIFYPLUS_ENTITY
+      context_uri: spotify:playlist:5v5ETK9WFXAnGQ3MRubKuE
+alias: SpotifyPlus Playlist with Shuffle
+description: "Transfers control to the specified Spotify Connect device, enables shuffle mode, and starts playing the specified playlist."
+```
 
 
 ## Pause Podcast within 10 seconds of end
