@@ -37,7 +37,7 @@ sequence:
     data:
       entity_id: media_player.YOUR_SPOTIFYPLUS_ENTITY
       context_uri: spotify:playlist:5v5ETK9WFXAnGQ3MRubKuE
-alias: SpotifyPlus Playlist with Shuffle
+alias: SpotifyPlus Play Playlist with Shuffle
 description: "Transfers control to the specified Spotify Connect device, enables shuffle mode, and starts playing the specified playlist."
 ```
 
