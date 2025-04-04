@@ -3,7 +3,7 @@ The following scripts have been created for various user requests, so I thought 
 # Index
 * [Pause Podcast within 10 seconds of end](#pause-podcast-within-10-seconds-of-end)
 * [Play First Context of Category Playlists](#play-first-context-of-category-playlists)
-* [Play Playlist with Shuffle]()
+* [Play Playlist with Shuffle](#play-playlist-with-shuffle)
 * [Play Spotify Discover Weekly](#play-spotify-discover-weekly)
 * [Search Spotify Tracks and Play First Match](#search-spotify-tracks-and-play-first-match)
 
