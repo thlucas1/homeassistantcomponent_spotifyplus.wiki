@@ -16,6 +16,7 @@ Transfers control to the specified Spotify Connect device, enables shuffle mode,
 _Example_
 Change the following script details for your environment:
 - `YOUR_SPOTIFYPLUS_ENTITY` - your SpotifyPlus entity_id.
+- `Bose-ST10-1` - your Spotify Connect device name; or you can omit the `device_id` arguments to target the currently active device.
 ```
 sequence:
   - action: spotifyplus.player_transfer_playback
