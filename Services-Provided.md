@@ -46,6 +46,7 @@ The following custom services are provided by this integration.
 * [Get Spotify Connect Device](#get-spotify-connect-device)
 * [Get Spotify Connect Devices](#get-spotify-connect-devices)
 * [Get Track](#get-track)
+* [Get Track Audio Features](#get-track-audio-features)
 * [Get Track Favorites](#get-track-favorites)
 * [Get Track Recommendations](#get-track-recommendations)
 * [Get Tracks Audio Features](#get-tracks-audio-features)
@@ -2221,6 +2222,62 @@ user_profile:
   uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
 result:
   ... <data truncated for brevity - same results as Spotify Web API returns>
+```
+
+
+# Get Track Audio Features
+Get audio feature information for a single track identified by its unique Spotify ID.
+
+> [!NOTE]
+> As of 2024/11/27, this service was deprecated by Spotify and is no longer supported by the Spotify Web API for unauthorized Spotify Developer Applications; however, this service IS still supported for authorized Spotify Developer Applications.  The [Spotify Web Player Cookie Credentials SP_DC, SP_KEY](#spotify-web-player-cookie-credentials-sp_dc-sp_key) integration options must be configured in order to access the service as an authorized application; otherwise, a `SAM1010E` exception will be raised.  More information about the exception and the deprecated functionality can be found on the [FAQ wiki page](Frequently-Asked-Questions/#sam1010e-deprecated-error-messages).
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
+- `track_id` - The Spotify ID of the track.  Example = `1kWUud3vY5ij5r62zxpTRy`.  If null, the currently playing track uri id value is used.
+
+#### Example YAML
+```
+service: spotifyplus.get_track_audio_features
+data:
+  entity_id: media_player.spotifyplus_john_s
+  track_id: 7ouMYWpwJ422jRcDASZB7P
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A list of `AudioFeatures` objects that contain the audio feature details.
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result:
+  acousticness: 0.000273
+  analysis_url: https://api.spotify.com/v1/audio-analysis/7ouMYWpwJ422jRcDASZB7P
+  danceability: 0.366
+  duration_ms: 366213
+  energy: 0.963
+  id: 7ouMYWpwJ422jRcDASZB7P
+  instrumentalness: 0.0122
+  key: 11
+  liveness: 0.115
+  loudness: -5.301
+  mode: 0
+  speechiness: 0.142
+  tempo: 137.114
+  time_signature: 4
+  track_href: https://api.spotify.com/v1/tracks/7ouMYWpwJ422jRcDASZB7P
+  type: audio_features
+  uri: spotify:track:7ouMYWpwJ422jRcDASZB7P
+  valence: 0.211
 ```
 
 
