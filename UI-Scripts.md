@@ -2,6 +2,7 @@ The following scripts have been created for various user requests, so I thought 
 
 # Index
 * [Pause Podcast within 10 seconds of end](#pause-podcast-within-10-seconds-of-end)
+* [Philips Hue Lights to Currently Playing Vibrant Color](#philips-hue-lights-to-currently-playing-vibrant-color)
 * [Play First Context of Category Playlists](#play-first-context-of-category-playlists)
 * [Play Playlist with Shuffle](#play-playlist-with-shuffle)
 * [Play Spotify Discover Weekly](#play-spotify-discover-weekly)
@@ -212,4 +213,45 @@ sequence:
       uris: "{{ search_result.result[\"items\"][0].uri }}"
       device_id: YOUR_DEVICE_NAME
 
+```
+
+
+## Philips Hue Lights to Currently Playing Vibrant Color
+Changes Philips Hue lighting color to vibrant color of currently playing Spotify track cover art.
+
+_Example_
+Change the following script details for your environment:
+- `YOUR_SPOTIFYPLUS_ENTITY` - your SpotifyPlus entity_id.
+- `YOUR_HUE_LIGHT_ENTITY` - your Philips Hue light entity_id.
+```
+alias: SpotifyPlus Hue Lights to Currently Playing Spotify Cover Art Vibrant Color
+description: >-
+  Changes Philips Hue lighting color to vibrant color of currently playing
+  Spotify track cover art.
+triggers:
+  - trigger: state
+    alias: Trigger when SpotifyPlus media player Track ID changes
+    entity_id:
+      - media_player.YOUR_SPOTIFYPLUS_ENTITY
+    attribute: media_content_id
+conditions:
+  - condition: state
+    alias: If SpotifyPlus media player is playing something
+    entity_id: media_player.YOUR_SPOTIFYPLUS_ENTITY
+    state: playing
+actions:
+  - action: spotifyplus.get_image_vibrant_colors
+    alias: Get vibrant colors from currently playing Spotify cover art image
+    data:
+      entity_id: media_player.YOUR_SPOTIFYPLUS_ENTITY
+      color_count: 64
+      color_quality: 5
+    response_variable: vibe_colors
+  - action: light.turn_on
+    alias: Change Hue light color to vibrant color value
+    data:
+      entity_id: light.YOUR_HUE_LIGHT_ENTITY
+      brightness_pct: 100
+      rgb_color: "{{ vibe_colors.result.vibrant.rgb }}"
+mode: single
 ```
