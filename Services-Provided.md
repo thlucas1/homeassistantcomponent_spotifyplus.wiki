@@ -1365,7 +1365,7 @@ result:
 
 
 # Get Image Vibrant Colors
-Get vibrant color palette RGB values from the specified image source.
+Get vibrant color palette RGB values from the specified image source, or from the currently playing Spotify track image.
 
 This service will return service response data.
 
