@@ -30,6 +30,7 @@ The following custom services are provided by this integration.
 * [Get Episode](#get-episode)
 * [Get Episode Favorites](#get-episode-favorites)
 * [Get Featured Playlists](#get-featured-playlists)
+* [Get Image Vibrant Colors](#get-image-vibrant-colors)
 * [Get Player Devices](#get-player-devices)
 * [Get Player Now Playing](#get-player-now-playing)
 * [Get Player Playback State](#get-player-playback-state)
@@ -1360,6 +1361,51 @@ user_profile:
   uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
 result:
   ... <data truncated for brevity - same results as Spotify Web API returns>
+```
+
+
+# Get Image Vibrant Colors
+Get vibrant color palette RGB values from the specified image source.
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
+- `image_source` (optional) - The image source to extract color palette information from.  If the prefix of the value is `http:` or `https:`, then the image is downloaded from the url.  This can also point to a filename on the local file system.  If null, the currently playing Spotify track image url is used.  Example = `http://mydomain/image1.jpg`, `c:/image1.jpg`.
+- `color_count` (optional) - The number of colors in the initial palette from which swatches will be generated.  Default is 64; Range is 1 to 256.
+- `color_quality` (optional) - Controls the processing time and quality of the palette generation.  A lower value (e.g. 1) results in higher quality but takes more processing time, while a higher value (e.g. 5) is faster but may result in a lower-quality palette.  Default is 5; Range is 1 to 10.
+
+#### Example YAML
+```
+action: spotifyplus.get_image_vibrant_colors
+data:
+  entity_id: media_player.spotifyplus_john_s
+  image_source: https://i.scdn.co/image/ab67616d0000b2733deaee5f76ab2da15dd8db86
+  color_count: 64
+  color_quality: 5
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A list of `Device` objects that contain the device details, sorted by name.
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result:
+  dark_muted: "#762524"
+  dark_vibrant: "#7d2726"
+  light_muted: "#937b07"
+  light_vibrant: "#f8de5e"
+  muted: "#937a07"
+  vibrant: "#f6d12a"
 ```
 
 
