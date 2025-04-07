@@ -1389,7 +1389,7 @@ data:
 #### Example Response
 A dictionary that contains the following keys:
 - `user_profile`: A (partial) user profile that retrieved the result.
-- `result`: A list of `Device` objects that contain the device details, sorted by name.
+- `result`: A `ImageVibrantColors` object that contain extracted color information.
 ```
 user_profile:
   country: US
