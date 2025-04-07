@@ -1365,7 +1365,7 @@ result:
 
 
 # Get Image Vibrant Colors
-Get vibrant color palette RGB values from the specified image source, or from the currently playing Spotify track image.
+Get vibrant color palette values from the specified image source, or from the currently playing Spotify track image.
 
 This service will return service response data.
 
@@ -1400,12 +1400,72 @@ user_profile:
   type: user
   uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
 result:
-  dark_muted: "#762524"
-  dark_vibrant: "#7d2726"
-  light_muted: "#937b07"
-  light_vibrant: "#f8de5e"
-  muted: "#937a07"
-  vibrant: "#f6d12a"
+  dark_muted:
+    rgb_hex: "#762524"
+    rgb:
+      - 118
+      - 37
+      - 36
+    population: 0
+    hsl:
+      - 0.732
+      - 0.532
+      - 0.302
+  dark_vibrant:
+    rgb_hex: "#7d2726"
+    rgb:
+      - 125
+      - 39
+      - 38
+    population: 5970
+    hsl:
+      - 0.69
+      - 0.534
+      - 0.32
+  light_muted:
+    rgb_hex: "#937b07"
+    rgb:
+      - 147
+      - 123
+      - 7
+    population: 0
+    hsl:
+      - 49.87
+      - 0.917
+      - 0.3
+  light_vibrant:
+    rgb_hex: "#f8de5e"
+    rgb:
+      - 248
+      - 222
+      - 94
+    population: 2711
+    hsl:
+      - 49.87
+      - 0.917
+      - 0.671
+  muted:
+    rgb_hex: "#937a07"
+    rgb:
+      - 147
+      - 122
+      - 7
+    population: 0
+    hsl:
+      - 49.286
+      - 0.909
+      - 0.302
+  vibrant:
+    rgb_hex: "#f6d12a"
+    rgb:
+      - 246
+      - 209
+      - 42
+    population: 47235
+    hsl:
+      - 49.118
+      - 0.919
+      - 0.565
 ```
 
 
