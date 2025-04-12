@@ -6,6 +6,7 @@ The following enhancements were made to built-in services that are supported by 
 - [Play Media (Enqueue Support)](#play-media-enqueue)
   - [Play By Content Type](#play-media-content-types)
 - [Turn On / Turn Off](#turn-on--turn-off)
+* [Volume Set Step Level](#volume-set-step-level)
 - [State Custom Variables](#state-custom-variables)
 
 The integration also supports a number of custom services.  Check out the [Services Provided](./Services-Provided) wiki document for a complete list.
@@ -188,6 +189,37 @@ When powering on the integration, the previously selected source will resume pla
 You can transfer control to another Spotify Connect Device via the media player source list selection.
 
 Spotify content can also be played via the HA media browser.  The selected content will be played on the Spotify Connect Device that is selected in the media player source list.  If the integration is powered off, then it will be powered on and the default device selected automatically.
+
+
+## Volume Set Step Level
+
+Set level used for volume step services.
+
+A system log warning is issued if specified `level` value is less than 0.01 or greater than 1.0, and the level is defaulted to 0.10.
+
+Note that some devices require certain step / increment levels in volume adjustments.  For example, the Bose SoundTouch devices require step increments of 10 percent and will raise exceptions if not specified in those increments.  Consult your device manufacturer for their limitations and adjust accordingly.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will process the request.  
+- `level` - Level percentage to adjust the volume by. Default is 0.10 (e.g. 10 percent), range is 0.01 to 1.00 (e.g. 1 - 100 percent).
+  
+#### Example YAML
+Set volume step level to 20 percent, and increase / decrease the volume.
+```
+action: spotifyplus.volume_set_step
+data:
+  entity_id: media_player.spotifyplus_todd_l
+  level: 0.20
+
+action: media_player.volume_up
+data:
+  entity_id: media_player.spotifyplus_todd_l
+
+action: media_player.volume_down
+data:
+  entity_id: media_player.spotifyplus_todd_l
+```
 
 
 ## State Custom Variables

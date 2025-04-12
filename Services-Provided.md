@@ -92,10 +92,10 @@ The following custom services are provided by this integration.
 * [Search Playlists](#search-playlists)
 * [Search Shows](#search-shows)
 * [Search Tracks](#search-tracks)
+* [Trigger Scan Interval](#trigger-scan-interval)
 * [Unfollow Artists](#unfollow-artists)
 * [Unfollow Playlist](#unfollow-playlist)
 * [Unfollow Users](#unfollow-users)
-* [Volume Set Step Level](#volume-set-step-level)
 * [ZeroConf Device Connect](#zeroconf-device-connect)
 * [ZeroConf Device Disconnect](#zeroconf-device-disconnect)
 * [ZeroConf Device GetInformation](#zeroconf-device-getinformation)
@@ -4010,6 +4010,23 @@ result:
 ```
 
 
+# Trigger Scan Interval
+Triggers a scan interval sequence, which will update HA State values from content currently being played on the user's Spotify account.
+
+Use this service if you have external processes or automations that detect changes to the Spotify Player.  This service will then force the integration to immediately scan the Spotify Web API Player for updated player state.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+  
+#### Example YAML
+```
+service: spotifyplus.trigger_scan_interval
+data:
+  entity_id: media_player.spotifyplus_john_s
+```
+
+
 # Unfollow Artists
 Remove the current user as a follower of one or more artists.
 
@@ -4067,37 +4084,6 @@ service: spotifyplus.unfollow_users
 data:
   entity_id: media_player.spotifyplus_john_s
   ids: smedjan,3758dfdsfjk435hjk6k79lm0n3c4
-```
-
-
-## Volume Set Step Level
-
-Set level used for volume step services.
-
-A system log warning is issued if specified `level` value is less than 0.01 or greater than 1.0, and the level is defaulted to 0.10.
-
-Note that some devices require certain step / increment levels in volume adjustments.  For example, the Bose SoundTouch devices require step increments of 10 percent and will raise exceptions if not specified in those increments.  Consult your device manufacturer for their limitations and adjust accordingly.
-
-#### Parameters
-All parameters are required unless otherwise noted.
-- `entity_id` - Entity ID of the SpotifyPlus service that will process the request.  
-- `level` - Level percentage to adjust the volume by. Default is 0.10 (e.g. 10 percent), range is 0.01 to 1.00 (e.g. 1 - 100 percent).
-  
-#### Example YAML
-Set volume step level to 20 percent, and increase / decrease the volume.
-```
-action: spotifyplus.volume_set_step
-data:
-  entity_id: media_player.spotifyplus_todd_l
-  level: 0.20
-
-action: media_player.volume_up
-data:
-  entity_id: media_player.spotifyplus_todd_l
-
-action: media_player.volume_down
-data:
-  entity_id: media_player.spotifyplus_todd_l
 ```
 
 
