@@ -27,6 +27,8 @@ This page is fairly lengthy, so use the following index to get to where you want
     * [Turn Off Script](#turn-off-script)
     * [Spotify Polling Scan Interval](#spotify-polling-scan-interval)
     * [Always On](#always-on)
+    * [Auto Pause on Turn OFF](#auto-pause-on-turn-off)
+    * [Auto Resume on Turn ON](#auto-resume-on-turn-on)
   * [Integration Options - Player](#integration-options---player)
     * [Spotify Connect Device LoginId](#spotify-connect-device-loginid)
     * [Spotify Connect Device Username](#spotify-connect-device-username)
@@ -394,6 +396,30 @@ If enabled, the TURN_ON / TURN_OFF features of the media player are disabled and
 If disabled (default), the TURN_ON / TURN_OFF features of the media player are enabled and the corresponding `turn_on` / `turn_off` services may be called.  The Spotify Web API will only be polled when the player state is not set to OFF (e.g. ON, PLAYING, IDLE, etc).
 
 This option was introduced with integration v1.0.85.
+
+### Auto Pause on Turn OFF
+This option will automatically pause the Spotify Player when the media player is turned off.
+
+If enabled (default), a pause command is sent to the Spotify Web API to pause the player when the integration is turned off.
+
+If disabled, no commands are sent to the Spotify Web API to pause the player; Spotify will continue playing on the selected device until you pause / stop the player via an external player (e.g. Spotify Mobile, web, desktop, etc). Note that you cannot pause the player via an HA service call, as that will automatically turn the player back on.
+
+This option is only relevant if the player TURN_ON / TURN_OFF features are enabled.
+
+This option was introduced with integration v1.0.113.
+
+### Auto Resume on Turn ON
+This option will automatically resume the Spotify Player when the media player is turned on.
+
+If enabled (default), a resume command is sent to the Spotify Web API to resume the player when the integration is turned on.
+
+If disabled, no commands are sent to the Spotify Web API to resume the player.
+
+Note that this option is ignored for Google Chromecast devices, as they must always resume play when activated. This is because Chromecast devices do not use the Spotify Connect Zeroconf protocol to control the device. They use the Google Cast protocol, which involves sending a cast message to the device, which then starts a Spotify embedded client app on the device that will then control the player. The cast protocol requires that you resume play within a specified number of seconds on the selected device, otherwise the Spotify embedded client app times out and the activation of the device fails. The disabling of the resume play will work fine for other Spotify Connect Zeroconf device types (e.g. Sonos, Bose, Denon, etc).
+
+This option is only relevant if the player TURN_ON / TURN_OFF features are enabled.
+
+This option was introduced with integration v1.0.113.
 
 ### Integration Options - Player
 
