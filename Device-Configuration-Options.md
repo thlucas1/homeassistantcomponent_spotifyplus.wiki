@@ -291,6 +291,12 @@ _Figure 5b - Application Credential Remove Confirm Form_
 
 The SpotifyPlus Service Options Forms allow you to customize various aspects of the integration.  Adjust the settings to your taste.  The integration options span 2 different dialog forms, as there are quite a few options that are customizable.
 
+Integration options can be found under the Home Assistant `Settings \ Devices & Services` menu, then click on the `SpotifyPlus` integration.  The integration services screen looks like this (note that I have 2 SpotifyPlus service instances listed):
+
+<img src="images/DeviceConfig/IntegrationOptions.png?v01_20250415">  
+
+You then click on the `Configure` button next to the service whose options you want to adjust.
+
 ### Integration Options - Basic
 
 The Basic Options Form (Figure 6a) allows you to customize basic functionality of the integration.  Adjust the settings to your taste.  Click the `Next` button once you are finished to advance to the next options form, or the `X` button at the top right to cancel without saving.
