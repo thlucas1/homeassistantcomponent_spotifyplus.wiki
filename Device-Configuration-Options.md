@@ -34,6 +34,10 @@ This page is fairly lengthy, so use the following index to get to where you want
     * [Spotify Connect Device Username](#spotify-connect-device-username)
     * [Spotify Connect Device Password](#spotify-connect-device-password)
     * [Spotify Web Player Cookie Credentials SP_DC, SP_KEY](#spotify-web-player-cookie-credentials-sp_dc-sp_key)
+* [Integration Debugging](#integration-debugging)
+  * [Integration Debugging - Enable](#integration-debugging---enable)
+  * [Integration Debugging - Disable](#integration-debugging---disable)
+* [Integration Log Filtering](#integration-log-filtering)  
 * [Spotify Web Player Authentication Configuration](#spotify-web-player-authentication-configuration)
   * [Spotify Web Player Authentication Setup](#spotify-web-player-authentication-setup)
   * [Spotify Web Player Authentication Setup Verification](#spotify-web-player-authentication-setup-verification)
@@ -42,7 +46,6 @@ This page is fairly lengthy, so use the following index to get to where you want
 * [OAuth2 Token for TokenType=Authorization_Code Devices](#oauth2-token-for-tokentypeauthorization_code-devices)
   * [Python Environment Setup Instructions](#python-environment-setup-instructions)
   * [Token Creation Instructions](#token-creation-instructions)
-* [Integration Log Filtering](#integration-log-filtering)  
 * [librespot Device Support](#librespot-device-support)
   * [raspotify Service librespot Support](#raspotify-service-librespot-support)
   * [Snapcast Server librespot Support](#snapcast-server-librespot-support)
@@ -293,7 +296,7 @@ The SpotifyPlus Service Options Forms allow you to customize various aspects of 
 
 Integration options can be found under the Home Assistant `Settings \ Devices & Services` menu, then click on the `SpotifyPlus` integration.  The integration services screen looks like this (note that I have 2 SpotifyPlus service instances listed):
 
-<img src="images/DeviceConfig/IntegrationOptions.png?v01_20250415">  
+<img src="images/DeviceConfig/IntegrationOptions.png?v01_20250415a">  
 
 You then click on the `Configure` button next to the service whose options you want to adjust.
 
@@ -506,6 +509,47 @@ __Are My Credentials Setup Correctly?__
 Before verifying, the SpotifyPlus integration options must be saved; the integration will reload at that point, and subsequently updates its state.  
 
 To verify that your credentials are setup correctly, go to the HA `Settings \ Developer Tools \ States` UI and select the SpotifyPlus media player entry for the user. Look for a state attribute of `sp_user_has_web_player_credentials`, and ensure its value is `true`.  If the attribute value is `false`, then the credentials are NOT setup properly.
+
+
+## Integration Debugging
+Sometimes it is necessary to provide debug logs in order to diagnose a problem.  In these instances, the developer will ask you to turn on debugging while you run through steps to reproduce the problem.  This will generate a file of log entries that the developer can diagnose and try to figure out the problem.
+
+Note that debugging consumes extra resources and should be disabled after problem diagnosis is complete.  It can also increase response times, as well as slow the UI experience down.  It should only be enabled when absolutely necessary.
+
+Basic debugging can be enabled / disabled via the Home Assistant integration services page.  Integration options can be found under the Home Assistant `Settings \ Devices & Services` menu, then click on the `SpotifyPlus` integration.  The integration services page looks like this (note that I have 2 SpotifyPlus service instances listed).
+
+_Integration Services Page_
+<img src="images/DeviceConfig/IntegrationOptions.png?v01_20250415a">  
+
+### Integration Debugging - Enable
+
+From the integration services page (see above), click on the `Enable debug logging` in the left-hand menu to enable debugging.  
+
+The integration must be reloaded in order to capture its full state, as there are quite a few things that happen in the initialization phase that can affect functionality later.  To reload, click the 3 dots menu next to the desired integration service entry, and click `Reload` to force the service instance to restart.  You can also restart HA if you wish (reload service is faster though).
+
+Debug messages will then be written to the Home Assistant system log, with a log message type of `[DEBUG]`.  Generated messages will look similar (but not exactly like) the following:
+```
+2025-04-15 10:58:41.363 DEBUG (MainThread) [custom_components.spotifyplus] 'SpotifyPlus Username': Component async_setup_entry is creating SpotifyClient instance
+2025-04-15 10:58:41.367 DEBUG (MainThread) [custom_components.spotifyplus] 'SpotifyPlus Username': Component async_setup_entry is setting SpotifyClient AuthToken from OAuth2 session token
+2025-04-15 10:58:43.977 DEBUG (MainThread) [custom_components.spotifyplus] 'SpotifyPlus Username': Component async_setup_entry is creating the media player platform instance data object
+2025-04-15 10:58:43.978 DEBUG (MainThread) [custom_components.spotifyplus] 'SpotifyPlus Username': Component async_setup_entry is forwarding configuration entry setups to create the individual media player platforms
+2025-04-15 10:58:43.987 DEBUG (MainThread) [custom_components.spotifyplus] 'SpotifyPlus Username': MediaPlayer async_setup_entry is creating the SpotifyMediaPlayer instance
+2025-04-15 10:58:43.996 DEBUG (MainThread) [custom_components.spotifyplus] 'SpotifyPlus Username': MediaPlayer is setting supported features for Spotify Premium user
+2025-04-15 10:58:43.996 DEBUG (MainThread) [custom_components.spotifyplus] 'SpotifyPlus Username': MediaPlayer device polling is being enabled, as the device does not support websockets
+2025-04-15 10:58:44.014 DEBUG (MainThread) [custom_components.spotifyplus] 'SpotifyPlus Username': MediaPlayer async_setup_entry is adding SpotifyMediaPlayer instance entities to Home Assistant
+2025-04-15 10:58:44.014 DEBUG (MainThread) [custom_components.spotifyplus] 'SpotifyPlus Username': MediaPlayer async_setup_entry is storing the SpotifyMediaPlayer reference to hass.data[DOMAIN]
+2025-04-15 10:58:44.015 DEBUG (MainThread) [custom_components.spotifyplus] 'SpotifyPlus Username': MediaPlayer async_setup_entry complete
+2025-04-15 10:58:44.038 DEBUG (MainThread) [custom_components.spotifyplus] 'SpotifyPlus Username': Component async_setup_entry is complete
+... <truncated for brevity>
+```
+
+### Integration Debugging - Disable
+
+From the integration services page (see above), click on the `Disable debug logging` in the left-hand menu to enable debugging.  Home Assistant will then generate a debug log file and prompt you for a location to save the log file to.  You can then forward this file on to the developer for diagnosis.
+
+Be careful about attaching any log files to public internet forums!  Sometimes log files can contain confidential information about your environment that you don't want others to know (ip addresses, MAC information, user credentials, etc).
+
+Finally, the integration must be reloaded in order to fully release debugging resources.  To reload, click the 3 dots menu next to the desired integration service entry, and click `Reload` to force the service instance to restart.  You can also restart HA if you wish (reload service is faster though).
 
 
 ## Integration Log Filtering
