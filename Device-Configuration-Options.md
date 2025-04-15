@@ -296,7 +296,7 @@ The SpotifyPlus Service Options Forms allow you to customize various aspects of 
 
 Integration options can be found under the Home Assistant `Settings \ Devices & Services` menu, then click on the `SpotifyPlus` integration.  The integration services screen looks like this (note that I have 2 SpotifyPlus service instances listed):
 
-<img src="images/DeviceConfig/IntegrationOptions.png?v01_20250415a">  
+<img src="images/DeviceConfig/IntegrationOptions.png?v01_20250415b">  
 
 You then click on the `Configure` button next to the service whose options you want to adjust.
 
@@ -519,7 +519,7 @@ Note that debugging consumes extra resources and should be disabled after proble
 Basic debugging can be enabled / disabled via the Home Assistant integration services page.  Integration options can be found under the Home Assistant `Settings \ Devices & Services` menu, then click on the `SpotifyPlus` integration.  The integration services page looks like this (note that I have 2 SpotifyPlus service instances listed).
 
 _Integration Services Page_
-<img src="images/DeviceConfig/IntegrationOptions.png?v01_20250415a">  
+<img src="images/DeviceConfig/IntegrationOptions.png?v01_20250415b">  
 
 ### Integration Debugging - Enable
 
