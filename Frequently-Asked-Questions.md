@@ -8,6 +8,7 @@ Use the following index to quickly find what you are looking for.
 * [How do I find the device_id value required by various service calls?](#how-do-i-find-the-device_id-value-required-by-various-service-calls)
 * [How do I find the Spotify "Daily Mix n" playlist id?](#how-do-i-find-the-spotify-daily-mix-n-playlist-id)
 * [OAuth Redirect Errors - INVALID_CLIENT: Invalid client](#oauth-redirect-errors---invalid_client-invalid-client)
+* [How do I display special characters in Spotify Connect Device Names?](#how-do-i-display-special-characters-in-spotify-connect-device-names)
 
 
 ## How do I access dictionary items from a Service Response
@@ -246,4 +247,42 @@ service: spotifyplus.player_media_play_context
 data:
   entity_id: media_player.spotifyplus_john_s
   context_uri: spotify:playlist:37i9dQZF1E39DIjrju3A9t
+```
+
+
+## How do I display special characters in Spotify Connect Device Names?
+I ran across an issue today that a user was having trying to hide a Spotify Connect device name in the source list.  They specified the VISIBLE portion of the device name in the [Hide Source List Devices](/Device-Configuration-Options#hide-source-list-devices) integration configuration option.  The device was not being hidden though, as it contained a linefeed character (e.g. `0x0A`) at the end of the device name.  
+
+I have never seen a manufacturer use an unprintable character in the device name before.  This led to the question of how do I even display what character it IS using in the name that cannot be displayed.
+
+The solution was to use a JINJA2 template to display each device name, along with its hex representation.  The following code can be ran from the HA `Developer Tools \ Template` template editor; just change the `spotifyplus_username` to your SpotifyPlus entity_id.
+```
+{% set source_list = state_attr('media_player.spotifyplus_username','source_list') %}
+
+{% for source in source_list %}
+source = {{ source  }}
+   hex =  
+  {{- "" -}}
+  {%- for c in source -%}
+      {{ " " + "%02x" % c|ord }}
+  {%- endfor -%}
+{% endfor %}
+```
+
+This results in a template editor output of the following:
+```
+source = Bose-ST10-1
+   hex = 42 6f 73 65 2d 53 54 31 30 2d 31
+source = Bose-ST10-2
+   hex = 42 6f 73 65 2d 53 54 31 30 2d 32
+source = Echo Dot 01
+   hex = 45 63 68 6f 20 44 6f 74 20 30 31
+source = HAVM-SpotifyConnect
+   hex = 48 41 56 4d 2d 53 70 6f 74 69 66 79 43 6f 6e 6e 65 63 74
+source = Nest Audio 01
+   hex = 4e 65 73 74 20 41 75 64 69 6f 20 30 31
+source = Sonos 01
+   hex = 53 6f 6e 6f 73 20 30 31
+source = E-RSA-AES256-GCM-SHA384
+   hex = 45 2d 52 53 41 2d 41 45 53 32 35 36 2d 47 43 4d 2d 53 48 41 33 38 34 0a
 ```
