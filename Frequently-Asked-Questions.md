@@ -251,7 +251,7 @@ data:
 
 
 ## How do I display special characters in Spotify Connect Device Names?
-I ran across an issue today that a user was having trying to hide a Spotify Connect device name in the source list.  They specified the VISIBLE portion of the device name in the [Hide Source List Devices](./Device-Configuration-Options#hide-source-list-devices) integration configuration option.  The device was not being hidden though, as it contained a linefeed character (e.g. `0x0A`) at the end of the device name.  
+I ran across an issue today that a user was having trying to hide a Spotify Connect device name in the source list.  They specified the VISIBLE portion of the device name in the [Hide Source List Devices](Device-Configuration-Options#hide-source-list-devices) integration configuration option.  The device was not being hidden though, as it contained a linefeed character (e.g. `0x0A`) at the end of the device name.  
 
 I have never seen a manufacturer use an unprintable character in the device name before.  This led to the question of how do I even display what character it IS using in the name that cannot be displayed.
 
