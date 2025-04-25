@@ -441,7 +441,7 @@ If enabled (default), the source is automatically selected from the following or
 - SpotifyPlus configuration option default device, if there is one.
 - otherwise, source will not be set!
 
-If disabled, the source will be obtained from Spotify Player Playback state active device name / id.
+If disabled, the source will be obtained from Spotify Player Playback state active device name / id.  If there is no active Spotify Player device, then a source will not be selected.
 
 This option is only relevant if the player TURN_ON / TURN_OFF features are enabled.
 
