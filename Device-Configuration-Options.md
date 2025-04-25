@@ -29,6 +29,7 @@ This page is fairly lengthy, so use the following index to get to where you want
     * [Always On](#always-on)
     * [Auto Pause on Turn OFF](#auto-pause-on-turn-off)
     * [Auto Resume on Turn ON](#auto-resume-on-turn-on)
+    * [Auto Select Source on Turn ON](#auto-select-source-on-turn-on)
   * [Integration Options - Player](#integration-options---player)
     * [Spotify Connect Device LoginId](#spotify-connect-device-loginid)
     * [Spotify Connect Device Username](#spotify-connect-device-username)
@@ -429,6 +430,22 @@ Note that this option is ignored for Google Chromecast devices, as they must alw
 This option is only relevant if the player TURN_ON / TURN_OFF features are enabled.
 
 This option was introduced with integration v1.0.113.
+
+### Auto Select Source on Turn ON
+This option will automatically select the source device to transfer playback to (True) or not (False) when the media player is turned on.
+
+If enabled (default), the source is automatically selected from the following order:
+- Source at power on, if there is one (set in source_select if powered off).
+- Currently active Spotify Player source as determined by Spotify Web API PlayerState, if there is one.
+- Source at last power off, if there is one.
+- SpotifyPlus configuration option default device, if there is one.
+- otherwise, source will not be set!
+
+If disabled, the source will be obtained from Spotify Player Playback state active device name / id.
+
+This option is only relevant if the player TURN_ON / TURN_OFF features are enabled.
+
+This option was introduced with integration v1.0.116.
 
 ### Integration Options - Player
 
