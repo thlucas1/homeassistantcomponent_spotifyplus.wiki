@@ -307,7 +307,7 @@ The Basic Options Form (Figure 6a) allows you to customize basic functionality o
 
 _Figure 6a - SpotifyPlus Service Basic Options Form_  
 
-<img src="images/DeviceConfig/ServiceOptions_01_options_basic.png?v01_20250308">   
+<img src="images/DeviceConfig/ServiceOptions_01_options_basic.png?v01_20250425">   
   
 The following fields are available for this form:
 
