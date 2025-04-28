@@ -236,6 +236,8 @@ The following custom state variables have been added (see [_Figure 1_](#state-en
   Denotes if the source device is a Sonos brand device (true) or not (false).
 - `sp_device_is_chromecast`: Device Brand Chromecast Indicator  
   Denotes if the source device is a Google Chromecast device (true) or not (false).
+- `sp_device_is_restricted`: Device Restricted Indicator  
+  Denotes if the source device is considered a restricted device (true) or not (false) by the Spotify Web API.
 - `sp_device_music_source`: Device Music Source  
   Music source currently selected on the source device; brand specific value.
 - `sp_item_type`: Item Type  
