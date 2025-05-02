@@ -2724,6 +2724,14 @@ data:
   context_uri: spotify:album:6vc9OTcyd3hyzabCmsdnwE
   offset_position: 3
 ```
+Play the specified playlist, starting at the first track, on the "Nest Audio 01" device.
+```
+service: spotifyplus.player_media_play_context
+data:
+  entity_id: media_player.spotifyplus_john_s
+  context_uri: spotify:playlist:6M8n0Sp9895BXEE0MbGPde
+  device_id: "Nest Audio 01"
+```
 Play the specified playlist, starting at the specified track URI.  
 ```
 service: spotifyplus.player_media_play_context
