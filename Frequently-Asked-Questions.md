@@ -156,7 +156,7 @@ The following error message is displayed when trying to retrieve information fro
 The Spotify Developer Team deprecated (aka removed) the following functionality without any sort of warning or grace period.  This was announced on the Spotify Developer Forum Blog on Thursday November 27th 2024 (US Thanksgiving holiday - definitely not worth giving thanks for IMHO!) AFTER the changes were already implemented.  The Spotify Web API will no longer be able to access or use the following endpoints and functionality in third-party applications (SpotifyPlus being one of them):
 
 1. [Related Artists](https://developer.spotify.com/documentation/web-api/reference/get-an-artists-related-artists)
-2. [Recommendations](https://developer.spotify.com/documentation/web-api/reference/get-recommendations)
+2. [Recommendations](https://developer.spotify.com/documentation/web-api/reference/get-recommendations) `**`
 3. [Audio Features](https://developer.spotify.com/documentation/web-api/reference/get-audio-features)
 4. [Audio Analysis](https://developer.spotify.com/documentation/web-api/reference/get-audio-analysis)
 5. [Get Featured Playlists](https://developer.spotify.com/documentation/web-api/reference/get-featured-playlists)
@@ -167,6 +167,8 @@ The Spotify Developer Team deprecated (aka removed) the following functionality 
 What these changes mean for [SpotifyPlus Integration](https://github.com/thlucas1/homeassistantcomponent_spotifyplus/wiki) and [SpotifyPlus Card Dashboard](https://github.com/thlucas1/spotifyplus_card/wiki) users is that the corresponding functions that access the above features will no longer work, and in most case will return the `SAM1010E` error message.
 
 Unfortunately, this is out of my control as the Spotify developers just decided to make the change to their API without prior notice, and my (and many other) complaints fall on deaf ears.  Let's just say I lost a LOT of respect for the Spotify platform after over the past few days after realizing what they did and their lack of communication!
+
+`**` Functionality marked with a double asterisk cannot be restored by using the [Spotify Web Player Cookie Credentials SP_DC, SP_KEY](#spotify-web-player-cookie-credentials-sp_dc-sp_key) integration configuration options.  The Spotify developers have removed the functionality from their Spotify Web API for unauthorized applications.
 
 ### How do I fix it?
 Use the [Spotify Web Player Cookie Credentials SP_DC, SP_KEY](#spotify-web-player-cookie-credentials-sp_dc-sp_key) integration configuration options UI to configure support for Spotify Connect player control.  This will cause the integration to utilize the Spotify Web Player elevated access token for the functionality in question.
