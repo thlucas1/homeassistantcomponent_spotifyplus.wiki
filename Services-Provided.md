@@ -1808,7 +1808,7 @@ result:
 Get a list of the playlists owned or followed by the current Spotify user.
 
 > [!NOTE]
-> As of 2025/05/03, the Spotify team deprecated functionality for returning Spotify Algorithmic playlists (e.g. “Daily Mix 1”, “Discover Weekly”, and other “Made For You” playlists) entries in the favorite playlist results.  More information about the deprecated functionality can be found on the [FAQ wiki page](./Frequently-Asked-Questions/#sam1010e-deprecated-error-messages).  This functionality was originally deprecated by Spotify on 2024/11/27, but restored for the integration on 2025/02/22 when the [Spotify Web Player Cookie Credentials SP_DC, SP_KEY](#spotify-web-player-cookie-credentials-sp_dc-sp_key) integration options are configured.  
+> As of 2025/05/03, the Spotify team deprecated functionality for returning Spotify Algorithmic playlists (e.g. “Daily Mix 1”, “Discover Weekly”, and other “Made For You” playlists) entries in the favorite playlist results.  More information about the deprecated functionality can be found on the [FAQ wiki page](./Frequently-Asked-Questions/#sam1010e-deprecated-error-messages).  This functionality was originally deprecated by Spotify on 2024/11/27, but restored for the integration on 2025/02/22 when the [Spotify Web Player Cookie Credentials SP_DC, SP_KEY](#spotify-web-player-cookie-credentials-sp_dc-sp_key) integration options are configured.  As of 2025/05/03, the Spotify team deprecated the functionality again.
 
 Spotify Playlist folders cannot be listed, as they are not part of the Spotify Web API specification.
 
