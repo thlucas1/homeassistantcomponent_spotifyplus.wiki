@@ -3018,7 +3018,7 @@ was supplied, then it will attempt to stop play on the device if it's needed.  T
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
 - `device_id` - The id or name of the Spotify Connect Player device on which playback should be started/transferred.  If no device is specified, then the SpotifyPlus default device is activated.  For Sonos devices, use the device name instead of the device id.
-- `play` (optional) - True (default) to start playback on the new device; otherise, False to keep the current playback state on the existing device.
+- `play` (optional) - True (default) to start playback on the new device; otherise, False to keep the current playback state on the existing device.  This attribute is ignored for Google Cast devices, as the Cast protocol requires play to start in order to activate the device.
 - `delay` (optional) - Time delay (in seconds) to wait AFTER issuing the command to the player.  This delay will give the spotify web api time to process the change before another command is issued.  Default is 0.50; value range is 0 - 10.  
 - `refresh_device_list` (DEPRECATED) - no longer used, but left here to maintain compatibility.  
 - `force_activate_device` (optional) - True to issue a Spotify Connect Disconnect call prior to transfer, which will force the device to reconnect to Spotify Connect; otherwise, False to not disconnect. Default is True.  
