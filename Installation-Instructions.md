@@ -8,7 +8,7 @@ Both installation types are covered below.
 ## Requirements
 The following requirements must be met prior to installing the SpotifyPlus Integration.
 
-* A Spotify Premium account is recommended, but not required; Free accounts will work, but are limited just as they are in the Spotify official apps (see [limitations](./Home/#limitations) for more details).
+* A Spotify Premium account is recommended, but not required; Free accounts will work, but are extremely limited (see [limitations](./Home/#limitations) for more details).
 * Home Assistant 2024.10+ release. 
 
 
@@ -52,7 +52,3 @@ There is an extra SpotifyPlus configuration step for Chromecast environments, wh
 
 Check out the following wiki docs for more information:
 - [Google Chromecast Device Support](./Device-Configuration-Options#google-chromecast-device-support)
-
-
-## Extra Steps for Spotify FREE Accounts
-TODO UPDATE DOC
