@@ -44,8 +44,7 @@ Most configuration of the integration is done in the UI, but not ALL of it; chec
 There are a couple of extra SpotifyPlus configuration steps for Sonos environments.  Sonos devices are considered "restricted" by Spotify Connect, so they require more powerful authorization tokens to transfer playback / start playback of media.
 
 Check out the following wiki docs for more information:
-- [Spotify Web Player Cookie Credentials SP_DC, SP_KEY](#spotify-web-player-cookie-credentials-sp_dc-sp_key)
-- [OAuth2 Token for TokenType=Authorization_Code Devices](./Device-Configuration-Options#oauth2-token-for-tokentypeauthorization_code-devices)
+- [Spotify Desktop Player Authentication Configuration](./Device-Configuration-Options#spotify-desktop-player-authentication-configuration)
 
 
 ## Extra Steps for Chromecast Users
@@ -56,4 +55,4 @@ Check out the following wiki docs for more information:
 
 
 ## Extra Steps for Spotify FREE Accounts
-It is recommended that you use the [Spotify Web Player Cookie Credentials SP_DC, SP_KEY](#spotify-web-player-cookie-credentials-sp_dc-sp_key) integration configuration options UI to configure support for Spotify Connect player control.
+TODO UPDATE DOC
