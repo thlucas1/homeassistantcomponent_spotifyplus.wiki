@@ -2693,6 +2693,9 @@ Valid contexts are albums, artists & playlists - Audiobooks and Shows (aka podca
 
 This service will auto-power on the player if it is currently turned off.
 
+#### Limitations
+For Sonos devices, the tracks (up to 200 max) are loaded to a local queue on the Sonos device and played from there.  This can be a lengthy operation, depending on the number of tracks in the playlist.  It takes about 1 second to load 5 tracks, give or take based upon the speed of your network.  Note that Sonos local queue content that is currently playing will be different than what the Spotify Web API is currently reporting as playing.  
+
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
@@ -2764,7 +2767,7 @@ This service simply calls the `GetTrackFavorites` method to retrieve the current
 This service will auto-power on the player if it is currently turned off.
 
 #### Limitations
-For Sonos devices, the tracks (up to 200 max) are loaded to a local queue on the Sonos device and played from there.  This can be a lengthy operation, depending on the number of track favorites that you have.  It takes about 1 second to load 5 tracks, give or take based upon the speed of your network.
+For Sonos devices, the tracks (up to 200 max) are loaded to a local queue on the Sonos device and played from there.  This can be a lengthy operation, depending on the number of track favorites that you have.  It takes about 1 second to load 5 tracks, give or take based upon the speed of your network.  Note that Sonos local queue content that is currently playing will be different than what the Spotify Web API is currently reporting as playing.  
 
 #### Parameters
 All parameters are required unless otherwise noted.
@@ -2792,6 +2795,9 @@ Start playing one or more tracks on a Spotify Connect device.
 Valid contexts are albums, artists & playlists - Audiobooks and Shows (aka podcasts) are currently not supported (Spotify Web API limitation).
 
 This service will auto-power on the player if it is currently turned off.
+
+#### Limitations
+For Sonos devices, the tracks (up to 200 max) are loaded to a local queue on the Sonos device and played from there.  This can be a lengthy operation, depending on the number of tracks that you specify.  It takes about 1 second to load 5 tracks, give or take based upon the speed of your network.  Note that Sonos local queue content that is currently playing will be different than what the Spotify Web API is currently reporting as playing.  
 
 #### Parameters
 All parameters are required unless otherwise noted.
