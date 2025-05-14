@@ -41,10 +41,13 @@ Most configuration of the integration is done in the UI, but not ALL of it; chec
 
 
 ## Extra Steps for Sonos Users
-There are a couple of extra SpotifyPlus configuration steps for Sonos environments.  Sonos devices are considered "restricted" by Spotify Connect, so they require more powerful authorization tokens to transfer playback / start playback of media.
+There are a couple of extra SpotifyPlus configuration steps for Sonos environments.  Sonos devices are considered "restricted" by Spotify Connect, so they require a more powerful authorization token to transfer playback to the device.
 
 Check out the following wiki docs for more information:
 - [Spotify Desktop Player Authentication Configuration](./Device-Configuration-Options#spotify-desktop-player-authentication-configuration)
+
+#### Limitations
+For Sonos devices, all content is played on the device using the local queue when the play context / tracks services are called.  The local queue content that is currently playing will be different than what the Spotify Web API is currently reporting as playing.  Unfortunately, Spotify developers disabled the ability to play context / tracks under Spotify control for Sonos devices!
 
 
 ## Extra Steps for Chromecast Users
