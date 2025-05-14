@@ -784,7 +784,7 @@ With this format, you can add as many user credentials that you need.
 
 The following topics discuss how to generate the `credentials.json` file for various applications that utilize librespot.
 
-
+ 
 ### raspotify Service librespot Support
 The `raspotify` Service uses librespot to authenticate to Spotify and control the player.  The service must be ran in "discovery mode", which will advertise itself as a Spotify Connect device to the local network (e.g. `#LIBRESPOT_DISABLE_DISCOVERY=off`).  This means that you cannot use the following options in the service configuration: `LIBRESPOT_USERNAME`, `LIBRESPOT_PASSWORD`.  If configured correctly, you should see the line `Zeroconf server listening on 0.0.0.0:nnnn` in the raspotify service logs (`nnnn` is the LIBRESPOT_ZEROCONF_PORT port).
 
