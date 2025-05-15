@@ -50,8 +50,8 @@ Check out the following wiki docs for more information:
 For Sonos devices, all content is played on the device using the local queue when the play context / tracks services are called.  The local queue content that is currently playing will be different than what the Spotify Web API is currently reporting as playing.  Unfortunately, Spotify developers disabled the ability to play context / tracks under Spotify control for Sonos devices!
 
 
-## Extra Steps for Chromecast Users
-There is an extra SpotifyPlus configuration step for Chromecast environments, which enables HA to transfer playback to idle Chromecast devices as well as support multiple Spotify user accounts.  
+## Extra Steps for Google Chromecast Users
+There is an extra SpotifyPlus configuration step for Google Chromecast environments, which enables HA to transfer playback to idle Chromecast devices as well as support multiple Spotify user accounts.  
 
 Check out the following wiki docs for more information:
 - [Google Chromecast Device Support](./Device-Configuration-Options#google-chromecast-device-support)
