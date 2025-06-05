@@ -131,7 +131,9 @@ Note that `encrypt=true` option cannot be specified for Home Assistant tracing c
 
 Restart Home Assistant, waiting for the "Home Assistant has started" message to appear in the browser window (e.g. restarted fully).  This will allow the integration you are tracing time to fully start.
 
-This should generate a new trace file(s) in the config folder with a date stamp suffix (e.g. `/config/smartinspect-yyyy-mm-dd-hh-mm-ss.sil`).  I will then ask you to send me that file(s) for diagnosis.
+This should generate a new trace file(s) in the config folder with a date stamp suffix (e.g. `/config/smartinspect-yyyy-mm-dd-hh-mm-ss.sil`).  
+
+At this point, you should run through the steps that are causing the issue / failure.  This will log trace information leading up to and including the failure point.  I will then ask you to send me the trace file(s) for diagnosis.
 
 > [!WARNING]
 > The resulting logs could contain sensitive information that is logged by the integration: login credentials, authentication tokens, etc.  Just be aware of this prior to sending me the file; DO NOT ATTACH TO A PUBLIC FORUM!
