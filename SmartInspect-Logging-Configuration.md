@@ -16,7 +16,7 @@ SmartInspect logging is controlled for the integration by creating a configurati
 SmartInspect logging CANNOT log data from other applications or Home Assistant base code.  The information logged by the integration is controlled by lines of code embedded in the integration source code.  It's the same thing as using a standard Python logger - it won't log anything unless you tell it to via coding.
 
 > [!WARNING]
-> The resulting logs could contain sensitive information that is logged by the integration: login credentials, authentication tokens, etc.  Just be aware of this prior to attaching the file to a public forum.  Note that `encrypt=false` option must be specified, as encryption is only supported for single-threaded processes.
+> The resulting logs could contain sensitive information that is logged by the integration: login credentials, authentication tokens, etc.  Just be aware of this prior to attaching the file to a public forum.  Note that encryption options are not supported when used with Home Assistant, as encryption is only supported for single-threaded processes.
 
 ## SmartInspect Redistributable Console Viewer
 
@@ -54,8 +54,6 @@ Using your editor of choice, create a new file in the HA configuration folder pa
 Connections = tcp(host=192.168.1.1,port=4228,timeout=30000,reconnect=true,reconnect.interval=10s,async.enabled=false)
 ; - Log to a file, keeping 3 days worth of logs, with a new log file created each day.
 ;Connections = file(filename="/config/smartinspect.sil", rotate=daily, maxparts=3, append=true)
-; - Log to an unencrypted file, keeping 3 days worth of logs, with a new log file created each day.
-;Connections = file(filename="/config/smartinspectUnEncrypted.sil", rotate=daily, maxparts=3, append=true)
 ; - Log to SmartInspect Console Viewer AND to a local log file.
 ;Connections = tcp(host=192.168.1.1,port=4228,timeout=5000,reconnect=true,reconnect.interval=10s,async.enabled=false), file(filename="/config/smartinspect.sil",rotate=daily,maxparts=3,append=true)
 
@@ -77,20 +75,6 @@ SessionDefaults.ColorBG = 0xFFFFFF
 ;Session.Main.Active = True
 ;Session.Main.Level = Verbose
 ;Session.Main.ColorBG = 0xFFFFFF
-
-; configure SoundTouchPlus integration sessions.
-Session.custom_components.soundtouchplus.ColorBG = 0x1AAE54
-Session.custom_components.soundtouchplus.config_flow.ColorBG = 0x1AAE54
-Session.custom_components.soundtouchplus.media_player.ColorBG = 0x40A9FB
-
-; configure bosesoundtouchapi package sessions.
-Session.bosesoundtouchapi.soundtouchdiscovery.ColorBG = 0xFBD340
-Session.bosesoundtouchapi.websockets.soundtouchwebsocket.ColorBG = 0xFBD340
-
-; configure SpotifyPlus integration sessions.
-Session.custom_components.spotifyplus.ColorBG = 0x1AAE54
-Session.custom_components.spotifyplus.config_flow.ColorBG = 0x1AAE54
-Session.custom_components.spotifyplus.media_player.ColorBG = 0x40A9FB
 ```
 
 The settings (as listed above) tell SmartInspect to route all logging activity to an SI Console viewer that is running on a Windows OS machine IP address of 192.168.1.1.  Tracing is enabled (e.g. `Enabled=True`) with a verbose logging level (e.g. `Level=Verbose`).
@@ -127,7 +111,7 @@ Using your editor of choice, create a new file in the HA configuration folder pa
 ; - SoundTouchPlus
 
 ; SmartInspect Logging output settings.
-; - Log to an unencrypted file, keeping 3 days worth of logs, with a new log file created each day.
+; - Log to a file, keeping 3 days worth of logs, with a new log file created each day.
 Connections = file(filename="/config/smartinspect.sil", rotate=daily, maxparts=3, append=true)
 
 ; SmartInspect Logging Configuration General settings.
@@ -143,7 +127,7 @@ SessionDefaults.Level = Verbose
 SessionDefaults.ColorBG = 0xFFFFFF
 ```
 
-Note that `encrypt=true` option cannot be specified for Home Assistant tracing, as encryption is only supported for single-threaded processes.
+Note that `encrypt=true` option cannot be specified for Home Assistant tracing connections, as encryption is only supported for single-threaded processes.
 
 Restart Home Assistant, waiting for the "Home Assistant has started" message to appear in the browser window (e.g. restarted fully).  This will allow the integration you are tracing time to fully start.
 
