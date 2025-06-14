@@ -119,7 +119,7 @@ Artist Albums: {{"\n"}}
 
 
 ## OAuth Redirect Errors - INVALID_CLIENT: Invalid client
-This error can occur sometimes when initially installing the [SpotifyPlus Integration](https://github.com/thlucas1/homeassistantcomponent_spotifyplus/wiki) (it can also occur for the HA Spotify Integration).  I believe it's due to a malformed Redirect URI value in the Spotify Developer Application details.
+This error can occur sometimes when initially installing the [SpotifyPlus Integration](https://github.com/thlucas1/homeassistantcomponent_spotifyplus/wiki) (it can also occur for the HA Spotify Integration).  I believe it's either due to a malformed Redirect URI value in the Spotify Developer Application details, or when something doesn't get cleaned up correctly during the integration uninstall process.
 
 To fix this, you need to do ALL of the following:
 1) verify that the `https://my.home-assistant.io/redirect/oauth` uri is listed in the [Spotify Developer Application](https://developer.spotify.com/dashboard) settings "Redirect URIs" list.  This is an internal url that Home Assistant uses to intercept the OAuth2 request redirect result.  The entry must be listed exactly as it is spelled (case-sensitive), and without the ending slash.  
