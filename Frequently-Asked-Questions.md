@@ -128,6 +128,8 @@ To fix this, you need to do ALL of the following:
 
 3) Open the [Spotify Web Player](https://open.spotify.com) in a new browser window and logout of Spotify.  This will force you into a logon screen the next time you try to authorize the OAuth request.
 
+4) Restart Home Assistant.  After HA is restarted, force a browser refresh to clear any system cache entries.  You might also clear the browser cache as well, to be on the safe side.  HA does some weird things with cache, and it's better to ensure that the cache is fully cleared before trying to reauthenticate the OAuth Application Credentials.
+
 
 ## How can I play music on my Chromecast Devices?
 Follow the [SpotifyPlus Device Configuration - Google Chromecast Device Support](Device-Configuration-Options#google-chromecast-device-support) instructions to setup your Spotify Web Player Authentication Credentials token.
