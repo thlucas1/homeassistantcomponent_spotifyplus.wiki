@@ -2696,16 +2696,21 @@ This service will auto-power on the player if it is currently turned off.
 #### Limitations
 For Sonos devices, the tracks (up to 200 max) are loaded to a local queue on the Sonos device and played from there.  This can be a lengthy operation, depending on the number of tracks in the playlist.  It takes about 1 second to load 5 tracks, give or take based upon the speed of your network.  Note that Sonos local queue content that is currently playing will be different than what the Spotify Web API is currently reporting as playing.  
 
+For Sonos devices that have shuffle enabled, the first item of the first context uri will always 
+be played first; subsequent items will be played in shuffled order.  This is due to the way the Sonos local queue is used to play the context uri items.
+
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
 - `context_uri` - Spotify URI (or URL) of the context to play.  Valid contexts are albums, artists & playlists.  Example: "spotify:album:6vc9OTcyd3hyzabCmsdnwE", "https://open.spotify.com/playlist/4ufyQwaLq1MR49KvGRCNAo".
-- `offset_uri` - Indicates from what Uri in the context playback should start.  Only available when contextUri corresponds to an artist, album or playlist.  The offsetPosition parameter will be used if this value is null.  Example: "spotify:track:1301WleyT98MSxVHPZCA6M"  
-- `offset_position` - Indicates from what position in the context playback should start.  The value is zero-based, and can't be negative.  Only available when contextUri corresponds to an album or playlist.  Example: 3
+- `offset_uri` - Indicates from what Uri in the context playback should start.  Only available when contextUri corresponds to an artist, album or playlist.  The offsetPosition parameter will be used if this value is null.  This value is ignored if the `shuffle` argument is True.  Example: "spotify:track:1301WleyT98MSxVHPZCA6M"  
+- `offset_position` - Indicates from what position in the context playback should start.  The value is zero-based, and can't be negative.  Only available when contextUri corresponds to an album or playlist.  This value is ignored if the `shuffle` argument is True.  Example: 3
 - `position_ms` - The position (in milliseconds) to seek to; must be a positive number.  Passing in a position that is greater than the length of the track will cause the player to start playing the next track.  Example: 0
 - `device_id` - The id of the device this command is targeting.  If not supplied, the user's currently active device is the target.  If no device is active (or an "*" is specified), then the SpotifyPlus default device is activated.
 - `delay` (optional) - Time delay (in seconds) to wait AFTER issuing the command to the player.  This delay will give the spotify web api time to process the change before another command is issued.  Default is 0.50; value range is 0 - 10.  
 - `resolve_device_id` (DEPRECATED) - no longer used, but left here to maintain compatibility.  
+- `shuffle` (optional) - True to enable player shuffle mode; False to disable player shuffle mode; 
+None to use current player shuffle mode.  Default is None.  
   
 #### Example YAML
 Play the specified album, starting at the first track (zero offset) on the SpotifyPlus default device. 
@@ -2807,6 +2812,8 @@ All parameters are required unless otherwise noted.
 - `device_id` - The id of the device this command is targeting.  If not supplied, the user's currently active device is the target.  If no device is active (or an "*" is specified), then the SpotifyPlus default device is activated.
 - `delay` (optional) - Time delay (in seconds) to wait AFTER issuing the command to the player.  This delay will give the spotify web api time to process the change before another command is issued.  Default is 0.50; value range is 0 - 10.  
 - `resolve_device_id` (DEPRECATED) - no longer used, but left here to maintain compatibility.  
+- `shuffle` (optional) - True to enable player shuffle mode; False to disable player shuffle mode; 
+None to use current player shuffle mode.  Default is None.  
   
 #### Example YAML
 Play the specified tracks.
