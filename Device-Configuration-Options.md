@@ -580,6 +580,8 @@ The following behavior will occur if the authentication configuration is not com
 #### Python Environment Setup Instructions
 Use any of the following operating-specific instructions to create a new virtual environment for Python on your machine.  This assumes that you already have Python 3.11 (or greater) installed and configured correctly.  Note that the script requires Python 3.11 or greater.  
 
+If you are new to Python, have a look at the [Installing Python from python.org](https://pythontest.com/python/installing-python-3-11/) tutorial on the pythontest.com web-site.
+
 ##### Windows
 1) open a new MS-DOS prompt window (e.g. cmd.exe) using Administrator privileges. 
 > [!NOTE]
