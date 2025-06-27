@@ -25,7 +25,7 @@ The following limitations are imposed if you choose to install the SpotifyPlus I
 * A Spotify Premium level membership is recommended in order to fully control the Spotify Player (e.g. pause, resume, volume changes, etc) as well as retrieve player queue info.  
 
 * A Spotify Free level membership comes with limitations when accessing the Spotify Player.  
-  - You must basically control play from a Spotify Application (e.g. mobile, desktop, web).
+  - You must control play from a Spotify Application (e.g. mobile, desktop, web).
   - All player media controls are disabled: Pause, Resume, Next Track, Previous Track, Shuffle, Repeat, Volume up / down / mute.
   - Items cannot be added to the Player Queue.
   - Player Queue cannot be displayed.
