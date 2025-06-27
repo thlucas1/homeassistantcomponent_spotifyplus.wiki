@@ -203,6 +203,8 @@ Note that the following tests will not cause the instance name to appear in the 
 
 ## DNS-SD Service Browse - Google Cast
 
+The Chromecast zeroconf protocol registers both `_googlecast` and `_googlezone` entries, though the `_googlezone` is only used for group syncronization (I think).
+
 So let's explore what Google Chromecast devices can be discovered on our network.  
 
 To do this, we will issue a DNS-SD command to browse for all services that support the Google Cast Zeroconf API.  
