@@ -448,7 +448,7 @@ The Player Options Form (Figure 6b) allows you to customize Spotify Connect Play
 
 _Figure 6b - SpotifyPlus Service Player Options Form_  
 
-<img src="images/DeviceConfig/ServiceOptions_02_options_player.png?v01_20250308">   
+<img src="images/DeviceConfig/ServiceOptions_02_options_player.png?v01_20250712">   
   
 The following fields are available for this form:
 
