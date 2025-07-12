@@ -444,7 +444,7 @@ This option was introduced with integration v1.0.116.
 
 ### Integration Options - Player
 
-The Player Options Form (Figure 6b) allows you to customize Spotify Connect Player functionality of the integration.  Adjust the settings to your taste.  Click the `Save` button once you are finished to save your changes, or the `X` button at the top right to cancel without saving.
+The Player Options Form (Figure 6b) allows you to customize Spotify Connect Player functionality of the integration.  Adjust the settings to your taste.  Click the `Save` button once you are finished to save your changes, or the `X` button at the top left to cancel without saving.
 
 _Figure 6b - SpotifyPlus Service Player Options Form_  
 
