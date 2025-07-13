@@ -2696,8 +2696,9 @@ This service will auto-power on the player if it is currently turned off.
 #### Limitations
 For Sonos devices, the tracks (up to 200 max) are loaded to a local queue on the Sonos device and played from there.  This can be a lengthy operation, depending on the number of tracks in the playlist.  It takes about 1 second to load 5 tracks, give or take based upon the speed of your network.  Note that Sonos local queue content that is currently playing will be different than what the Spotify Web API is currently reporting as playing.  
 
-For Sonos devices that have shuffle enabled, the first item of the first context uri will always 
-be played first; subsequent items will be played in shuffled order.  This is due to the way the Sonos local queue is used to play the context uri items.
+For Sonos devices that have shuffle enabled, the first item of the first context uri will always be played first; subsequent items will be played in shuffled order.  This is due to the way the Sonos local queue is used to play the context uri items.
+
+A `Player command failed: Restriction violated` error will occur if the `offset_position` value exceeds the number of items in the context.  For example, if there are 500 entries in the playlist context and you specify 501 for the `offset_position` value.
 
 #### Parameters
 All parameters are required unless otherwise noted.
