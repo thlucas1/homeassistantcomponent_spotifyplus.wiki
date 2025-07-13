@@ -2698,7 +2698,9 @@ For Sonos devices, the tracks (up to 200 max) are loaded to a local queue on the
 
 For Sonos devices that have shuffle enabled, the first item of the first context uri will always be played first; subsequent items will be played in shuffled order.  This is due to the way the Sonos local queue is used to play the context uri items.
 
-A `Player command failed: Restriction violated` error will occur if the `offset_position` value exceeds the number of items in the context.  For example, if there are 500 entries in the playlist context and you specify 501 for the `offset_position` value.
+A `Player command failed: Restriction violated` error will occur if the `offset_position` value exceeds the number of items in the context.  For example, if there are 500 entries in the playlist context and you specify 501 for the `offset_position` value.  
+
+A `Can't have offset for context type: ARTIST` error will occur if the `offsetPosition` or `offsetUri` argument is specified for an artist context.  
 
 #### Parameters
 All parameters are required unless otherwise noted.
