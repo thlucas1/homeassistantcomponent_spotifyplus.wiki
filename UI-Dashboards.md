@@ -497,7 +497,7 @@ Displays the Spotify Recently Played list for a given SpotifyPlus media player.
 This will allow you to select a recently played item for play on the media player by tapping on a track image.  
 
 ### How it Looks
-<img src="images/UIDashboards/Template_Recently_Played_List.png?v01_20250720">   
+<img src="images/UIDashboards/Template_Recently_Played_List.jpg?v01_20250720">   
 
 ### How it Works
 A template trigger is defined (via `configuration.yaml`) that will fire when the integration updates its `media_content_id` attribute (e.g. a Spotify track uri value).  The integration updates this attribute whenever the current track ends, and a new track begins.
