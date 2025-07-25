@@ -1074,83 +1074,24 @@ Use the following checklist when updating your Spotify Password.  These are vari
 The following tries to document solutions to various common problems that arise when using devices that utilize Spotify Connect functionality.
 
 ### Disappearing Device ID's
-Regardless of whether you have a dynamic or static device id, the device id WILL disappear from the Spotify Web API available device list once the session or application has been shut down or a period of inactivity has passed (e.g. approximately 10 minutes).  In this case, you need a way of "waking up" the device so that a Spotify Connect client will re-add it to the active device list.
+Regardless of whether you have a dynamic or static device id, the device id WILL disappear from the Spotify Web API available device list (for some manufacturers) once the session or application has been shut down or a period of inactivity has passed (e.g. approximately 10 minutes).  In this case, you need a way of "waking up" the device so that a Spotify Connect client will re-add it to the active device list.
+
+Note that Google Cast devices do not stay in the device list unless they are currently the active player; they will be awakened automatically when a transfer of playback is performed.
 
 #### Requirements
-- [SpotifyPlus integration (>= 1.0.28) is installed](Device-Configuration-Options#pre-installation-requirements) and properly configured.  
+- [SpotifyPlus integration (>= 1.0.175) is installed](Device-Configuration-Options#pre-installation-requirements) and properly configured.  
 - the device in question natively supports the Spotify Connect ZeroConf API.  You will need to consult the manufacturer specifications of the device to determine if it supports Spotify Connect or not.
 - It is recommended that you assign static ip addresses (via router DHCP reservation) to each of your Spotify Connect devices if you have not done so already.
-- ensure you have the Spotify Connect Device [Username](./Device-Configuration-Options#spotify-connect-device-username) and [Password](./Device-Configuration-Options#spotify-connect-device-password) values set.
 
-__The Solution (for ALL devices)__  
-The easiest way to solve this is to utilize the [Player Activate Devices](./Services-Provided#player-activate-devices) service.  This service activates all static Spotify Connect player devices, and (optionally) switches the active user context to the current user context.  Note that this will disconnect other users from all spotify connect player devices defined to the local network.
+__The Solution__  
+Use the [Player Transfer Playback](Services-Provided#player-transfer-playback) service to automatically re-activate the device.  Use `play: false` if you want to re-activate the device without resuming play.
 
-__Example YAML__
-```
-service: spotifyplus.player_activate_devices
-data:
-  entity_id: media_player.spotifyplus_john_s
-  verify_user_context: true
-  delay: 0.5
-```
+Once the service call completes, the device should appear in the device list of the Spotify Connect player client.
 
-__The Solution (for INDIVIDUAL devices)__  
-Prior to re-connecting, we must discover details of the device using the [SpotifyPlus ZeroConf Discover Devices](Services-Provided#zeroconf-discover-devices) service.  This will return the various details that are used to call the ZeroConf Connect service, namely the ip address, port, and CPath of the device.  Use the following service call to get that information:
-```
-service: spotifyplus.zeroconf_discover_devices
-data:
-  entity_id: media_player.YOUR_SPOTIFYPLUS_ENTITY_ID
-  timeout: 2
-```
-This will generate a similar response like the following (abbreviated for brevity) for each device that supports Spotify Connect on your local network.  In this example, I am only listing one device (my Bose ST-10):
-```
-user_profile:
-  display_name: John Smith
-  email: jsmith@maildomain.com
-  id: 3758dfdsfjk435hjk6k79lm0n3c4
-  product: premium
-  ...
-result:
-  - DeviceName: Bose-ST10-1
-    HostIpv4Address: 192.168.1.81
-    HostIpPort: 8200
-    SpotifyConnectCPath: /zc
-    SpotifyConnectVersion: "1.0"
-...
-```
-The key pieces of information that we want are:
-- `HostIpv4Address` - IPV4 address at which the Spotify Connect Zeroconf API can be reached on the Spotify Connect device (e.g. '192.168.1.81').
-- `HostIpPort` - Port number at which the Spotify Connect Zeroconf API can be reached on the Spotify Connect device (e.g. 8200).
-- `SpotifyConnectCPath` - Spotify Connect Zeroconf API CPath property value (e.g. '/zc').
-- `SpotifyConnectVersion` - Spotify Connect Zeroconf API version number that the device supports (e.g. '1.0').
-
-Armed with these four values, we can then issue a call to the [SpotifyPlus ZeroConf Connect](Services-Provided#zeroconf-device-connect) service to re-connect the device.  In summary, this service causes the device to re-authenticate to Spotify Connect using supplied user credentials.  You can also perform a user account switch if you have multiple Spotify accounts in play.  
-
-Use the following service call to re-connect the device.  Note that you will need to change the `entity_id`, `host_ipv4_address`, `host_ip_port`, `cpath`, `version` to the equivalent values returned from the `zeroconf_discover_devices` call.  You will also need to supply your Spotify user credentials (`username`, `password`) that you use to login to Spotify with.
-
-The example for my Bose ST-10 looks like this:
-```
-service: spotifyplus.zeroconf_device_connect
-data:
-  entity_id: media_player.YOUR_SPOTIFYPLUS_ENTITY_ID
-  host_ipv4_address: 192.168.1.81
-  host_ip_port: 8200
-  cpath: "/zc"
-  version: "1"
-  use_ssl: false
-  username: yourusername@mail.com
-  password: yourpassword
-  pre_disconnect: true
-  verify_device_list_entry: true
-```
-
-Once the `zeroconf_device_connect` completes, the device should appear in the device list of the Spotify Connect player client.
-
-You can then issue a call to the [Transfer Playback Service](Services-Provided#player-transfer-playback) to transfer play to the Spotify Connect Player device name, like so:
 ```
 service: spotifyplus.player_transfer_playback
 data:
   entity_id: media_player.YOUR_SPOTIFYPLUS_ENTITY_ID  
-  device_id: "Bose-ST10-1"  # Could also use device id if you want
+  device_id: "Bose-ST300"  # Could also use device id if you want
   play: true
 ```
