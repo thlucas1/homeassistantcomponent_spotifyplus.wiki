@@ -1095,3 +1095,13 @@ data:
   device_id: "Bose-ST300"  # Could also use device id if you want
   play: true
 ```
+
+Another alternative is to use the [Get Spotify Connect Device](Services-Provided#get-spotify-connect-device) service, which will get information about a specific Spotify Connect player device and (optionally) activate the device if it requires it.
+
+```
+service: spotifyplus.get_spotify_connect_device
+data:
+  entity_id: media_player.YOUR_SPOTIFYPLUS_ENTITY_ID
+  device_value: Bose-ST300  # Could also use device id if you want
+  activate_device: true  
+```
