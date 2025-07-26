@@ -283,7 +283,7 @@ The following are some examples of playing various Spotify content.
 ## Search Media
 It is suggested that you utilize the various search custom services for searching Spotify catalog content, as they return much more detailed information.  The `search_media` service simply returns a list of HA `Broswmedia` objects of basic data (e.g. Title, Id, and Image URL).
 
-Search results are limited to 5 matches per media type.
+Search results are limited to 10 matches per media type.
 
 You can narrow down your search using field filters as part of the `search_query` argument. The available filters are album, artist, track, year, upc, tag:hipster, tag:new, isrc, and genre. Each field filter only applies to certain result types.
 
