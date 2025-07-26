@@ -299,8 +299,8 @@ See examples below for various search types.
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
 - `search_query` - Criteria used to search the Spotify catalog.
-- `media_content_type` - not used.
-- `media_content_id` - not used.
+- `media_content_type` (optional) - not used.
+- `media_content_id` (optional)- not used.
 - `media_filter_classes` - A dictionary of HA media classes to search for.  note that Spotify only contains seven major media types that are searchable.  The following HA `MediaClass` types are recognized by the integration (all others are ignored):
   - album - Spotify Album content.
   - artist - Spotify Artist content.
