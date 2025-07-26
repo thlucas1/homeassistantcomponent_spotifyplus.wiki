@@ -1,12 +1,14 @@
 The following enhancements were made to built-in services that are supported by the HA Media Player platform.  
 
 - [SpotifyWebApiPython Library](#spotifywebapipython-library)
+- [Browse Media](#browse-media)
 - [Player Status](#player_status)
 - [Player Idling](#player-idling)
 - [Play Media (Enqueue Support)](#play-media-enqueue)
-  - [Play By Content Type](#play-media-content-types)
+  * [Play By Content Type](#play-media-content-types)
+- [Search Media](#search-media)
 - [Turn On / Turn Off](#turn-on--turn-off)
-* [Volume Set Step Level](#volume-set-step-level)
+- [Volume Set Step Level](#volume-set-step-level)
 - [State Custom Variables](#state-custom-variables)
 
 The integration also supports a number of custom services.  Check out the [Services Provided](./Services-Provided) wiki document for a complete list.
@@ -36,6 +38,105 @@ The following HA media player standard features are supported by this integratio
 The integration uses the [SpotifyWebApiPython library](https://github.com/thlucas1/SpotifyWebApiPython) to interface with the Spotify Web API for playback control and data gathering.  The [Spotipy library](https://github.com/spotipy-dev/spotipy) is no longer used.
 
 
+## Browse Media
+It is suggested that you utilize the various custom services for browsing Spotify Catalog content, as they return much more detailed information.  The `browse_media` service simply returns an HA `Broswmedia` object of basic data (e.g. Title, Id, and Image URL).
+
+The following are some examples of broswing various Spotify content.  
+
+* Album
+  ```
+  service: media_player.browse_media
+  data:
+    entity_id: media_player.spotifyplus_john_s
+    media_content_type: album
+    media_content_id: spotify:album:0LhYYU14RU6IPQ9vVMu3Yk
+  ```
+
+* Artist
+  ```
+  service: media_player.browse_media
+  data:
+    entity_id: media_player.spotifyplus_john_s
+    media_content_type: artist
+    media_content_id: spotify:artist:6kFLnclYFc3gzpNt13wim5
+  ```
+
+* Playlist
+  ```
+  service: media_player.browse_media
+  data:
+    entity_id: media_player.spotifyplus_john_s
+    media_content_type: playlist
+    media_content_id: spotify:playlist:5v5ETK9WFXAnGQ3MRubKuE
+  ```
+
+* Track
+  ```
+  service: media_player.browse_media
+  data:
+    entity_id: media_player.spotifyplus_john_s
+    media_content_type: track
+    media_content_id: spotify:track:6zd8T1PBe9JFHmuVnurdRp
+  ```
+
+* Show (aka. Podcast)
+  ```
+  service: media_player.browse_media
+  data:
+    entity_id: media_player.spotifyplus_john_s
+    media_content_type: show
+    media_content_id: spotify:show:6kAsbP8pxwaU2kPibKTuHE
+  ```
+
+* Episode (aka. Podcast Episode)
+  ```
+  service: media_player.browse_media
+  data:
+    entity_id: media_player.spotifyplus_john_s
+    media_content_type: episode
+    media_content_id: spotify:episode:5h12bQsaYWkWP1ZBm05x6k
+  ```
+
+#### Example Response
+A dictionary that contains an HA `BrowseMedia` object in dictionaty format.  
+This example is for a playlist request.  
+```
+media_player.spotifyplus_john_s:
+  title: Worship Playlist
+  media_class: playlist
+  media_content_type: playlist
+  media_content_id: spotify:playlist:5v5ETK9WFXAnGQ3MRubKuE
+  children_media_class: track
+  can_play: true
+  can_expand: true
+  can_search: false
+  thumbnail: >-
+    https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da842a1e8b013cde907c19a30af0
+  not_shown: 0
+  children:
+    - title: Lovespeak
+      media_class: track
+      media_content_type: track
+      media_content_id: spotify:track:5yIBlwkGBxySQjpBsgKh0X
+      children_media_class: null
+      can_play: true
+      can_expand: false
+      can_search: false
+      thumbnail: https://i.scdn.co/image/ab67616d0000b273e7bb179e33dbec634ef30d83
+    - title: I Need You
+      media_class: track
+      media_content_type: track
+      media_content_id: spotify:track:6zd8T1PBe9JFHmuVnurdRp
+      children_media_class: null
+      can_play: true
+      can_expand: false
+      can_search: false
+      thumbnail: https://i.scdn.co/image/ab67616d0000b2734bfd0e91bf806bc73d736cfd
+    - title: The Flame Passes On
+    ...
+```
+
+
 ## Player Status
 
 With the release of v1.0.11, player status changes are detected in near real-time IF changes are made via Home Assistant (e.g. UI, service call, automation, etc).  
@@ -49,6 +150,7 @@ This was accomplished by changing the integration SCAN_INTERVAL from 30 seconds 
 This logic adds a few more calls to the Spotify Web API, but not many.  It's not perfect, but the acceptable trade-off is near real-time updates of Spotify Connect Player status.
 
 Note that changes are NOT detected in near real-time if controlling the Spotify Connect Player from another non-HA device (e.g. Spotify Web App, Spotify Mobile App, etc).  In this case, changes will be detected within 30 seconds by the HA state machine.  For example, if you advance to the next track from the Spotify Web player, it will not show the change in HA for up to 30 seconds.  This is a limitation of the Spotify Web API, in that Spotify does not offer a websockets API that informs clients of Spotify Connect Player status and relies on client polling.
+
 
 ## Player Idling
 
@@ -119,6 +221,7 @@ The following enqueue commands are supported.
     entity_id: media_player.spotifyplus_john_s
   ```
 
+
 ## Play Media (Content Types)
 The following are some examples of playing various Spotify content.
 
@@ -177,6 +280,179 @@ The following are some examples of playing various Spotify content.
   ```
 
 
+## Search Media
+It is suggested that you utilize the various search custom services for searching Spotify catalog content, as they return much more detailed information.  The `search_media` service simply returns a list of HA `Broswmedia` objects of basic data (e.g. Title, Id, and Image URL).
+
+Search results are limited to 5 matches per media type.
+
+You can narrow down your search using field filters as part of the `search_query` argument. The available filters are album, artist, track, year, upc, tag:hipster, tag:new, isrc, and genre. Each field filter only applies to certain result types.
+
+The artist and year filters can be used while searching albums, artists and tracks. You can filter on a single year or a range (e.g. 1955-1960).  
+The album filter can be used while searching albums and tracks.  
+The genre filter can be used while searching artists and tracks.  
+The isrc and track filters can be used while searching tracks.  
+The upc, tag:new and tag:hipster filters can only be used while searching albums. The tag:new filter will return albums released in the past two weeks and tag:hipster can be used to return only albums with the lowest 10% popularity.  
+
+See examples below for various search types.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `search_query` - Criteria used to search the Spotify catalog.
+- `media_content_type` - not used.
+- `media_content_id` - not used.
+- `media_filter_classes` - A dictionary of HA media classes to search for.  note that Spotify only contains seven major media types that are searchable.  The following HA `MediaClass` types are recognized by the integration (all others are ignored):
+  - album - Spotify Album content.
+  - artist - Spotify Artist content.
+  - directory - Spotify Audiobook content.
+  - episode - Spotify Episode content.
+  - playlist - Spotify Playlist content.
+  - podcast - Spotify Show content.
+  - track - Spotify Track content.
+
+The following are some examples of searching various Spotify content.  
+
+#### Search All Media Types
+Search the Spotify catalog for all Albums, Artists, Audiobooks, Episodes, Playlists, Shows, and Tracks that contain the word "Love" in the title.
+```
+action: media_player.search_media
+data:
+  entity_id: media_player.spotifyplus_john_s
+  search_query: Love
+  media_filter_classes:
+    - album
+    - artist
+    - directory
+    - episode
+    - playlist
+    - podcast
+    - track
+```
+
+#### Search Tracks by Artist
+Search the Spotify catalog for Tracks that contain the word "Love" and were performed by Artist "MercyMe".
+```
+action: media_player.search_media
+data:
+  entity_id: media_player.spotifyplus_john_s
+  search_query: "artist:MercyMe track:Love"
+  media_filter_classes:
+    - track
+```
+
+#### Search Tracks by Artist and Year
+Search the Spotify catalog for Tracks that were released in 2025 by the Artist "MercyMe".
+```
+action: media_player.search_media
+data:
+  entity_id: media_player.spotifyplus_john_s
+  search_query: "artist:MercyMe year:2025"
+  media_filter_classes:
+    - track
+```
+
+#### Search Playlists for Artist
+Search the Spotify catalog for Playlists that contain content by the Artist "Seventh Day Slumber".
+```
+action: media_player.search_media
+data:
+  entity_id: media_player.spotifyplus_john_s
+  search_query: "artist:Seventh Day Slumber"
+  media_filter_classes:
+    - playlist
+```
+
+#### Search for New Album Releases
+Search the Spotify catalog for new album releases.
+```
+action: media_player.search_media
+data:
+  entity_id: media_player.spotifyplus_john_s
+  search_query: "tag:new"
+  media_filter_classes:
+    - playlist
+```
+
+#### Search Response Example
+A dictionary that contains a list of HA `BrowseMedia` objects in dictionaty format.
+This example is for a playlist request.  
+```
+media_player.spotifyplus_john_s:
+  - title: Love
+    media_class: album
+    media_content_type: album
+    media_content_id: spotify:album:29DUhof3Yr9NO5EdkzTNc4
+    children_media_class: null
+    can_play: true
+    can_expand: true
+    can_search: false
+    thumbnail: https://i.scdn.co/image/ab67616d0000b2739f7d4096506c28d18f8f1750
+    not_shown: 0
+    children: []
+    ...
+  - title: Loverboy
+    media_class: artist
+    media_content_type: artist
+    media_content_id: spotify:artist:2CLVPk9FcywjClBcTvWPkT
+    children_media_class: null
+    can_play: true
+    can_expand: true
+    can_search: false
+    thumbnail: https://i.scdn.co/image/ab6761610000e5eb02a7fb52455eea92035311dc
+    not_shown: 0
+    children: []
+    ...
+  - title: "The 5 Love Languages: The Secret to Love that Lasts"
+    media_class: directory
+    media_content_type: audiobook
+    media_content_id: spotify:show:3y5m3MDgcsEuilZL38d6Gz
+    children_media_class: null
+    can_play: true
+    can_expand: true
+    can_search: false
+    thumbnail: https://i.scdn.co/image/ab676663000022a87ffc07bc3637148175a7dc67
+    not_shown: 0
+    children: []
+    ...
+  - title: "Huda: Love Island Tell All"
+    media_class: episode
+    media_content_type: episode
+    media_content_id: spotify:episode:31WGkIPK4sY6NL94NeQpGG
+    children_media_class: null
+    can_play: true
+    can_expand: false
+    can_search: false
+    thumbnail: https://i.scdn.co/image/ab6765630000ba8a11ac90f58651fe2084d3543b
+    not_shown: 0
+    children: []
+    ...
+  - title: Crazy Love Podcast
+    media_class: podcast
+    media_content_type: show
+    media_content_id: spotify:show:34HxTaXogxr7FHDdkebrM9
+    children_media_class: null
+    can_play: true
+    can_expand: true
+    can_search: false
+    thumbnail: https://i.scdn.co/image/ab6765630000ba8a82833496265c768994dd5481
+    not_shown: 0
+    children: []
+    ...
+  - title: Lovespeak
+    media_class: track
+    media_content_type: track
+    media_content_id: spotify:track:5yIBlwkGBxySQjpBsgKh0X
+    children_media_class: null
+    can_play: true
+    can_expand: false
+    can_search: false
+    thumbnail: https://i.scdn.co/image/ab67616d0000b273e7bb179e33dbec634ef30d83
+    not_shown: 0
+    children: []
+    ...        
+```
+
+
 ## Turn On / Turn Off
 
 With the release of v1.0.12, the player supports the `turn_on` and `turn_off` media player services.  Please refer to the [Device Configuration Options - Integration Options](./Device-Configuration-Options#integration-options) wiki page for instructions on how to configure the power behavior.
@@ -209,16 +485,16 @@ Set volume step level to 20 percent, and increase / decrease the volume.
 ```
 action: spotifyplus.volume_set_step
 data:
-  entity_id: media_player.spotifyplus_todd_l
+  entity_id: media_player.spotifyplus_john_s
   level: 0.20
 
 action: media_player.volume_up
 data:
-  entity_id: media_player.spotifyplus_todd_l
+  entity_id: media_player.spotifyplus_john_s
 
 action: media_player.volume_down
 data:
-  entity_id: media_player.spotifyplus_todd_l
+  entity_id: media_player.spotifyplus_john_s
 ```
 
 
