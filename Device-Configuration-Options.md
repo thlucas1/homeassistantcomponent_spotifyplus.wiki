@@ -42,6 +42,7 @@ This page is fairly lengthy, so use the following index to get to where you want
 * [Spotify Desktop Player Authentication Configuration](#spotify-desktop-player-authentication-configuration)
   * [Python Environment Setup Instructions](#python-environment-setup-instructions)
   * [Token Creation Instructions](#token-creation-instructions)
+  * [Token Cache File Format](#token-cache-file-format)
 * [librespot Device Support](#librespot-device-support)
   * [raspotify Service librespot Support](#raspotify-service-librespot-support)
   * [Snapcast Server librespot Support](#snapcast-server-librespot-support)
