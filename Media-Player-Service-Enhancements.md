@@ -374,8 +374,7 @@ data:
 ```
 
 #### Search Response Example
-A dictionary that contains a list of HA `BrowseMedia` objects in dictionaty format.
-This example is for a playlist request.  
+A dictionary that contains a list of HA `BrowseMedia` objects in dictionary format.
 ```
 media_player.spotifyplus_john_s:
   - title: Love
