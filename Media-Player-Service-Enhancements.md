@@ -502,6 +502,7 @@ data:
 
 The following custom state variables have been added (see [_Figure 1_](#state-enhancement-screenshot) below):
 
+- `sp_artist_uri`: Spotify Artist URI of the currently playing track; only populated if the type of item being played is a track, and at least one artist is returned in the track data from the current Spotify PlayerState.
 - `sp_context_uri`: Context URI  
   Spotify uri for the currently playing context (e.g. "spotify:album:5ovMagVMhha9qq0OYDzXFm"). 
 - `sp_device_id`: Device ID  
