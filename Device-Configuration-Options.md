@@ -674,6 +674,36 @@ Prior to downloading the python script, ensure you have followed the instruction
 
 9) The process should now be complete.  You do not have to reboot Home Assistant for these changes to take effect.
 
+#### Token Cache File Format
+The Token Cache File (e.g. `spotifyplus_tokens.json`) contains authorization tokens for ALL users, with each user token specified as a different key in the file.  The file must be a properly formatted JSON file, meaning commas and bracket placement are important!
+
+__Example__  
+The `YourSpotifyLoginId_x` value is the Spotify Logon ID's that were used in Step 3 of the [Token Creation Instructions](#token-creation-instructions).
+```
+{
+    "SpotifyWebApiAuthCodePkce/65b708073fc0480ea92a077233ca87bd/YourSpotifyLoginId_1": {
+        "access_token": "BQCbwCS7j54 ...",
+        "expires_at": 1752420325,
+        "expires_in": 3600,
+        "refresh_token": "AQBG1kNs1 ...",
+        "scope": [
+            "streaming"
+        ],
+        "token_type": "Bearer"
+    },
+    "SpotifyWebApiAuthCodePkce/65b708073fc0480ea92a077233ca87bd/YourSpotifyLoginId_2": {
+        "access_token": "BQAczAB6k32 ...",
+        "expires_at": 1752420325,
+        "expires_in": 3600,
+        "refresh_token": "AQCH4fOr9 ...",
+        "scope": [
+            "streaming"
+        ],
+        "token_type": "Bearer"
+    }
+}
+```
+
 #### Testing
 You can test the changes by simply selecting a Sonos or Google Chromecast device from the media player source list to transfer playback to the device.
 
