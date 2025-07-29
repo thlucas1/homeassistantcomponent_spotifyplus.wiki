@@ -8,6 +8,7 @@ Use the following index to quickly find what you are looking for.
 * [How do I find the device_id value required by various service calls?](#how-do-i-find-the-device_id-value-required-by-various-service-calls)
 * [How do I find the Spotify "Daily Mix n" playlist id?](#how-do-i-find-the-spotify-daily-mix-n-playlist-id)
 * [OAuth Redirect Errors - INVALID_CLIENT: Invalid client](#oauth-redirect-errors---invalid_client-invalid-client)
+* [No application_credentials platform for spotifyplus](#no-application_credentials-platform-for-spotifyplus)
 * [How do I display special characters in Spotify Connect Device Names?](#how-do-i-display-special-characters-in-spotify-connect-device-names)
 
 
@@ -288,3 +289,46 @@ source = Sonos 01
 source = E-RSA-AES256-GCM-SHA384
    hex = 45 2d 52 53 41 2d 41 45 53 32 35 36 2d 47 43 4d 2d 53 48 41 33 38 34 0a
 ```
+
+
+## No application_credentials platform for spotifyplus
+This error seems to occurr during initial integration configuration, at the step where you add your Spotify Developer App Client ID and Secret to HA application credentials.  
+
+I believe it's either due to a malformed Redirect URI value in the Spotify Developer Application details, or when HACS cannot access a required resource as part of the install / uninstall process and something doesn't get cleaned up correctly.
+
+You may see a dialog that looks like this:
+<img src="images/FAQ/error_no_application_credentials_platform_for_spotifyplus.png?v01_20250728">   
+
+At this point I would suggest the following (basically uninstall / reinstall SpotifyPlus integration):
+
+1) Verify that the `https://my.home-assistant.io/redirect/oauth` uri is listed in the [Spotify Developer Application](https://developer.spotify.com/dashboard) settings "Redirect URIs" list.  This is an internal url that Home Assistant uses to intercept the OAuth2 request redirect result.  The entry must be listed exactly as it is spelled (case-sensitive), and without the ending slash.  
+
+2) Open the [Spotify Web Player](https://open.spotify.com) in a new browser window and logout of Spotify.  This will force you into a logon screen the next time you try to authorize the OAuth request.
+
+3) Delete SpotifyPlus integration configuration.
+
+4) Remove SpotifyPlus integration from HACS.
+
+5) Remove OAuth Application Credentials for SpotifyPlus.  Go to the Home Assistant Application Credentials settings (under Settings \ Devices, click on 3 vertical dots menu in upper right and select Application Credentials) and see if it created any OAuth application credentials related to SpotifyPlus (or Spotify if you're installing HA Spotify).  If so, delete them.
+
+6) Restart Home Assistant.  After HA is restarted, force a browser refresh to clear any system cache entries.  You might also clear the browser cache as well, to be on the safe side.  HA does some weird things with cache, and it's better to ensure that the cache is fully cleared before trying to reauthenticate the OAuth Application Credentials.
+
+7) Ensure HACS repository information for SpotifyPlus is up-to-date.  HACS is used to update the SpotifyPlus integration. I have observed in the past that some users do not get HACS updates in a timely manner (not sure why that is), so you may need to use the Update information approach to manually force the update detection. In HACS, search for SpotifyPlus and then use the 3 vertical dots menu (to the right of the integration name) and select Update information. It should then appear in your HA Settings \ updates menu.
+
+8) Re-install SpotifyPlus via HACS using [SpotifyPlus Installation Instructions](https://github.com/thlucas1/homeassistantcomponent_spotifyplus/wiki/Installation-Instructions) wiki document.
+
+9) Re-add / configure SpotifyPlus integration using [Home Assistant Application Credentials - Step 3](https://github.com/thlucas1/homeassistantcomponent_spotifyplus/wiki/Device-Configuration-Options#step-3---home-assistant-application-credentials) in the [Device Configuration Options](https://github.com/thlucas1/homeassistantcomponent_spotifyplus/wiki/Device-Configuration-Options) wiki document.
+
+If all else fails ...
+
+90) Restore your HA system from a recent backup.  This is the most effective, as the problem is usually caused by a corrupted HACS repository due to a faulty install / uninstall.
+
+99) Finally, a "_I've tried everything and still can't get it to work ..._"
+
+    You may need to manually edit HA configuration files to remove relevant entities related to SpotifyPlus.  
+
+    __THIS SHOULD ONLY BE PERFORMED BY EXPERIENCED USERS WHO ARE COMFORTABLE WITH PROGRAMMING / EDITING CODE AND CONFIGURATION FILES!!!__  
+
+    Repeat steps 1 thru 6 above and then manually remove SpotifyPlus entries from various files in the Home Assistant `<config>/.storage` location.  Note that you should __take a complete system backup BEFORE attempting to manually remove anything from these files!__  Use a file search utility (e.g. grep, etc) to search all text-based files (DO NOT modify binary files!) for strings that contain `spotifyplus`, and remove the entries.  You must be VERY careful with what you remove, keeping in mind that these are mostly JSON-formatted files and one wrong comma out of place renders your HA system unbootable!
+
+
