@@ -47,7 +47,7 @@ Check out the following wiki docs for more information:
 - [Spotify Desktop Player Authentication Configuration](./Device-Configuration-Options#spotify-desktop-player-authentication-configuration)
 
 #### Limitations
-For Sonos devices, all content is played on the device using the local queue when the play context / tracks services are called.  The local queue content that is currently playing will be different than what the Spotify Web API is currently reporting as playing.  Unfortunately, Spotify developers disabled the ability to play context / tracks under Spotify control for Sonos devices!
+For Sonos devices, all content is played on the device using the local queue when the play context / tracks services are called.  The local queue content that is currently playing will be different than what the Spotify Web API is currently reporting as playing.  Unfortunately, Spotify developers disabled the ability to play context / tracks under Spotify control for Sonos devices!  Note that the official Spotify Apps (Desktop / Web / Mobile) utilize the Spotify Embedded Client to control the device, which does not have these limitations like the Spotify Web API does.
 
 
 ## Extra Steps for Google Chromecast Users
