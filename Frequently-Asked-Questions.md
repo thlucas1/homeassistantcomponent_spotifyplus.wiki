@@ -297,7 +297,7 @@ This error seems to occur during initial integration configuration, at the step 
 I believe it's either due to a malformed Redirect URI value in the Spotify Developer Application details, or when HACS cannot access a required resource as part of the install / uninstall process and something doesn't get cleaned up correctly.
 
 You may see a dialog that looks like this:
-<img src="images/FAQ/error_no_application_credentials_platform_for_spotifyplus.png?v01_20250728">   
+<img src="images/FAQ/error_no_application_credentials_platform_for_spotifyplus.png?v01_20250727">   
 
 At this point I would suggest the following (basically uninstall / reinstall SpotifyPlus integration):
 
