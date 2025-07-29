@@ -292,7 +292,7 @@ source = E-RSA-AES256-GCM-SHA384
 
 
 ## No application_credentials platform for spotifyplus
-This error seems to occurr during initial integration configuration, at the step where you add your Spotify Developer App Client ID and Secret to HA application credentials.  
+This error seems to occur during initial integration configuration, at the step where you add your Spotify Developer App Client ID and Secret to HA application credentials.  
 
 I believe it's either due to a malformed Redirect URI value in the Spotify Developer Application details, or when HACS cannot access a required resource as part of the install / uninstall process and something doesn't get cleaned up correctly.
 
@@ -329,6 +329,13 @@ If all else fails ...
 
     __THIS SHOULD ONLY BE PERFORMED BY EXPERIENCED USERS WHO ARE COMFORTABLE WITH PROGRAMMING / EDITING CODE AND CONFIGURATION FILES!!!__  
 
-    Repeat steps 1 thru 6 above and then manually remove SpotifyPlus entries from various files in the Home Assistant `<config>/.storage` location.  Note that you should __take a complete system backup BEFORE attempting to manually remove anything from these files!__  Use a file search utility (e.g. grep, etc) to search all text-based files (DO NOT modify binary files!) for strings that contain `spotifyplus`, and remove the entries.  You must be VERY careful with what you remove, keeping in mind that these are mostly JSON-formatted files and one wrong comma out of place renders your HA system unbootable!
+    __TAKE A COMPLETE SYSTEM BACKUP BEFORE ATTEMPTING TO MANUALLY REMOVE ANYTHING FROM THESE FILES!__
+
+    - Repeat steps 1 thru 6 above.
+    - Use a file search utility (e.g. grep, etc) to search all text-based files (DO NOT modify binary files!) in the Home Assistant `<config>/.storage` location for strings that contain the string `spotifyplus`.
+    - Remove the related entries, ensuring that you maintain correct syntax of the file, especially for JSON formatted files; one wrong comma out of place renders your HA system unbootable!
+    - Restart Home Assistant.  After HA is restarted, force a browser refresh to clear any system cache entries.  You might also clear the browser cache as well, to be on the safe side.
+    - Re-install SpotifyPlus via HACS using [SpotifyPlus Installation Instructions](https://github.com/thlucas1/homeassistantcomponent_spotifyplus/wiki/Installation-Instructions) wiki document. 
+    - Re-add / configure SpotifyPlus integration using [Home Assistant Application Credentials - Step 3](https://github.com/thlucas1/homeassistantcomponent_spotifyplus/wiki/Device-Configuration-Options#step-3---home-assistant-application-credentials) in the [Device Configuration Options](https://github.com/thlucas1/homeassistantcomponent_spotifyplus/wiki/Device-Configuration-Options) wiki document.
 
 
