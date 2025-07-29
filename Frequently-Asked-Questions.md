@@ -299,7 +299,7 @@ I believe it's either due to a malformed Redirect URI value in the Spotify Devel
 HA System Log entries are required in order to diagnose this type of issue.
 
 You may see a dialog that looks like this:
-<img src="images/FAQ/error_no_application_credentials_platform_for_spotifyplus.png?v01_20250727">   
+<img src="images/FAQ/error_no_application_credentials_platform_for_spotifyplus.png?v01_20250726">   
 
 At this point I would suggest the following (basically uninstall / reinstall SpotifyPlus integration):
 
