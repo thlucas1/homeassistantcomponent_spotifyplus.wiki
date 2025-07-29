@@ -334,7 +334,7 @@ If all else fails ...
 
     __TAKE A COMPLETE SYSTEM BACKUP BEFORE ATTEMPTING TO MANUALLY REMOVE ANYTHING FROM THESE FILES!__
 
-    - Repeat steps 1 thru 6 above.
+    - Repeat steps 1 thru 6 above to remove the integration and its Application Credentials.
     - Use a file search utility (e.g. grep, etc) to search all text-based files (DO NOT modify binary files!) in the Home Assistant `<config>/.storage` location for strings that contain the string `spotifyplus`.
     - Remove the related entries, ensuring that you maintain correct syntax of the file, especially for JSON formatted files; one wrong comma out of place renders your HA system unbootable!
     - Restart Home Assistant.  After HA is restarted, force a browser refresh to clear any system cache entries.  You might also clear the browser cache as well, to be on the safe side.
