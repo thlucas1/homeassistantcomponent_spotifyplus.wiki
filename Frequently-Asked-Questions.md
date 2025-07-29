@@ -337,5 +337,3 @@ If all else fails ...
     - Restart Home Assistant.  After HA is restarted, force a browser refresh to clear any system cache entries.  You might also clear the browser cache as well, to be on the safe side.
     - Re-install SpotifyPlus via HACS using [SpotifyPlus Installation Instructions](https://github.com/thlucas1/homeassistantcomponent_spotifyplus/wiki/Installation-Instructions) wiki document. 
     - Re-add / configure SpotifyPlus integration using [Home Assistant Application Credentials - Step 3](https://github.com/thlucas1/homeassistantcomponent_spotifyplus/wiki/Device-Configuration-Options#step-3---home-assistant-application-credentials) in the [Device Configuration Options](https://github.com/thlucas1/homeassistantcomponent_spotifyplus/wiki/Device-Configuration-Options) wiki document.
-
-
