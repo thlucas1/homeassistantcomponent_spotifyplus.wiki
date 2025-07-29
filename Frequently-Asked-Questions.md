@@ -294,7 +294,9 @@ source = E-RSA-AES256-GCM-SHA384
 ## No application_credentials platform for spotifyplus
 This error seems to occur during initial integration configuration, at the step where you add your Spotify Developer App Client ID and Secret to HA application credentials.  
 
-I believe it's either due to a malformed Redirect URI value in the Spotify Developer Application details, or when HACS cannot access a required resource as part of the install / uninstall process and something doesn't get cleaned up correctly.
+I believe it's either due to a malformed Redirect URI value in the Spotify Developer Application details, or when HACS cannot access a required resource as part of the install / uninstall process and something doesn't get cleaned up correctly.  There could be quite a few other reasons as well, as it's a "generic" type of error in installation process.  
+
+HA System Log entries are required in order to diagnose this type of issue.
 
 You may see a dialog that looks like this:
 <img src="images/FAQ/error_no_application_credentials_platform_for_spotifyplus.png?v01_20250727">   
