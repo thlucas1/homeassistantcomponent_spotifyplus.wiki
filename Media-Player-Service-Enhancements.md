@@ -377,78 +377,80 @@ data:
 A dictionary that contains a list of HA `BrowseMedia` objects in dictionary format.
 ```
 media_player.spotifyplus_john_s:
-  - title: Love
-    media_class: album
-    media_content_type: album
-    media_content_id: spotify:album:29DUhof3Yr9NO5EdkzTNc4
-    children_media_class: null
-    can_play: true
-    can_expand: true
-    can_search: false
-    thumbnail: https://i.scdn.co/image/ab67616d0000b2739f7d4096506c28d18f8f1750
-    not_shown: 0
-    children: []
-    ...
-  - title: Loverboy
-    media_class: artist
-    media_content_type: artist
-    media_content_id: spotify:artist:2CLVPk9FcywjClBcTvWPkT
-    children_media_class: null
-    can_play: true
-    can_expand: true
-    can_search: false
-    thumbnail: https://i.scdn.co/image/ab6761610000e5eb02a7fb52455eea92035311dc
-    not_shown: 0
-    children: []
-    ...
-  - title: "The 5 Love Languages: The Secret to Love that Lasts"
-    media_class: directory
-    media_content_type: audiobook
-    media_content_id: spotify:show:3y5m3MDgcsEuilZL38d6Gz
-    children_media_class: null
-    can_play: true
-    can_expand: true
-    can_search: false
-    thumbnail: https://i.scdn.co/image/ab676663000022a87ffc07bc3637148175a7dc67
-    not_shown: 0
-    children: []
-    ...
-  - title: "Huda: Love Island Tell All"
-    media_class: episode
-    media_content_type: episode
-    media_content_id: spotify:episode:31WGkIPK4sY6NL94NeQpGG
-    children_media_class: null
-    can_play: true
-    can_expand: false
-    can_search: false
-    thumbnail: https://i.scdn.co/image/ab6765630000ba8a11ac90f58651fe2084d3543b
-    not_shown: 0
-    children: []
-    ...
-  - title: Crazy Love Podcast
-    media_class: podcast
-    media_content_type: show
-    media_content_id: spotify:show:34HxTaXogxr7FHDdkebrM9
-    children_media_class: null
-    can_play: true
-    can_expand: true
-    can_search: false
-    thumbnail: https://i.scdn.co/image/ab6765630000ba8a82833496265c768994dd5481
-    not_shown: 0
-    children: []
-    ...
-  - title: Lovespeak
-    media_class: track
-    media_content_type: track
-    media_content_id: spotify:track:5yIBlwkGBxySQjpBsgKh0X
-    children_media_class: null
-    can_play: true
-    can_expand: false
-    can_search: false
-    thumbnail: https://i.scdn.co/image/ab67616d0000b273e7bb179e33dbec634ef30d83
-    not_shown: 0
-    children: []
-    ...        
+  version: 1
+  result:
+    - title: Love
+      media_class: album
+      media_content_type: album
+      media_content_id: spotify:album:29DUhof3Yr9NO5EdkzTNc4
+      children_media_class: null
+      can_play: true
+      can_expand: true
+      can_search: false
+      thumbnail: https://i.scdn.co/image/ab67616d0000b2739f7d4096506c28d18f8f1750
+      not_shown: 0
+      children: []
+      ...
+    - title: Loverboy
+      media_class: artist
+      media_content_type: artist
+      media_content_id: spotify:artist:2CLVPk9FcywjClBcTvWPkT
+      children_media_class: null
+      can_play: true
+      can_expand: true
+      can_search: false
+      thumbnail: https://i.scdn.co/image/ab6761610000e5eb02a7fb52455eea92035311dc
+      not_shown: 0
+      children: []
+      ...
+    - title: "The 5 Love Languages: The Secret to Love that Lasts"
+      media_class: directory
+      media_content_type: audiobook
+      media_content_id: spotify:show:3y5m3MDgcsEuilZL38d6Gz
+      children_media_class: null
+      can_play: true
+      can_expand: true
+      can_search: false
+      thumbnail: https://i.scdn.co/image/ab676663000022a87ffc07bc3637148175a7dc67
+      not_shown: 0
+      children: []
+      ...
+    - title: "Huda: Love Island Tell All"
+      media_class: episode
+      media_content_type: episode
+      media_content_id: spotify:episode:31WGkIPK4sY6NL94NeQpGG
+      children_media_class: null
+      can_play: true
+      can_expand: false
+      can_search: false
+      thumbnail: https://i.scdn.co/image/ab6765630000ba8a11ac90f58651fe2084d3543b
+      not_shown: 0
+      children: []
+      ...
+    - title: Crazy Love Podcast
+      media_class: podcast
+      media_content_type: show
+      media_content_id: spotify:show:34HxTaXogxr7FHDdkebrM9
+      children_media_class: null
+      can_play: true
+      can_expand: true
+      can_search: false
+      thumbnail: https://i.scdn.co/image/ab6765630000ba8a82833496265c768994dd5481
+      not_shown: 0
+      children: []
+      ...
+    - title: Lovespeak
+      media_class: track
+      media_content_type: track
+      media_content_id: spotify:track:5yIBlwkGBxySQjpBsgKh0X
+      children_media_class: null
+      can_play: true
+      can_expand: false
+      can_search: false
+      thumbnail: https://i.scdn.co/image/ab67616d0000b273e7bb179e33dbec634ef30d83
+      not_shown: 0
+      children: []
+      ...        
 ```
 
 
