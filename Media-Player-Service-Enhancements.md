@@ -374,7 +374,7 @@ data:
 ```
 
 #### Search Response Example
-A dictionary that contains a list of HA `BrowseMedia` objects in dictionary format.
+A dictionary that contains a `SearchMedia` object, whose `result` argument contains a list of HA `BrowseMedia` objects in dictionary format.
 ```
 media_player.spotifyplus_john_s:
   version: 1
