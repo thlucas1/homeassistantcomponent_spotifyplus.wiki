@@ -9,6 +9,7 @@ The following dashboards are useful to me in my environment, so I thought I woul
 * [Playing Track Favorite Status](#playing-track-favorite-status)
 * [Queue Info List Dashboard](#queue-info-list-dashboard)
 * [Recently Played Dashboard](#recently-played-dashboard)
+* [Search Media Dashboard](#search-media-dashboard)
 
 ## Mini Media Player
 Configuration using the [Mini Media Player](https://github.com/kalkih/mini-media-player) custom card by kalkih.
@@ -306,7 +307,7 @@ You will need to make the following changes to the yaml:
 # SpotifyPlus Queue Info Update Template Sensor.
 # Triggered when the 'media_content_id' state changes (or when HA starts).
 # IMPORTANT - Always set the sensor name and unique_id to match
-template:
+template:   # <- comment this line if you store templates outside of configuration.yaml>
   - trigger:
       - platform: state
         entity_id:
@@ -387,7 +388,7 @@ You will need to make the following changes to the yaml:
 # SpotifyPlus Queue Info Update Template Sensor.
 # Triggered when the 'media_content_id' state changes (or when HA starts).
 # IMPORTANT - Always set the sensor name and unique_id to match
-template:
+template:   # <- comment this line if you store templates outside of configuration.yaml>
   - trigger:
       - platform: state
         entity_id:
@@ -528,6 +529,7 @@ You will need to make the following changes to the yaml:
 # SpotifyPlus Recently Played Update Template Sensor.
 # Triggered when the 'media_content_id' state changes (or when HA starts).
 # IMPORTANT - Always set the sensor name and unique_id to match
+template:   # <- comment this line if you store templates outside of configuration.yaml>
   - trigger:
       - platform: state
         entity_id:
@@ -625,6 +627,451 @@ cards:
           }
               }
             }},
+          {%- endfor -%}
+        {%- endif -%}
+```
+
+
+## Search Media Dashboard
+
+Displays a search query text entry field and executes a Search Media call to fetch the results from the Spotify Catalog for a given SpotifyPlus media player.  
+
+This will allow you to select a found item for play on the media player by tapping on a tile image.  
+
+### How it Looks
+<img src="images/UIDashboards/Search_Media_Dashboard.jpg?v01_20250731">   
+
+### How it Works
+An input text helper (e.g. `input_text.spotifyplus_search_media_text`) is defined that will allow the user to enter search criteria.
+
+A template trigger is defined (via `configuration.yaml`) that will fire when the search criteria input text value is changed (when ENTER is pressed).  The template trigger action calls the integrations' [media_player.search_media](./Media-Player-Service-Enhancements#search-media) service to search the Spotify Catalog for matching criteria.  The list is returned as service response data, which gets stored to a variable named `service_response`.
+
+The template trigger sensor step updates the `sensor.spotifyplus_search_media_result` template sensor state to the current datetime value.  It also sets the `foundItems` attribute with a summarized list of search results: `title`, `type`, `uri`, and `image`.
+
+The template sensor can then be referenced in Lovelace UI cards that support templates.
+
+### Requirements
+The following are required in order to use this dashboard:
+- `configuration.yaml` trigger definition (see below).
+- `input_text.spotifyplus_search_media_text` that will be used to enter the search query.  This is defined in the [HA Configuration Helpers](http://homeassistantvm:8123/config/helpers) page as a text control named `spotifyplus_search_media_text`
+- `input_boolean.always_enabled_helper` must be defined as an 'always on' toggle switch.  This is defined in the [HA Configuration Helpers](http://homeassistantvm:8123/config/helpers) page as a toggle switch named `always_enabled_helper`.  Once it is defined set it to `On` and leave it on.
+
+### Limitations
+The returned list of items will be truncated if the size of the list exceeds 16k in length.  This should not be a problem, as the `search_media` service limits you to the number of entrys that you can return per type.  This is due to the fact that the HA trigger sensor can only store a maximum of 16k of data in the HA state database entry.
+
+A maximum of 10 items per type can be returned due to the `search_media` service limits.
+
+### configuration.yaml Changes
+The following must be added to your `configuration.yaml` (or equivalent `template` definitions file).  It is a trigger that detects when the search query input text value is changed, and updates a template sensor with the search results.
+
+You will need to make the following changes to the yaml:
+- change `media_player.YOUR_SPOTIFYPLUS_ENTITY_ID` to your SpotifyPlus media player entity_id (e.g. `media_player.spotifyplus_username`)
+
+```
+# SpotifyPlus Search Media Template Sensor.
+# Triggered when the 'spotifyplus_search_media_text' state changes.
+# IMPORTANT - Always set the sensor name and unique_id to match
+template:   # <- comment this line if you store templates outside of configuration.yaml>
+  - trigger:
+      - platform: state
+        entity_id: input_text.spotifyplus_search_media_text
+    action:
+      - service: system_log.write
+        data:
+          level: info
+          logger: my_templates_automation
+          message: "Automation triggered: Update spotifyplus_search_media_result"
+      - service: media_player.search_media
+        data:
+          entity_id: media_player.YOUR_SPOTIFYPLUS_ENTITY_ID
+          search_query: "{{ states('input_text.spotifyplus_search_media_text') }}"
+          media_filter_classes:
+            - album
+            - artist
+            - directory
+            - episode
+            - playlist
+            - podcast
+            - track          
+        response_variable: service_response
+    sensor:
+      - name: spotifyplus_search_media_result
+        unique_id: spotifyplus_search_media_result
+        state: "{{ now().strftime('%Y-%m-%d %H:%M:%S') }}"
+        attributes:
+          query: "{{ states('input_text.spotifyplus_search_media_text') }}"
+          foundItems: >
+            {% set first_key = service_response.keys() | list | first %}
+            {% set ns = namespace(foundItems=[]) %}
+            {%- for item in service_response[first_key]['result'] -%}
+              {%- set title = item['title'] | default('') -%}
+              {%- set thumbnail = item['thumbnail'] | default('') -%}
+              {%- set media_content_id = item['media_content_id'] | default('') -%}
+              {%- set media_content_type = item['media_content_type'] | default('') -%}
+              {%- set media_class = item['media_class'] | default('') -%}
+              {%- set foundItem = {'title': title, 'type': media_content_type, 'uri': media_content_id, 'image': thumbnail} -%}
+              {%- set ns.foundItems = ns.foundItems + [foundItem]  -%}
+            {%- endfor -%}
+            {{ ns.foundItems }}
+```
+
+### Lovelace UI Card Definition
+Add the following YAML to a dashboard of your choice.  I chose a View Type of `Panel (1 card)` for my dashboard, so it covers the entire width of the viewport.  
+
+This will dynamically build and format the search results into a grid for each type with cover artwork and titles. 
+
+You will need to make the following changes to the yaml:
+- change `media_player.YOUR_SPOTIFYPLUS_ENTITY_ID` to your SpotifyPlus media player entity_id (e.g. `media_player.spotifyplus_username`)
+- change `YOUR_DEVICE_ID` to the Spotify Connect device id you want to play the track on (e.g. `Office Speaker`)
+
+```
+type: vertical-stack
+cards:
+  - type: entities
+    title: Search Spotify
+    entities:
+      - entity: input_text.spotifyplus_search_media_text
+        name: Text to search for
+        icon: mdi:search-web
+        secondary_info: last-updated
+  - type: markdown
+    content: |-
+      Last refreshed on: {{ states('sensor.spotifyplus_search_media_result') }}
+      Tap an item to play the content.
+  - type: markdown
+    content: "### Playlists"
+  - type: custom:auto-entities
+    card:
+      type: grid
+      columns: 10
+    card_param: cards
+    filter:
+      template: >-
+        {% set serviceResponse = None -%}  {% set displayType = 'playlist' -%} 
+
+        {%- set itmMediaPlayerEntityId = 'media_player.YOUR_SPOTIFYPLUS_ENTITY_ID' -%}
+
+        {%- set itmDeviceId = 'YOUR_DEVICE_ID' -%}
+
+        {%- if has_value('sensor.spotifyplus_search_media_result') -%}
+
+        {%-   set serviceResponse =
+        state_attr('sensor.spotifyplus_search_media_result','foundItems') -%}
+
+        {%- endif -%}
+
+        {%- if serviceResponse != None -%}
+          {%- for item in serviceResponse -%}
+          
+            {%- set itmTitle = item['title'] | default('unknown') -%}
+            {%- set itmType = item['type'] | default('') -%}
+            {%- set itmUri = item['uri'] | default('') -%}
+            {%- set itmImage = item['image'] | default('/local/spotifyplus/default.png') -%}
+            {%- if itmType == displayType -%}
+              {{
+            {
+        'type': 'picture-entity', 'entity':
+        'input_boolean.always_enabled_helper', 'image': itmImage, 'show_state':
+        false, 'show_name': true, 'name': itmTitle,  'tap_action': {
+          'action': 'perform-action',
+          'perform_action': 'spotifyplus.player_media_play_context',
+          'data': {
+            'entity_id': itmMediaPlayerEntityId,
+            'context_uri': itmUri,
+            'device_id': itmDeviceId
+            }
+          }
+            }
+              }},
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+  - type: markdown
+    content: "### Tracks"
+  - type: custom:auto-entities
+    card:
+      type: grid
+      columns: 10
+    card_param: cards
+    filter:
+      template: >-
+        {% set serviceResponse = None -%}  {% set displayType = 'track' -%} 
+
+        {%- set itmMediaPlayerEntityId = 'media_player.YOUR_SPOTIFYPLUS_ENTITY_ID' -%}
+
+        {%- set itmDeviceId = 'YOUR_DEVICE_ID' -%}
+
+        {%- if has_value('sensor.spotifyplus_search_media_result') -%}
+
+        {%-   set serviceResponse =
+        state_attr('sensor.spotifyplus_search_media_result','foundItems') -%}
+
+        {%- endif -%}
+
+        {%- if serviceResponse != None -%}
+          {%- for item in serviceResponse -%}
+          
+            {%- set itmTitle = item['title'] | default('unknown') -%}
+            {%- set itmType = item['type'] | default('') -%}
+            {%- set itmUri = item['uri'] | default('') -%}
+            {%- set itmImage = item['image'] | default('/local/spotifyplus/default.png') -%}
+            {%- if itmType == displayType -%}
+              {{
+            {
+        'type': 'picture-entity', 'entity':
+        'input_boolean.always_enabled_helper', 'image': itmImage, 'show_state':
+        false, 'show_name': true, 'name': itmTitle,  'tap_action': {
+          'action': 'perform-action',
+          'perform_action': 'spotifyplus.player_media_play_tracks',
+          'data': {
+            'entity_id': itmMediaPlayerEntityId,
+            'uris': itmUri,
+            'device_id': itmDeviceId
+            }
+          }
+            }
+              }},
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+  - type: markdown
+    content: "### Albums"
+  - type: custom:auto-entities
+    card:
+      type: grid
+      columns: 10
+    card_param: cards
+    filter:
+      template: >-
+        {% set serviceResponse = None -%}  {% set displayType = 'album' -%} 
+
+        {%- set itmMediaPlayerEntityId = 'media_player.YOUR_SPOTIFYPLUS_ENTITY_ID' -%}
+
+        {%- set itmDeviceId = 'YOUR_DEVICE_ID' -%}
+
+        {%- if has_value('sensor.spotifyplus_search_media_result') -%}
+
+        {%-   set serviceResponse =
+        state_attr('sensor.spotifyplus_search_media_result','foundItems') -%}
+
+        {%- endif -%}
+
+        {%- if serviceResponse != None -%}
+          {%- for item in serviceResponse -%}
+          
+            {%- set itmTitle = item['title'] | default('unknown') -%}
+            {%- set itmType = item['type'] | default('') -%}
+            {%- set itmUri = item['uri'] | default('') -%}
+            {%- set itmImage = item['image'] | default('/local/spotifyplus/default.png') -%}
+            {%- if itmType == displayType -%}
+              {{
+            {
+        'type': 'picture-entity', 'entity':
+        'input_boolean.always_enabled_helper', 'image': itmImage, 'show_state':
+        false, 'show_name': true, 'name': itmTitle,  'tap_action': {
+          'action': 'perform-action',
+          'perform_action': 'spotifyplus.player_media_play_context',
+          'data': {
+            'entity_id': itmMediaPlayerEntityId,
+            'context_uri': itmUri,
+            'device_id': itmDeviceId
+            }
+          }
+            }
+              }},
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+  - type: markdown
+    content: "### Artists"
+  - type: custom:auto-entities
+    card:
+      type: grid
+      columns: 10
+    card_param: cards
+    filter:
+      template: >-
+        {% set serviceResponse = None -%}  {% set displayType = 'artist' -%} 
+
+        {%- set itmMediaPlayerEntityId = 'media_player.YOUR_SPOTIFYPLUS_ENTITY_ID' -%}
+
+        {%- set itmDeviceId = 'YOUR_DEVICE_ID' -%}
+
+        {%- if has_value('sensor.spotifyplus_search_media_result') -%}
+
+        {%-   set serviceResponse =
+        state_attr('sensor.spotifyplus_search_media_result','foundItems') -%}
+
+        {%- endif -%}
+
+        {%- if serviceResponse != None -%}
+          {%- for item in serviceResponse -%}
+          
+            {%- set itmTitle = item['title'] | default('unknown') -%}
+            {%- set itmType = item['type'] | default('') -%}
+            {%- set itmUri = item['uri'] | default('') -%}
+            {%- set itmImage = item['image'] | default('/local/spotifyplus/default.png') -%}
+            {%- if itmType == displayType -%}
+              {{
+            {
+        'type': 'picture-entity', 'entity':
+        'input_boolean.always_enabled_helper', 'image': itmImage, 'show_state':
+        false, 'show_name': true, 'name': itmTitle,  'tap_action': {
+          'action': 'perform-action',
+          'perform_action': 'spotifyplus.player_media_play_context',
+          'data': {
+            'entity_id': itmMediaPlayerEntityId,
+            'context_uri': itmUri,
+            'device_id': itmDeviceId
+            }
+          }
+            }
+              }},
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+  - type: markdown
+    content: "### Shows"
+  - type: custom:auto-entities
+    card:
+      type: grid
+      columns: 10
+    card_param: cards
+    filter:
+      template: >-
+        {% set serviceResponse = None -%}  {% set displayType = 'show' -%} 
+
+        {%- set itmMediaPlayerEntityId = 'media_player.YOUR_SPOTIFYPLUS_ENTITY_ID' -%}
+
+        {%- set itmDeviceId = 'YOUR_DEVICE_ID' -%}
+
+        {%- if has_value('sensor.spotifyplus_search_media_result') -%}
+
+        {%-   set serviceResponse =
+        state_attr('sensor.spotifyplus_search_media_result','foundItems') -%}
+
+        {%- endif -%}
+
+        {%- if serviceResponse != None -%}
+          {%- for item in serviceResponse -%}
+          
+            {%- set itmTitle = item['title'] | default('unknown') -%}
+            {%- set itmType = item['type'] | default('') -%}
+            {%- set itmUri = item['uri'] | default('') -%}
+            {%- set itmImage = item['image'] | default('/local/spotifyplus/default.png') -%}
+            {%- if itmType == displayType -%}
+              {{
+            {
+        'type': 'picture-entity', 'entity':
+        'input_boolean.always_enabled_helper', 'image': itmImage, 'show_state':
+        false, 'show_name': true, 'name': itmTitle,  'tap_action': {
+          'action': 'perform-action',
+          'perform_action': 'spotifyplus.player_media_play_context',
+          'data': {
+            'entity_id': itmMediaPlayerEntityId,
+            'context_uri': itmUri,
+            'device_id': itmDeviceId
+            }
+          }
+            }
+              }},
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+  - type: markdown
+    content: "### Show Episodes"
+  - type: custom:auto-entities
+    card:
+      type: grid
+      columns: 10
+    card_param: cards
+    filter:
+      template: >-
+        {% set serviceResponse = None -%}  {% set displayType = 'episode' -%} 
+
+        {%- set itmMediaPlayerEntityId = 'media_player.YOUR_SPOTIFYPLUS_ENTITY_ID' -%}
+
+        {%- set itmDeviceId = 'YOUR_DEVICE_ID' -%}
+
+        {%- if has_value('sensor.spotifyplus_search_media_result') -%}
+
+        {%-   set serviceResponse =
+        state_attr('sensor.spotifyplus_search_media_result','foundItems') -%}
+
+        {%- endif -%}
+
+        {%- if serviceResponse != None -%}
+          {%- for item in serviceResponse -%}
+          
+            {%- set itmTitle = item['title'] | default('unknown') -%}
+            {%- set itmType = item['type'] | default('') -%}
+            {%- set itmUri = item['uri'] | default('') -%}
+            {%- set itmImage = item['image'] | default('/local/spotifyplus/default.png') -%}
+            {%- if itmType == displayType -%}
+              {{
+            {
+        'type': 'picture-entity', 'entity':
+        'input_boolean.always_enabled_helper', 'image': itmImage, 'show_state':
+        false, 'show_name': true, 'name': itmTitle,  'tap_action': {
+          'action': 'perform-action',
+          'perform_action': 'spotifyplus.player_media_play_tracks',
+          'data': {
+            'entity_id': itmMediaPlayerEntityId,
+            'uris': itmUri,
+            'device_id': itmDeviceId
+            }
+          }
+            }
+              }},
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+  - type: markdown
+    content: "### AudioBooks"
+  - type: custom:auto-entities
+    card:
+      type: grid
+      columns: 10
+    card_param: cards
+    filter:
+      template: >-
+        {% set serviceResponse = None -%}  {% set displayType = 'audiobook' -%} 
+
+        {%- set itmMediaPlayerEntityId = 'media_player.YOUR_SPOTIFYPLUS_ENTITY_ID' -%}
+
+        {%- set itmDeviceId = 'YOUR_DEVICE_ID' -%}
+
+        {%- if has_value('sensor.spotifyplus_search_media_result') -%}
+
+        {%-   set serviceResponse =
+        state_attr('sensor.spotifyplus_search_media_result','foundItems') -%}
+
+        {%- endif -%}
+
+        {%- if serviceResponse != None -%}
+          {%- for item in serviceResponse -%}
+          
+            {%- set itmTitle = item['title'] | default('unknown') -%}
+            {%- set itmType = item['type'] | default('') -%}
+            {%- set itmUri = item['uri'] | default('') -%}
+            {%- set itmImage = item['image'] | default('/local/spotifyplus/default.png') -%}
+            {%- if itmType == displayType -%}
+              {{
+            {
+        'type': 'picture-entity', 'entity':
+        'input_boolean.always_enabled_helper', 'image': itmImage, 'show_state':
+        false, 'show_name': true, 'name': itmTitle,  'tap_action': {
+          'action': 'perform-action',
+          'perform_action': 'spotifyplus.player_media_play_context',
+          'data': {
+            'entity_id': itmMediaPlayerEntityId,
+            'context_uri': itmUri,
+            'device_id': itmDeviceId
+            }
+          }
+            }
+              }},
+            {%- endif -%}
           {%- endfor -%}
         {%- endif -%}
 ```
