@@ -2302,6 +2302,7 @@ This service will return service response data.
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
 - `track_id` (optional) - The Spotify ID for the track.  If omitted, the currently playing track uri id value is used.   Example: `1kWUud3vY5ij5r62zxpTRy`
+- `market` (optional) - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
 
 #### Example YAML
 ```
