@@ -529,6 +529,7 @@ The following custom state variables have been added (see [_Figure 1_](#state-en
 - `sp_playlist_uri`: Playlist Context URI  
   Playlist uri being played, if the current context is a playlist (e.g. "spotify:playlist:37i9dQZF1EYkqdzj48dyYq").
 - `sp_source_list_hide`: List of device names to hide from the source list (colon delimited).
+- `sp_track_uri_origin`: Currently playing track origin uri value resolved from playerstate `linked_from` data.  This value contains the origin track uri value if track re-linking is in effect; otherwise, it contains the same value as the `media_content_id` value.
 - `sp_track_is_explicit`: Explicit Lyrics Indicator  
   True if the track / episode has explicit content; otherwise, false.
 - `sp_user_country`: User Country Code / Market  
