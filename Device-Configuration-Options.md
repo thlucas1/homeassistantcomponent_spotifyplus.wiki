@@ -50,6 +50,7 @@ This page is fairly lengthy, so use the following index to get to where you want
   * [SpotifyPlus librespot Credentials File](#spotifyplus-librespot-credentials-file-format)
   * [spotifyd Service librespot Support](#spotifyd-service-librespot-support)
   * [Spotify Connect AddOn librespot Support](#spotify-connect-addon-librespot-support)
+  * [Volumio librespot Service Support](#volumio-librespot-support)
   * [librespot Credentials Generator](#librespot-credentials-generator)
 * [Spotify Password Changes](#spotify-password-changes)
 * [Common Spotify Connect Issues](#common-spotify-connect-issues)
@@ -1013,6 +1014,31 @@ See the [librespot-auth Credentials Generator](#librespot-credentials-generator)
 #### Spotify Connect AddOn Helpful Links
 - [GitHub Repository](https://github.com/hassio-addons/addon-spotify-connect)
 - [Configuration Options](https://github.com/hassio-addons/addon-spotify-connect/blob/main/spotify/DOCS.md)
+- [librespot-auth Credentials Generator](#librespot-credentials-generator)
+
+
+### Volumio librespot Support
+Volumio supports Spotify Connect through its built-in, official Spotify plugin, which you can find and install from the plugin store within Volumio's settings. To set it up, navigate to `Settings > Plugins`, search for the Spotify plugin, install it, and then enter your Spotify Premium account credentials in the plugin's settings. Once authorized, your Volumio device will appear as a Connect endpoint in the Spotify app, allowing you to control music playback remotely. 
+
+As I do not have a Volumio device for testing, a user provided the following installation guidelines.
+
+1) Setup Volumio box, install spotify plugin, authorize plugin.
+2) Install the SpotifyPlus plugin from HACS.
+3) Reboot HAOS, wait for it to fully load.
+4) On a linux command line, make sure packages `git` and `cargo` are installed. On Debian and related variants, this can be done with `sudo apt-get update && sudo apt-get install git cargo`.  Please refer to the documentation for your distribution.
+5) Clone the `librespot-auth` repository with `git clone https://github.com/dspearson/librespot-auth`
+6) Access the cloned repository directory with "cd librespot-auth/".
+7) Build the credentials validator with `cargo build --release`.
+8) Start the credentials validator with `./target/release/librespot-auth --name "Librespot-Auth" --class=computer`.
+9) On the same network / subnet (need IGMP and Avahi if your Spotify and your client are on different subnets for advanced network configs), connect your desktop or mobile spotify client to the new "Librespot-Auth" device which shows up as a Spotify Connect streaming device.
+10) This should create a file called "credentials.json" in the "librespot-auth" directory.
+11) Copy & reneame `credentials.json` file, or the contents of this file into the a file named `SpotifyWebApiPython_librespot_credentials.json` on your HAOS box. This file should reside in the `.config/.storage/` directory. You can do this via the "Samba (SMB)" add-on in HAOS, or use the "Studio Code Server" add-on to edit files and directoris. Please keep in mind that you may need to show hidden directories to access this directory.
+12) Reboot HAOS.
+
+Please refer to the [SpotifyPlus librespot Credentials File](#spotifyplus-librespot-credentials-file) topic for further instructions on how to utilize the librespot credentials with the integration.
+
+#### Volumio Helpful Links
+- [Volumio web-site](https://volumio.com/)
 - [librespot-auth Credentials Generator](#librespot-credentials-generator)
 
 
