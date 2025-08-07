@@ -654,9 +654,11 @@ Prior to downloading the python script, ensure you have followed the instruction
 
     Follow the prompts in the script console log.
 
-7) Once the script completes, repeat steps 2-6 for each Spotify Login ID that will be used with SpotifyPlus.  The process will create one authorization access token per Login ID in the Token Cache File.
+7) Once the script completes, open a new web-browser window (on the same machine that you ran the script from) to [Spotify Web](https://open.spotify.com/) and issue a `Logout` command.  This will log the user out of Spotify, and will force a re-login to occur the next time the script is ran.
 
-8) Once all access tokens have been created, copy the Token Cache File (e.g. `spotifyplus_tokens.json`) from the script current directory to your Home Assistant server configuration directory that contains persistent storage data.  
+8) If you only have one Spotify account that will be used with SpotifyPlus, then proceed to step 9.  If you have other Spotify accounts to add, then repeat steps 2-7 for each Spotify Login ID that will be used with SpotifyPlus.  The process will create one authorization access token per Login ID in the same Token Cache File.  Note that the Token Cache file will contain the access tokens for ALL Spotify accounts that are to be used with SpotifyPlus.
+
+9) Once the access token(s) have been created, copy the Token Cache File (e.g. `spotifyplus_tokens.json`) from the script current directory to your Home Assistant server configuration directory that contains persistent storage data.  
 
     Use the [How to find the HA configuration directory](https://www.home-assistant.io/docs/configuration/#to-find-the-configuration-directory) instructions for how to locate the Home Assistant configuration directory, then the `.storage` directory will be located beneath it.  Here are a few examples of where that may be located on your installation of HA:
     - Home Assistant Operating System (config directory of the installation)  
@@ -674,7 +676,7 @@ Prior to downloading the python script, ensure you have followed the instruction
     - via network share.  I do everything on Windows 11, then simply map a drive share to my HA config path; from there it's a simple drag and drop file copy.
     - Home Assistant File Editor add-on.  Check out [this link](https://github.com/home-assistant/addons/blob/master/configurator/README.md) for more information.
 
-9) The process should now be complete.  You do not have to reboot Home Assistant for these changes to take effect.
+10) The process should now be complete.  You do not have to reboot Home Assistant for these changes to take effect.
 
 #### Token Cache File Format
 The Token Cache File (e.g. `spotifyplus_tokens.json`) contains authorization tokens for ALL users, with each user token specified as a different key in the file.  The file must be a properly formatted JSON file, meaning commas and bracket placement are important!
