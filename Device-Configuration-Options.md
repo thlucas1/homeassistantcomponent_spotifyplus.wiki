@@ -632,29 +632,29 @@ Prior to downloading the python script, ensure you have followed the instruction
 
 5) Save script changes and exit the editor.
 
-6) execute the python script, using the following command:  
+6) Open a new default browser window to [Spotify Web](https://open.spotify.com/) and issue a `Logout` command.  This will log the current user out of Spotify, and will force a re-login to occur when the script is ran.  This will ensure that you are prompted for your Spotify Credentials, and that the access token is generated for the proper user when adding multiple Spotify accounts.
+
+7) execute the python script, using the following command:  
   NOTE - ensure you have switched to the virtual environment created in step 5 of the _Python Environment Setup Instructions_ first.   
   -> `python AuthTokenGenerator.py`  
 
     Follow the prompts in the script console log.
 
-    Eventually, your default browser should open presenting you with a form (see Figure 6a) that will prompt you to authorize the access.  It may prompt you to login to Spotify first, if you have not done so before in the browser.  
+    Eventually, your default browser should open presenting you with a form (see Figure 7a) that will prompt you to authorize the access.  It should prompt you to login to Spotify first, if you completed the Spotify Logout step above.
     
-    _Figure 6a - Authorize Spotify for Desktop Request_  
+    _Figure 7a - Authorize Spotify for Desktop Request_  
     <img src="images/DeviceConfig/Spotify_AuthTokenGenerator_Sonos_01.png?v01_20250105">
 
     Verify that the Spotify account logged in is you (it will display your account avatar and name above the `Not You?` text just above the green `Continue to the app` button.  If that is NOT your account, then click the `Not You?` link, which will prompt you to login to Spotify.com.
 
     Click on the green `Continue to the app` button to authorize the access.  
     
-    You can then close the browser window (or tab) when prompted to do so (see Figure 6b).
+    You can then close the browser window (or tab) when prompted to do so (see Figure 7b).
 
-    _Figure 6b - Authorize Spotify for Desktop Response_  
+    _Figure 7b - Authorize Spotify for Desktop Response_  
     <img src="images/DeviceConfig/Spotify_AuthTokenGenerator_Sonos_02.png?v01_20250105">
 
     Follow the prompts in the script console log.
-
-7) Once the script completes, open a new web-browser window (on the same machine that you ran the script from) to [Spotify Web](https://open.spotify.com/) and issue a `Logout` command.  This will log the user out of Spotify, and will force a re-login to occur the next time the script is ran.
 
 8) If you only have one Spotify account that will be used with SpotifyPlus, then proceed to step 9.  If you have other Spotify accounts to add, then repeat steps 2-7 for each Spotify Login ID that will be used with SpotifyPlus.  The process will create one authorization access token per Login ID in the same Token Cache File.  Note that the Token Cache file will contain the access tokens for ALL Spotify accounts that are to be used with SpotifyPlus.
 
