@@ -632,7 +632,7 @@ Prior to downloading the python script, ensure you have followed the instruction
 
 5) Save script changes and exit the editor.
 
-6) Open a new default browser window to [Spotify Web](https://open.spotify.com/) and log out of Spotify.  The `Log out` option can be found by clicking on your profile icon in the upper-right, and selecting `Log Out`.  This will log the current user out of Spotify, and will force a re-login to occur when the script is ran.  This will ensure that you are prompted for the correct Spotify Credentials, and that the access token is generated for the correct user when adding multiple Spotify accounts.
+6) Open a new default browser window to [Spotify Web](https://open.spotify.com/) and log out of Spotify.  The log out option can be found by clicking on your profile icon in the upper-right, and selecting `Log Out`.  This will log the current user out of Spotify, and will force a re-login to occur when the script is ran.  This will ensure that you are prompted for the correct Spotify Credentials, and that the access token is generated for the correct user when adding multiple Spotify accounts.
 
 7) execute the python script, using the following command:  
   NOTE - ensure you have switched to the virtual environment created in step 5 of the _Python Environment Setup Instructions_ first.   
