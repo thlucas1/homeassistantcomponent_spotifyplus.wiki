@@ -2782,7 +2782,7 @@ For Sonos devices, the tracks (up to 200 max) are loaded to a local queue on the
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
 - `device_id` (optional) - The id of the device this command is targeting.  If not supplied, the user's currently active device is the target.  If no device is active (or an "*" is specified), then the SpotifyPlus default device is activated.
-- `shuffle` (optional) - True to set player shuffle mode to on; otherwise, False for no shuffle.  Default is True.
+- `shuffle` (optional) - True to set player shuffle mode to on; False to set player shuffle mode to off; null (omit) to leave the shuffle mode as-is. Default is null.  
 - `delay` (optional) - Time delay (in seconds) to wait AFTER issuing the command to the player.  This delay will give the spotify web api time to process the change before another command is issued.  Default is 0.50; value range is 0 - 10.  
 - `resolve_device_id` (DEPRECATED) - no longer used, but left here to maintain compatibility.  
   
