@@ -585,7 +585,7 @@ Use any of the following operating-specific instructions to create a new virtual
 If you are new to Python, have a look at the [Installing Python from python.org](https://pythontest.com/python/installing-python-3-11/) tutorial on the pythontest.com web-site.
 
 ##### Windows
-1) open a new MS-DOS prompt window (e.g. cmd.exe) using Administrator privileges. 
+1) open a new MS-DOS Command window (e.g. cmd.exe) using Administrator privileges. 
 > [!NOTE]
 > Be sure to use an Administrator console window; Some users have reported failure using a non-administrator console.  
 2) execute the following command to create a new temporary directory:  
@@ -634,8 +634,9 @@ Prior to downloading the python script, ensure you have followed the instruction
 
 6) Open a new default browser window to [Spotify Web](https://open.spotify.com/) and log out of Spotify.  The log out option can be found by clicking on your profile icon in the upper-right, and selecting `Log Out`.  This will log the current user out of Spotify, and will force a re-login to occur when the script is ran.  This will ensure that you are prompted for the correct Spotify Credentials, and that the access token is generated for the correct user when adding multiple Spotify accounts.
 
-7) execute the python script, using the following command:  
-  NOTE - ensure you have switched to the virtual environment created in step 5 of the _Python Environment Setup Instructions_ first.   
+7) Execute the python script from the open command window that has the Python Virtual Environment activated (see Steps 1 and 5 of the [Python Environment Setup Instructions](#python-environment-setup-instructions)).
+
+   Use the following command to execute the python script:
   -> `python AuthTokenGenerator.py`  
 
     Follow the prompts in the script console log.
