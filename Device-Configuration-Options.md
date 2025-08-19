@@ -657,7 +657,9 @@ Prior to downloading the python script, ensure you have followed the instruction
 
     Follow the prompts in the script console log.
 
-8) If you only have one Spotify account that will be used with SpotifyPlus, then proceed to step 9.  If you have other Spotify accounts to add, then repeat steps 2-7 for each Spotify Login ID that will be used with SpotifyPlus.  The process will create one authorization access token per Login ID in the same Token Cache File.  Note that the Token Cache file will contain the access tokens for ALL Spotify accounts that are to be used with SpotifyPlus.
+8) If you only have one Spotify account that will be used with SpotifyPlus, then proceed to step 9.  
+
+   If you have other Spotify accounts to add, then repeat steps 2-7 for each Spotify Login ID that will be used with SpotifyPlus.  The Token Cache file will contain the access tokens for ALL Spotify accounts that are to be used with SpotifyPlus once you have completed the steps for each account.
 
 9) Once the access token(s) have been created, copy the Token Cache File (e.g. `spotifyplus_tokens.json`) from the script current directory to your Home Assistant server configuration directory that contains persistent storage data.  
 
