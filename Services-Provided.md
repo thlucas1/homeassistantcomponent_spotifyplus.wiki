@@ -32,6 +32,7 @@ The following custom services are provided by this integration.
 * [Get Featured Playlists](#get-featured-playlists)
 * [Get Image Vibrant Colors](#get-image-vibrant-colors)
 * [Get Player Devices](#get-player-devices)
+* [Get Player Last Played Info](#get-player-last-played-info)
 * [Get Player Now Playing](#get-player-now-playing)
 * [Get Player Playback State](#get-player-playback-state)
 * [Get Player Queue Info](#get-player-queue-info)
@@ -1504,6 +1505,141 @@ result:
 ```
 
 
+# Get Player Last Played Info
+Get information about the content that was last playing on the Spotify Player, including context, item (track / episode), progress, and device.  
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
+
+#### Example YAML
+```
+service: spotifyplus.get_player_last_played_info
+data:
+  entity_id: media_player.spotifyplus_john_s
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A `PlayerLastPlayedInfo` object that contains the player last played details.
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result:
+  is_empty: false
+  is_advertisement: false
+  is_muted: false
+  is_repeat_enabled: true
+  is_shuffle_enabled: true
+  is_device_state: false
+  progress_ms: 78540
+  repeat_state: context
+  shuffle_state: true
+  timestamp: 1755576202592
+  item_type: track
+  item:
+    album:
+      album_type: album
+      artists:
+        - external_urls:
+            spotify: https://open.spotify.com/artist/1zK4ACgLi1lVPpfmmcwOTh
+          href: https://api.spotify.com/v1/artists/1zK4ACgLi1lVPpfmmcwOTh
+          id: 1zK4ACgLi1lVPpfmmcwOTh
+          name: DC Talk
+          type: artist
+          uri: spotify:artist:1zK4ACgLi1lVPpfmmcwOTh
+      available_markets: []
+      copyrights: []
+      external_ids: {}
+      external_urls:
+        spotify: https://open.spotify.com/album/6KbHC5ADEGbnvl7Ge3GVQF
+      genres: []
+      href: https://api.spotify.com/v1/albums/6KbHC5ADEGbnvl7Ge3GVQF
+      id: 6KbHC5ADEGbnvl7Ge3GVQF
+      image_url: https://i.scdn.co/image/ab67616d0000b273c592d8aca952dacc3df87487
+      images:
+        - url: https://i.scdn.co/image/ab67616d0000b273c592d8aca952dacc3df87487
+          height: 640
+          width: 640
+        - url: https://i.scdn.co/image/ab67616d00001e02c592d8aca952dacc3df87487
+          height: 300
+          width: 300
+        - url: https://i.scdn.co/image/ab67616d00004851c592d8aca952dacc3df87487
+          height: 64
+          width: 64
+      label: null
+      name: Jesus Freak (Remastered)
+      popularity: null
+      release_date: "1995"
+      release_date_precision: year
+      restrictions: {}
+      total_tracks: 13
+      type: album
+      uri: spotify:album:6KbHC5ADEGbnvl7Ge3GVQF
+    artists:
+      - external_urls:
+          spotify: https://open.spotify.com/artist/1zK4ACgLi1lVPpfmmcwOTh
+        href: https://api.spotify.com/v1/artists/1zK4ACgLi1lVPpfmmcwOTh
+        id: 1zK4ACgLi1lVPpfmmcwOTh
+        name: DC Talk
+        type: artist
+        uri: spotify:artist:1zK4ACgLi1lVPpfmmcwOTh
+    available_markets: []
+    disc_number: 1
+    duration_ms: 305480
+    explicit: false
+    external_ids:
+      ean: null
+      isrc: USFF11300027
+      upc: null
+    external_urls:
+      spotify: https://open.spotify.com/track/2IpbrxP9MqUCtcQQchAiTK
+    href: https://api.spotify.com/v1/tracks/2IpbrxP9MqUCtcQQchAiTK
+    id: 2IpbrxP9MqUCtcQQchAiTK
+    id_origin: 2IpbrxP9MqUCtcQQchAiTK
+    image_url: https://i.scdn.co/image/ab67616d0000b273c592d8aca952dacc3df87487
+    is_linked_from: false
+    is_local: false
+    is_playable: true
+    linked_from: {}
+    name: In The Light - Remastered 2013
+    popularity: 48
+    preview_url: null
+    restrictions: {}
+    track_number: 10
+    type: track
+    uri: spotify:track:2IpbrxP9MqUCtcQQchAiTK
+    uri_origin: spotify:track:2IpbrxP9MqUCtcQQchAiTK
+  context:
+    external_urls:
+      spotify: https://open.spotify.com/playlist/37i9dQZF1E39vTG3GurFPW
+    href: https://api.spotify.com/v1/playlists/37i9dQZF1E39vTG3GurFPW
+    type: playlist
+    uri: spotify:playlist:37i9dQZF1E39vTG3GurFPW
+  device_music_source: null
+  device:
+    id: 30fbc80e35598f3c242f2120413c943dfd9715fe
+    is_active: true
+    is_private_session: false
+    is_restricted: false
+    name: Bose-ST10-1
+    supports_volume: true
+    type: Speaker
+    volume_percent: 5
+    is_muted: false
+    select_item_name_and_id: Bose-ST10-1 (30fbc80e35598f3c242f2120413c943dfd9715fe)
+```
+
+
 # Get Player Now Playing
 Get the object currently being played on the user's Spotify account.
 
@@ -2693,6 +2829,8 @@ Start playing one or more tracks of the specified context on a Spotify Connect d
 Valid contexts are albums, artists & playlists - Audiobooks and Shows (aka podcasts) are currently not supported (Spotify Web API limitation).
 
 This service will auto-power on the player if it is currently turned off.
+
+You can also use the `spotify:user:YOUR_LOGIN_ID:collection` syntax to play track favorites; just replace the `YOUR_LOGIN_ID` with your Spotify login id value (e.g. `smedjan`, `3758dfdsfjk435hjk6k79lm0n3c4`, etc).
 
 #### Limitations
 For Sonos devices, the tracks (up to 200 max) are loaded to a local queue on the Sonos device and played from there.  This can be a lengthy operation, depending on the number of tracks in the playlist.  It takes about 1 second to load 5 tracks, give or take based upon the speed of your network.  Note that Sonos local queue content that is currently playing will be different than what the Spotify Web API is currently reporting as playing.  
