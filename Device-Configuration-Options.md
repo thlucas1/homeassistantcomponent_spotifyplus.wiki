@@ -676,7 +676,7 @@ Prior to downloading the python script, ensure you have followed the instruction
     There are a number of ways to copy the Token Cache File to the Home Assistant server configuration directory.  Here are a few options:
 
     - via SSH and `nano`.  Check out [this tutorial](https://help.dreamhost.com/hc/en-us/articles/115006413028-Creating-and-editing-a-file-via-SSH) for more information. 
-    - via network share.  I do everything on Windows 11, then simply map a drive share to my HA config path; from there it's a simple drag and drop file copy.
+    - via network share.  I do everything on Windows 11, then simply map a drive share to my HA config path; from there it's a simple drag and drop file copy.  Check out [this tutorial](https://smarthomecircle.com/easily-share-files-with-home-assistant-using-samba-share) for how to install and configure SMB (Samba) shares to the HA OS instance.  Be sure to enable `View Hidden Files and Folders` if you want access to the `.storage` location.
     - Home Assistant File Editor add-on.  Check out [this link](https://github.com/home-assistant/addons/blob/master/configurator/README.md) for more information.  Also be sure to [enable access to the `.storage` hidden directory location](https://cln.io/blog/home-assistant-show-reveal-access-the-storage-folder-in-the-file-editor/) in the `config` folder.
 
 10) The process should now be complete.  You do not have to reboot Home Assistant for these changes to take effect.
