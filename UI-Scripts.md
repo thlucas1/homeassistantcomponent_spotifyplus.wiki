@@ -277,7 +277,7 @@ __Example__
 Change the following script details for your environment:
 - `YOUR_PHONE_ZONE_NAME` - name of the zone that represents your home.
 - `YOUR_PHONE_ZONE_DISTANCE` - distance between your current location and your home zone.
-- `YOUR_SPOTIFYPLUS_ENTITY` - your SpotifyPlus entity_id.
+- `YOUR_SPOTIFYPLUS_ENTITY` - SpotifyPlus media player entity_id that will process the play request.
 - `spotify:playlist:6M8n0Sp9895BXEE0MbGPde` - Spotify playlist URI to play.
 - `Nest Audio 01` - Spotify Connect remote name to play context on.
 ```
