@@ -1,4 +1,4 @@
-The following scripts have been created for various user requests, so I thought I would post them here in case anyone else finds them useful.
+The following scripts and automations have been created for various user requests, so I thought I would post them here in case anyone else finds them useful.
 
 # Index
 * [Pause Podcast within 10 seconds of end](#pause-podcast-within-10-seconds-of-end)
