@@ -275,8 +275,8 @@ One could also easily modify the action to call the [Player Transfer Playback](h
 
 __Example__  
 Change the following script details for your environment:
-- `YOUR_PHONE_ZONE_NAME` - 
-- `YOUR_PHONE_ZONE_DISTANCE` - 
+- `YOUR_PHONE_ZONE_NAME` - name of the zone that represents your home.
+- `YOUR_PHONE_ZONE_DISTANCE` - distance between your current location and your home zone.
 - `YOUR_SPOTIFYPLUS_ENTITY` - your SpotifyPlus entity_id.
 - `spotify:playlist:6M8n0Sp9895BXEE0MbGPde` - Spotify playlist URI to play.
 - `Nest Audio 01` - Spotify Connect remote name to play context on.
