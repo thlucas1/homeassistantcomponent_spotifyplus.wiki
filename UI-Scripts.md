@@ -7,6 +7,7 @@ The following scripts have been created for various user requests, so I thought 
 * [Play Playlist with Shuffle](#play-playlist-with-shuffle)
 * [Play Spotify Discover Weekly](#play-spotify-discover-weekly)
 * [Search Spotify Tracks and Play First Match](#search-spotify-tracks-and-play-first-match)
+* [Start Playlist when arriving Home](#start-playlist-when-arriving-home)
 
 Script examples follow this line.
 
@@ -254,4 +255,49 @@ actions:
       brightness_pct: 100
       rgb_color: "{{ vibe_colors.result.vibrant.rgb }}"
 mode: single
+```
+
+
+## Start Playlist When Arriving Home
+Starts a Spotify playlist when the specified person has arrived at home.
+
+__Requirements__  
+- [Home Assistant Companion App](https://companion.home-assistant.io/docs/getting_started/)  
+  Ensure that you have a Home zone configured in your [HA Zone setup](https://www.home-assistant.io/integrations/zone/).  
+  The HA Companion App setup will create the following sensor entities, which you will need to know for the script:
+  - `sensor.YOUR_PHONE_ZONE_NAME` - name of the zone that represents your home.
+  - `sensor.YOUR_PHONE_ZONE_DISTANCE` - distance between your current location and your home zone.
+
+__How It Works__  
+The trigger detects when your phone location reaches home based on the HA Companion App [location data](https://companion.home-assistant.io/docs/core/location/#location-tracking-in-home-assistant-zones); the action starts the Spotify playlist.
+
+One could also easily modify the action to call the [Player Transfer Playback](https://github.com/thlucas1/homeassistantcomponent_spotifyplus/wiki/Services-Provided#player-transfer-playback) service instead, so if something is playing in your car it would automatically transfer play to the home device upon arrival at home.
+
+__Example__  
+Change the following script details for your environment:
+- `YOUR_PHONE_ZONE_NAME` - 
+- `YOUR_PHONE_ZONE_DISTANCE` - 
+- `YOUR_SPOTIFYPLUS_ENTITY` - your SpotifyPlus entity_id.
+- `spotify:playlist:6M8n0Sp9895BXEE0MbGPde` - Spotify playlist URI to play.
+- `Nest Audio 01` - Spotify Connect remote name to play context on.
+```
+alias: SpotifyPlus - Start Playlist When Arriving Home
+description: Starts a Spotify playlist when the specified person has arrived at home.
+triggers:
+  - entity_id: sensor.YOUR_PHONE_ZONE_NAME
+    to: Home
+    trigger: state
+  - alias: When Distance to Home is less than .01 Miles
+    value_template: "{{ states(\"sensor.YOUR_PHONE_ZONE_DISTANCE\") | is_number <= 0.00 }}"
+    trigger: template
+conditions: []
+actions:
+  - alias: Start Spotify Playlist on the specified device
+    action: spotifyplus.player_media_play_context
+    data:
+      entity_id: media_player.YOUR_SPOTIFYPLUS_ENTITY
+      context_uri: spotify:playlist:6M8n0Sp9895BXEE0MbGPde
+      device_id: Nest Audio 01
+mode: single
+max_exceeded: silent
 ```

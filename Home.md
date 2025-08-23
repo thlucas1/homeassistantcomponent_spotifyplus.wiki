@@ -8,7 +8,7 @@ Here are a few helpful links to get you started:
 * [Media Player Service Enhancements](./Media-Player-Service-Enhancements)
 * [Media Library Browser](./Media-Library-Browser)
 * [UI Dashboards](./UI-Dashboards)
-* [Script Examples](./UI-Scripts)
+* [Script / Automation Examples](./UI-Scripts)
 * [Spotify Connect Zeroconf Troubleshooting](./Spotify-Connect-Zeroconf-Troubleshooting)
 * [Spotify Connect Brand Notes](./Spotify-Connect-Brand-Notes)
 * [Advanced Logging using SmartInspect](./SmartInspect-Logging-Configuration)
