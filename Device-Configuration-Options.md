@@ -44,6 +44,7 @@ This page is fairly lengthy, so use the following index to get to where you want
   * [Token Creation Instructions](#token-creation-instructions)
   * [Token Cache File Format](#token-cache-file-format)
 * [librespot Device Support](#librespot-device-support)
+  * [go-librespot Service Support](#go-librespot-service-support)
   * [raspotify Service librespot Support](#raspotify-service-librespot-support)
   * [Snapcast Server librespot Support](#snapcast-server-librespot-support)
   * [SpoCon Service librespot Support](#spocon-service-librespot-support)
@@ -889,6 +890,158 @@ Please refer to the [SpotifyPlus librespot Credentials File](#spotifyplus-libres
 - [Configuration File Options](https://github.com/dtcooper/raspotify/wiki/Configuration)
 - [Basic Setup Guide](https://github.com/dtcooper/raspotify/wiki/Basic-Setup-Guide)
 - [WSL TCP Network Forwarding](https://github.com/microsoft/WSL/issues/4150#issuecomment-504209723) - if running raspotify on Windows 11 WSL Debian Linux
+- [librespot-auth Credentials Generator](#librespot-credentials-generator)
+
+
+### go-librespot Service Support
+`go-librespot` is a Spotify Connect for Debian package and associated repository which thinly wraps the `librespot` library to control Spotify playback.
+
+#### go-librespot Configuration
+Use the following steps to configure `go-librespot`.  
+
+__Step 1__ - Generate the librespot `credentials.json` file (process steps were copied from the [librespot OAuth](https://github.com/librespot-org/librespot/wiki/Options#oauth) github wiki page).
+
+  > [!NOTE]
+  > You will need to re-run the following steps if you change your Spotify password in the future.  
+
+  1) Open a terminal window, and execute the following command to delete the `credentials.json` file.  
+    `rm ./credentials.json`  
+
+  2. Run the following command to initiate the librespot OAuth process.    
+    `librespot --cache ./ --enable-oauth`  
+
+      You should see a message similar to this:  
+      ```
+      [INFO  librespot] librespot 0.6.0 383a6f6 (Built on 2025-01-17, Build ID: jkYzFN5D, Profile: release)
+      Browse to: https://accounts.spotify.com/authorize?response_type=code&client_id=...
+      [INFO  librespot_oauth] OAuth server listening on 127.0.0.1:5588
+      ```
+  3. Copy / paste the provided `Browse to:` URL in your web browser to complete the login process.  You will basically login to Spotify with your user-id and password, and click on the "Accept" button to authorize the access.  If successful, a `Go back to your terminal :)` message will be displayed, and you can close the browser page.
+
+      From the terminal window, issue a Control-C to stop the librespot process - we only needed to generate the credentials file.
+
+      At this point, you should have a valid librespot `credentials.json` file, located in the cache path (current directory); in this example it's `./credentials.json`.  Please refer to the [SpotifyPlus librespot Credentials File](#spotifyplus-librespot-credentials-file) topic for further instructions on how to utilize the librespot credentials with the SpotifyPlus integration.
+
+__Step 2__ - Create the `go-librespot` configuration and state files.
+
+  1. Create the `~/.config/go-librespot/config.yml` configuration settings file.  
+
+     This configuration will force `go-librespot` to advertise itself via Zeroconf / mdns on port 32741. I just picked 32741 out of the blue, you can choose whatever port you want. I like a dedicated (vs random) port, in case you need to open firewalls. If you do have to open firewalls, open activity for 32741 TCP and 5353 UDP (mdns advertise).
+
+     I would also avoid spaces in the `device_name` parameter, as some Spotify Clients have issues with handling spaces in the name.
+
+     Adjust the ALSA audio options to your environment specifics.
+
+     Use the following options:
+      ```  
+      # Logging options.
+      log_level: info                 # Log Level: trace, debug, info, warn, error
+
+      # Zeroconf options.
+      # Suggest using static port (if firewalls are enabled), or 0 to use random port.
+      zeroconf_enabled: true          # Whether to keep the device discoverable at all times
+      zeroconf_port: 32741            # Port to use for Zeroconf
+
+      # Authentication options.
+      # suggest using type zeroconf (persisted) credentials, as it's the easiest to configure.
+      credentials:
+        type: zeroconf
+        zeroconf:
+          persist_credentials: true   # Whether to persist zeroconf user credentials even after disconnecting.
+
+      # Spotify Connect Remote options.
+      # Use device_id: '' to auto-generate a unique device id.
+      device_name: 'GoLibrespot'      # Spotify device name
+      device_id: 'a7bc55853ac18d82d8db3cf334c0589b2c471cca' # Spotify device ID
+      device_type: computer           # Spotify device type (icon)
+
+      # Spotify Audio options.
+      bitrate: 320                    # Playback bitrate (96, 160, 320)
+      volume_steps: 100               # Volume steps count
+      initial_volume: 100             # Initial volume in steps (not applied to the mixer device)
+      external_volume: false          # Whether volume is controlled externally 
+      disable_autoplay: false         # Whether autoplay of more songs should be disabled
+
+      # Audio Backend options.
+      audio_backend: alsa             # Audio backend to use (alsa, pipe, pulseaudio)
+      audio_device: pulse             # ALSA audio device to use for playback (default, pulse)
+      mixer_device: ''                # ALSA mixer device for volume synchronization 
+      mixer_control_name: Master      # ALSA mixer control name for volume synchronization
+      audio_buffer_time: 500000       # Audio buffer time in microseconds, ALSA only
+      audio_period_count: 4           # Number of periods to request, ALSA only
+      audio_output_pipe: ''           # Path to a named pipe for audio output
+      audio_output_pipe_format: s16le # Audio output pipe format (s16le, s32le, f32le)
+      ```
+
+  2. Create the `~/.config/go-librespot/state.json` state file.  
+
+     Use the following options, replacing the following values:  
+      - `YOUR_DEVICE_ID` - needs to exactly match the `device_id` value from `config.yml`.  
+      - `YOUR_AUTH_USERNAME` - needs to exactly match the `username` value from the librespot `credentials.json` file.  
+      - `YOUR_AUTH_DATA` - needs to exactly match the `auth_data` value from the librespot `credentials.json` file.  
+      ```  
+      {
+          "device_id": "YOUR_DEVICE_ID",
+          "event_manager": null,
+          "credentials": {
+              "username": "YOUR_AUTH_USERNAME",
+              "data": "YOUR_AUTH_DATA"
+          }
+      }    
+      ```
+
+#### go-librespot Installation
+Use the following steps to install `go-librespot`.  
+
+__Step 3__ - Install the `Go` binary executable, as directed in the [Installation Instructions](https://go.dev/doc/install) documentation.
+
+  1. Open a terminal window.  
+  For Windows Subsystem with Linux (WSL), just use `wsl.exe` in start \ run.  
+
+  2. Download the `Go` tar file.  
+     `wget https://go.dev/dl/go1.25.0.linux-amd64.tar.gz`  
+
+  3. Install the `Go` binary.  
+     `sudo rm -rf /usr/local/go`    <- remove if already installed  
+     `sudo tar -C /usr/local -xzf go1.25.0.linux-amd64.tar.gz`  
+
+  4. Add `Go` binary to system path.  
+     `export PATH=$PATH:/usr/local/go/bin`  
+     `go version`   <- test installed correctly  
+
+__Step 4__ - Install `go-librespot` binary executable, as directed in the [Building from Source](https://github.com/devgianlu/go-librespot/blob/master/README.md#building-from-source) documentation.
+
+  1. Open a terminal window.  
+  For Windows Subsystem with Linux (WSL), just use `wsl.exe` in start \ run.
+
+  2. Install the required libraries on Debian-based systems (Debian, Ubuntu, Raspbian).  
+    `sudo apt-get install libogg-dev libvorbis-dev libasound2-dev`  
+
+  3. Clone the github repository.  
+     `git clone https://github.com/devgianlu/go-librespot`  
+
+#### go-librespot Execution
+Use the following steps to start `go-librespot`.  
+
+__Step 5__ - Start the `go-librespot` executable, as directed in the [Building from Source](https://github.com/devgianlu/go-librespot/blob/master/README.md#building-from-source) documentation.
+
+  1. Change directory, and start the daemon.  
+     `cd ./go-librespot`  
+     `go run ./go-librespot/cmd/daemon`  
+
+     If configured correctly, you should see something similar to the following in the service log:
+      ```
+      INFO[0000] running go-librespot dev
+      INFO[0000] zeroconf server listening on port 32741
+      INFO[0000] loading previously persisted zeroconf credentials  username="xx************************xx"
+      INFO[0000] authenticated AP                              username="xx************************xx"
+      INFO[0000] authenticated Login5                          username="xx************************xx"
+      ```
+
+#### go-librespot Service Helpful Links
+- [GitHub Repository](https://github.com/devgianlu/go-librespot)
+- [Basic Setup Guide](https://github.com/devgianlu/go-librespot/blob/master/README.md#configuration)
+- [Configuration File Schema](https://github.com/devgianlu/go-librespot/blob/master/config_schema.json)
 - [librespot-auth Credentials Generator](#librespot-credentials-generator)
 
 
