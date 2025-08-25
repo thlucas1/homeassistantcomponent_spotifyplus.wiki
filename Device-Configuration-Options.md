@@ -900,7 +900,37 @@ Please refer to the [SpotifyPlus librespot Credentials File](#spotifyplus-libres
 #### go-librespot Configuration
 Use the following steps to configure `go-librespot`.  
 
-__Step 1__ - Generate the librespot `credentials.json` file (process steps were copied from the [librespot OAuth](https://github.com/librespot-org/librespot/wiki/Options#oauth) github wiki page).
+#### go-librespot Installation
+Use the following steps to install `go-librespot`.  
+
+__Step 1__ - Install the `Go` binary executable, as directed in the [Installation Instructions](https://go.dev/doc/install) documentation.
+
+  1. Open a terminal window.  
+  For Windows Subsystem with Linux (WSL), just use `wsl.exe` in start \ run.  
+
+  2. Download the `Go` tar file.  
+     `wget https://go.dev/dl/go1.25.0.linux-amd64.tar.gz`  
+
+  3. Install the `Go` binary.  
+     `sudo rm -rf /usr/local/go`    <- remove if already installed  
+     `sudo tar -C /usr/local -xzf go1.25.0.linux-amd64.tar.gz`  
+
+  4. Add `Go` binary to system path.  
+     `export PATH=$PATH:/usr/local/go/bin`  
+     `go version`   <- test installed correctly  
+
+__Step 2__ - Install `go-librespot` binary executable, as directed in the [Building from Source](https://github.com/devgianlu/go-librespot/blob/master/README.md#building-from-source) documentation.
+
+  1. Open a terminal window.  
+  For Windows Subsystem with Linux (WSL), just use `wsl.exe` in start \ run.
+
+  2. Install the required libraries on Debian-based systems (Debian, Ubuntu, Raspbian).  
+    `sudo apt-get install libogg-dev libvorbis-dev libasound2-dev`  
+
+  3. Clone the github repository.  
+     `git clone https://github.com/devgianlu/go-librespot`  
+
+__Step 3__ - Generate the librespot `credentials.json` file (process steps were copied from the [librespot OAuth](https://github.com/librespot-org/librespot/wiki/Options#oauth) github wiki page).
 
   > [!NOTE]
   > You will need to re-run the following steps if you change your Spotify password in the future.  
@@ -923,7 +953,7 @@ __Step 1__ - Generate the librespot `credentials.json` file (process steps were 
 
       At this point, you should have a valid librespot `credentials.json` file, located in the cache path (current directory); in this example it's `./credentials.json`.  Please refer to the [SpotifyPlus librespot Credentials File](#spotifyplus-librespot-credentials-file) topic for further instructions on how to utilize the librespot credentials with the SpotifyPlus integration.
 
-__Step 2__ - Create the `go-librespot` configuration and state files.
+__Step 4__ - Create the `go-librespot` configuration and state files.
 
   1. Create the `~/.config/go-librespot/config.yml` configuration settings file.  
 
@@ -990,36 +1020,6 @@ __Step 2__ - Create the `go-librespot` configuration and state files.
           }
       }    
       ```
-
-#### go-librespot Installation
-Use the following steps to install `go-librespot`.  
-
-__Step 3__ - Install the `Go` binary executable, as directed in the [Installation Instructions](https://go.dev/doc/install) documentation.
-
-  1. Open a terminal window.  
-  For Windows Subsystem with Linux (WSL), just use `wsl.exe` in start \ run.  
-
-  2. Download the `Go` tar file.  
-     `wget https://go.dev/dl/go1.25.0.linux-amd64.tar.gz`  
-
-  3. Install the `Go` binary.  
-     `sudo rm -rf /usr/local/go`    <- remove if already installed  
-     `sudo tar -C /usr/local -xzf go1.25.0.linux-amd64.tar.gz`  
-
-  4. Add `Go` binary to system path.  
-     `export PATH=$PATH:/usr/local/go/bin`  
-     `go version`   <- test installed correctly  
-
-__Step 4__ - Install `go-librespot` binary executable, as directed in the [Building from Source](https://github.com/devgianlu/go-librespot/blob/master/README.md#building-from-source) documentation.
-
-  1. Open a terminal window.  
-  For Windows Subsystem with Linux (WSL), just use `wsl.exe` in start \ run.
-
-  2. Install the required libraries on Debian-based systems (Debian, Ubuntu, Raspbian).  
-    `sudo apt-get install libogg-dev libvorbis-dev libasound2-dev`  
-
-  3. Clone the github repository.  
-     `git clone https://github.com/devgianlu/go-librespot`  
 
 #### go-librespot Execution
 Use the following steps to start `go-librespot`.  
