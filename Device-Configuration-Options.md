@@ -740,6 +740,7 @@ The application must utilize librespot `discovery mode`, so that it will adverti
 You must also generate a librespot `credentials.json` file that contains cached Spotify credentials.  The contents of this file will not change, unless you change your Spotify password.  
 
 The location of the file can vary depending on the application that you are using - refer to the following topics for application-specific details:
+* [go-librespot Service Support](#go-librespot-service-support)
 * [raspotify Service librespot Support](#raspotify-service-librespot-support)
 * [Snapcast Server librespot Support](#snapcast-server-librespot-support)
 * [SpoCon Service librespot Support](#spocon-service-librespot-support)
