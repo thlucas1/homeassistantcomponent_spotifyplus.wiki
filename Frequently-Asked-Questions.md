@@ -169,7 +169,7 @@ The Spotify Developer Team deprecated (aka removed) the following functionality 
 
 What these changes mean for [SpotifyPlus Integration](https://github.com/thlucas1/homeassistantcomponent_spotifyplus/wiki) and [SpotifyPlus Card Dashboard](https://github.com/thlucas1/spotifyplus_card/wiki) users is that the corresponding functions that access the above features will no longer work, and in most case will return the `SAM1010E` error message.
 
-Unfortunately, this is out of my control as the Spotify developers just decided to make the change to their API without prior notice, and my (and many other) complaints fall on deaf ears.  Let's just say I lost a LOT of respect for the Spotify platform after over the past few days after realizing what they did and their lack of communication!
+Unfortunately, this is out of my control as the Spotify developers just decided to make the change to their API without prior notice, and my (and many other) complaints fall on deaf ears.  Let's just say I lost a LOT of respect for the Spotify platform after realizing what they did and their lack of communication!
 
 ### How do I fix it?
 You can't, BUT ...
