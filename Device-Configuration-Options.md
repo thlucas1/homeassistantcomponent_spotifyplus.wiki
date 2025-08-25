@@ -897,9 +897,6 @@ Please refer to the [SpotifyPlus librespot Credentials File](#spotifyplus-libres
 ### go-librespot Service Support
 `go-librespot` is a Spotify Connect for Debian package and associated repository which thinly wraps the `librespot` library to control Spotify playback.
 
-#### go-librespot Configuration
-Use the following steps to configure `go-librespot`.  
-
 #### go-librespot Installation
 Use the following steps to install `go-librespot`.  
 
@@ -919,7 +916,7 @@ __Step 1__ - Install the `Go` binary executable, as directed in the [Installatio
      `export PATH=$PATH:/usr/local/go/bin`  
      `go version`   <- test installed correctly  
 
-__Step 2__ - Install `go-librespot` binary executable, as directed in the [Building from Source](https://github.com/devgianlu/go-librespot/blob/master/README.md#building-from-source) documentation.
+__Step 2__ - Install `go-librespot` library, as directed in the [Building from Source](https://github.com/devgianlu/go-librespot/blob/master/README.md#building-from-source) documentation.
 
   1. Open a terminal window.  
   For Windows Subsystem with Linux (WSL), just use `wsl.exe` in start \ run.
@@ -952,6 +949,9 @@ __Step 3__ - Generate the librespot `credentials.json` file (process steps were 
       From the terminal window, issue a Control-C to stop the librespot process - we only needed to generate the credentials file.
 
       At this point, you should have a valid librespot `credentials.json` file, located in the cache path (current directory); in this example it's `./credentials.json`.  Please refer to the [SpotifyPlus librespot Credentials File](#spotifyplus-librespot-credentials-file) topic for further instructions on how to utilize the librespot credentials with the SpotifyPlus integration.
+
+#### go-librespot Configuration
+Use the following steps to configure `go-librespot`.  
 
 __Step 4__ - Create the `go-librespot` configuration and state files.
 
@@ -1022,7 +1022,7 @@ __Step 4__ - Create the `go-librespot` configuration and state files.
       ```
 
 #### go-librespot Execution
-Use the following steps to start `go-librespot`.  
+Use the following steps to start / execute `go-librespot`.  
 
 __Step 5__ - Start the `go-librespot` executable, as directed in the [Building from Source](https://github.com/devgianlu/go-librespot/blob/master/README.md#building-from-source) documentation.
 
