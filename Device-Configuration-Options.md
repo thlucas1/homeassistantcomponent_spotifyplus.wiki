@@ -1024,6 +1024,8 @@ __Step 4__ - Create the `go-librespot` configuration and state files.
 #### go-librespot Execution
 Use the following steps to start / execute `go-librespot`.  
 
+Check out the [Run Go Executable as a SystemD Service](https://fabianlee.org/2022/10/29/golang-running-a-go-binary-as-a-systemd-service-on-ubuntu-22-04/) article if you want to run `go-librespot` as a `systemd` service.
+
 __Step 5__ - Start the `go-librespot` executable, as directed in the [Building from Source](https://github.com/devgianlu/go-librespot/blob/master/README.md#building-from-source) documentation.
 
   1. Change directory, and start the daemon.  
@@ -1044,6 +1046,7 @@ __Step 5__ - Start the `go-librespot` executable, as directed in the [Building f
 - [Basic Setup Guide](https://github.com/devgianlu/go-librespot/blob/master/README.md#configuration)
 - [Configuration File Schema](https://github.com/devgianlu/go-librespot/blob/master/config_schema.json)
 - [librespot-auth Credentials Generator](#librespot-credentials-generator)
+- [Run Go Executable as a SystemD Service](https://fabianlee.org/2022/10/29/golang-running-a-go-binary-as-a-systemd-service-on-ubuntu-22-04/)
 
 
 ### Snapcast Server librespot Support
