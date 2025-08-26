@@ -1030,7 +1030,7 @@ __Step 5__ - Start the `go-librespot` executable, as directed in the [Building f
 
   1. Change directory, and start the daemon.  
      `cd ./go-librespot`  
-     `go run ./go-librespot/cmd/daemon`  
+     `go run ./cmd/daemon`  
 
      If configured correctly, you should see something similar to the following in the service log:
       ```
