@@ -1047,6 +1047,7 @@ __Step 5__ - Start the `go-librespot` executable, as directed in the [Building f
 - [Configuration File Schema](https://github.com/devgianlu/go-librespot/blob/master/config_schema.json)
 - [librespot-auth Credentials Generator](#librespot-credentials-generator)
 - [Run Go Executable as a SystemD Service](https://fabianlee.org/2022/10/29/golang-running-a-go-binary-as-a-systemd-service-on-ubuntu-22-04/)
+- [Configure PulseAudio for Windows 11 WSL](https://www.linkedin.com/pulse/sound-wsl2-windows-11-pulseaudio-configuration-made-easy-pedro-fabri-fu9mf/)
 
 
 ### Snapcast Server librespot Support
