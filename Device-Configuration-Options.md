@@ -123,7 +123,7 @@ Otherwise, use the following steps to create a Spotify Developer Application(s).
 
 #### Step 2a - Spotify Developer Portal Login
 
-Go to the [Spotify for Developers portal](https://developer.spotify.com/) and log in using your Spotify credentials.  The login button is located toward the upper-right of the screen.  Once you are logged in, go to the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard).  The dashboard (see Figure 2a) is where you can create apps, control the API credentials bound to the app, or just get some nice app usage statistics.  
+Go to the [Spotify for Developers portal](https://developer.spotify.com/) and log in using the Spotify credentials for the account you wish to add.  The login button is located toward the upper-right of the screen.  Once you are logged in, go to the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard).  The dashboard (see Figure 2a) is where you can create apps, control the API credentials bound to the app, or just get some nice app usage statistics.  
 
 _Figure 2a - Spotify Developer Dashboard_  
 <img src="images/DeviceConfig/SpotifyApp_01DeveloperDashboard.png?v01_20250226">
