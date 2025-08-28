@@ -113,9 +113,9 @@ In order for our integration to access Spotify user resources, we must define a 
 
 You can use the same Spotify Developer Application (Client ID and Secret) that you use for the HA Spotify (not SpotifyPlus) integration.  You just have to create two separate HA OAuth Application Credentials (one for Spotify and one for SpotifyPlus) as each integration requires a separate token value to access the Spotify Web API.  This allows you to use both Spotify and SpotifyPlus integrations at the same time for comparison if you like.
 
-> [!IMPORTANT]
+> [!NOTE]
 > __If using multiple Spotify user accounts__  
-> You will need to create a separate Spotify Developer Application for each Spotify user account that you wish to access from HA, regardless of membership level (premium or free); each account needs its own client id / client secret values.  This allows you to access the Spotify Web API for each account separately.
+> You will need to create a separate Spotify Developer Application for each Spotify user account that you wish to access from HA, regardless of membership level (premium or free); each account needs its own client id / secret values.  This allows you to access the Spotify Web API for each account separately.
 
 You may proceed to [Step 3 - Home Assistant Application Credential(s)](#step-3---home-assistant-application-credentials) if you have already created a Spotify Developer Application(s), and have your Client ID / Client Secret values. 
 
@@ -158,11 +158,13 @@ _Figure 2c - Spotify Developer App Details Form_
 
 You will need to click on the `View Client Secret` link in order to view the secret.  
 
-Copy down the Client ID and the Client Secret values, and store them in a safe place.  We will be entering these values into Home Assistant in a later step.  In our example, the client id is `95576e7c24e94c2d839068aa1b2e7f5e`, and the client secret is `28e0224edc8c4419b9adb6feddf33ca6`.  Note that you cannot use OUR example values, as they have been deleted by the time this document is published.
+Copy down the Client ID and the Client Secret values, and store them in a safe place.  We will be entering these values into Home Assistant in a later step.  In our example, the client id is `95576e7c24e94c2d839068aa1b2e7f5e`, and the client secret is `28e0224edc8c4419b9adb6feddf33ca6`.  Note that you cannot use these example values, as they have been deleted by the time this document is published.
 
 Your new application contains your Client ID and Client Secret needed to authorize the SpotifyPlus integration to use Spotify resources via Home Assistant.
 
-NOTE - The above steps will need to be done for each Spotify user-account that you wish to access from the Home Assistant SpotifyPlus integration, regardless of membership level (premium or free).
+> [!NOTE]
+> __If using multiple Spotify user accounts__  
+> The above steps will need to be done for each Spotify user-account that you wish to access from the Home Assistant SpotifyPlus integration, regardless of membership level (premium or free); each account needs its own client id / secret values.
 
 We are now ready to configure the Home Assistant Application Credential for the integration.
 
@@ -187,7 +189,7 @@ Fill in the Credential Form fields (see Figure 3a):
 _Figure 3a - Home Assistant Application Credentials Form_  
 <img src="images/DeviceConfig/AppCredentials_Add.png?v01_20240225">
 
-For multiple Spotify User support, repeat the above step for each of the Spotify Developer Applications that you created.  Once you are done, your Application Credentials list should contain all of your SpotifyPlus credential entries (see Figure 3b).
+For multiple Spotify User support, repeat the above step for each of the Spotify Developer Applications that you created.  Once you are done, your Application Credentials list should contain individual SpotifyPlus credential entries for each Spotify account (see Figure 3b).
 
 _Figure 3b - Home Assistant Application Credentials List_  
 <img src="images/DeviceConfig/AppCredentials_List.png?v01_20250219">
@@ -216,9 +218,9 @@ Look for the `SpotifyPlus` integration in the list.
 
 ### Step 4b - Select Application Credential
 
-The OAuth Application Credential selection form (see Figure 4b) should be displayed at this point.  This will allow you to select the Application Credential that was defined earlier for the Spotify user you wish to add access for.
+Prior to selecting the Application Credential, open a new default browser window to [Spotify Web](https://open.spotify.com/) and log out of Spotify.  The log out option can be found by clicking on your profile icon in the upper-right, and selecting `Log Out`.  This will log the current user out of Spotify, and will force a re-login to occur when you select the Application Credential in the next step.  This will ensure that you are prompted for the correct Spotify Credentials, and that the access token is generated for the correct Spotify user account (very important when adding multiple Spotify accounts).  Return to the Home Assistant browser tab after logging out of Spotify.
 
-Prior to selecting the Application Credential, open a new default browser window to [Spotify Web](https://open.spotify.com/) and log out of Spotify.  The log out option can be found by clicking on your profile icon in the upper-right, and selecting `Log Out`.  This will log the current user out of Spotify, and will force a re-login to occur when you select the Application Credential in the next step.  This will ensure that you are prompted for the correct Spotify Credentials, and that the access token is generated for the correct user when adding multiple Spotify accounts.
+The OAuth Application Credential selection form (see Figure 4b) should be displayed at this point.  This will allow you to select the Application Credential that was defined earlier for the Spotify user you wish to add access for.
 
 Check the button next to the Application Credential item that was previously defined, and click `Submit` to start the Spotify authorization process.
 
