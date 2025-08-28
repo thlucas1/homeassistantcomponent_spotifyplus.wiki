@@ -115,7 +115,7 @@ You can use the same Spotify Developer Application (Client ID and Secret) that y
 
 > [!IMPORTANT]
 > __If using multiple Spotify user accounts__  
-> You will need to create a separate Spotify Developer Application for each Spotify user account that you wish to access from HA, regardless of membership level (premium or free).  This allows you to access the Spotify Web API for each account separately.
+> You will need to create a separate Spotify Developer Application for each Spotify user account that you wish to access from HA, regardless of membership level (premium or free); each account needs its own client id / client secret values.  This allows you to access the Spotify Web API for each account separately.
 
 You may proceed to [Step 3 - Home Assistant Application Credential(s)](#step-3---home-assistant-application-credentials) if you have already created a Spotify Developer Application(s), and have your Client ID / Client Secret values. 
 
