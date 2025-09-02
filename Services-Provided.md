@@ -54,6 +54,7 @@ The following custom services are provided by this integration.
 * [Get Tracks Audio Features](#get-tracks-audio-features)
 * [Get Users Top Artists](#get-users-top-artists)
 * [Get Users Top Tracks](#get-users-top-tracks)
+* [List Application Credential Mappings](#list-application-credential-mappings)
 * [Player Media Pause](#player-media-pause)
 * [Player Media Play Context](#player-media-play-context)
 * [Player Media Play Track Favorites](#player-media-play-track-favorites)
@@ -351,7 +352,7 @@ user_profile:
   type: user
   uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
 result:
-  31l77y2al5lnn7mxfrmd4bpfhqke: false
+  3758dfdsfjk435hjk6k79lm0n3c4: false
 ```
 
 
@@ -2802,6 +2803,42 @@ user_profile:
   uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
 result:
   ... <data truncated for brevity - same results as Spotify Web API returns>
+```
+
+
+# List Application Credential Mappings
+List Home Assistant application credential mappings to determine which configuration entitys use which credential.
+
+Note - This service is not part of the Spotify Web API specification; it is a helper service to list HA Application Credentials that are used by defined SpotifyPlus service entries.
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `filter_domain` (optional) - Limit entries displayed to the specified domain name (e.g. 'spotifyplus', 'spotify', etc).
+- `filter_credentials_only` (optional) - True (default) to limit entries displayed to those that have Application Credentials defined; otherwise, False to include all entries.
+- `list_domain_entities` (optional) - True to list entities that are children of the domain; otherwise, False (default) to exclude domain entity details.
+
+#### Example YAML
+```
+action: spotifyplus.list_application_credential_mappings
+data:
+  filter_domain: spotifyplus
+  filter_credentials_only: true
+  list_domain_entities: false
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `result`: A string that contains formatted report text.
+```
+result: |
+  **Domain: spotifyplus**
+    Application Credentials:
+      - ID: `spotifyplus_95576e7c24e94c2d839068aa1b2e7f5e`, Client ID: `95576e7c24e94c2d839068aa1b2e7f5e`, Name: `John S Premium`
+        - Entity ID: `media_player.spotifyplus_john_s`, Name: `SpotifyPlus John S`, Unique ID: `3758dfdsfjk435hjk6k79lm0n3c4`
+      - ID: `spotifyplus_55576e7b13f05d3d839068aa1b2e8a6f`, Client ID: `55576e7b13f05d3d839068aa1b2e8a6f`, Name: `Joohn S Free`
+        - Entity ID: `media_player.spotifyplus_john_s_free`, Name: `SpotifyPlus John S Free`, Unique ID: `31db8dfdsfjk435hjk6k79lm0m4d5`
 ```
 
 
