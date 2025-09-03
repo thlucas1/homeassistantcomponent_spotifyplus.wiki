@@ -835,10 +835,19 @@ The `raspotify` Service uses librespot to authenticate to Spotify and control th
 
 After you generate the librespot credentials file, you must make a copy of it and place it in the Home Assistant storage directory so that the SpotifyPlus integration can access it.  This is required, as the SpotifyPlus integration is not able to access the librespot credentials file from where it resides on whatever server is hosting your raspotify service.  
 
-Use the following steps to generate the librespot credentials file for the `raspotify` service (process steps were copied from the [librespot OAuth](https://github.com/librespot-org/librespot/wiki/Options#oauth) github wiki page).
+Use the following steps to generate the librespot credentials file for the `raspotify` service. 
 
 > [!NOTE]
 > You will need to re-run the following steps if you change your Spotify password in the future.
+
+Depending on your Raspberry Pi setup, there are 2 different ways to generate the librespot credentials file for the `raspotify` service.
+- [raspotify OAuth Setup with GUI browser](#raspotify-oauth-setup-with-gui-browser)
+- [raspotify OAuth Setup Headless System](#raspotify-oauth-setup-headless-system)
+
+#### raspotify OAuth Setup with GUI browser
+Use this method if your Raspberry Pi device has a web browser (e.g. GUI) available on the system.
+
+Process steps were copied from the [librespot OAuth](https://github.com/librespot-org/librespot/wiki/Options#oauth) github wiki page.
 
   1. Open a terminal window, and run the following command to initiate the librespot OAuth process.
     `librespot --cache ./ --enable-oauth`
@@ -850,6 +859,29 @@ Use the following steps to generate the librespot credentials file for the `rasp
       ```
   3. Copy / paste the provided `Browse to:` URL in your web browser to complete the login process.  You will basically login to Spotify with your user-id and password, and click on the "Accept" button to authorize the access.
 
+  4. Skip to the [raspotify OAuth Setup Final Steps](#raspotify-oauth-setup-final-steps)
+
+#### raspotify OAuth Setup Headless System
+Use this method if your Raspberry Pi device does NOT have a web browser (e.g. headless / remote) available on the system.
+
+If your Raspberry Pi device doesn't have a web browser (e.g. headless/remote), run the following and open the provided URL in a browser running on a _different _machine:
+
+Process steps were supplied by user with a headless `NO-GUI bookworm` system.
+
+  1. Open a terminal window, and run the following command to initiate the librespot OAuth process.
+    `librespot --cache ./ --enable-oauth --oauth-port 0`
+
+  2. Open the provided URL in a browser running on a __different machine__.  You will basically login to Spotify with your user-id and password, and click on the "Accept" button to authorize the access.
+
+  3. When the final OAuth redirect fails to load, copy the entire `http://127.0.0.1/login?code=....` redirect URL from your browser back to the waiting librespot prompt on your headless device.
+
+  4. Skip to the [raspotify OAuth Setup Final Steps](#raspotify-oauth-setup-final-steps)
+
+Alternatively, if you want more complicated options ...
+- Run librespot on a different machine, complete the OAuth process there, and copy the resulting cached credentials data back over to your headless device.
+- Use SSH port-forwarding of the oauth-port (default 5588) from your different machine back to your headless device, enabling the final OAuth redirect to complete properly.
+
+#### raspotify OAuth Setup Final Steps
 At this point, you should have a valid librespot `credentials.json` file, located in the cache path; in this example it's `./credentials.json`.  
 
 Please refer to the [SpotifyPlus librespot Credentials File](#spotifyplus-librespot-credentials-file) topic for further instructions on how to utilize the librespot credentials with the SpotifyPlus integration.
