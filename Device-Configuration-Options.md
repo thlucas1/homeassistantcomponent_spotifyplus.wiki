@@ -107,7 +107,7 @@ A free-level membership will also work, but you will only be able to browse medi
 
 ### Step 2 - Create Spotify Developer Application(s)
 
-In order for our integration to access Spotify user resources, we must define a Spotify Developer Application in the Spotify Developer Portal.  An Application provides the Client ID and Client Secret needed by the Home Assistant OAuth2 Authorization Provider to request an access token.  The access token will be created when we define the Application Credentials in Home Assistant.  
+In order for our integration to access Spotify user resources, we must define a Spotify Developer Application in the Spotify Developer Portal.  An Application provides the client id / secret needed by the Home Assistant OAuth2 Authorization Provider to request an access token.  The access token will be created when we define the Application Credentials in Home Assistant.  
 
 > [!WARNING]
 > You cannot use the same Spotify Developer Application for the SpotifyPlus integration that you use for the HA Spotify integration.  You have to create a new Spotify Developer Application (client id and secret) for SpotifyPlus, as well as new HA OAuth Application Credentials.  The HA Spotify integration and the SpotifyPlus integration require separate authorization tokens to access the Spotify Web API.  This allows you to use both Spotify and SpotifyPlus integrations at the same time for comparison if you like.
@@ -115,7 +115,7 @@ In order for our integration to access Spotify user resources, we must define a 
 __If using multiple Spotify user accounts__   
 You will need to create a separate Spotify Developer Application for each Spotify user account that you wish to access from HA, regardless of membership level (premium or free); each account needs its own client id / secret values.  This allows you to access the Spotify Web API for each account separately.
 
-You may proceed to [Step 3 - Home Assistant Application Credential(s)](#step-3---home-assistant-application-credentials) if you have already created a Spotify Developer Application(s), and have your client id and secret values. 
+You may proceed to [Step 3 - Home Assistant Application Credential(s)](#step-3---home-assistant-application-credentials) if you have already created a Spotify Developer Application(s), and have your client id / secret values. 
 
 Otherwise, use the following steps to create a Spotify Developer Application(s).
 
@@ -145,7 +145,7 @@ NOTE - it is VERY IMPORTANT that you get the `Redirect URI` correct, as it is ca
 _Figure 2b - Spotify Developer Create App_  
 <img src="images/DeviceConfig/SpotifyApp_02CreateApplication.png?v01_20240225">
 
-Now that the application has been created, we can look at the settings to retrieve the client id and client secret values.
+Now that the application has been created, we can look at the settings to retrieve the client id / secret values.
 
 #### Step 2c - Get Client ID / Secret Values
 
@@ -158,7 +158,7 @@ You will need to click on the `View Client Secret` link in order to view the sec
 
 Copy down the Client ID and the Client Secret values, and store them in a safe place.  We will be entering these values into Home Assistant in a later step.  In our example, the client id is `95576e7c24e94c2d839068aa1b2e7f5e`, and the client secret is `28e0224edc8c4419b9adb6feddf33ca6`.  Note that you cannot use these example values, as they have been deleted by the time this document is published.
 
-Your new application contains your Client ID and Client Secret needed to authorize the SpotifyPlus integration to use Spotify resources via Home Assistant.
+Your new application contains your client id / secret needed to authorize the SpotifyPlus integration to use Spotify resources via Home Assistant.
 
 > [!NOTE]
 > __If using multiple Spotify user accounts__  
