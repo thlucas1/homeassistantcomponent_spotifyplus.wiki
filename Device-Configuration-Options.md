@@ -269,7 +269,7 @@ Verify the result (see Figure 4f) and click on `FINISH` to complete the setup fo
 _Figure 4f - Integration Added Form_  
 <img src="images/DeviceConfig/AddService_06Success.png?v01_20240225">  
 
-Repeat the [SpotifyPlus Integration Install](#spotifyplus-integration-install) steps for each Spotify user account that needs to be added.
+Repeat the [Integration Install](#integration-install) steps for each Spotify user account that needs to be added.
 
 
 ## Integration Remove
