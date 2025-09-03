@@ -866,7 +866,7 @@ Use this method if your Raspberry Pi device does NOT have a web browser (e.g. he
 
 If your Raspberry Pi device doesn't have a web browser (e.g. headless/remote), run the following and open the provided URL in a browser running on a _different _machine:
 
-Process steps were supplied by user with a headless `NO-GUI bookworm` system.
+Process steps were supplied by user (thanks Simon!) with a headless `NO-GUI bookworm` system.
 
   1. Open a terminal window, and run the following command to initiate the librespot OAuth process.
     `librespot --cache ./ --enable-oauth --oauth-port 0`
