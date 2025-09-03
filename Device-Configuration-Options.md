@@ -849,17 +849,17 @@ Use this method if your Raspberry Pi device has a web browser (e.g. GUI) availab
 
 Process steps were copied from the [librespot OAuth](https://github.com/librespot-org/librespot/wiki/Options#oauth) github wiki page.
 
-  1. Open a terminal window, and run the following command to initiate the librespot OAuth process.
+  1. Open a terminal window, and run the following command to initiate the librespot OAuth process.  
     `librespot --cache ./ --enable-oauth`
 
   2. If there is no existing cached credentials in the specified directory, you will see a message similar to this:  
       ```
       [INFO  librespot] librespot 0.5.0-dev b68516c (Built on 1980-01-01, Build ID: 315532800, Profile: debug)
       Browse to: https://accounts.spotify.com/authorize?response_type=code&client_id=...
-      ```
-  3. Copy / paste the provided `Browse to:` URL in your web browser to complete the login process.  You will basically login to Spotify with your user-id and password, and click on the "Accept" button to authorize the access.
+      ```  
+  3. Copy / paste the provided `Browse to:` URL in your web browser to complete the login process.  You will basically login to Spotify with your user-id and password, and click on the "Accept" button to authorize the access.  
 
-  4. Skip to the [raspotify OAuth Setup Final Steps](#raspotify-oauth-setup-final-steps)
+  4. Skip to the [raspotify OAuth Setup Final Steps](#raspotify-oauth-setup-final-steps)  
 
 #### raspotify OAuth Setup Headless System
 Use this method if your Raspberry Pi device does NOT have a web browser (e.g. headless / remote) available on the system.
@@ -868,18 +868,18 @@ If your Raspberry Pi device doesn't have a web browser (e.g. headless/remote), r
 
 Process steps were supplied by user (thanks Simon!) with a headless `NO-GUI bookworm` system.
 
-  1. Open a terminal window, and run the following command to initiate the librespot OAuth process.
+  1. Open a terminal window, and run the following command to initiate the librespot OAuth process.  
     `librespot --cache ./ --enable-oauth --oauth-port 0`
 
-  2. Open the provided URL in a browser running on a __different machine__.  You will basically login to Spotify with your user-id and password, and click on the "Accept" button to authorize the access.
+  2. Open the provided URL in a browser running on a __different machine__.  You will basically login to Spotify with your user-id and password, and click on the "Accept" button to authorize the access.  
 
-  3. When the final OAuth redirect fails to load, copy the entire `http://127.0.0.1/login?code=....` redirect URL from your browser back to the waiting librespot prompt on your headless device.
+  3. When the final OAuth redirect fails to load, copy the entire `http://127.0.0.1/login?code=....` redirect URL from your browser back to the waiting librespot prompt on your headless device.  
 
-  4. Skip to the [raspotify OAuth Setup Final Steps](#raspotify-oauth-setup-final-steps)
+  4. Skip to the [raspotify OAuth Setup Final Steps](#raspotify-oauth-setup-final-steps)  
 
-Alternatively, if you want more complicated options ...
-- Run librespot on a different machine, complete the OAuth process there, and copy the resulting cached credentials data back over to your headless device.
-- Use SSH port-forwarding of the oauth-port (default 5588) from your different machine back to your headless device, enabling the final OAuth redirect to complete properly.
+Alternatively, if you want more complicated options ...  
+- Run librespot on a different machine, complete the OAuth process there, and copy the resulting cached credentials data back over to your headless device.  
+- Use SSH port-forwarding of the oauth-port (default 5588) from your different machine back to your headless device, enabling the final OAuth redirect to complete properly.  
 
 #### raspotify OAuth Setup Final Steps
 At this point, you should have a valid librespot `credentials.json` file, located in the cache path; in this example it's `./credentials.json`.  
