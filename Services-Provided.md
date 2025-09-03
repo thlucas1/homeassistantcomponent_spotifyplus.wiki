@@ -2837,7 +2837,7 @@ result: |
     Application Credentials:
       - ID: `spotifyplus_95576e7c24e94c2d839068aa1b2e7f5e`, Client ID: `95576e7c24e94c2d839068aa1b2e7f5e`, Name: `John S Premium`
         - Entity ID: `media_player.spotifyplus_john_s`, Name: `SpotifyPlus John S`, Unique ID: `3758dfdsfjk435hjk6k79lm0n3c4`
-      - ID: `spotifyplus_55576e7b13f05d3d839068aa1b2e8a6f`, Client ID: `55576e7b13f05d3d839068aa1b2e8a6f`, Name: `Joohn S Free`
+      - ID: `spotifyplus_55576e7b13f05d3d839068aa1b2e8a6f`, Client ID: `55576e7b13f05d3d839068aa1b2e8a6f`, Name: `John S Free`
         - Entity ID: `media_player.spotifyplus_john_s_free`, Name: `SpotifyPlus John S Free`, Unique ID: `31db8dfdsfjk435hjk6k79lm0m4d5`
 ```
 
