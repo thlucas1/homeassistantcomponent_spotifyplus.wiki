@@ -156,7 +156,7 @@ The following error message is displayed when trying to retrieve information fro
 `SAM1010E - The "x" endpoint has been deprecated by Spotify without prior notice as of November 27th 2024, and the supporting functionality is no longer available.`
 
 ### Why is it like this?
-The Spotify Developer Team deprecated (aka removed) the following functionality without any sort of warning or grace period.  This was announced on the Spotify Developer Forum Blog on Thursday November 27th 2024 (US Thanksgiving holiday - definitely not worth giving thanks for IMHO!) AFTER the changes were already implemented.  The Spotify Web API will no longer be able to access or use the following endpoints and functionality in third-party applications (SpotifyPlus being one of them):
+The Spotify Developer Team deprecated (aka removed) the following functionality without any sort of warning or grace period.  This was [announced on the Spotify Developer Forum Blog](https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api) on Thursday November 27th 2024 (US Thanksgiving holiday - definitely not worth giving thanks for IMHO!) AFTER the changes were already implemented.  The Spotify Web API will no longer be able to access or use the following endpoints and functionality in third-party applications (SpotifyPlus being one of them):
 
 1. [Related Artists](https://developer.spotify.com/documentation/web-api/reference/get-an-artists-related-artists)
 2. [Recommendations](https://developer.spotify.com/documentation/web-api/reference/get-recommendations)
