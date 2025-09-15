@@ -16,7 +16,7 @@ This page is fairly lengthy, so use the following index to get to where you want
   * [Spotify Authorization](#step-4d---spotify-authorization)
   * [Home Assistant Link Account](#step-4e---home-assistant-link-account)
   * [Verify Results](#step-4f---verify-results)
-  * [Dealing with OAuth-related Errors](#oauth-errors)
+  * [Resolving OAuth-related Errors](#resolving-oauth-related-errors)
 * [Integration Remove](#integration-remove)
   * [Remove Integration](#step-5a---remove-integration)
   * [Remove Application Credential](#step-5b---remove-application-credential)
@@ -272,7 +272,7 @@ _Figure 4f - Integration Added Form_
 
 Repeat the [Integration Install](#integration-install) steps for each Spotify user account that needs to be added.
 
-### OAuth Errors
+### Resolving OAuth-related Errors
 OAuth errors can occur for a number of reasons: Application Credentials are created in error; authenticated credentials do not match the Spotify Developer Application owner; invalid redirect URI specified in the Spotify Developer App settings; etc.
 
 The following topics discuss how to resolve some of the most common errors.
