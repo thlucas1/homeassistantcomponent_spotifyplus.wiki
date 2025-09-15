@@ -120,16 +120,8 @@ Artist Albums: {{"\n"}}
 
 
 ## OAuth Redirect Errors - INVALID_CLIENT: Invalid client
-This error can occur sometimes when initially installing (or reinstalling) the [SpotifyPlus Integration](https://github.com/thlucas1/homeassistantcomponent_spotifyplus/wiki) (it can also occur for the HA Spotify Integration).  I believe it's either due to a malformed Redirect URI value in the Spotify Developer Application details, or when something doesn't get cleaned up correctly during the integration uninstall process.
-
-To fix this, you need to do ALL of the following:
-1) verify that the `https://my.home-assistant.io/redirect/oauth` uri is listed in the [Spotify Developer Application](https://developer.spotify.com/dashboard) settings "Redirect URIs" list.  This is an internal url that Home Assistant uses to intercept the OAuth2 request redirect result.  The entry must be listed exactly as it is spelled (case-sensitive), and without the ending slash.  
-
-2) Go to the Home Assistant Application Credentials settings (under Settings \ Devices, click on 3 vertical dots menu in upper right and select Application Credentials) and see if it created any OAuth application credentials related to SpotifyPlus (or Spotify if you're installing HA Spotify).  If so, delete them.
-
-3) Open the [Spotify Web Player](https://open.spotify.com) in a new browser window and logout of Spotify.  This will force you into a logon screen the next time you try to authorize the OAuth request.
-
-4) Restart Home Assistant.  After HA is restarted, force a browser refresh to clear any system cache entries.  You might also clear the browser cache as well, to be on the safe side.  HA does some weird things with cache, and it's better to ensure that the cache is fully cleared before trying to reauthenticate the OAuth Application Credentials.
+Topic content moved to the [Resolving OAuth-related Errors](./Device-Configuration-Options/#oauth-error---invalid_client-invalid-client) wiki page.  
+FAQ topic was left here for backward link compatibility.
 
 
 ## How can I play music on my Chromecast Devices?
