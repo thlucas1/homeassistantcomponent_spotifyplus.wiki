@@ -16,6 +16,7 @@ This page is fairly lengthy, so use the following index to get to where you want
   * [Spotify Authorization](#step-4d---spotify-authorization)
   * [Home Assistant Link Account](#step-4e---home-assistant-link-account)
   * [Verify Results](#step-4f---verify-results)
+  * [Dealing with OAuth-related Errors](#oauth-errors)
 * [Integration Remove](#integration-remove)
   * [Remove Integration](#step-5a---remove-integration)
   * [Remove Application Credential](#step-5b---remove-application-credential)
