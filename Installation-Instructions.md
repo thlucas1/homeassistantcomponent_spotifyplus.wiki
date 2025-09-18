@@ -16,7 +16,7 @@ The following requirements must be met prior to installing the SpotifyPlus Integ
 
 - go to HACS main menu.
 - click on the 3-dot overflow menu in the upper right, and select `custom repositories` item.
-- copy / paste the following url in the Repository textbox, and select `Integration` for the category entry.  
+- copy / paste the following url in the Repository textbox, and select `Integration` for the category entry.
 
    ```
    https://github.com/thlucas1/homeassistantcomponent_spotifyplus
