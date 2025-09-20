@@ -87,6 +87,7 @@ The following custom services are provided by this integration.
 * [Save Episode Favorites](#save-episode-favorites)
 * [Save Show Favorites](#save-show-favorites)
 * [Save Track Favorites](#save-track-favorites)
+* [Search All](#search-all)
 * [Search Albums](#search-albums)
 * [Search Artists](#search-artists)
 * [Search Audiobooks](#search-audiobooks)
@@ -3905,6 +3906,71 @@ Save currently playing track to current user favorites.
 service: spotifyplus.save_track_favorites
 data:
   entity_id: media_player.spotifyplus_john_s
+```
+
+
+# Search All
+Get Spotify catalog information about albums, artists, playlists, tracks, shows, episodes or audiobooks that match a keyword string. Audiobooks are only available within the US, UK, Canada, Ireland, New Zealand and Australia markets.
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
+- `criteria` - The criteria to search for (e.g. "Daily Mix"). Example: "Daily Mix"
+- `criteria_type` (optional) - A comma-separated list of item types to search across.  Search results include hits from all the specified item types.  For example, "album,track" returns both albums and tracks matching criteria argument.  Allowed values are "album", "artist", "playlist", "track", "show", "episode", "audiobook".  Default is "track".
+- `market` (optional) - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
+- `include_external` (optional) - If 'audio' is specified it signals that the client can play externally hosted audio content, and marks the content as playable in the response. By default externally hosted audio content is marked as unplayable in the response.  Allowed values are 'audio'.  Example: "audio"
+- `limit_total` (optional) - The maximum number of items to return for the request, per criteria type. Paging is automatically used to retrieve all available items up to the maximum number specified per type. Default is 20.
+  
+#### Example YAML
+```
+service: spotifyplus.search_all
+data:
+  entity_id: media_player.spotifyplus_john_s
+  criteria: Welcome to the New
+  criteria_type: album,artist,track,playlist
+  include_external: audio
+  limit_total: 100
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A `SearchResponse` object of matching results.  
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result:
+  search_criteria: Welcome to the New
+  search_criteria_type: album,artist,track,playlist
+  albums_count: 100
+  albums:
+  ... <data truncated for brevity>
+  artists_count: 100
+  artists:
+  ... <data truncated for brevity>
+  audiobooks_count: 0
+  audiobooks:
+  ... <data truncated for brevity>
+  episodes_count: 0
+  episodes:
+  ... <data truncated for brevity>
+  playlists_count: 100
+  playlists:
+  ... <data truncated for brevity>
+  shows_count: 0
+  shows:
+  ... <data truncated for brevity>
+  tracks_count: 100
+  tracks:
+  ... <data truncated for brevity>
 ```
 
 
