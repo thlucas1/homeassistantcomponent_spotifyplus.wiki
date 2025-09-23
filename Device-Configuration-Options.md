@@ -204,23 +204,47 @@ Use the following steps to install / configure the integration.
 
 ### Step 4a - Integration Install
 
+> [!IMPORTANT]
+> Prior to installing the SpotifyPlus integration for the first time, or adding a new service instance, open a new default browser window to [Spotify Web](https://open.spotify.com/) and log out of Spotify.  The log out option can be found by clicking on your profile icon in the upper-right, and selecting `Log Out`.  This will log the current user out of Spotify, and will force a re-login to occur when you re-authorize the HA Application Credential in the next few steps.  This will ensure that you are prompted for the correct Spotify Credentials, and that the access token is generated for the correct Spotify user account (very important if you utilize multiple Spotify accounts).  Return to the Home Assistant browser tab after logging out of Spotify.
+
 Go to the [Integrations Dashboard](http://homeassistant.local:8123/config/integrations/dashboard) page.  This is located under Settings \ Devices & Services.  
 
-Look for the `SpotifyPlus` integration in the list.  
-- If it's NOT in the list, then you will need to click on the `Add Integration` button to create a new integration instance; this will then prompt you for the Application Credential to configure (see [Step 3a - Add Application Credentials](#step-3a---add-application-credentials)); note that the Credential Form will already be displayed for you since you are initially adding the integration.
+Look for the `SpotifyPlus` integration in the list of configured integrations:
 
-- If it IS in the list, then click on the entry to display the [SpotifyPlus Integration Details](http://homeassistant:8123/config/integrations/integration/spotifyplus) page.  
+- If it's NOT in the list, then you will need to click on the `Add Integration` button to create a new integration configuration.  You can then proceed to the [Add Initial Service Entry](#step-4a---adding-initial-service-entry) section of the docs to walk you through the process of adding the initial service entry.
 
-  <img src="images/DeviceConfig/AddService.png?v01_20240225">  
+- If it IS in the list, then you can click on the `SpotifyPlus` entry to display the current integration configuration.  You can then proceed to the [Add Another Service Entry](#step-4a---adding-another-service-entry) section of the docs to walk you through the process of adding a new service entry.
 
-  Click on the `ADD SERVICE` button to add service for another Spotify user.
+#### Step 4a - Adding Initial Service Entry
+
+If this is the first time setting up the integration configuration (or you removed all existing Service instances), then you will need to setup an initial service instance.  What is currently displayed in your HA UI will depend on if you have Application Credentials defined for the integration or not.
+
+- If __no Application Credentials__ have been defined for the integration, then you will automatically be prompted to enter a new Application Credential for the service you are adding (see [Step 3a - Add Application Credentials](#step-3a---add-application-credentials)).  After adding the new credential and clicking Submit, you will automatically be directed to the Spotify Authorization Server to authorize the access for the credential (proceed to [Step 4c - Spotify Login](#step-4c---spotify-login)).
+
+- If a __single Application Credential__ has been defined for the integration, then you will automatically be directed to the Spotify Authorization Server to authorize the access for the credential (proceed to [Step 4c - Spotify Login](#step-4c---spotify-login)).
+
+- If __multiple Application Credentials__ have been defined for the integration, then you will be prompted to select a credential that will be used to authenticate to the Spotify Authorization Server.  After selecting the credential and clicking Submit, you will automatically be directed to the Spotify Authorization Server to authorize the access for the credential (proceed to [Step 4b - Select Application Credential](#step-4b---select-application-credential)).
+
+### Step 4a - Adding Another Service Entry
+
+You should now be displaying the [SpotifyPlus Integration Configuration Details](http://homeassistant:8123/config/integrations/integration/spotifyplus) page.  
+
+<img src="images/DeviceConfig/AddService.png?v01_20240225">  
+
+Click on the `ADD SERVICE` button to add service for another Spotify user.
+
+What is currently displayed in your HA UI will depend on if you have Application Credentials defined for the integration or not.
+
+- If __no Application Credentials__ have been defined for the integration, then you will automatically be prompted to enter a new Application Credential for the service you are adding (see [Step 3a - Add Application Credentials](#step-3a---add-application-credentials)).  After adding the new credential and clicking Submit, you will automatically be directed to the Spotify Authorization Server to authorize the access for the credential (proceed to [Step 4c - Spotify Login](#step-4c---spotify-login)).
+
+- If a __single Application Credential__ has been defined for the integration, then you will automatically be directed to the Spotify Authorization Server to authorize the access for the credential (proceed to [Step 4c - Spotify Login](#step-4c---spotify-login)).
+
+  > [!WARNING]
+  > If you already have a service defined for the credential, then it's configuration options will be re-initialized after you complete the authorization steps.  If you are adding another Spotify user account, then you will first want to create a new Application Credential for the new user service you are adding (see [Step 3a - Add Application Credentials](#step-3a---add-application-credentials)).
+
+- If __multiple Application Credentials__ have been defined for the integration, then you will be prompted to select a credential that will be used to authenticate to the Spotify Authorization Server.  After selecting the credential and clicking Submit, you will automatically be directed to the Spotify Authorization Server to authorize the access for the credential (proceed to [Step 4b - Select Application Credential](#step-4b---select-application-credential)).
 
 ### Step 4b - Select Application Credential
-
-> [!IMPORTANT]
-> Prior to installing the SpotifyPlus integration for the first time, or adding a new service instance, open a new default browser window to [Spotify Web](https://open.spotify.com/) and log out of Spotify.  The log out option can be found by clicking on your profile icon in the upper-right, and selecting `Log Out`.  This will log the current user out of Spotify, and will force a re-login to occur when you re-authorize the HA Application Credential in the next few steps.  This will ensure that you are prompted for the correct Spotify Credentials, and that the access token is generated for the correct Spotify user account (very important when adding multiple Spotify accounts).  
-
-Return to the Home Assistant browser tab after logging out of Spotify.
 
 The OAuth Application Credential selection form (see Figure 4b) should be displayed at this point.  This will allow you to select the Application Credential that was defined earlier for the Spotify user you wish to add access for.
 
