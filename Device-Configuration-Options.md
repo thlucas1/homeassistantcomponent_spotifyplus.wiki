@@ -207,7 +207,7 @@ Use the following steps to install / configure the integration.
 Go to the [Integrations Dashboard](http://homeassistant.local:8123/config/integrations/dashboard) page.  This is located under Settings \ Devices & Services.  
 
 Look for the `SpotifyPlus` integration in the list.  
-- If it's NOT in the list, then you will need to click on the `Add Integration` button to create a new integration instance; this will then prompt you for the Application Credential to configure (see [Step 4b - Select Application Credential](#step-4b---select-application-credential)).
+- If it's NOT in the list, then you will need to click on the `Add Integration` button to create a new integration instance; this will then prompt you for the Application Credential to configure (see [Step 3a - Add Application Credentials](#step-3a---add-application-credentials)); note that the Credential Form will already be displayed for you since you are initially adding the integration.
 
 - If it IS in the list, then click on the entry to display the [SpotifyPlus Integration Details](http://homeassistant:8123/config/integrations/integration/spotifyplus) page.  
 
