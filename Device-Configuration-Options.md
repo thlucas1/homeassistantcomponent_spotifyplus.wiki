@@ -229,7 +229,7 @@ If this is the first time setting up the integration configuration (or you remov
 
 You should now be displaying the [SpotifyPlus Integration Configuration Details](http://homeassistant:8123/config/integrations/integration/spotifyplus) page.  
 
-<img src="images/DeviceConfig/AddService.png?v01_20240225">  
+<img src="images/DeviceConfig/AddService.png?v01_20250923">  
 
 Click on the `ADD SERVICE` button to add service for another Spotify user.
 
