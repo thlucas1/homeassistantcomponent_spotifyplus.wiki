@@ -251,7 +251,7 @@ The OAuth Application Credential selection form (see Figure 4b) should be displa
 Check the button next to the Application Credential item that was previously defined, and click `Submit` to start the Spotify authorization process.
 
 _Figure 4b - Select SpotifyPlus OAuth Credential Form_  
-<img src="images/DeviceConfig/AddService_01AppCredentialSelect.png?v01_20240225">  
+<img src="images/DeviceConfig/AddService_01AppCredentialSelect.png?v01_20250923">  
 
 ### Step 4c - Spotify Login
 
