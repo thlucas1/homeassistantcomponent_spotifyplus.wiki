@@ -219,11 +219,11 @@ Look for the `SpotifyPlus` integration in the list of configured integrations:
 
 If this is the first time setting up the integration configuration (or you removed all existing Service instances), then you will need to setup an initial service instance.  What is currently displayed in your HA UI will depend on if you have Application Credentials defined for the integration or not.
 
-- If __no Application Credentials__ have been defined for the integration, then you will automatically be prompted to enter a new Application Credential for the service you are adding (see [Step 3a - Add Application Credentials](#step-3a---add-application-credentials)).  After adding the new credential and clicking Submit, you will automatically be directed to the Spotify Authorization Server to authorize the access for the credential (proceed to [Step 4c - Spotify Login](#step-4c---spotify-login)).
+- If __no Application Credentials__ have been defined for the integration, then you will automatically be prompted to enter a new Application Credential for the service you are adding (see [Step 3a - Add Application Credentials](#step-3a---add-application-credentials)).  After adding the new credential and clicking Submit, you will automatically be redirected to the Spotify Authorization Server to authorize the access for the credential (proceed to [Step 4c - Spotify Login](#step-4c---spotify-login)).
 
-- If a __single Application Credential__ has been defined for the integration, then you will automatically be directed to the Spotify Authorization Server to authorize the access for the credential (proceed to [Step 4c - Spotify Login](#step-4c---spotify-login)).
+- If a __single Application Credential__ has been defined for the integration, then you will automatically be redirected to the Spotify Authorization Server to authorize the access for the credential (proceed to [Step 4c - Spotify Login](#step-4c---spotify-login)).
 
-- If __multiple Application Credentials__ have been defined for the integration, then you will be prompted to select a credential that will be used to authenticate to the Spotify Authorization Server.  After selecting the credential and clicking Submit, you will automatically be directed to the Spotify Authorization Server to authorize the access for the credential (proceed to [Step 4b - Select Application Credential](#step-4b---select-application-credential)).
+- If __multiple Application Credentials__ have been defined for the integration, then you will be prompted to select a credential that will be used to authenticate to the Spotify Authorization Server.  After selecting the credential and clicking Submit, you will automatically be redirected to the Spotify Authorization Server to authorize the access for the credential (proceed to [Step 4b - Select Application Credential](#step-4b---select-application-credential)).
 
 ### Step 4a - Adding Another Service Entry
 
@@ -231,18 +231,18 @@ You should now be displaying the [SpotifyPlus Integration Configuration Details]
 
 <img src="images/DeviceConfig/AddService.png?v01_20250923">  
 
-Click on the `ADD SERVICE` button to add service for another Spotify user.
+Click on the `Add Service` button to add a new service for another Spotify user.
 
 What is currently displayed in your HA UI will depend on if you have Application Credentials defined for the integration or not.
 
-- If __no Application Credentials__ have been defined for the integration, then you will automatically be prompted to enter a new Application Credential for the service you are adding (see [Step 3a - Add Application Credentials](#step-3a---add-application-credentials)).  After adding the new credential and clicking Submit, you will automatically be directed to the Spotify Authorization Server to authorize the access for the credential (proceed to [Step 4c - Spotify Login](#step-4c---spotify-login)).
+- If __no Application Credentials__ have been defined for the integration, then you will automatically be prompted to enter a new Application Credential for the service you are adding (see [Step 3a - Add Application Credentials](#step-3a---add-application-credentials)).  After adding the new credential and clicking Submit, you will automatically be redirected to the Spotify Authorization Server to authorize the access for the credential (proceed to [Step 4c - Spotify Login](#step-4c---spotify-login)).
 
-- If a __single Application Credential__ has been defined for the integration, then you will automatically be directed to the Spotify Authorization Server to authorize the access for the credential (proceed to [Step 4c - Spotify Login](#step-4c---spotify-login)).
+- If a __single Application Credential__ has been defined for the integration, then you will automatically be redirected to the Spotify Authorization Server to authorize the access for the credential (proceed to [Step 4c - Spotify Login](#step-4c---spotify-login)).
 
   > [!WARNING]
   > If you already have a service defined for the credential, then it's configuration options will be re-initialized after you complete the authorization steps.  If you are adding another Spotify user account, then you will first want to create a new Application Credential for the new user service you are adding (see [Step 3a - Add Application Credentials](#step-3a---add-application-credentials)).
 
-- If __multiple Application Credentials__ have been defined for the integration, then you will be prompted to select a credential that will be used to authenticate to the Spotify Authorization Server.  After selecting the credential and clicking Submit, you will automatically be directed to the Spotify Authorization Server to authorize the access for the credential (proceed to [Step 4b - Select Application Credential](#step-4b---select-application-credential)).
+- If __multiple Application Credentials__ have been defined for the integration, then you will be prompted to select a credential that will be used to authenticate to the Spotify Authorization Server.  After selecting the credential and clicking Submit, you will automatically be redirected to the Spotify Authorization Server to authorize the access for the credential (proceed to [Step 4b - Select Application Credential](#step-4b---select-application-credential)).
 
 ### Step 4b - Select Application Credential
 
