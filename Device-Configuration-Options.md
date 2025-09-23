@@ -207,7 +207,7 @@ Use the following steps to install / configure the integration.
 > [!IMPORTANT]
 > Prior to installing the SpotifyPlus integration for the first time, or adding a new service instance, open a new default browser window to [Spotify Web](https://open.spotify.com/) and log out of Spotify.  The log out option can be found by clicking on your profile icon in the upper-right, and selecting `Log Out`.  This will log the current user out of Spotify, and will force a re-login to occur when you re-authorize the HA Application Credential in the next few steps.  This will ensure that you are prompted for the correct Spotify Credentials, and that the access token is generated for the correct Spotify user account (very important if you utilize multiple Spotify accounts).  Return to the Home Assistant browser tab after logging out of Spotify.
 
-Go to the [Integrations Dashboard](http://homeassistant.local:8123/config/integrations/dashboard) page.  This is located under Settings \ Devices & Services.  
+Go to the [Integrations Dashboard](http://homeassistant.local:8123/config/integrations/dashboard) page.  This is located under `Settings \ Devices & Services`.  
 
 Look for the `SpotifyPlus` integration in the list of configured integrations:
 
