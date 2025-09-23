@@ -108,7 +108,7 @@ A free-level membership will also work, but you will only be able to browse medi
 
 ### Step 2 - Create Spotify Developer Application(s)
 
-In order for our integration to access Spotify user resources, we must define a Spotify Developer Application in the Spotify Developer Portal.  An Application provides the client id / secret needed by the Home Assistant OAuth2 Authorization Provider to request an access token.  The access token will be created when we define the Application Credentials in Home Assistant.  
+In order for our integration to access Spotify user resources, you must define a Spotify Developer Application in the Spotify Developer Portal.  An Application provides the client id / secret needed by the Home Assistant OAuth2 Authorization Provider to request an access token.  The access token will be created when you define the Application Credentials in Home Assistant.  
 
 > [!WARNING]
 > You cannot use the same Spotify Developer Application for the SpotifyPlus integration that you use for the HA Spotify integration.  You have to create a new Spotify Developer Application (client id and secret) for SpotifyPlus, as well as new HA OAuth Application Credentials.  The HA Spotify integration and the SpotifyPlus integration require separate authorization tokens to access the Spotify Web API.  This allows you to use both Spotify and SpotifyPlus integrations at the same time for comparison if you like.
@@ -146,7 +146,7 @@ NOTE - it is VERY IMPORTANT that you get the `Redirect URI` correct, as it is ca
 _Figure 2b - Spotify Developer Create App_  
 <img src="images/DeviceConfig/SpotifyApp_02CreateApplication.png?v01_20240225">
 
-Now that the application has been created, we can look at the settings to retrieve the client id / secret values.
+Now that the application has been created, you can look at the settings to retrieve the client id / secret values.
 
 #### Step 2c - Get Client ID / Secret Values
 
@@ -157,7 +157,7 @@ _Figure 2c - Spotify Developer App Details Form_
 
 You will need to click on the `View Client Secret` link in order to view the secret.  
 
-Copy down the Client ID and the Client Secret values, and store them in a safe place.  We will be entering these values into Home Assistant in a later step.  In our example, the client id is `95576e7c24e94c2d839068aa1b2e7f5e`, and the client secret is `28e0224edc8c4419b9adb6feddf33ca6`.  Note that you cannot use these example values, as they have been deleted by the time this document is published.
+Copy down the Client ID and the Client Secret values, and store them in a safe place.  You will be entering these values into Home Assistant in a later step.  In our example, the client id is `95576e7c24e94c2d839068aa1b2e7f5e`, and the client secret is `28e0224edc8c4419b9adb6feddf33ca6`.  Note that you cannot use these example values, as they have been deleted by the time this document is published.
 
 Your new application contains your client id / secret needed to authorize the SpotifyPlus integration to use Spotify resources via Home Assistant.
 
@@ -1005,7 +1005,7 @@ __Step 3__ - Generate the librespot `credentials.json` file (process steps were 
       ```
   3. Copy / paste the provided `Browse to:` URL in your web browser to complete the login process.  You will basically login to Spotify with your user-id and password, and click on the "Accept" button to authorize the access.  If successful, a `Go back to your terminal :)` message will be displayed, and you can close the browser page.
 
-      From the terminal window, issue a Control-C to stop the librespot process - we only needed to generate the credentials file.
+      From the terminal window, issue a Control-C to stop the librespot process - you only needed to generate the credentials file.
 
       At this point, you should have a valid librespot `credentials.json` file, located in the cache path (current directory); in this example it's `./credentials.json`.  Please refer to the [SpotifyPlus librespot Credentials File](#spotifyplus-librespot-credentials-file) topic for further instructions on how to utilize the librespot credentials with the SpotifyPlus integration.
 
