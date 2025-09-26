@@ -2616,6 +2616,8 @@ All parameters are required unless otherwise noted.
 - `market` (optional) - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
 - `limit_total` (optional) - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
 - `sort_result` (optional) - True to sort the items by name; otherwise, False to leave the items in the same order they were returned in by the Spotify Web API.  Default is True.
+- `filter_artist` (optional) - Filter returned entries by an artist name.  Value can be the full name of the artist (e.g. "Jeremy Camp"), or a partial name (e.g. "Camp").
+- `filter_album` (optional) - Filter returned entries by an album name.  Value can be the full name of the album (e.g. "Carried Me"), or a partial name (e.g. "Carried").
 
 #### Example YAML
 ```
@@ -3040,6 +3042,9 @@ All parameters are required unless otherwise noted.
 - `shuffle` (optional) - True to set player shuffle mode to on; False to set player shuffle mode to off; null (omit) to leave the shuffle mode as-is. Default is null.  
 - `delay` (optional) - Time delay (in seconds) to wait AFTER issuing the command to the player.  This delay will give the spotify web api time to process the change before another command is issued.  Default is 0.50; value range is 0 - 10.  
 - `resolve_device_id` (DEPRECATED) - no longer used, but left here to maintain compatibility.  
+- `limit_total` (optional) - The maximum number of items to retrieve from favorites.  Default is 200; value range is 1 to 750.  
+- `filter_artist` (optional) - Filter returned entries by an artist name.  Value can be the full name of the artist (e.g. "Jeremy Camp"), or a partial name (e.g. "Camp").
+- `filter_album` (optional) - Filter returned entries by an album name.  Value can be the full name of the album (e.g. "Carried Me"), or a partial name (e.g. "Carried").
   
 #### Example YAML
 Play the specified tracks.
