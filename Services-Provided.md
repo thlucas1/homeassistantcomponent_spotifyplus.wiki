@@ -30,6 +30,7 @@ The following custom services are provided by this integration.
 * [Get Episode](#get-episode)
 * [Get Episode Favorites](#get-episode-favorites)
 * [Get Featured Playlists](#get-featured-playlists)
+* [Get ID from URI](#get-id-from-uri)
 * [Get Image Palette Colors](#get-image-palette-colors)
 * [Get Image Vibrant Colors](#get-image-vibrant-colors)
 * [Get Player Devices](#get-player-devices)
@@ -1362,6 +1363,41 @@ user_profile:
   uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
 result:
   ... <data truncated for brevity - same results as Spotify Web API returns>
+```
+
+
+# Get ID From URI
+Gets the Id portion (e.g. `6vc9OTcyd3hyzabCmsdnwE`) of a Spotify URI value (e.g. `spotify:track:6vc9OTcyd3hyzabCmsdnwE`).
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
+- `uri` - Spotify URI value to parse. Example: `spotify:track:6vc9OTcyd3hyzabCmsdnwE`.
+
+#### Example YAML
+```
+action: spotifyplus.get_id_from_uri
+data:
+  entity_id: media_player.spotifyplus_john_s
+  uri: spotify:track:6vc9OTcyd3hyzabCmsdnwE
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A string object that contains thee ID value.
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result: 6vc9OTcyd3hyzabCmsdnwE
 ```
 
 
