@@ -3208,7 +3208,7 @@ All parameters are required unless otherwise noted.
 #### Example YAML
 Set repeat mode to repeat the currently playing track for the "Bose-ST10-1" player.
 ```
-service: spotifyplus.player_set_shuffle_mode
+service: spotifyplus.player_set_repeat_mode
 data:
   entity_id: media_player.spotifyplus_john_s
   state: track
@@ -3217,7 +3217,7 @@ data:
 
 Set repeat mode to repeat the currently playing playlist for the "Bose-ST10-1" player.
 ```
-service: spotifyplus.player_set_shuffle_mode
+service: spotifyplus.player_set_repeat_mode
 data:
   entity_id: media_player.spotifyplus_john_s
   state: context
@@ -3226,7 +3226,7 @@ data:
 
 Set repeat mode to off for the "Bose-ST10-1" player.
 ```
-service: spotifyplus.player_set_shuffle_mode
+service: spotifyplus.player_set_repeat_mode
 data:
   entity_id: media_player.spotifyplus_john_s
   state: off
