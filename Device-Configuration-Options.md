@@ -322,6 +322,8 @@ Per HA internal code, you should see one of the following messages in the HA Sys
 - `Integration 'spotifyplus' does not provide application_credentials: ...`
 - `Integration 'spotifyplus' platform spotifyplus did not implement 'async_get_authorization_server' or 'async_get_auth_implementation'`
 
+I would suggest using the [Manual Integration Removal](#remove-integration-manually) instructions to completely remove the integration, then try re-installing starting with the [HACS Installation Instructions](./Installation-Instructions/#hacs-installation-instructions).
+
 
 ## Integration Remove
 
