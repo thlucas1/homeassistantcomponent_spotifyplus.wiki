@@ -20,6 +20,7 @@ This page is fairly lengthy, so use the following index to get to where you want
 * [Integration Remove](#integration-remove)
   * [Remove Integration](#step-5a---remove-integration)
   * [Remove Application Credential](#step-5b---remove-application-credential)
+  * [Remove Integration Manually](#remove-integration-manually)
 * [Integration Options](#integration-options)
   * [Integration Options - Basic](#integration-options---basic)
     * [Default Player Device ID](#default-player-device-id)
@@ -313,6 +314,14 @@ To fix this, you need to do ALL of the following:
 
 4) Restart Home Assistant.  After HA is restarted, force a browser refresh to clear any system cache entries.  You might also clear the browser cache as well, to be on the safe side.  HA does some weird things with cache, and it's better to ensure that the cache is fully cleared before trying to reauthenticate the OAuth Application Credentials.
 
+#### OAuth Error - No application_credentials platform for spotifyplus
+This error can occur when unexpected HA OAuth installation errors occur.  To be honest, I still do not have a clue on what causes it. I’m thinking it has something to do with the way HA mis-handles OAuth2 related errors which then cause something in the HA internals to get screwed up, but not for sure. This has only happened a handful of times in the life of the integration, but has never happened to me personally. The users it HAS happened to had to remove things manually or restore from a previous backup in order to get it going again.
+
+Per HA internal code, you should see one of the following messages in the HA System Log when you see this error message in a dialog:
+- `Integration 'spotifyplus' does not exist: ...`
+- `Integration 'spotifyplus' does not provide application_credentials: ...`
+- `Integration 'spotifyplus' platform spotifyplus did not implement 'async_get_authorization_server' or 'async_get_auth_implementation'`
+
 
 ## Integration Remove
 
@@ -338,6 +347,262 @@ I would suggest keeping them if you are going to re-install the integration late
 
 _Figure 5b - Application Credential Remove Confirm Form_  
 <img src="images/DeviceConfig/RemoveService_03ApplicationCredentials.png?v01_20240225">  
+
+
+### Remove Integration Manually
+
+This section will walk you through how to manually remove the SpotifyPlus integration references from HA internal configurations.  I offer these instructions in the event that something gets screwed up with the HA install / uninstall process, and the integration must be removed (manually) outside of the HA user interface.
+
+> [!WARNING]
+> It should only be attempted by experienced users that are confident in manually making changes to HA configuration files and folders.  TO BE CLEAR ... It should not be attempted by novice users or beginners!
+
+> [!WARNING]
+> Be careful when editing HA internal storage files and configurations if asked to do so!!! Most of these files are JSON file format, meaning commas and bracket placement are important!  One comma or curly-bracket out of place or missing could cause your system to fail on reboot!  If you have not done so, I highly recommend taking a [backup of your HA system](https://www.home-assistant.io/common-tasks/general/#backups) BEFORE performing ANY of the following steps!
+
+Be sure to turn off word wrap if using an editor that supports word wrapping.  Lines can be quite long, but each configuration entry SHOULD be on its own line in most of the files below.  Also watch out for entries that are the last line in a block of curly brackets (e.g. `{` `}`) - if the line you are deleting does not end with a comma, then remove the comma on the line above it after deleting the found entry (JSON formatting).
+
+Ok, enough with the warnings ... let's get to it!
+
+Use the following steps to manually remove the integration.
+
+1) Delete the `spotifyplus` folder from the HA custom components directory.  This directory contains all of the files and sub-directories that were installed via HACS (or manually) for the SpotifyPlus integration.
+   
+    Location: `<config>/custom_components/spotifyplus`  
+
+2) Verify there are no SpotifyPlus entries in the HA Application Credentials configuration file.  This file contains OAuth2 Application Credentials that have been defined via the UI.  If there are any entries in this file for `"domain": "spotifyplus"` then remove them.  
+   
+    Location: `<config>/.storage/application_credentials`  
+
+    In this example, I have 2 application credentials stored; one for the HA Spotify integration (e.g. `"domain": "spotify"`) and one for the SpotifyPlus integration (e.g. `"domain": "spotifyplus"`).  
+
+    __Pre-update__
+    ```
+    {
+      "version": 1,
+      "minor_version": 1,
+      "key": "application_credentials",
+      "data": {
+        "items": [
+          {
+            "id": "spotify_xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "domain": "spotify",
+            "client_id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "client_secret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "name": "Todd L Premium"
+          },
+          {
+            "id": "spotifyplus_xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "domain": "spotifyplus",
+            "client_id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "client_secret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "name": "Todd L Premium"
+          }
+        ]
+      }
+    }  
+    ```   
+    __Post-update__
+    ```
+    {
+      "version": 1,
+      "minor_version": 1,
+      "key": "application_credentials",
+      "data": {
+        "items": [
+          {
+            "id": "spotify_xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "domain": "spotify",
+            "client_id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "client_secret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "name": "Todd L Premium"
+          }
+        ]
+      }
+    }  
+    ```   
+
+3) Verify there are no SpotifyPlus entries in the HA Core Config Entries configuration file.  This file contains HA core configuration data for each component installed in HA.  
+  
+    Location: `<config>/.storage/core.config_entries`  
+
+    Remove any lines in this file that contain any of the following phrases:
+    - `"domain":"spotifyplus"`
+    - `"auth_implementation":"spotifyplus_`
+
+3) Verify there are no SpotifyPlus entries in the HA Core Device Registry configuration file.  This file contains HA device registration data.  
+
+    Location: `<config>/.storage/core.device_registry`  
+
+    Remove any lines in this file that contain any of the following phrases:
+    - `"configuration_url":"homeassistant://hacs/repository` and `"name":"SpotifyPlus"`
+
+4) Verify there are no SpotifyPlus entries in the HA Core Entity Registry configuration file.  This file contains HA entity registration data.  This will contain entity data for anything that relates to SpotifyPlus (media players, scripts, automations, etc).  There could be quite a few entries in here related to SpotifyPlus.  
+
+    Location: `<config>/.storage/core.entity_registry`  
+
+    Remove any lines in this file that contain any of the following phrases:
+    - `"entity_id":"media_player.spotifyplus_t`
+
+    Note that you don't have to remove them all if you think you will be re-installing the integration.  If that is the case, then I would only remove the `media_player.spotifyplus_` entries.  This will prevent new entities being added with different entitiy names (e.g. `media_player.spotifyplus_x_2`), which will invalidate any script / automation references.
+
+5) Verify there are no SpotifyPlus entries in the HACS data configuration file.  This file contains HACS Repository configuration data.
+
+    Location: `<config>/.storage/hacs.data`  
+
+    Remove the HACS repository definition for any blocks that contain the following phrase:
+    - `"name": "SpotifyPlus",`
+
+    Note there are multiple lines that need to be removed for 1 HACS repository entry.  
+
+    __Pre-update__
+    ```
+      {
+        "id": "277201070",
+        "full_name": "toreamun/amshan-homeassistant"
+      },
+      {
+        "id": "763230666",
+        "repository_manifest": {
+          "name": "SpotifyPlus",
+          "filename": "spotifyplus.zip",
+          "hide_default_branch": true,
+          "homeassistant": "2023.8.0",
+          "render_readme": true,
+          "zip_release": true,
+          "persistent_directory": "data"
+        },
+        "full_name": "thlucas1/homeassistantcomponent_spotifyplus",
+        "authors": [
+          "@thlucas1"
+        ],
+        "category": "integration",
+        "description": "Home Assistant integration for Spotify Player control, services, and soundtouchplus integration support.",
+        "domain": "spotifyplus",
+        "downloads": 20,
+        "etag_repository": "W/\"382bf90507780c77b5743226417e6e741a45b8ca97bc6c6f3a7bd37032fd613b\"",
+        "last_updated": "2025-09-23T21:29:39Z",
+        "stargazers_count": 148,
+        "topics": [
+          "home-assistant-component",
+          "home-assistant-integration",
+          "python3",
+          "soundtouchplus",
+          "spotify"
+        ],
+        "installed_commit": "72f9167",
+        "installed": true,
+        "last_commit": "72f9167",
+        "last_version": "v1.0.164",
+        "manifest_name": "SpotifyPlus",
+        "releases": true,
+        "version_installed": "v1.0.164",
+        "last_fetched": 1758675624.87567
+      },
+      {
+        "id": "461906076",
+        "full_name": "markvader/ha-rpi_rf"
+      },
+    ```
+    __Post-update__
+    ```
+      {
+        "id": "277201070",
+        "full_name": "toreamun/amshan-homeassistant"
+      },
+      {
+        "id": "461906076",
+        "full_name": "markvader/ha-rpi_rf"
+      },
+    ```
+
+6) Verify there are no SpotifyPlus entries in the HACS repository configuration file.  This file contains HACS Repository registration data.
+
+    Location: `<config>/.storage/hacs.repositories`  
+
+    Remove the HACS repository definition for any blocks that contain the following phrase:
+    - `"name": "SpotifyPlus",`
+
+    Note there are multiple lines that need to be removed for 1 HACS repository entry.  
+
+    __Pre-update__
+    ```
+    ...
+        "p1",
+        "smart-meter",
+        "tibberpulse"
+      ],
+      "last_fetched": 1759437415.762593
+    },
+    "763230666": {
+      "repository_manifest": {
+        "name": "SpotifyPlus",
+        "filename": "spotifyplus.zip",
+        "hide_default_branch": true,
+        "homeassistant": "2023.8.0",
+        "render_readme": true,
+        "zip_release": true,
+        "persistent_directory": "data"
+      },
+      "full_name": "thlucas1/homeassistantcomponent_spotifyplus",
+      "authors": [
+        "@thlucas1"
+      ],
+      "category": "integration",
+      "description": "Home Assistant integration for Spotify Player control, services, and soundtouchplus integration support.",
+      "domain": "spotifyplus",
+      "downloads": 20,
+      "etag_repository": "W/\"382bf90507780c77b5743226417e6e741a45b8ca97bc6c6f3a7bd37032fd613b\"",
+      "last_updated": "2025-09-23T21:29:39Z",
+      "stargazers_count": 148,
+      "topics": [
+        "home-assistant-component",
+        "home-assistant-integration",
+        "python3",
+        "soundtouchplus",
+        "spotify"
+      ],
+      "installed_commit": "72f9167",
+      "installed": true,
+      "last_commit": "72f9167",
+      "last_version": "v1.0.164",
+      "manifest_name": "SpotifyPlus",
+      "releases": true,
+      "version_installed": "v1.0.164",
+      "last_fetched": 1758675624.87567
+    },
+    "461906076": {
+      "repository_manifest": {},
+      "full_name": "markvader/ha-rpi_rf",
+      "category": "integration",
+      "description": "Home Assistant Raspberry Pi GPIO RF Integration",
+      ...
+    ```
+    __Post-update__
+    ```
+    ...
+        "p1",
+        "smart-meter",
+        "tibberpulse"
+      ],
+      "last_fetched": 1759437415.762593
+    },
+    "461906076": {
+      "repository_manifest": {},
+      "full_name": "markvader/ha-rpi_rf",
+      "category": "integration",
+      "description": "Home Assistant Raspberry Pi GPIO RF Integration",
+      ...
+    ```
+
+7) Clear your browser cache, and remove any cookies for your Home Assistant url.
+    > [!WARNING]
+    > Do not skip this step!!!  HA utilizes heavy caching for its front-end processing; failure to clear the cache could cause old references to still be used!
+
+8) Reboot Home Assistant.
+    > [!WARNING]
+    > Do not skip this step!!!
+
+This completes the Manually Removing Integration Details section.
 
 
 ## Integration Options
