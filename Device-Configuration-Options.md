@@ -315,9 +315,9 @@ To fix this, you need to do ALL of the following:
 4) Restart Home Assistant.  After HA is restarted, force a browser refresh to clear any system cache entries.  You might also clear the browser cache as well, to be on the safe side.  HA does some weird things with cache, and it's better to ensure that the cache is fully cleared before trying to reauthenticate the OAuth Application Credentials.
 
 #### OAuth Error - No application_credentials platform for spotifyplus
-This error can occur when unexpected HA OAuth installation errors occur.  To be honest, I still do not have a clue on what causes it. I’m thinking it has something to do with the way HA mis-handles OAuth2 related errors which then cause something in the HA internals to get screwed up, but not for sure. This has only happened a handful of times in the life of the integration, but has never happened to me personally. The users it HAS happened to had to remove things manually or restore from a previous backup in order to get it going again.
+This error can occur when unexpected HA OAuth installation errors occur.  To be honest, I still do not have a clue on what causes it. I’m thinking it has something to do with the way HA mis-handles OAuth2 related errors which then cause something in the HA internals to get screwed up, but not for sure. This has only happened a handful of times in the life of the integration, but has never happened to me personally. The users it HAS happened to had to remove things manually or restore from a previous backup in order to get it going again.  One user also reported that it was not related to SpotifyPlus, after still having issues after a complete system restore that was taken prior to installing SpotifyPlus.
 
-Per HA internal code, you should see one of the following messages in the HA System Log when you see this error message in a dialog:
+Per HA internal code, you should see one of the following messages in the HA System Log when you see the `No application_credentials platform for XXXX` error message in a dialog:
 - `Integration 'spotifyplus' does not exist: ...`
 - `Integration 'spotifyplus' does not provide application_credentials: ...`
 - `Integration 'spotifyplus' platform spotifyplus did not implement 'async_get_authorization_server' or 'async_get_auth_implementation'`
