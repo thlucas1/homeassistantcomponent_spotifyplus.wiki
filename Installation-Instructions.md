@@ -55,7 +55,8 @@ The following requirements must be met prior to installing the SpotifyPlus Integ
 - Click on the Confirmation dialog `Download` button to start the process, which will download the repository contents to the location specified in the Confirmation dialog (e.g. `config/custom_components/spotifyplus`).
 
 - After the download completes, you can close the HACS Custom Repositories dialog.  
-  This will display the `SpotifyPlus` repository entry under the "Pensing Restart" group of HACS Repository List entries.  It will look like this:  
+  This will display the `SpotifyPlus` repository entry under the "Pensing Restart" group of HACS Repository List entries.  
+  It will look like this:  
 
    <img src="images/DeviceConfig/install_hacs_repository_list_pending_restart.png?v01_20251008">   
 
