@@ -34,14 +34,15 @@ The following requirements must be met prior to installing the SpotifyPlus Integ
   Give this 10 to 30 seconds to complete, as there is not visual "processing" indicator to let you know something is happening.  You should see the list behind the dialog update once it completes.
 
 - Close the Custom Repositories dialog.  
-  This will display the `SpotifyPlus` repository entry under the "New" group of HACS Repository List entries.  It will look like this:  
+  This will display the `SpotifyPlus` repository entry under the "New" group of HACS Repository List entries.  
+  It will look like this:  
 
    <img src="images/DeviceConfig/install_hacs_repository_list.png?v01_20251007">   
 
-  Note at this point you have only added the SpotifyPlus Repository to the HACS Repository List.  
-  Now it's time to actually download the contents of the SpotifyPlus Repository itself.
+  Note at this point you have only added the `SpotifyPlus` repository to the HACS Repository List.  
+  Now it's time to actually download the contents of the `SpotifyPlus` repository itself.
 
-- Click on the SpotifyPlus repository entry to display details, as well as a `Download` button that can be used to download the repository contents.  
+- Click on the `SpotifyPlus` repository entry to display details, as well as a `Download` button that can be used to download the repository contents.  
 
    <img src="images/DeviceConfig/install_hacs_download.png?v01_20251007">   
 
