@@ -179,7 +179,7 @@ We are now ready to configure the Home Assistant Application Credential for the 
 ### Step 3 - Home Assistant Application Credential(s)
 
 > [!TIP]
-> If you already have HA Application Credentials created for __SpotifyPlus__, then you can proceed to [Integration Install](#integration-install) instructions.  Note that HA Spotify Application Credentials CANNOT be used with the SpotifyPlus integration.
+> If you already have HA Application Credentials created for __SpotifyPlus__, then you can proceed to [Integration Install](#integration-install) instructions.  __Note that HA Spotify Application Credentials CANNOT be used with the SpotifyPlus integration__.
 
 We are now ready to add Home Assistant Application Credentials for each of the Spotify Developer Applications that were created in [Step 2](#step-2---create-spotify-developer-applications).
 
