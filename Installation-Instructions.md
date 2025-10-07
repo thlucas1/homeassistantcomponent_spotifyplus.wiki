@@ -14,53 +14,59 @@ The following requirements must be met prior to installing the SpotifyPlus Integ
 
 ## HACS Installation Instructions
 
-- Starting at your Home Assistant main dashboard, click on the `HACS` main menu item to display the current list of HACS Repositories.  I would suggest filtering the list of entries by entering `SpotifyPlus` in the `Search` textbox field.  Note that in the screen capture below, I have the [SpotifyPlus Card](https://github.com/thlucas1/spotifyplus_card/wiki/Card-Features#player-section) installed, but not the SpotfyPlus Integration.
+- Starting at your Home Assistant main dashboard, click on the `HACS` main menu item to display the current list of HACS Repositories.  I would suggest filtering the list of entries by entering `SpotifyPlus` in the `Search` textbox field.  Note that in the screen capture below, I have the [SpotifyPlus Card](https://github.com/thlucas1/spotifyplus_card/wiki/Card-Features#player-section) repository installed, but not the SpotfyPlus Integration repository.
 
    <img src="images/DeviceConfig/install_hacs_repository_list_not_installed.png?v01_20251007">   
 
 - Click on the 3-dot overflow menu in the upper right, and select `custom repositories` item.  This will open the HACS Custom Repositories dialog.
 
-- Copy / paste the following url in the Repository textbox, and select `Integration` for the category entry.  
+- Copy / paste the following url in the `Repository` textbox, and select `Integration` for the `Type` entry.  
    ```
    https://github.com/thlucas1/homeassistantcomponent_spotifyplus
    ```
    <img src="images/DeviceConfig/install_hacs_add_custom_repository.png?v01_20251007">   
 
 > [!IMPORTANT]
-> Make sure you select `Integration` for the type value!  Anything else will cause cause the installation to fail!
+> Make sure you select `Integration` for the `Type` entry!  Anything else will cause cause the installation to fail!
 
-- Click on `Add` to add the custom repository.
+- Click on `Add` to add the custom repository to the HACS Repository List.
 
-- Close the custom repositories dialog.  This will display the newly downloaded `SpotifyPlus` entry under the "New" group of entries (you may need to filter your list first to find the new entry).  It will look like this:  
+- Close the Custom Repositories dialog.  
+  This will display the `SpotifyPlus` repository entry under the "New" group of HACS Repository List entries.  It will look like this:  
 
    <img src="images/DeviceConfig/install_hacs_repository_list.png?v01_20251007">   
 
-- Click on the SpotifyPlus repository entry to display details, as well as a `Download` button that can be used to download the integration.
+  Note at this point you have only added the SpotifyPlus Repository to the HACS Repository List.  
+  Now it's time to actually download the contents of the SpotifyPlus Repository itself.
+
+- Click on the SpotifyPlus repository entry to display details, as well as a `Download` button that can be used to download the repository contents.  
 
    <img src="images/DeviceConfig/install_hacs_download.png?v01_20251007">   
 
-- Click on `Download` to display the download confirmation dialog; just download the current version, you are asked to download a specific version by the developer.  Click on `Download` to start the download, which will install the spotifyplus integration to the location specified i nthe confirmation dialog (e.g. `config/custom_components/spotifyplus`).
+- Click on `Download` to display the download Confirmation dialog; just download the current version, unless you are asked to download a specific version by the developer.  Click on `Download` to start the process, which will install the repository contents to the location specified in the Confirmation dialog (e.g. `config/custom_components/spotifyplus`).
 
    <img src="images/DeviceConfig/install_hacs_download_confirm.png?v01_20251007">   
 
-- After the download completes, you should be taken back to the HACS Repository summary screen.  This will display the newly downloaded `SpotifyPlus` entry under the "Pensing Restart" group of entries.
+- After the download completes, you can close the HACS Custom Repositories dialog.  
+  This will display the `SpotifyPlus` repository entry under the "Pensing Restart" group of HACS Repository List entries.  It will look like this:  
 
    <img src="images/DeviceConfig/install_hacs_repository_list_pending_restart.png?v01_20251007">   
 
-- Restart Home Assistant to apply the changes; I would also suggest clearing your browser cache prior to restart.
+- Restart Home Assistant to apply the changes.  
+  I would also suggest clearing your browser cache prior to restart.
 
-- Proceed to the [Pre-Installation Requirements](./Device-Configuration-Options#pre-installation-requirements) wiki page for steps on how to configure the integration.
+- Proceed to the [Pre-Installation Requirements](./Device-Configuration-Options#pre-installation-requirements) wiki page for steps on how to install the integration.
 
 
 ## Manual Installation
 
-- using the tool of choice open the directory (folder) for your HA configuration (where you find `configuration.yaml`).
-- if you do not have a `custom_components` directory (folder) there, you need to create it.
-- in the `custom_components` directory (folder) create a new folder called `spotifyplus`.
-- download _all_ of the files from the `custom_components/spotifyplus/` directory (folder) in this repository.
-- place the files you downloaded in the new directory (folder) you created.
-- restart Home Assistant; I would also suggest clearing your browser cache prior to restart.
-- in the Home Assistant UI go to "Configuration" -> "Integrations" click "+" and search for "SpotifyPlus"
+- Using the tool of choice open the directory (folder) for your HA configuration (where you find `configuration.yaml`).
+- If you do not have a `custom_components` directory (folder) there, you need to create it.
+- In the `custom_components` directory (folder) create a new folder called `spotifyplus`.
+- Download _all_ of the files from the `custom_components/spotifyplus/` directory (folder) in this repository.
+- Place the files you downloaded in the new directory (folder) you created.
+- Restart Home Assistant; I would also suggest clearing your browser cache prior to restart.
+- Proceed to the [Pre-Installation Requirements](./Device-Configuration-Options#pre-installation-requirements) wiki page for steps on how to install the integration.
 
 
 ## Configuration 
