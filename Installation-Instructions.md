@@ -18,12 +18,14 @@ The following requirements must be met prior to installing the SpotifyPlus Integ
 
    <img src="images/DeviceConfig/install_hacs_repository_list_not_installed.png?v01_20251007">   
 
-- Click on the 3-dot overflow menu in the upper right, and select `custom repositories` item.
+- Click on the 3-dot overflow menu in the upper right, and select `custom repositories` item.  This will open the HACS Custom Repositories dialog.
 
 - Copy / paste the following url in the Repository textbox, and select `Integration` for the category entry.  
    ```
    https://github.com/thlucas1/homeassistantcomponent_spotifyplus
    ```
+> [!IMPORTANT]
+> Make sure you select `Integration` for the type value!  Anything else will cause cause the installation to fail!
 
    <img src="images/DeviceConfig/install_hacs_add_custom_repository.png?v01_20251007">   
 
