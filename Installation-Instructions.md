@@ -57,7 +57,7 @@ The following requirements must be met prior to installing the SpotifyPlus Integ
 - After the download completes, you can close the HACS Custom Repositories dialog.  
   This will display the `SpotifyPlus` repository entry under the "Pensing Restart" group of HACS Repository List entries.  It will look like this:  
 
-   <img src="images/DeviceConfig/install_hacs_repository_list_pending_restart.png?v01_20251007">   
+   <img src="images/DeviceConfig/install_hacs_repository_list_pending_restart.png?v01_20251008">   
 
 - Restart Home Assistant to apply the changes.  
   I would also suggest clearing your browser cache prior to restart.
