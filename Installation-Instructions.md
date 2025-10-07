@@ -18,7 +18,8 @@ The following requirements must be met prior to installing the SpotifyPlus Integ
 
    <img src="images/DeviceConfig/install_hacs_repository_list_not_installed.png?v01_20251007">   
 
-- Click on the 3-dot overflow menu in the upper right, and select `custom repositories` item.  This will open the HACS Custom Repositories dialog.
+- Click on the 3-dot overflow menu in the upper right, and select `custom repositories` item.  
+  This will open the HACS Custom Repositories dialog.
 
 - Copy / paste the following url in the `Repository` textbox, and select `Integration` for the `Type` entry.  
    ```
@@ -29,7 +30,8 @@ The following requirements must be met prior to installing the SpotifyPlus Integ
 > [!IMPORTANT]
 > Make sure you select `Integration` for the `Type` entry!  Anything else will cause cause the installation to fail!
 
-- Click on `Add` to add the custom repository to the HACS Repository List.
+- Click on `Add` to add the custom repository to the HACS Repository List.  
+  Give this 10 to 30 seconds to complete, as there is not visual "processing" indicator to let you know something is happening.  You should see the list behind the dialog update once it completes.
 
 - Close the Custom Repositories dialog.  
   This will display the `SpotifyPlus` repository entry under the "New" group of HACS Repository List entries.  It will look like this:  
