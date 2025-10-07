@@ -115,7 +115,7 @@ A free-level membership will also work, but you will only be able to browse medi
 ### Step 2 - Create Spotify Developer Application(s)
 
 > [!TIP]
-> If you already have Spotify Developer Application(s) created, and have your OAuth client id and secret values, then proceed to [Step 3 - Home Assistant Application Credential(s)](#step-1---create-a-spotify-user-accounts)
+> If you already have Spotify Developer Application(s) created, and have your OAuth client id and secret values, then proceed to [Step 3 - Home Assistant Application Credential(s)](#step-3---home-assistant-application-credentials).
 
 In order for our integration to access Spotify user resources, you must define a Spotify Developer Application in the Spotify Developer Portal.  An Application provides the client id / secret needed by the Home Assistant OAuth2 Authorization Provider to request an access token.  The access token will be created when you define the Application Credentials in Home Assistant.  
 
