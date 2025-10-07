@@ -45,7 +45,7 @@ The following requirements must be met prior to installing the SpotifyPlus Integ
 - Click on the `SpotifyPlus` repository entry to display the repository details.  
   This will also display a `Download` button (lower right corner) that can be used to download the repository contents.  
 
-   <img src="images/DeviceConfig/install_hacs_download.png?v01_20251007">   
+   <img src="images/DeviceConfig/install_hacs_repository_info.png?v01_20251007">   
 
 - Click on the `Download` button to start the repository download process.   
   This will display the download Confirmation dialog, which displays the repository version that will be downloaded as well as where it will be stored on the file system.  You should download the latest repository version by default (unless you are asked by the developer to download a specific repository version for testing purposes).  
