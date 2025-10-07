@@ -37,7 +37,7 @@ The following requirements must be met prior to installing the SpotifyPlus Integ
   This will display the `SpotifyPlus` repository entry under the "New" group of HACS Repository List entries.  
   It will look like this:  
 
-   <img src="images/DeviceConfig/install_hacs_repository_list.png?v01_20251007">   
+   <img src="images/DeviceConfig/install_hacs_repository_list_new.png?v01_20251007">   
 
   Note at this point you have only added the `SpotifyPlus` repository to the HACS Repository List.  
   Now it's time to actually download the contents of the `SpotifyPlus` repository itself.
