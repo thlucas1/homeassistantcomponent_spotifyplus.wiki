@@ -310,7 +310,7 @@ _Figure 4e - Home Assistant Link Account Form_
 The following screen (Figure 4e2) will be displayed if you have to change the `Your Instance URL` value.  Just enter the updated URL value and click the `Update` button.
 
 _Figure 4e2 - Home Assistant Link Account Form - URL Change_  
-<img src="images/DeviceConfig/AddService_05HALinkAccount_UrlChange.png.png?v01_20251007">  
+<img src="images/DeviceConfig/AddService_05HALinkAccount_UrlChange.png?v01_20251007">  
 
 ### Step 4f - Verify Results
 
