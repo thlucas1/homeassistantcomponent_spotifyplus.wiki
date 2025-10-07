@@ -271,12 +271,19 @@ Home Assistant OAuth2 security will now open a secure browser window to the Spot
 
 Note that the Spotify login prompt may be bypassed if you have logged into Spotify before and are using cached credentials.  If that is the case, you will see the Authorization Form instead (see Figure 4d).  If this happens, MAKE SURE that the Spotify user display name is the same Spotify account that you entered Application Credentials for!
 
-Enter the Spotify username and password credentials for the user account being added.  
+Enter the Spotify username credential for the user account being added.  
 
 _Figure 4c - Spotify Login Form_  
-<img src="images/DeviceConfig/AddService_02SpotifyLogin.png?v01_20240225">  
+<img src="images/DeviceConfig/AddService_02SpotifyLogin.png?v01_20251007">  
+
+It should then re-direct you to enter a two-factor authentication PIN number.
+
+_Figure 4c2 - Spotify Login PIN Form_  
+<img src="images/DeviceConfig/AddService_02SpotifyLoginPIN.png?v01_20251007">  
 
 ### Step 4d - Spotify Authorization
+
+You should now see an `Allow Spotify to Connect to` response that contains the Spotify Developer Application name that you entered in [Step 2b - Create Application](#step-2b---create-application) for the account that it is associated with.
 
 Verify that the Spotify account logged in is correct (it will display the account avatar and name above the "Not You?" text just above the agreement text).  If that is NOT the correct account, then click the "Not You?" link, which will prompt you to login to Spotify.com with the correct user account.
 
@@ -297,7 +304,12 @@ Click on `Link Account` (see Figure 4e) to allow Home Assistant to link the OAut
 > Note the `Your Instance URL` value in the Figure 4e example (toward the bottom); this should match the url that you use to access Home Assistant.  You may need to adjust the `http://` to `https://` if you access your instance of Home Assistant via Secure Sockets Layer (SSL).  Click the pencil icon to the right of the `Your Instance URL` value to adjust the entry if necessary.
 
 _Figure 4e - Home Assistant Link Account Form_  
-<img src="images/DeviceConfig/AddService_05HALinkAccount.png?v01_20240505">  
+<img src="images/DeviceConfig/AddService_05HALinkAccount.png?v01_20251007">  
+
+The following screen (Figure 4e2) will be displayed if you have to change the `Your Instance URL` value.  Just enter the updated URL value and click the `Update` button.
+
+_Figure 4e2 - Home Assistant Link Account Form - URL Change_  
+<img src="images/DeviceConfig/AddService_05HALinkAccount_UrlChange.png.png?v01_20251007">  
 
 ### Step 4f - Verify Results
 
