@@ -42,13 +42,17 @@ The following requirements must be met prior to installing the SpotifyPlus Integ
   Note at this point you have only added the `SpotifyPlus` repository to the HACS Repository List.  
   Now it's time to actually download the contents of the `SpotifyPlus` repository itself.
 
-- Click on the `SpotifyPlus` repository entry to display details, as well as a `Download` button that can be used to download the repository contents.  
+- Click on the `SpotifyPlus` repository entry to display the repository details.  
+  This will also display a `Download` button (lower right corner) that can be used to download the repository contents.  
 
    <img src="images/DeviceConfig/install_hacs_download.png?v01_20251007">   
 
-- Click on `Download` to display the download Confirmation dialog; just download the current version, unless you are asked to download a specific version by the developer.  Click on `Download` to start the process, which will install the repository contents to the location specified in the Confirmation dialog (e.g. `config/custom_components/spotifyplus`).
-
+- Click on the `Download` button to start the repository download process.   
+  This will display the download Confirmation dialog, which displays the version that will be downloaded as well as where it will be stored on the file system.  You should download the latest version of the repository by default (unless you are asked by the developer to download a specific version for testing purposes).  
+  
    <img src="images/DeviceConfig/install_hacs_download_confirm.png?v01_20251007">   
+
+- Click on the Confirmation dialog `Download` button to start the process, which will download the repository contents to the location specified in the Confirmation dialog (e.g. `config/custom_components/spotifyplus`).
 
 - After the download completes, you can close the HACS Custom Repositories dialog.  
   This will display the `SpotifyPlus` repository entry under the "Pensing Restart" group of HACS Repository List entries.  It will look like this:  
