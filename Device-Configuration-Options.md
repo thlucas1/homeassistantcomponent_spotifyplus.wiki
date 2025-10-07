@@ -322,7 +322,17 @@ Per HA internal code, you should see one of the following messages in the HA Sys
 - `Integration 'spotifyplus' does not provide application_credentials: ...`
 - `Integration 'spotifyplus' platform spotifyplus did not implement 'async_get_authorization_server' or 'async_get_auth_implementation'`
 
-I would suggest using the [Manual Integration Removal](#remove-integration-manually) instructions to completely remove the integration, then try re-installing starting with the [HACS Installation Instructions](./Installation-Instructions/#hacs-installation-instructions).
+I would suggest enabling debug logging for the HA `application_credentials` component, which will log more detailed messages as to why it's failing.  To do that, add the following to your `configuration.yaml` file:
+```
+logger:
+# Debug HA Application Credentials processing.
+#  default: info   # you could also turn on info level debugging for the entire HA instance.
+  logs:
+    homeassistant.components.application_credentials: debug
+```
+Save your configuration changes, reboot Home Assistant, then try the same steps you used that caused the `No application_credentials platform for spotifyplus` error.  You can then browse the HA System Log for more details on what led to that message and (hopefully) find an answer.
+
+I would also suggest using the [Manual Integration Removal](#remove-integration-manually) instructions to completely remove the integration, then try re-installing starting with the [HACS Installation Instructions](./Installation-Instructions/#hacs-installation-instructions).
 
 
 ## Integration Remove

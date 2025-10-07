@@ -14,17 +14,34 @@ The following requirements must be met prior to installing the SpotifyPlus Integ
 
 ## HACS Installation Instructions
 
-- go to HACS main menu.
-- click on the 3-dot overflow menu in the upper right, and select `custom repositories` item.
-- copy / paste the following url in the Repository textbox, and select `Integration` for the category entry.
+- Starting at your Home Assistant main dashboard, click on the `HACS` main menu item to display the current list of HACS Repositories.  I would suggest filtering the list of entries by entering `SpotifyPlus` in the `Search` textbox field.  Note that in the screen capture below, I have the [SpotifyPlus Card](https://github.com/thlucas1/spotifyplus_card/wiki/Card-Features#player-section) installed, but not the SpotfyPlus Integration.
+   <img src="images/DeviceConfig/install_hacs_repository_list_not_installed.png?v01_20251007">   
+
+- Click on the 3-dot overflow menu in the upper right, and select `custom repositories` item.
+
+- Copy / paste the following url in the Repository textbox, and select `Integration` for the category entry.  
    ```
    https://github.com/thlucas1/homeassistantcomponent_spotifyplus
    ```
-- click on `Add` to add the custom repository, and close the custom repositories dialog.
-- you can then click on the SpotifyPlus repository entry (you may need to filter your list first to find the new entry).
-- click on `download` to start the download. It will install the spotifyplus integration to your config/custom_components directory.
-- restart Home Assistant to apply the changes; I would also suggest clearing your browser cache prior to restart.
-- proceed to the [Pre-Installation Requirements](./Device-Configuration-Options#pre-installation-requirements) wiki page for steps on how to configure the integration.
+   <img src="images/DeviceConfig/install_hacs_add_custom_repository.png?v01_20251007">   
+
+- Click on `Add` to add the custom repository.
+
+- Close the custom repositories dialog.  This will display the newly downloaded `SpotifyPlus` entry under the "New" group of entries (you may need to filter your list first to find the new entry).  It will look like this:  
+   <img src="images/DeviceConfig/install_hacs_repository_list.png?v01_20251007">   
+
+- Click on the SpotifyPlus repository entry to display details, as well as a `Download` button that can be used to download the integration.
+   <img src="images/DeviceConfig/install_hacs_download.png?v01_20251007">   
+
+- Click on `Download` to display the download confirmation dialog; just download the current version, you are asked to download a specific version by the developer.  Click on `Download` to start the download, which will install the spotifyplus integration to the location specified i nthe confirmation dialog (e.g. `config/custom_components/spotifyplus`).
+   <img src="images/DeviceConfig/install_hacs_download_confirm.png?v01_20251007">   
+
+- After the download completes, you should be taken back to the HACS Repository summary screen.  This will display the newly downloaded `SpotifyPlus` entry under the "Pensing Restart" group of entries.
+   <img src="images/DeviceConfig/install_hacs_repository_list_pending_restart.png?v01_20251007">   
+
+- Restart Home Assistant to apply the changes; I would also suggest clearing your browser cache prior to restart.
+
+- Proceed to the [Pre-Installation Requirements](./Device-Configuration-Options#pre-installation-requirements) wiki page for steps on how to configure the integration.
 
 
 ## Manual Installation
