@@ -24,10 +24,10 @@ The following requirements must be met prior to installing the SpotifyPlus Integ
    ```
    https://github.com/thlucas1/homeassistantcomponent_spotifyplus
    ```
-> [!IMPORTANT]
-> Make sure you select `Integration` for the type value!  Anything else will cause cause the installation to fail!
-
    <img src="images/DeviceConfig/install_hacs_add_custom_repository.png?v01_20251007">   
+
+   > [!IMPORTANT]
+   > Make sure you select `Integration` for the type value!  Anything else will cause cause the installation to fail!
 
 - Click on `Add` to add the custom repository.
 
