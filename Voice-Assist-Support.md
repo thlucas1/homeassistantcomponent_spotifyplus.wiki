@@ -11,7 +11,8 @@ Use the following index to get you where you want to be.
 # Intents Index
 The following voice assist intents are provided by this integration.
 
-* [SpotifyPlusPlayerMediaSkipNext](#add-player-queue-items)
+* [SpotifyPlusPlayerMediaSkipNext](#spotifyplusplayermediaskipnext)
+* [SpotifyPlusPlayerMediaSkipPrevious](#spotifyplusplayermediaskipprevious)
 
 Intent index end.
 
@@ -88,6 +89,74 @@ __Responses__
   - `default_by_name` "Okay, Spotify skipped to next track on named player \"{{ slots.target_player.text }}\"."
   - `default_by_area` "Okay, Spotify skipped to next track in the \"{{ slots.target_player.text }}\" area."
   - `default_no_player` "Okay, Spotify skipped to next track on default player \"{{ slots.target_player.text }}\"."
+
+_end of intent tpoic_
+
+
+## SpotifyPlusPlayerMediaSkipPrevious
+Skips to previous track in the user's queue for the specified Spotify Connect device.
+
+__Slot Parameters__  
+- `name` - SpotifyPlus media player name (or alias) that will process the request.  The specified value must be an active SpotifyPlus media player.  For sentences that do not specify a player name or area, use the `name` slot to configure the default media player name to use for the command.  Leave the `name` slot blank (e.g. `name: ""`) if you only have one SpotifyPlus media player defined, and it will use it automatically.
+
+- `device_name` - The name (e.g. `Office Speaker`) of the Spotify Connect Player device this command is targeting.  If not supplied, the user's currently active device is the target.  If no device is active (or an '*' is specified), then the SpotifyPlus default device is activated.
+
+- `delay` - Time delay (in seconds) to wait AFTER issuing the request (if necessary). This delay will give the spotify web api time to process the change before another command is issued.  Default is 0.50; value range is 0 - 10.
+
+__How it Works__  
+This intent calls the [Player Media Skip Previous](./Services-Provided#player-media-skip-previous) service.
+
+__Sentence Definitions__
+  - `spotify [play] [<the>] (previous|skip|skip (to|2) [<the>] previous) (track|song) <on_spotifyplus_player_name>`
+
+    This sentence is recognized when a player name is provided in the spoken 
+    command (e.g. "on player Spotify Premium", "on Todds player", etc)
+
+    __Example Phrases - By Player Name__  
+    - "spotify previous track for player spotify premium"
+    - "spotify previous track on player spotify premium"
+    - "spotify play previous track for player spotify premium"
+    - "spotify play previous track for the player spotify premium"
+    - "spotify play previous track for the spotify premium player"
+    - "spotify play previous track for the spotifyplus todd l player"
+    - "spotify play previous track for the player spotifyplus todd l"
+    - "spotify play the previous track for the player spotifyplus todd l"
+    - "spotify play the previous track on the spotifyplus todd l player"
+    - "spotify skip to previous track on player spotify premium"
+
+  - `spotify ([play] [<the>] previous|skip|skip (to|2) [<the>] previous) (track|song)`
+
+    This sentence is recognized when a player name is NOT provided in the spoken command.  
+    In this case, the first active SpotifyPlus media player is used.
+
+    __Example Phrases - No Player Name__  
+    - "spotify previous track"
+    - "spotify previous song"
+    - "spotify play previous track"
+    - "spotify play previous song"
+    - "spotify play the previous track"
+    - "spotify play the previous song"
+    - "spotify skip to previous track"
+    - "spotify skip to previous song"
+    - "spotify skip to the previous song"
+
+  - `spotify [play] [<the>] (previous|skip|skip (to|2) [<the>] previous) (track|song) <in_spotifyplus_player_area>`
+
+    This sentence is recognized when an area is provided in the spoken command (e.g. "in the Living Room", 
+    "in the Living Room area", "in area Living Room", etc).
+
+    __Example Phrases - By Player Area__  
+    - "spotify previous track in the Office area"
+    - "spotify previous track in the Office"
+    - "spotify play previous track in the Office"
+    - "spotify play previous track in the Living Room"
+    - "spotify play previous track in the Living Room area"
+    - "spotify skip to the previous track in the Office"
+
+__Responses__
+  - `default_by_name` "Okay, Spotify skipped to previous track on named player \"{{ slots.target_player.text }}\"."
+  - `default_by_area` "Okay, Spotify skipped to previous track in the \"{{ slots.target_player.text }}\" area."
+  - `default_no_player` "Okay, Spotify skipped to previous track on default player \"{{ slots.target_player.text }}\"."
 
 _end of intent tpoic_
 
