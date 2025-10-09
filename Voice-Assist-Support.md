@@ -3,7 +3,7 @@ The following section documents the various components that make up the HA Voice
 Use the following index to get you where you want to be.
 
 - [Intents Index](#intent-index)
-- [Installing Sentence Templates](#installing-voice-support)
+- [Installing Sentence Templates](#installing-sentence-templates)
 - [Common Intent Responses](#common-intent-responses)
 - [Exposing SpotifyPlus Media Player Entities](#exposing-spotifyplus-media-player-entities)
 
@@ -129,7 +129,7 @@ As of this writing, custom sentence templates for the integration only exist for
 > [!NOTE]
 > SpotifyPlus sentence template files are not installed to the HA custom sentences location by default.  This is because any changes you made to the sentence syntax would be lost in an upgrade or re-install of the integration.  The custom sentence templates must be installed manually.
 
-### Installing Sentence Templates
+### How to Install Sentence Templates
 
 To install the SpotifyPlus custom sentence templates, simply copy the files from the `samplecode\intent\<lang>` location to the HA configuration directory `<config>/custom_sentences/<lang>` location, where `<lang>` is the 2 character language code of your choice (or `en` if your language code does not exist).
 
