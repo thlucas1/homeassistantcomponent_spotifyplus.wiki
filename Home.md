@@ -7,6 +7,7 @@ Here are a few helpful links to get you started:
 * [Services Provided by the Integration](./Services-Provided)
 * [Media Player Service Enhancements](./Media-Player-Service-Enhancements)
 * [Media Library Browser](./Media-Library-Browser)
+* [Voice Assist Support](./Voice-Assist-Support)
 * [UI Dashboards](./UI-Dashboards)
 * [UI Script / Automation Examples](./UI-Scripts)
 * [Spotify Connect Zeroconf Troubleshooting](./Spotify-Connect-Zeroconf-Troubleshooting)
