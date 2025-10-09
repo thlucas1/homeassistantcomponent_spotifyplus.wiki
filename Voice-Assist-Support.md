@@ -1,0 +1,151 @@
+The following section documents the various components that make up the HA Voice Assist support for this integration.  It is not intended to be a guide for how to configure HA Voice Assist itself.  If you are just getting started with HA voice, have a look at the [Home Assistant Voice documentation](https://www.home-assistant.io/voice_control/) to get started.  
+
+Use the following index to get you where you want to be.
+
+- [Intents Index](#intent-index)
+- [Installing Sentence Templates](#installing-voice-support)
+- [Common Intent Responses](#common-intent-responses)
+- [Exposing SpotifyPlus Media Player Entities](#exposing-spotifyplus-media-player-entities)
+
+
+# Intents Index
+The following voice assist intents are provided by this integration.
+
+* [SpotifyPlusPlayerMediaSkipNext](#add-player-queue-items)
+
+Intent index end.
+
+
+## SpotifyPlusPlayerMediaSkipNext
+Skips to next track in the user's queue for the specified Spotify Connect device.
+
+__Slot Parameters__  
+- `name` - SpotifyPlus media player name (or alias) that will process the request.  The specified value must be an active SpotifyPlus media player.  For sentences that do not specify a player name or area, use the `name` slot to configure the default media player name to use for the command.  Leave the `name` slot blank (e.g. `name: ""`) if you only have one SpotifyPlus media player defined, and it will use it automatically.
+
+- `device_name` - The name (e.g. `Office Speaker`) of the Spotify Connect Player device this command is targeting.  If not supplied, the user's currently active device is the target.  If no device is active (or an '*' is specified), then the SpotifyPlus default device is activated.
+
+- `delay` - Time delay (in seconds) to wait AFTER issuing the request (if necessary). This delay will give the spotify web api time to process the change before another command is issued.  Default is 0.50; value range is 0 - 10.
+
+__How it Works__  
+This intent calls the [Player Media Skip Next](./Services-Provided#player-media-skip-next) service.
+
+__Sentence Definitions__
+  - `spotify [play] [<the>] (next|skip|skip (to|2) [<the>] next) (track|song) <on_spotifyplus_player_name>`
+
+    This sentence is recognized when a player name is provided in the spoken 
+    command (e.g. "on player Spotify Premium", "on Todds player", etc)
+
+    __Example Phrases - By Player Name__  
+    - "spotify next track for player spotify premium"
+    - "spotify next track on player spotify premium"
+    - "spotify play next track for player spotify premium"
+    - "spotify play next track for the player spotify premium"
+    - "spotify play next track for the spotify premium player"
+    - "spotify play next track for the spotifyplus todd l player"
+    - "spotify play next track for the player spotifyplus todd l"
+    - "spotify play the next track for the player spotifyplus todd l"
+    - "spotify play the next track on the spotifyplus todd l player"
+    - "spotify skip track for the spotify premium player"
+    - "spotify skip track on spotify premium player"
+    - "spotify skip track on player spotify premium"
+    - "spotify skip to next track on player spotify premium"
+
+  - `spotify ([play] [<the>] next|skip|skip (to|2) [<the>] next) (track|song)`
+
+    This sentence is recognized when a player name is NOT provided in the spoken command.  
+    In this case, the first active SpotifyPlus media player is used.
+
+    __Example Phrases - No Player Name__  
+    - "spotify next track"
+    - "spotify next song"
+    - "spotify play next track"
+    - "spotify play next song"
+    - "spotify play the next track"
+    - "spotify play the next song"
+    - "spotify skip to next track"
+    - "spotify skip to next song"
+    - "spotify skip to the next song"
+    - "spotify skip track"
+    - "spotify skip song"
+
+  - `spotify [play] [<the>] (next|skip|skip (to|2) [<the>] next) (track|song) <in_spotifyplus_player_area>`
+
+    This sentence is recognized when an area is provided in the spoken command (e.g. "in the Living Room", 
+    "in the Living Room area", "in area Living Room", etc).
+
+    __Example Phrases - By Player Area__  
+    - "spotify next track in the Office area"
+    - "spotify next track in the Office"
+    - "spotify play next track in the Office"
+    - "spotify play next track in the Living Room"
+    - "spotify play next track in the Living Room area"
+    - "spotify skip track in the Living Room"
+    - "spotify skip track in the Living Room area"
+    - "spotify skip song in the Living Room"
+    - "spotify skip to the next track in the Office"
+
+__Responses__
+  - `default_by_name` "Okay, Spotify skipped to next track on named player \"{{ slots.target_player.text }}\"."
+  - `default_by_area` "Okay, Spotify skipped to next track in the \"{{ slots.target_player.text }}\" area."
+  - `default_no_player` "Okay, Spotify skipped to next track on default player \"{{ slots.target_player.text }}\"."
+
+_end of intent tpoic_
+
+
+# Common Intent Responses
+The following responses are shared among all intent definitions.
+
+- ### Response `player_not_playing_media`
+  Returned when the intent requires that media be playing, but the specified (or default) player is currently not playing anything.  The current state of the player must be `playing` or `idle`.  
+
+  Use the `Developer Tools \ States` to check the current state of the specified player.
+
+- ### Response `player_not_matched`
+  Returned when the intent could not resolve a SpotifyPlus media player by the specified player name, alias(es), or it's specific entity_id value (e.g. "Spotify Premium", "Todds Player", etc).
+
+- ### Response `player_not_matched_area`
+  Returned when the intent could not resolve a SpotifyPlus media player by the specified area name (e.g. "Living Room", "Kitchen", etc).
+
+- ### Response `player_not_spotifyplus`
+  Returned when the resolved media player is not a SpotifyPlus media player.  A SpotifyPlus media player instance is required in order to call the underlying service that processes the intended function.
+
+- ### Response `player_not_exposed_to_voice`
+  Returned when the resolved media player has not been exposed to Voice Assistant.  
+  
+  Check out the [Exposing Media Player Entities](#exposing-spotifyplus-media-player-entities) section for how to correct this.
+
+- ### Response `player_features_not_supported`
+  Returned when the resolved media player does not support the feature the intent is requesting.  
+  
+  For example, Spotify Free account are not allowed to request player transport functions; this message will be returned in that case, since the Free account cannot control the player.
+
+
+# Installing Sentence Templates
+
+The SpotifyPlus sentence template files can be accessed via the web on the [SpotifyPlus GitHub project](https://github.com/thlucas1/homeassistantcomponent_spotifyplus/tree/master/custom_components/spotifyplus/samplecode/intents).  
+
+As of this writing, custom sentence templates for the integration only exist for the English (en) language.  I expect that to change in the future though, and would love some help with translations if you're willing.
+
+> [!NOTE]
+> SpotifyPlus sentence template files are not installed to the HA custom sentences location by default.  This is because any changes you made to the sentence syntax would be lost in an upgrade or re-install of the integration.  The custom sentence templates must be installed manually.
+
+### Installing Sentence Templates
+
+To install the SpotifyPlus custom sentence templates, simply copy the files from the `samplecode\intent\<lang>` location to the HA configuration directory `<config>/custom_sentences/<lang>` location, where `<lang>` is the 2 character language code of your choice (or `en` if your language code does not exist).
+
+After copying, you can use the `Developer Tools \ YAML configuration reloading \ Conversation` button to load the templates.  You can also restart HA if you like.
+
+__More Information__
+- [HA Sentence Template Syntax](https://developers.home-assistant.io/docs/voice/intent-recognition/template-sentence-syntax)
+
+
+# Exposing SpotifyPlus Media Player Entities
+Entities must first be exposed in order to control them with Home Assistant Voice Assist.  
+
+To do that, go to your HA `Settings \ Voice Assistants \ Expose` panel (see Figure 1).  This panel allows you to add / remove what entities are exposed, and define aliases, assign areas, etc.
+
+_Figure 1 - Home Assistant Voice Expose Settings_  
+
+<img src="images/DeviceConfig/intents_voice_assist_exposure.png?v01_20251007">  
+
+If you are just getting started with HA voice, have a look at the [HA Exposing Entities to Assist documentation](https://www.home-assistant.io/voice_control/voice_remote_expose_devices/) to get started.
