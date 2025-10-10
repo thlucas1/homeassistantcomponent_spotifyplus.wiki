@@ -204,7 +204,7 @@ As of this writing, custom sentence templates for the integration only exist for
 
 ### How to Install Sentence Templates
 
-To install the SpotifyPlus custom sentence templates, simply copy the files from the `samplecode\intent\<lang>` location to the HA configuration directory `<config>/custom_sentences/<lang>` location, where `<lang>` is the 2 character language code of your choice (or `en` if your language code does not exist).  You may need to create the `custom_sentences` directory, followed by the `en` (or your language code) sub-directory.
+To install the SpotifyPlus custom sentence templates, simply copy the files from the `samplecode\intents\<lang>` location to the HA configuration directory `<config>/custom_sentences/<lang>` location, where `<lang>` is the 2 character language code of your choice (or `en` if your language code does not exist).  You may need to create the `custom_sentences` directory, followed by the `en` (or your language code) sub-directory if they do not exist.
 
 After copying, you can use the `Developer Tools \ YAML configuration reloading \ Conversation` button to load the templates.  You can also restart HA if you like.
 
