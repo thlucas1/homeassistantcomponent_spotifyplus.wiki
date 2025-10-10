@@ -191,9 +191,13 @@ The following responses are shared among all intent definitions.
 
 # Installing Sentence Templates
 
-The SpotifyPlus sentence template files can be accessed via the web on the [SpotifyPlus GitHub project](https://github.com/thlucas1/homeassistantcomponent_spotifyplus/tree/master/custom_components/spotifyplus/samplecode/intents).  
+The SpotifyPlus sentence template files can be accessed via the web on the [SpotifyPlus GitHub project](https://github.com/thlucas1/homeassistantcomponent_spotifyplus/tree/master/custom_components/spotifyplus/samplecode/intents).   
+The templates are also stored in the local copy of the repository downloaded by HACS:
+```
+<config>/custom_components/spotifyplus/samplecode/intents
+```
 
-As of this writing, custom sentence templates for the integration only exist for the English (en) language.  I expect that to change in the future though, and would love some help with translations if you're willing.
+As of this writing, custom sentence templates for the integration only exist for the English (en) language.  I expect that to change in the future though, and would love some help with language translations if you're willing.
 
 > [!NOTE]
 > SpotifyPlus sentence template files are not installed to the HA custom sentences location by default.  This is because any changes you made to the sentence syntax would be lost in an upgrade or re-install of the integration.  The custom sentence templates must be installed manually.
