@@ -18,12 +18,10 @@ Intent index end.
 
 
 ## SpotifyPlusPlayerMediaSkipNext
-Skips to next track in the user's queue for the specified Spotify Connect device.
+Skips to next track in the user's player queue.
 
 __Slot Parameters__  
 - `name` - SpotifyPlus media player name (or alias) that will process the request.  The specified value must be an active SpotifyPlus media player.  For sentences that do not specify a player name or area, use the `name` slot to configure the default media player name to use for the command.  Leave the `name` slot blank (e.g. `name: ""`) if you only have one SpotifyPlus media player defined, and it will use it automatically.
-
-- `device_name` - The name (e.g. `Office Speaker`) of the Spotify Connect Player device this command is targeting.  If not supplied, the user's currently active device is the target.  If no device is active (or an '*' is specified), then the SpotifyPlus default device is activated.
 
 - `delay` - Time delay (in seconds) to wait AFTER issuing the request (if necessary). This delay will give the spotify web api time to process the change before another command is issued.  Default is 0.50; value range is 0 - 10.
 
@@ -94,12 +92,10 @@ _end of intent tpoic_
 
 
 ## SpotifyPlusPlayerMediaSkipPrevious
-Skips to previous track in the user's queue for the specified Spotify Connect device.
+Skips to previous track in the user's player queue.
 
 __Slot Parameters__  
 - `name` - SpotifyPlus media player name (or alias) that will process the request.  The specified value must be an active SpotifyPlus media player.  For sentences that do not specify a player name or area, use the `name` slot to configure the default media player name to use for the command.  Leave the `name` slot blank (e.g. `name: ""`) if you only have one SpotifyPlus media player defined, and it will use it automatically.
-
-- `device_name` - The name (e.g. `Office Speaker`) of the Spotify Connect Player device this command is targeting.  If not supplied, the user's currently active device is the target.  If no device is active (or an '*' is specified), then the SpotifyPlus default device is activated.
 
 - `delay` - Time delay (in seconds) to wait AFTER issuing the request (if necessary). This delay will give the spotify web api time to process the change before another command is issued.  Default is 0.50; value range is 0 - 10.
 
