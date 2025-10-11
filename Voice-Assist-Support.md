@@ -5,6 +5,7 @@ Use the following index to get you where you want to be.
 - [Intents Index](#intent-index)
 - [Installing Sentence Templates](#installing-sentence-templates)
 - [Common Intent Responses](#common-intent-responses)
+- [Common Intent Slot Lists](#common-intent-slot-lists)
 - [Exposing SpotifyPlus Media Player Entities](#exposing-spotifyplus-media-player-entities)
 
 
@@ -16,6 +17,7 @@ The following voice assist intents are provided by this integration.
 * [SpotifyPlusPlayerMediaSkipNext](#spotifyplusplayermediaskipnext)
 * [SpotifyPlusPlayerMediaSkipPrevious](#spotifyplusplayermediaskipprevious)
 * [SpotifyPlusPlayerMediaSkipStart](#spotifyplusplayermediaskipstart)
+* [SpotifyPlusPlayerSetShuffleMode](#spotifyplusplayersetshufflemode)
 
 Intent index end.
 
@@ -341,6 +343,69 @@ __Responses__
 _end of intent tpoic_
 
 
+## SpotifyPlusPlayerSetShuffleMode
+Set shuffle mode for the specified SpotifyPlus media player.
+
+__Slot Parameters__  
+- `name` - SpotifyPlus media player name (or alias) that will process the request.  The specified value must be an active SpotifyPlus media player.  For sentences that do not specify a player name or area, use the `name` slot to configure the default media player name to use for the command.  Leave the `name` slot blank (e.g. `name: ""`) if you only have one SpotifyPlus media player defined, and it will use it automatically.
+
+- `shuffle_mode` - The shuffle mode to set.  The [`shuffle_mode` slot list](#slot-list-shuffle_mode) contains the allowed phrases.
+
+- `delay` - Time delay (in seconds) to wait AFTER issuing the request (if necessary). This delay will give the spotify web api time to process the change before another command is issued.  Default is 0.50; value range is 0 - 10.
+
+__How it Works__  
+This intent calls the [Player Set Shuffle Mode](./Services-Provided#player-set-shuffle-mode) service.
+
+__Sentence Definitions__
+  - `spotify shuffle [mode] {shuffle_mode} <on_spotifyplus_player_name>`
+
+    This sentence is recognized when a player name is provided in the spoken 
+    command (e.g. "on player Spotify Premium", "on Todds player", etc)
+
+    __Example Phrases - By Player Name__  
+    - "spotify shuffle mode on for player spotify premium"
+    - "spotify shuffle mode off for player spotify premium"
+    - "spotify shuffle mode enabled for player spotify premium"
+    - "spotify shuffle mode disabled for player spotify premium"
+    - "spotify shuffle on for player spotify premium"
+    - "spotify shuffle off for player spotify premium"
+    - "spotify shuffle enabled for player spotify premium"
+    - "spotify shuffle disabled for player spotify premium"
+
+  - `spotify shuffle [mode] {shuffle_mode}`
+
+    This sentence is recognized when a player name is NOT provided in the spoken command.  
+    In this case, the first active SpotifyPlus media player is used.
+
+    __Example Phrases - No Player Name__  
+    - "spotify restart track"
+    - "spotify restart song"
+    - "spotify skip to start of track"
+    - "spotify skip to the start of the song"
+
+  - `spotify shuffle [mode] {shuffle_mode} <in_spotifyplus_player_area>`
+
+    This sentence is recognized when an area is provided in the spoken command (e.g. "in the Living Room", 
+    "in the Living Room area", "in area Living Room", etc).
+
+    __Example Phrases - By Player Area__  
+    - "spotify shuffle mode on in the Office area"
+    - "spotify shuffle mode off in the Office"
+    - "spotify shuffle mode enabled in the Office"
+    - "spotify shuffle mode disabled in the Office"
+    - "spotify shuffle on in the Office"
+    - "spotify shuffle off in the Office"
+    - "spotify shuffle enabled in the Office"
+    - "spotify shuffle disabled in the Office"
+
+__Responses__
+  - `default_by_name` "Okay, Spotify restarted the track on named player \"{{ slots.target_player.text }}\"."
+  - `default_by_area` "Okay, Spotify restarted the track in the \"{{ slots.target_player.text }}\" area."
+  - `default_no_player` "Okay, Spotify restarted the track on default player \"{{ slots.target_player.text }}\"."
+
+_end of intent tpoic_
+
+
 # Common Intent Responses
 The following responses are shared among all intent definitions.
 
@@ -367,6 +432,21 @@ The following responses are shared among all intent definitions.
   Returned when the resolved media player does not support the feature the intent is requesting.  
   
   For example, Spotify Free account are not allowed to request player transport functions; this message will be returned in that case, since the Free account cannot control the player.
+
+
+# Common Intent Slot Lists
+The following slot lists are shared among all intent definitions.
+
+- ### Slot List `shuffle_mode`
+  Contains the allowed shuffle modes.
+  ```
+  shuffle_mode:
+    values:
+      - in: "(on|true|enable[d])"
+        out: "on"
+      - in: "(off|false|disable[d])"
+        out: "off"
+  ```
 
 
 # Installing Sentence Templates
