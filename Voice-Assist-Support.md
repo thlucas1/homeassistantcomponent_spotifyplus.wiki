@@ -43,16 +43,18 @@ __Sentence Definitions__
     - "spotify stop song on player spotify premium"
     - "spotify stop player spotify premium"
 
-  - `spotify (pause|stop) [<the>] (track|song)`
+  - `spotify (pause|stop) [[<the>] (track|song)]`
 
     This sentence is recognized when a player name is NOT provided in the spoken command.  
     In this case, the first active SpotifyPlus media player is used.
 
     __Example Phrases - No Player Name__  
+    - "spotify pause"
     - "spotify pause track"
     - "spotify pause the track"
     - "spotify pause song"
     - "spotify pause the song"
+    - "spotify stop"
     - "spotify stop track"
     - "spotify stop the track"
     - "spotify stop song"
