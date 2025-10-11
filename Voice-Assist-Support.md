@@ -11,14 +11,76 @@ Use the following index to get you where you want to be.
 # Intents Index
 The following voice assist intents are provided by this integration.
 
+* [SpotifyPlusPlayerMediaPause](#spotifyplusplayermediapause)
 * [SpotifyPlusPlayerMediaSkipNext](#spotifyplusplayermediaskipnext)
 * [SpotifyPlusPlayerMediaSkipPrevious](#spotifyplusplayermediaskipprevious)
 
 Intent index end.
 
 
+## SpotifyPlusPlayerMediaPause
+Pause media play for the specified SpotifyPlus media player.
+
+__Slot Parameters__  
+- `name` - SpotifyPlus media player name (or alias) that will process the request.  The specified value must be an active SpotifyPlus media player.  For sentences that do not specify a player name or area, use the `name` slot to configure the default media player name to use for the command.  Leave the `name` slot blank (e.g. `name: ""`) if you only have one SpotifyPlus media player defined, and it will use it automatically.
+
+- `delay` - Time delay (in seconds) to wait AFTER issuing the request (if necessary). This delay will give the spotify web api time to process the change before another command is issued.  Default is 0.50; value range is 0 - 10.
+
+__How it Works__  
+This intent calls the [Player Media Pause](./Services-Provided#player-media-pause) service.
+
+__Sentence Definitions__
+  - `spotify (pause|stop) [<the>] (track|song) <on_spotifyplus_player_name>`
+
+    This sentence is recognized when a player name is provided in the spoken 
+    command (e.g. "on player Spotify Premium", "on Todds player", etc)
+
+    __Example Phrases - By Player Name__  
+    - "spotify pause track for player spotify premium"
+    - "spotify pause song on player spotify premium"
+    - "spotify pause player spotify premium"
+    - "spotify stop track for player spotify premium"
+    - "spotify stop song on player spotify premium"
+    - "spotify stop player spotify premium"
+
+  - `spotify (pause|stop) [<the>] (track|song)`
+
+    This sentence is recognized when a player name is NOT provided in the spoken command.  
+    In this case, the first active SpotifyPlus media player is used.
+
+    __Example Phrases - No Player Name__  
+    - "spotify pause track"
+    - "spotify pause the track"
+    - "spotify pause song"
+    - "spotify pause the song"
+    - "spotify stop track"
+    - "spotify stop the track"
+    - "spotify stop song"
+    - "spotify stop the song"
+
+  - `spotify (pause|stop) [<the>] (track|song) <in_spotifyplus_player_area>`
+
+    This sentence is recognized when an area is provided in the spoken command (e.g. "in the Living Room", 
+    "in the Living Room area", "in area Living Room", etc).
+
+    __Example Phrases - By Player Area__  
+    - "spotify pause track in the Office area"
+    - "spotify pause track in the Office"
+    - "spotify pause the track in the Office"
+    - "spotify stop track in the Office area"
+    - "spotify stop track in the Office"
+    - "spotify stop the track in the Office"
+
+__Responses__
+  - `default_by_name` "Okay, Spotify paused the track on named player \"{{ slots.target_player.text }}\"."
+  - `default_by_area` "Okay, Spotify paused the track in the \"{{ slots.target_player.text }}\" area."
+  - `default_no_player` "Okay, Spotify paused the track on default player \"{{ slots.target_player.text }}\"."
+
+_end of intent tpoic_
+
+
 ## SpotifyPlusPlayerMediaSkipNext
-Skips to next track in the user's player queue.
+Skips to next track in the user's queue for the specified SpotifyPlus media player.
 
 __Slot Parameters__  
 - `name` - SpotifyPlus media player name (or alias) that will process the request.  The specified value must be an active SpotifyPlus media player.  For sentences that do not specify a player name or area, use the `name` slot to configure the default media player name to use for the command.  Leave the `name` slot blank (e.g. `name: ""`) if you only have one SpotifyPlus media player defined, and it will use it automatically.
@@ -92,7 +154,7 @@ _end of intent tpoic_
 
 
 ## SpotifyPlusPlayerMediaSkipPrevious
-Skips to previous track in the user's player queue.
+Skips to previous track in the user's queue for the specified SpotifyPlus media player.
 
 __Slot Parameters__  
 - `name` - SpotifyPlus media player name (or alias) that will process the request.  The specified value must be an active SpotifyPlus media player.  For sentences that do not specify a player name or area, use the `name` slot to configure the default media player name to use for the command.  Leave the `name` slot blank (e.g. `name: ""`) if you only have one SpotifyPlus media player defined, and it will use it automatically.
