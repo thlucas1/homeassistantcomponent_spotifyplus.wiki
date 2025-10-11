@@ -349,7 +349,7 @@ Set shuffle mode for the specified SpotifyPlus media player.
 __Slot Parameters__  
 - `name` - SpotifyPlus media player name (or alias) that will process the request.  The specified value must be an active SpotifyPlus media player.  For sentences that do not specify a player name or area, use the `name` slot to configure the default media player name to use for the command.  Leave the `name` slot blank (e.g. `name: ""`) if you only have one SpotifyPlus media player defined, and it will use it automatically.
 
-- `shuffle_mode` - The shuffle mode to set.  The [`shuffle_mode` slot list](#slot-list-shuffle_mode) contains the allowed phrases.
+- `player_shuffle_mode` - The shuffle mode to set.  The [`player_shuffle_mode` slot list](#slot-list-player_shuffle_mode) contains the allowed phrases.
 
 - `delay` - Time delay (in seconds) to wait AFTER issuing the request (if necessary). This delay will give the spotify web api time to process the change before another command is issued.  Default is 0.50; value range is 0 - 10.
 
@@ -357,7 +357,7 @@ __How it Works__
 This intent calls the [Player Set Shuffle Mode](./Services-Provided#player-set-shuffle-mode) service.
 
 __Sentence Definitions__
-  - `spotify shuffle [mode] {shuffle_mode} <on_spotifyplus_player_name>`
+  - `spotify shuffle [mode] {player_shuffle_mode} <on_spotifyplus_player_name>`
 
     This sentence is recognized when a player name is provided in the spoken 
     command (e.g. "on player Spotify Premium", "on Todds player", etc)
@@ -372,7 +372,7 @@ __Sentence Definitions__
     - "spotify shuffle enabled for player spotify premium"
     - "spotify shuffle disabled for player spotify premium"
 
-  - `spotify shuffle [mode] {shuffle_mode}`
+  - `spotify shuffle [mode] {player_shuffle_mode}`
 
     This sentence is recognized when a player name is NOT provided in the spoken command.  
     In this case, the first active SpotifyPlus media player is used.
@@ -383,7 +383,7 @@ __Sentence Definitions__
     - "spotify skip to start of track"
     - "spotify skip to the start of the song"
 
-  - `spotify shuffle [mode] {shuffle_mode} <in_spotifyplus_player_area>`
+  - `spotify shuffle [mode] {player_shuffle_mode} <in_spotifyplus_player_area>`
 
     This sentence is recognized when an area is provided in the spoken command (e.g. "in the Living Room", 
     "in the Living Room area", "in area Living Room", etc).
@@ -437,14 +437,29 @@ The following responses are shared among all intent definitions.
 # Common Intent Slot Lists
 The following slot lists are shared among all intent definitions.
 
-- ### Slot List `shuffle_mode`
-  Contains the allowed shuffle modes.
+- ### Slot List `player_shuffle_mode`
+  Contains the allowed media player shuffle modes.  
+  Out value must be one of the following: `on`, `off`.
   ```
-  shuffle_mode:
+  player_shuffle_mode:
     values:
       - in: "(on|true|enable[d])"
         out: "on"
       - in: "(off|false|disable[d])"
+        out: "off"
+  ```
+
+- ### Slot List `player_repeat_mode`
+  Contains the allowed media player repeat modes.  
+  Out value must be one of the following: `track`, `context`, `off`.
+  ```
+  player_repeat_mode:
+    values:
+      - in: "(on|[single|1|one] track|)"
+        out: "track"
+      - in: "(off|context|all|all tracks|list)"
+        out: "context"
+      - in: "(off|disable[d])"
         out: "off"
   ```
 
