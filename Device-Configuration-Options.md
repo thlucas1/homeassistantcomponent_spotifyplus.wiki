@@ -346,7 +346,8 @@ Per HA internal code, you should see one of the following messages in the HA Sys
 - `Integration 'spotifyplus' does not provide application_credentials: ...`
 - `Integration 'spotifyplus' platform spotifyplus did not implement 'async_get_authorization_server' or 'async_get_auth_implementation'`
 
-I would suggest enabling debug logging for the HA `application_credentials` component, which will log more detailed messages as to why it's failing.  To do that, add the following to your `configuration.yaml` file:
+I would suggest enabling debug logging for the HA `application_credentials` component, which will log more detailed messages as to why it's failing.  
+To enable, add the following to your `configuration.yaml` file:
 ```
 logger:
 # Debug HA Application Credentials processing.
@@ -354,7 +355,18 @@ logger:
   logs:
     homeassistant.components.application_credentials: debug
 ```
-Save your configuration changes, reboot Home Assistant, then try the same steps you used that caused the `No application_credentials platform for spotifyplus` error.  You can then browse the HA System Log for more details on what led to that message and (hopefully) find an answer.
+Save your configuration changes, reboot Home Assistant, then try the same steps you used that caused the `No application_credentials platform for spotifyplus` error.  You can then browse the HA System Log for more details on what led to that message and (hopefully) find an answer.  Search the log for anything related to `spotifyplus` or `authenticate`.
+
+If the above yields no clues, then try turning on debug mode for the complete HA instance.  
+To enable, add the following to your `configuration.yaml` file:
+```
+logger:
+  # Debug Home Assistant.
+  default: debug
+```
+Save your configuration changes, reboot Home Assistant, then try the same steps you used that caused the `No application_credentials platform for spotifyplus` error.  You can then browse the HA System Log for more details on what led to that message and (hopefully) find an answer.  Search the log for anything related to `spotifyplus` or `authenticate`.
+
+Note that this will generate a LOT of data to the log, so you don't want to leave it on for very long.  Enable it, run through the steps to create the error message, download the system logs (10,000 lines option), disable it (comment out logger `debug:` line), and reboot HA.
 
 I would also suggest using the [Manual Integration Removal](#remove-integration-manually) instructions to completely remove the integration, then try re-installing starting with the [HACS Installation Instructions](./Installation-Instructions/#hacs-installation-instructions).
 
