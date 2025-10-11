@@ -12,8 +12,10 @@ Use the following index to get you where you want to be.
 The following voice assist intents are provided by this integration.
 
 * [SpotifyPlusPlayerMediaPause](#spotifyplusplayermediapause)
+* [SpotifyPlusPlayerMediaResume](#spotifyplusplayermediaresume)
 * [SpotifyPlusPlayerMediaSkipNext](#spotifyplusplayermediaskipnext)
 * [SpotifyPlusPlayerMediaSkipPrevious](#spotifyplusplayermediaskipprevious)
+* [SpotifyPlusPlayerMediaSkipStart](#spotifyplusplayermediaskipstart)
 
 Intent index end.
 
@@ -77,6 +79,71 @@ __Responses__
   - `default_by_name` "Okay, Spotify paused the track on named player \"{{ slots.target_player.text }}\"."
   - `default_by_area` "Okay, Spotify paused the track in the \"{{ slots.target_player.text }}\" area."
   - `default_no_player` "Okay, Spotify paused the track on default player \"{{ slots.target_player.text }}\"."
+
+_end of intent tpoic_
+
+
+## SpotifyPlusPlayerMediaResume
+Resume media play for the specified SpotifyPlus media player.
+
+__Slot Parameters__  
+- `name` - SpotifyPlus media player name (or alias) that will process the request.  The specified value must be an active SpotifyPlus media player.  For sentences that do not specify a player name or area, use the `name` slot to configure the default media player name to use for the command.  Leave the `name` slot blank (e.g. `name: ""`) if you only have one SpotifyPlus media player defined, and it will use it automatically.
+
+- `delay` - Time delay (in seconds) to wait AFTER issuing the request (if necessary). This delay will give the spotify web api time to process the change before another command is issued.  Default is 0.50; value range is 0 - 10.
+
+__How it Works__  
+This intent calls the [Player Media Resume](./Services-Provided#player-media-resume) service.
+
+__Sentence Definitions__
+  - `spotify (resume|start) [<the>] (play[er]|track|song) <on_spotifyplus_player_name>`
+
+    This sentence is recognized when a player name is provided in the spoken 
+    command (e.g. "on player Spotify Premium", "on Todds player", etc)
+
+    __Example Phrases - By Player Name__  
+    - "spotify resume track for player spotify premium"
+    - "spotify resume song on player spotify premium"
+    - "spotify resume player spotify premium"
+    - "spotify resume play on spotify premium"
+    - "spotify start track for player spotify premium"
+    - "spotify start song on player spotify premium"
+    - "spotify start player spotify premium"
+    - "spotify start play on spotify premium"
+
+  - `spotify (resume|start) [[<the>] (play[er]|track|song)]`
+
+    This sentence is recognized when a player name is NOT provided in the spoken command.  
+    In this case, the first active SpotifyPlus media player is used.
+
+    __Example Phrases - No Player Name__  
+    - "spotify resume"
+    - "spotify resume play"
+    - "spotify resume player"
+    - "spotify resume track"
+    - "spotify resume song"
+    - "spotify start"
+    - "spotify start track"
+    - "spotify start song"
+    - "spotify start player"
+    - "spotify start play"
+
+  - `spotify (resume|start) [<the>] (play[er]|track|song) <in_spotifyplus_player_area>`
+
+    This sentence is recognized when an area is provided in the spoken command (e.g. "in the Living Room", 
+    "in the Living Room area", "in area Living Room", etc).
+
+    __Example Phrases - By Player Area__  
+    - "spotify resume track in the Office area"
+    - "spotify resume track in the Office"
+    - "spotify resume the track in the Office"
+    - "spotify start track in the Office area"
+    - "spotify start track in the Office"
+    - "spotify start the track in the Office"
+
+__Responses__
+  - `default_by_name` "Okay, Spotify resumed play on named player \"{{ slots.target_player.text }}\"."
+  - `default_by_area` "Okay, Spotify resumed play in the \"{{ slots.target_player.text }}\" area."
+  - `default_no_player` "Okay, Spotify resumed play on default player \"{{ slots.target_player.text }}\"."
 
 _end of intent tpoic_
 
@@ -217,6 +284,59 @@ __Responses__
   - `default_by_name` "Okay, Spotify skipped to previous track on named player \"{{ slots.target_player.text }}\"."
   - `default_by_area` "Okay, Spotify skipped to previous track in the \"{{ slots.target_player.text }}\" area."
   - `default_no_player` "Okay, Spotify skipped to previous track on default player \"{{ slots.target_player.text }}\"."
+
+_end of intent tpoic_
+
+
+## SpotifyPlusPlayerMediaSkipStart
+Restarts the currently playing track for the specified SpotifyPlus media player.
+
+__Slot Parameters__  
+- `name` - SpotifyPlus media player name (or alias) that will process the request.  The specified value must be an active SpotifyPlus media player.  For sentences that do not specify a player name or area, use the `name` slot to configure the default media player name to use for the command.  Leave the `name` slot blank (e.g. `name: ""`) if you only have one SpotifyPlus media player defined, and it will use it automatically.
+
+- `delay` - Time delay (in seconds) to wait AFTER issuing the request (if necessary). This delay will give the spotify web api time to process the change before another command is issued.  Default is 0.50; value range is 0 - 10.
+
+__How it Works__  
+This intent calls the [Player Media Seek](./Services-Provided#player-media-seek) service with a position value of zero to restart the track.
+
+__Sentence Definitions__
+  - `spotify (restart|skip (to|2) [<the>] start of [<the>]) (track|song) <on_spotifyplus_player_name>`
+
+    This sentence is recognized when a player name is provided in the spoken 
+    command (e.g. "on player Spotify Premium", "on Todds player", etc)
+
+    __Example Phrases - By Player Name__  
+    - "spotify skip to start of track on player spotify premium"
+    - "spotify restart track on player spotify premium"
+    - "spotify skip to start of track on spotify premium player"
+    - "spotify restart track on spotify premium player"
+
+  - `spotify (restart|skip (to|2) [<the>] start of [<the>]) (track|song)`
+
+    This sentence is recognized when a player name is NOT provided in the spoken command.  
+    In this case, the first active SpotifyPlus media player is used.
+
+    __Example Phrases - No Player Name__  
+    - "spotify restart track"
+    - "spotify restart song"
+    - "spotify skip to start of track"
+    - "spotify skip to the start of the song"
+
+  - `spotify (restart|skip (to|2) [<the>] start of [<the>]) (track|song) <in_spotifyplus_player_area>`
+
+    This sentence is recognized when an area is provided in the spoken command (e.g. "in the Living Room", 
+    "in the Living Room area", "in area Living Room", etc).
+
+    __Example Phrases - By Player Area__  
+    - "spotify skip to start of track in the Office area"
+    - "spotify skip to start of track in the Office"
+    - "spotify restart track in the Office area"
+    - "spotify restart track in the Office"
+
+__Responses__
+  - `default_by_name` "Okay, Spotify restarted the track on named player \"{{ slots.target_player.text }}\"."
+  - `default_by_area` "Okay, Spotify restarted the track in the \"{{ slots.target_player.text }}\" area."
+  - `default_no_player` "Okay, Spotify restarted the track on default player \"{{ slots.target_player.text }}\"."
 
 _end of intent tpoic_
 
