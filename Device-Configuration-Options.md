@@ -630,7 +630,7 @@ Use the following steps to manually remove the integration.
       ...
     ```
 
-7) Clear your browser cache, and remove any cookies for your Home Assistant url.
+7) Clear your browser cache, and remove any cookies for your Home Assistant url (e.g. `homeassistant.local`) as well as the `home-assistant.io` cookie.
     > [!WARNING]
     > Do not skip this step!!!  HA utilizes heavy caching for its front-end processing; failure to clear the cache could cause old references to still be used!
 
