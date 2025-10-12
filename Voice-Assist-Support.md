@@ -17,6 +17,7 @@ The following voice assist intents are provided by this integration.
 * [SpotifyPlusPlayerMediaSkipNext](#spotifyplusplayermediaskipnext)
 * [SpotifyPlusPlayerMediaSkipPrevious](#spotifyplusplayermediaskipprevious)
 * [SpotifyPlusPlayerMediaSkipStart](#spotifyplusplayermediaskipstart)
+* [SpotifyPlusPlayerSetRepeatMode](#spotifyplusplayersetrepeatmode)
 * [SpotifyPlusPlayerSetShuffleMode](#spotifyplusplayersetshufflemode)
 
 Intent index end.
@@ -40,7 +41,7 @@ __Sentence Definitions__
     This sentence is recognized when a name / area is NOT provided in the spoken command.  
     In this case, the first active SpotifyPlus media player is used.  
 
-    __Example Phrases - No Player Name__  
+    __Example Phrases - Default Player__  
     - "spotify pause"
     - "spotify pause track"
     - "spotify pause the track"
@@ -58,30 +59,22 @@ __Sentence Definitions__
     Supports the same base sentence phrases for this intent.  
 
     __Example Phrases - By Player Name__  
-    - "spotify pause track for player spotify premium"
-    - "spotify pause song on player spotify premium"
-    - "spotify pause player spotify premium"
-    - "spotify stop track for player spotify premium"
-    - "spotify stop song on player spotify premium"
-    - "spotify stop player spotify premium"
+    - "spotify pause track on player spotify premium"
+    - "spotify pause track on spotify premium player"
 
   - `spotify (pause|stop) [<the>] (track|song) <in_spotifyplus_player_area>`
 
     This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
-    Supports the same base phrases if no player area is specified.
+    Supports the same base sentence phrases for this intent.
 
     __Example Phrases - By Player Area__  
     - "spotify pause track in the Office area"
     - "spotify pause track in the Office"
-    - "spotify pause the track in the Office"
-    - "spotify stop track in the Office area"
-    - "spotify stop track in the Office"
-    - "spotify stop the track in the Office"
 
 __Responses__
+  - `default_no_player` "Okay, Spotify paused the track on default player \"{{ slots.target_player.text }}\"."
   - `default_by_name` "Okay, Spotify paused the track on named player \"{{ slots.target_player.text }}\"."
   - `default_by_area` "Okay, Spotify paused the track in the \"{{ slots.target_player.text }}\" area."
-  - `default_no_player` "Okay, Spotify paused the track on default player \"{{ slots.target_player.text }}\"."
 
 _end of intent tpoic_
 
@@ -104,7 +97,7 @@ __Sentence Definitions__
     This sentence is recognized when a name / area is NOT provided in the spoken command.  
     In this case, the first active SpotifyPlus media player is used.  
 
-    __Example Phrases - No Player Name__  
+    __Example Phrases - Default Player__  
     - "spotify resume"
     - "spotify resume play"
     - "spotify resume player"
@@ -122,32 +115,22 @@ __Sentence Definitions__
     Supports the same base sentence phrases for this intent.  
 
     __Example Phrases - By Player Name__  
-    - "spotify resume track for player spotify premium"
     - "spotify resume song on player spotify premium"
-    - "spotify resume player spotify premium"
-    - "spotify resume play on spotify premium"
-    - "spotify start track for player spotify premium"
-    - "spotify start song on player spotify premium"
-    - "spotify start player spotify premium"
-    - "spotify start play on spotify premium"
+    - "spotify resume play on spotify premium player"
 
   - `spotify (resume|start) [<the>] (play[er]|track|song) <in_spotifyplus_player_area>`
 
     This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
-    Supports the same base phrases if no player area is specified.
+    Supports the same base sentence phrases for this intent.
 
     __Example Phrases - By Player Area__  
     - "spotify resume track in the Office area"
     - "spotify resume track in the Office"
-    - "spotify resume the track in the Office"
-    - "spotify start track in the Office area"
-    - "spotify start track in the Office"
-    - "spotify start the track in the Office"
 
 __Responses__
+  - `default_no_player` "Okay, Spotify resumed play on default player \"{{ slots.target_player.text }}\"."
   - `default_by_name` "Okay, Spotify resumed play on named player \"{{ slots.target_player.text }}\"."
   - `default_by_area` "Okay, Spotify resumed play in the \"{{ slots.target_player.text }}\" area."
-  - `default_no_player` "Okay, Spotify resumed play on default player \"{{ slots.target_player.text }}\"."
 
 _end of intent tpoic_
 
@@ -170,7 +153,7 @@ __Sentence Definitions__
     This sentence is recognized when a name / area is NOT provided in the spoken command.  
     In this case, the first active SpotifyPlus media player is used.  
 
-    __Example Phrases - No Player Name__  
+    __Example Phrases - Default Player__  
     - "spotify next track"
     - "spotify next song"
     - "spotify play next track"
@@ -189,40 +172,22 @@ __Sentence Definitions__
     Supports the same base sentence phrases for this intent.  
 
     __Example Phrases - By Player Name__  
-    - "spotify next track for player spotify premium"
     - "spotify next track on player spotify premium"
-    - "spotify play next track for player spotify premium"
-    - "spotify play next track for the player spotify premium"
-    - "spotify play next track for the spotify premium player"
-    - "spotify play next track for the spotifyplus todd l player"
-    - "spotify play next track for the player spotifyplus todd l"
-    - "spotify play the next track for the player spotifyplus todd l"
-    - "spotify play the next track on the spotifyplus todd l player"
-    - "spotify skip track for the spotify premium player"
-    - "spotify skip track on spotify premium player"
-    - "spotify skip track on player spotify premium"
-    - "spotify skip to next track on player spotify premium"
+    - "spotify next track on spotify premium player"
 
   - `spotify [play] [<the>] (next|skip|skip (to|2) [<the>] next) (track|song) <in_spotifyplus_player_area>`
 
     This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
-    Supports the same base phrases if no player area is specified.
+    Supports the same base sentence phrases for this intent.
 
     __Example Phrases - By Player Area__  
     - "spotify next track in the Office area"
     - "spotify next track in the Office"
-    - "spotify play next track in the Office"
-    - "spotify play next track in the Living Room"
-    - "spotify play next track in the Living Room area"
-    - "spotify skip track in the Living Room"
-    - "spotify skip track in the Living Room area"
-    - "spotify skip song in the Living Room"
-    - "spotify skip to the next track in the Office"
 
 __Responses__
+  - `default_no_player` "Okay, Spotify skipped to next track on default player \"{{ slots.target_player.text }}\"."
   - `default_by_name` "Okay, Spotify skipped to next track on named player \"{{ slots.target_player.text }}\"."
   - `default_by_area` "Okay, Spotify skipped to next track in the \"{{ slots.target_player.text }}\" area."
-  - `default_no_player` "Okay, Spotify skipped to next track on default player \"{{ slots.target_player.text }}\"."
 
 _end of intent tpoic_
 
@@ -245,7 +210,7 @@ __Sentence Definitions__
     This sentence is recognized when a name / area is NOT provided in the spoken command.  
     In this case, the first active SpotifyPlus media player is used.  
 
-    __Example Phrases - No Player Name__  
+    __Example Phrases - Default Player__  
     - "spotify previous track"
     - "spotify previous song"
     - "spotify play previous track"
@@ -262,34 +227,22 @@ __Sentence Definitions__
     Supports the same base sentence phrases for this intent.  
 
     __Example Phrases - By Player Name__  
-    - "spotify previous track for player spotify premium"
     - "spotify previous track on player spotify premium"
-    - "spotify play previous track for player spotify premium"
-    - "spotify play previous track for the player spotify premium"
-    - "spotify play previous track for the spotify premium player"
-    - "spotify play previous track for the spotifyplus todd l player"
-    - "spotify play previous track for the player spotifyplus todd l"
-    - "spotify play the previous track for the player spotifyplus todd l"
-    - "spotify play the previous track on the spotifyplus todd l player"
-    - "spotify skip to previous track on player spotify premium"
+    - "spotify previous track on spotify premium player"
 
   - `spotify [play] [<the>] (previous|skip|skip (to|2) [<the>] previous) (track|song) <in_spotifyplus_player_area>`
 
     This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
-    Supports the same base phrases if no player area is specified.
+    Supports the same base sentence phrases for this intent.
 
     __Example Phrases - By Player Area__  
     - "spotify previous track in the Office area"
     - "spotify previous track in the Office"
-    - "spotify play previous track in the Office"
-    - "spotify play previous track in the Living Room"
-    - "spotify play previous track in the Living Room area"
-    - "spotify skip to the previous track in the Office"
 
 __Responses__
+  - `default_no_player` "Okay, Spotify skipped to previous track on default player \"{{ slots.target_player.text }}\"."
   - `default_by_name` "Okay, Spotify skipped to previous track on named player \"{{ slots.target_player.text }}\"."
   - `default_by_area` "Okay, Spotify skipped to previous track in the \"{{ slots.target_player.text }}\" area."
-  - `default_no_player` "Okay, Spotify skipped to previous track on default player \"{{ slots.target_player.text }}\"."
 
 _end of intent tpoic_
 
@@ -312,7 +265,7 @@ __Sentence Definitions__
     This sentence is recognized when a name / area is NOT provided in the spoken command.  
     In this case, the first active SpotifyPlus media player is used.  
 
-    __Example Phrases - No Player Name__  
+    __Example Phrases - Default Player__  
     - "spotify restart track"
     - "spotify restart song"
     - "spotify skip to start of track"
@@ -324,26 +277,22 @@ __Sentence Definitions__
     Supports the same base sentence phrases for this intent.  
 
     __Example Phrases - By Player Name__  
-    - "spotify skip to start of track on player spotify premium"
     - "spotify restart track on player spotify premium"
-    - "spotify skip to start of track on spotify premium player"
     - "spotify restart track on spotify premium player"
 
   - `spotify (restart|skip (to|2) [<the>] start of [<the>]) (track|song) <in_spotifyplus_player_area>`
 
     This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
-    Supports the same base phrases if no player area is specified.
+    Supports the same base sentence phrases for this intent.
 
     __Example Phrases - By Player Area__  
-    - "spotify skip to start of track in the Office area"
-    - "spotify skip to start of track in the Office"
     - "spotify restart track in the Office area"
     - "spotify restart track in the Office"
 
 __Responses__
+  - `default_no_player` "Okay, Spotify restarted the track on default player \"{{ slots.target_player.text }}\"."
   - `default_by_name` "Okay, Spotify restarted the track on named player \"{{ slots.target_player.text }}\"."
   - `default_by_area` "Okay, Spotify restarted the track in the \"{{ slots.target_player.text }}\" area."
-  - `default_no_player` "Okay, Spotify restarted the track on default player \"{{ slots.target_player.text }}\"."
 
 _end of intent tpoic_
 
@@ -368,7 +317,7 @@ __Sentence Definitions__
     This sentence is recognized when a name / area is NOT provided in the spoken command.  
     In this case, the first active SpotifyPlus media player is used.  
 
-    __Example Phrases - No Player Name__  
+    __Example Phrases - Default Player__  
     - "spotify shuffle mode on"
     - "spotify shuffle mode off"
     - "spotify shuffle on"
@@ -383,33 +332,21 @@ __Sentence Definitions__
 
     __Example Phrases - By Player Name__  
     - "spotify shuffle mode on for player spotify premium"
-    - "spotify shuffle mode off for player spotify premium"
-    - "spotify shuffle mode enabled for player spotify premium"
-    - "spotify shuffle mode disabled for player spotify premium"
-    - "spotify shuffle on for player spotify premium"
-    - "spotify shuffle off for player spotify premium"
-    - "spotify shuffle enabled for player spotify premium"
-    - "spotify shuffle disabled for player spotify premium"
+    - "spotify shuffle mode on for spotify premium player"
 
   - `spotify shuffle [mode] {player_shuffle_mode} <in_spotifyplus_player_area>`
 
     This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
-    Supports the same base phrases if no player area is specified.
+    Supports the same base sentence phrases for this intent.
 
     __Example Phrases - By Player Area__  
     - "spotify shuffle mode on in the Office area"
     - "spotify shuffle mode off in the Office"
-    - "spotify shuffle mode enabled in the Office"
-    - "spotify shuffle mode disabled in the Office"
-    - "spotify shuffle on in the Office"
-    - "spotify shuffle off in the Office"
-    - "spotify shuffle enabled in the Office"
-    - "spotify shuffle disabled in the Office"
 
 __Responses__
-  - `default_by_name` "Okay, Spotify restarted the track on named player \"{{ slots.target_player.text }}\"."
-  - `default_by_area` "Okay, Spotify restarted the track in the \"{{ slots.target_player.text }}\" area."
-  - `default_no_player` "Okay, Spotify restarted the track on default player \"{{ slots.target_player.text }}\"."
+  - `default_no_player` "Okay, Spotify shuffle mode is \"{{ slots.player_shuffle_mode.text }}\" for default player \"{{ slots.target_player.text }}\"."
+  - `default_by_name` "Okay, Spotify shuffle mode is \"{{ slots.player_shuffle_mode.text }}\" for named player \"{{ slots.target_player.text }}\"."
+  - `default_by_area` "Okay, Spotify shuffle mode is \"{{ slots.player_shuffle_mode.text }}\" in the \"{{ slots.target_player.text }}\" area."
 
 _end of intent tpoic_
 
