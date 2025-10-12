@@ -19,6 +19,7 @@ The following voice assist intents are provided by this integration.
 * [SpotifyPlusPlayerMediaSkipStart](#spotifyplusplayermediaskipstart)
 * [SpotifyPlusPlayerSetRepeatMode](#spotifyplusplayersetrepeatmode)
 * [SpotifyPlusPlayerSetShuffleMode](#spotifyplusplayersetshufflemode)
+* [SpotifyPlusVolumeSetStep](#spotifyplusvolumesetstep)
 
 Intent index end.
 
@@ -399,12 +400,62 @@ __Sentence Definitions__
 
     __Example Phrases - By Player Area__  
     - "spotify shuffle mode on in the Office area"
-    - "spotify shuffle mode off in the Office"
+    - "spotify shuffle mode on in the Office"
 
 __Responses__
   - `default_no_player` "Okay, Spotify shuffle mode is \"{{ slots.player_shuffle_mode.text }}\" for default player \"{{ slots.target_player.text }}\"."
   - `default_by_name` "Okay, Spotify shuffle mode is \"{{ slots.player_shuffle_mode.text }}\" for named player \"{{ slots.target_player.text }}\"."
   - `default_by_area` "Okay, Spotify shuffle mode is \"{{ slots.player_shuffle_mode.text }}\" in the \"{{ slots.target_player.text }}\" area."
+
+_end of intent tpoic_
+
+
+## SpotifyPlusVolumeSetStep
+Set level used for volume step services for the specified SpotifyPlus media player.
+
+__Slot Parameters__  
+- `name` - SpotifyPlus media player name (or alias) that will process the request.  The specified value must be an active SpotifyPlus media player.  For sentences that do not specify a player name or area, use the `name` slot to configure the default media player name to use for the command.  Leave the `name` slot blank (e.g. `name: ""`) if you only have one SpotifyPlus media player defined, and it will use it automatically.
+
+- `player_volume_step_pct` - The allowed percentage range of the volume step value (1-100).  The [`player_volume_step_pct` slot list](#slot-list-player_volume_step_pct) contains the allowed ranges.
+
+__How it Works__  
+This intent calls the [Volume Set Step Level](./Media-Player-Service-Enhancements#volume-set-step-level) service.
+
+__Sentence Definitions__
+  - `spotify volume step [level] [to|2] {player_volume_step_pct} [percent|%]`
+
+    Base sentence phrases for this intent.  
+    This sentence is recognized when a name / area is NOT provided in the spoken command.  
+    In this case, the first active SpotifyPlus media player is used.  
+
+    __Example Phrases - Default Player__  
+    - "spotify volume step level to 10 percent"
+    - "spotify volume step level to 10 %"
+    - "spotify volume step level 10 percent"
+    - "spotify volume step 10 percent"
+
+  - `spotify volume step [level] [to|2] {player_volume_step_pct} [percent|%] <on_spotifyplus_player_name>`
+
+    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
+    Supports the same base sentence phrases for this intent.  
+
+    __Example Phrases - By Player Name__  
+    - "spotify volume step level to 10 percent for player spotify premium"
+    - "spotify volume step level to 10 percent for spotify premium player"
+
+  - `spotify volume step [level] [to|2] {player_volume_step_pct} [percent|%] <in_spotifyplus_player_area>`
+
+    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
+    Supports the same base sentence phrases for this intent.
+
+    __Example Phrases - By Player Area__  
+    - "spotify volume step level to 10 percent in the Office area"
+    - "spotify volume step level to 10 percent in the Office"
+
+__Responses__
+  - `default_no_player` "Okay, Spotify volume step level is \"{{ slots.player_volume_step_pct.text }}%\" for default player \"{{ slots.target_player.text }}\"."
+  - `default_by_name` "Okay, Spotify volume step level is \"{{ slots.player_volume_step_pct.text }}%\" for named player \"{{ slots.target_player.text }}\"."
+  - `default_by_area` "Okay, Spotify volume step level is \"{{ slots.player_volume_step_pct.text }}%\" in the \"{{ slots.target_player.text }}\" area."
 
 _end of intent tpoic_
 
@@ -440,18 +491,6 @@ The following responses are shared among all intent definitions.
 # Common Intent Slot Lists
 The following slot lists are shared among all intent definitions.
 
-- ### Slot List `player_shuffle_mode`
-  Contains the allowed media player shuffle modes.  
-  Out value must be one of the following: `on`, `off`.
-  ```
-  player_shuffle_mode:
-    values:
-      - in: "(on|true|enable[d])"
-        out: "on"
-      - in: "(off|false|disable[d])"
-        out: "off"
-  ```
-
 - ### Slot List `player_repeat_mode`
   Contains the allowed media player repeat modes.  
   Out value must be one of the following: `track`, `context`, `off`.
@@ -464,6 +503,50 @@ The following slot lists are shared among all intent definitions.
         out: "context"
       - in: "(off|disable[d])"
         out: "off"
+  ```
+
+- ### Slot List `player_shuffle_mode`
+  Contains the allowed media player shuffle modes.  
+  Out value must be one of the following: `on`, `off`.
+  ```
+  player_shuffle_mode:
+    values:
+      - in: "(on|true|enable[d])"
+        out: "on"
+      - in: "(off|false|disable[d])"
+        out: "off"
+  ```
+
+- ### Slot List `player_volume_level`
+  Contains the allowed media player volume levels.  
+  Out value must be a number in the range of 0 to 100.  
+  ```
+  player_volume_level:
+    values:
+      - in: (max|maximum|highest)
+        out: 100
+      - in: (min|minimum|lowest)
+        out: 1
+  ```
+
+- ### Slot List `player_volume_level_pct`
+  Contains the allowed media player volume step level percentage range.  
+  ```
+  player_volume_level_pct:
+    range:
+      type: "percentage"
+      from: 1
+      to: 100
+  ```
+
+- ### Slot List `player_volume_step_pct`
+  Contains the allowed media player volume step level percentage range.  
+  ```
+  player_volume_step_pct:
+    range:
+      type: "percentage"
+      from: 1
+      to: 100
   ```
 
 
