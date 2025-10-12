@@ -297,6 +297,64 @@ __Responses__
 _end of intent tpoic_
 
 
+## SpotifyPlusPlayerSetRepeatMode
+Set repeat mode for the specified SpotifyPlus media player.
+
+__Slot Parameters__  
+- `name` - SpotifyPlus media player name (or alias) that will process the request.  The specified value must be an active SpotifyPlus media player.  For sentences that do not specify a player name or area, use the `name` slot to configure the default media player name to use for the command.  Leave the `name` slot blank (e.g. `name: ""`) if you only have one SpotifyPlus media player defined, and it will use it automatically.
+
+- `player_repeat_mode` - The repeat mode to set.  The [`player_repeat_mode` slot list](#slot-list-player_repeat_mode) contains the allowed phrases.
+
+- `delay` - Time delay (in seconds) to wait AFTER issuing the request (if necessary). This delay will give the spotify web api time to process the change before another command is issued.  Default is 0.50; value range is 0 - 10.
+
+__How it Works__  
+This intent calls the [Player Set Repeat Mode](./Services-Provided#player-set-repeat-mode) service.
+
+__Sentence Definitions__
+  - `spotify repeat [mode] {player_repeat_mode}`
+
+    Base sentence phrases for this intent.  
+    This sentence is recognized when a name / area is NOT provided in the spoken command.  
+    In this case, the first active SpotifyPlus media player is used.  
+
+    __Example Phrases - Default Player__  
+    - "spotify repeat on"
+    - "spotify repeat track"
+    - "spotify repeat 1 track"
+    - "spotify repeat single track"
+    - "spotify repeat context"
+    - "spotify repeat all"
+    - "spotify repeat all tracks"
+    - "spotify repeat list"
+    - "spotify repeat off"
+    - "spotify repeat disabled"
+
+  - `spotify repeat [mode] {player_repeat_mode} <on_spotifyplus_player_name>`
+
+    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
+    Supports the same base sentence phrases for this intent.  
+
+    __Example Phrases - By Player Name__  
+    - "spotify repeat track for player spotify premium"
+    - "spotify repeat track for spotify premium player"
+
+  - `spotify repeat [mode] {player_repeat_mode} <in_spotifyplus_player_area>`
+
+    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
+    Supports the same base sentence phrases for this intent.
+
+    __Example Phrases - By Player Area__  
+    - "spotify repeat track in the Office area"
+    - "spotify repeat track in the Office"
+
+__Responses__
+  - `default_by_name` "Okay, Spotify repeat mode is \"{{ slots.player_repeat_mode.text }}\" for named player \"{{ slots.target_player.text }}\"."
+  - `default_by_area` "Okay, Spotify repeat mode is \"{{ slots.player_repeat_mode.text }}\" in the \"{{ slots.target_player.text }}\" area."
+  - `default_no_player` "Okay, Spotify repeat mode is \"{{ slots.player_repeat_mode.text }}\" for default player \"{{ slots.target_player.text }}\"."
+
+_end of intent tpoic_
+
+
 ## SpotifyPlusPlayerSetShuffleMode
 Set shuffle mode for the specified SpotifyPlus media player.
 
