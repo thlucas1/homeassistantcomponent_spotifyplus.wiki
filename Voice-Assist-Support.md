@@ -19,7 +19,10 @@ The following voice assist intents are provided by this integration.
 * [SpotifyPlusPlayerMediaSkipStart](#spotifyplusplayermediaskipstart)
 * [SpotifyPlusPlayerSetRepeatMode](#spotifyplusplayersetrepeatmode)
 * [SpotifyPlusPlayerSetShuffleMode](#spotifyplusplayersetshufflemode)
+* [SpotifyPlusPlayerSetVolumeLevel](#spotifyplusplayersetvolumelevel)
+* [SpotifyPlusVolumeDown](#spotifyplusvolumedown)
 * [SpotifyPlusVolumeSetStep](#spotifyplusvolumesetstep)
+* [SpotifyPlusVolumeUp](#spotifyplusvolumeup)
 
 Intent index end.
 
@@ -410,6 +413,225 @@ __Responses__
 _end of intent tpoic_
 
 
+## SpotifyPlusPlayerSetVolumeLevel
+Set volume level for the specified SpotifyPlus media player.
+
+__Slot Parameters__  
+- `name` - SpotifyPlus media player name (or alias) that will process the request.  The specified value must be an active SpotifyPlus media player.  For sentences that do not specify a player name or area, use the `name` slot to configure the default media player name to use for the command.  Leave the `name` slot blank (e.g. `name: ""`) if you only have one SpotifyPlus media player defined, and it will use it automatically.
+
+- `player_volume_level_pct` - The shuffle mode to set.  The [`player_volume_level_pct` slot list](#slot-list-player_volume_level_pct) contains the allowed phrases.
+
+- `delay` - Time delay (in seconds) to wait AFTER issuing the request (if necessary). This delay will give the spotify web api time to process the change before another command is issued.  Default is 0.50; value range is 0 - 10.
+
+__How it Works__  
+This intent calls the [Player Set Volume Level](./Services-Provided#player-set-volume-level) service.
+
+__Sentence Definitions__
+  - `[set] spotify volume [level] [to|2] {player_volume_level_pct} [percent|%]`
+
+    Base sentence phrases for this intent.  
+    This sentence is recognized when a name / area is NOT provided in the spoken command.  
+    In this case, the first active SpotifyPlus media player is used.  
+
+    __Example Phrases - Default Player__  
+    - "spotify volume level to 10 percent"
+    - "spotify volume level to 10 %"
+    - "spotify volume level 10 percent"
+    - "spotify volume 10 percent"
+    - "set spotify volume 10"
+
+  - `[set] spotify volume [level] [to|2] {player_volume_level_pct} [percent|%] <on_spotifyplus_player_name>`
+
+    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
+    Supports the same base sentence phrases for this intent.  
+
+    __Example Phrases - By Player Name__  
+    - "set spotify volume 10 percent for player spotify premium"
+    - "set spotify volume 10 percent for spotify premium player"
+
+  - `[set] spotify volume [level] [to|2] {player_volume_level_pct} [percent|%] <in_spotifyplus_player_area>`
+
+    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
+    Supports the same base sentence phrases for this intent.
+
+    __Example Phrases - By Player Area__  
+    - "set spotify volume 10 percent in the Office area"
+    - "set spotify volume 10 percent in the Office"
+
+__Responses__
+  - `default_no_player` "Okay, Spotify volume level set to \"{{ slots.player_volume_level_pct.text }}\" for default player \"{{ slots.target_player.text }}\"."
+  - `default_by_name` "Okay, Spotify volume level set to \"{{ slots.player_volume_level_pct.text }}\" for named player \"{{ slots.target_player.text }}\"."
+  - `default_by_area` "Okay, Spotify volume level set to \"{{ slots.player_volume_level_pct.text }}\" in the \"{{ slots.target_player.text }}\" area."
+
+_end of intent tpoic_
+
+
+## SpotifyPlusVolumeDown
+Decrease volume by the specified volume step level amount for the specified SpotifyPlus media player.
+
+__Slot Parameters__  
+- `name` - SpotifyPlus media player name (or alias) that will process the request.  The specified value must be an active SpotifyPlus media player.  For sentences that do not specify a player name or area, use the `name` slot to configure the default media player name to use for the command.  Leave the `name` slot blank (e.g. `name: ""`) if you only have one SpotifyPlus media player defined, and it will use it automatically.
+
+__How it Works__  
+This intent calls the HA media_player [Volume Down](./Media-Player-Service-Enhancements#volume-set-step-level) service.
+
+__Sentence Definitions__
+  - `spotify [player] volume [level] (decrease[d]|down|lower)`
+  - `(decrease[d]|lower) spotify [player] volume [level]`
+
+    Base sentence phrases for this intent.  
+    This sentence is recognized when a name / area is NOT provided in the spoken command.  
+    In this case, the first active SpotifyPlus media player is used.  
+
+    __Example Phrases - Default Player__  
+    - "spotify player volume level down"
+    - "spotify player volume level decrease"
+    - "spotify volume level decrease"
+    - "spotify volume decrease"
+    - "spotify volume down"
+    - "decrease spotify player volume level"
+    - "decrease spotify player volume"
+    - "decrease spotify volume"
+    - "lower spotify volume"
+
+  - `spotify [player] volume [level] (decrease[d]|down|lower) <on_spotifyplus_player_name>`
+  - `(decrease[d]|lower) spotify [player] volume [level] <on_spotifyplus_player_name>`
+
+    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
+    Supports the same base sentence phrases for this intent.  
+
+    __Example Phrases - By Player Name__  
+    - "spotify volume decrease for player spotify premium"
+    - "spotify volume decrease for spotify premium player"
+
+  - `spotify [player] volume [level] (decrease[d]|down|lower) <in_spotifyplus_player_area>`
+  - `(decrease[d]|lower) spotify [player] volume [level] <in_spotifyplus_player_area>`
+
+    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
+    Supports the same base sentence phrases for this intent.
+
+    __Example Phrases - By Player Area__  
+    - "spotify volume decrease in the Office area"
+    - "spotify volume decrease in the Office"
+
+__Responses__
+  - `default_no_player` "Okay, Spotify volume level was decreased for default player \"{{ slots.target_player.text }}\"."
+  - `default_by_name` "Okay, Spotify volume level was decreased for named player \"{{ slots.target_player.text }}\"."
+  - `default_by_area` "Okay, Spotify volume level was decreased in the \"{{ slots.target_player.text }}\" area."
+
+_end of intent tpoic_
+
+
+## SpotifyPlusVolumeMuteOff
+Unmute (restore) volume for the specified SpotifyPlus media player.
+
+__Slot Parameters__  
+- `name` - SpotifyPlus media player name (or alias) that will process the request.  The specified value must be an active SpotifyPlus media player.  For sentences that do not specify a player name or area, use the `name` slot to configure the default media player name to use for the command.  Leave the `name` slot blank (e.g. `name: ""`) if you only have one SpotifyPlus media player defined, and it will use it automatically.
+
+__How it Works__  
+This intent calls the HA media_player [Volume Mute](./Media-Player-Service-Enhancements#volume-set-step-level) service with `is_volume_muted` set to False.
+
+__Sentence Definitions__
+  - `(unmute|restore) spotify [player] [volume] [level]`
+  - `spotify (unmute|restore) [player] [volume] [level]`
+
+    Base sentence phrases for this intent.  
+    This sentence is recognized when a name / area is NOT provided in the spoken command.  
+    In this case, the first active SpotifyPlus media player is used.  
+
+    __Example Phrases - Default Player__  
+    - "spotify unmute player volume level"
+    - "spotify unmute player volume"
+    - "spotify unmute player"
+    - "spotify unmute"
+    - "unmute spotify player volume level"
+    - "unmute spotify player volume"
+    - "unmute spotify player"
+    - "unmute spotify"
+
+  - `(unmute|restore) spotify [player] [volume] [level] <on_spotifyplus_player_name>`
+  - `spotify (unmute|restore) [player] [volume] [level] <on_spotifyplus_player_name>`
+
+    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
+    Supports the same base sentence phrases for this intent.  
+
+    __Example Phrases - By Player Name__  
+    - "spotify unmute for player spotify premium"
+    - "spotify unmute for spotify premium player"
+
+  - `(unmute|restore) spotify [player] [volume] [level] <in_spotifyplus_player_area>`
+  - `spotify (unmute|restore) [player] [volume] [level] <in_spotifyplus_player_area>`
+
+    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
+    Supports the same base sentence phrases for this intent.
+
+    __Example Phrases - By Player Area__  
+    - "spotify unmute in the Office area"
+    - "spotify unmute in the Office"
+
+__Responses__
+  - `default_no_player` "Okay, Spotify volume was restored for default player \"{{ slots.target_player.text }}\"."
+  - `default_by_name` "Okay, Spotify volume was restored for named player \"{{ slots.target_player.text }}\"."
+  - `default_by_area` "Okay, Spotify volume was restored in the \"{{ slots.target_player.text }}\" area."
+
+_end of intent tpoic_
+
+
+## SpotifyPlusVolumeMuteOn
+Mute volume for the specified SpotifyPlus media player.
+
+__Slot Parameters__  
+- `name` - SpotifyPlus media player name (or alias) that will process the request.  The specified value must be an active SpotifyPlus media player.  For sentences that do not specify a player name or area, use the `name` slot to configure the default media player name to use for the command.  Leave the `name` slot blank (e.g. `name: ""`) if you only have one SpotifyPlus media player defined, and it will use it automatically.
+
+__How it Works__  
+This intent calls the HA media_player [Volume Mute](./Media-Player-Service-Enhancements#volume-set-step-level) service with `is_volume_muted` set to True.
+
+__Sentence Definitions__
+  - `mute spotify [player] [volume] [level]`
+  - `spotify mute [player] [volume] [level]`
+
+    Base sentence phrases for this intent.  
+    This sentence is recognized when a name / area is NOT provided in the spoken command.  
+    In this case, the first active SpotifyPlus media player is used.  
+
+    __Example Phrases - Default Player__  
+    - "spotify mute player volume level"
+    - "spotify mute player volume"
+    - "spotify mute player"
+    - "spotify mute"
+    - "mute spotify player volume level"
+    - "mute spotify player volume"
+    - "mute spotify player"
+    - "mute spotify"
+
+  - `mute spotify [player] [volume] [level] <on_spotifyplus_player_name>`
+  - `spotify mute [player] [volume] [level] <on_spotifyplus_player_name>`
+
+    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
+    Supports the same base sentence phrases for this intent.  
+
+    __Example Phrases - By Player Name__  
+    - "spotify mute volume for player spotify premium"
+    - "spotify mute volume for spotify premium player"
+
+  - `mute spotify [player] [volume] [level] <in_spotifyplus_player_area>`
+  - `spotify mute [player] [volume] [level] <in_spotifyplus_player_area>`
+
+    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
+    Supports the same base sentence phrases for this intent.
+
+    __Example Phrases - By Player Area__  
+    - "spotify mute volume in the Office area"
+    - "spotify mute volume in the Office"
+
+__Responses__
+  - `default_no_player` "Okay, Spotify volume was muted for default player \"{{ slots.target_player.text }}\"."
+  - `default_by_name` "Okay, Spotify volume was muted for named player \"{{ slots.target_player.text }}\"."
+  - `default_by_area` "Okay, Spotify volume was muted in the \"{{ slots.target_player.text }}\" area."
+
+_end of intent tpoic_
+
+
 ## SpotifyPlusVolumeSetStep
 Set level used for volume step services for the specified SpotifyPlus media player.
 
@@ -456,6 +678,62 @@ __Responses__
   - `default_no_player` "Okay, Spotify volume step level is \"{{ slots.player_volume_step_pct.text }}%\" for default player \"{{ slots.target_player.text }}\"."
   - `default_by_name` "Okay, Spotify volume step level is \"{{ slots.player_volume_step_pct.text }}%\" for named player \"{{ slots.target_player.text }}\"."
   - `default_by_area` "Okay, Spotify volume step level is \"{{ slots.player_volume_step_pct.text }}%\" in the \"{{ slots.target_player.text }}\" area."
+
+_end of intent tpoic_
+
+
+## SpotifyPlusVolumeUp
+Increase volume by the specified volume step level amount for the specified SpotifyPlus media player.
+
+__Slot Parameters__  
+- `name` - SpotifyPlus media player name (or alias) that will process the request.  The specified value must be an active SpotifyPlus media player.  For sentences that do not specify a player name or area, use the `name` slot to configure the default media player name to use for the command.  Leave the `name` slot blank (e.g. `name: ""`) if you only have one SpotifyPlus media player defined, and it will use it automatically.
+
+__How it Works__  
+This intent calls the HA media_player [Volume Up](./Media-Player-Service-Enhancements#volume-set-step-level) service.
+
+__Sentence Definitions__
+  - `spotify [player] volume [level] (increase[d]|up|higher|raise)`
+  - `(increase[d]|raise) spotify [player] volume [level]`
+
+    Base sentence phrases for this intent.  
+    This sentence is recognized when a name / area is NOT provided in the spoken command.  
+    In this case, the first active SpotifyPlus media player is used.  
+
+    __Example Phrases - Default Player__  
+    - "spotify player volume level up"
+    - "spotify player volume level increase"
+    - "spotify volume level increase"
+    - "spotify volume increase"
+    - "spotify volume up"
+    - "increase spotify player volume level"
+    - "increase spotify player volume"
+    - "increase spotify volume"
+    - "raise spotify volume"
+
+  - `spotify [player] volume [level] (increase[d]|up|higher|raise) <on_spotifyplus_player_name>`
+  - `(increase[d]|raise) spotify [player] volume [level] <on_spotifyplus_player_name>`
+
+    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
+    Supports the same base sentence phrases for this intent.  
+
+    __Example Phrases - By Player Name__  
+    - "spotify volume down for player spotify premium"
+    - "spotify volume down for spotify premium player"
+
+  - `spotify [player] volume [level] (increase[d]|up|higher|raise) <in_spotifyplus_player_area>`
+  - `(increase[d]|raise) spotify [player] volume [level] <in_spotifyplus_player_area>`
+
+    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
+    Supports the same base sentence phrases for this intent.
+
+    __Example Phrases - By Player Area__  
+    - "spotify volume down in the Office area"
+    - "spotify volume down in the Office"
+
+__Responses__
+  - `default_no_player` "Okay, Spotify volume level was increased for default player \"{{ slots.target_player.text }}\"."
+  - `default_by_name` "Okay, Spotify volume level was increased for named player \"{{ slots.target_player.text }}\"."
+  - `default_by_area` "Okay, Spotify volume level was increased in the \"{{ slots.target_player.text }}\" area."
 
 _end of intent tpoic_
 
