@@ -12,6 +12,7 @@ Use the following index to get you where you want to be.
 # Intents Index
 The following voice assist intents are provided by this integration.
 
+* [SpotifyPlusNowPlayingInfoTrackArtist](#spotifyplusnowplayinginfotrackartist)
 * [SpotifyPlusPlayerMediaPause](#spotifyplusplayermediapause)
 * [SpotifyPlusPlayerMediaResume](#spotifyplusplayermediaresume)
 * [SpotifyPlusPlayerMediaSkipNext](#spotifyplusplayermediaskipnext)
@@ -21,10 +22,68 @@ The following voice assist intents are provided by this integration.
 * [SpotifyPlusPlayerSetShuffleMode](#spotifyplusplayersetshufflemode)
 * [SpotifyPlusPlayerSetVolumeLevel](#spotifyplusplayersetvolumelevel)
 * [SpotifyPlusVolumeDown](#spotifyplusvolumedown)
+* [SpotifyPlusVolumeMuteOff](#spotifyplusvolumemuteoff)
+* [SpotifyPlusVolumeMuteOn](#spotifyplusvolumemuteon)
 * [SpotifyPlusVolumeSetStep](#spotifyplusvolumesetstep)
 * [SpotifyPlusVolumeUp](#spotifyplusvolumeup)
 
 Intent index end.
+
+
+## SpotifyPlusNowPlayingInfoTrackArtist
+Queries Spotify artist bio information for the currently playing track.  
+Up to 400 characters of information are returned (if bio was found).
+
+__Slot Parameters__  
+- `name` - SpotifyPlus media player name (or alias) that will process the request.  The specified value must be an active SpotifyPlus media player.  For sentences that do not specify a player name or area, use the `name` slot to configure the default media player name to use for the command.  Leave the `name` slot blank (e.g. `name: ""`) if you only have one SpotifyPlus media player defined, and it will use it automatically.
+
+- `delay` - Time delay (in seconds) to wait AFTER issuing the request (if necessary). This delay will give the spotify web api time to process the change before another command is issued.  Default is 0.50; value range is 0 - 10.
+
+- `artist_name` (output) - Artist name that was resolved from the currently playing media.
+
+- `artist_bio` (output) - Artist bio information that was resolved from the currently playing media.  Only returned if artist bio information could be found.
+
+__How it Works__  
+This intent calls the [Get Artist Info](./Services-Provided#get-artist-info) service to retrieve bio information about the currently playing track artist.
+
+__Sentence Definitions__
+  - `[get] spotify [nowplaying|now playing] artist (info|information|details|bio)`
+
+    Base sentence phrases for this intent.  
+    This sentence is recognized when a name / area is NOT provided in the spoken command.  
+    In this case, the first active SpotifyPlus media player is used.  
+
+    __Example Phrases - Default Player__  
+    - "spotify nowplaying artist info"
+    - "spotify artist info"
+    - "get spotify artist info"
+
+  - `[get] spotify [nowplaying|now playing] artist (info|information|details|bio) <on_spotifyplus_player_name>`
+
+    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
+    Supports the same base sentence phrases for this intent.  
+
+    __Example Phrases - By Player Name__  
+    - "get spotify artist info on player spotify premium"
+    - "get spotify artist info on spotify premium player"
+
+  - `[get] spotify [nowplaying|now playing] artist (info|information|details|bio) <in_spotifyplus_player_area>`
+
+    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
+    Supports the same base sentence phrases for this intent.
+
+    __Example Phrases - By Player Area__  
+    - "get spotify artist info in the Office area"
+    - "get spotify artist info in the Office"
+
+__Responses__
+  - `default` "Artist bio for \"{{ slots.artist_name.text }}\": \r\n\r\n {{ slots.artist_bio.text | truncate(400, end=' ...') }}"
+
+  - `nowplaying_no_artist_info` common message returned if artist bio information was not found for the artist.
+
+  - `nowplaying_no_media_artist` common message returned if media player is currently not playing media that contains Artist information.
+
+_end of intent tpoic_
 
 
 ## SpotifyPlusPlayerMediaPause
