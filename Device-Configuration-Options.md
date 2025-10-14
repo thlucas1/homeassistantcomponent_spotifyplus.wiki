@@ -179,7 +179,7 @@ We are now ready to configure the Home Assistant Application Credential for the 
 ### Step 3 - Home Assistant Application Credential(s)
 
 > [!TIP]
-> If you already have HA Application Credentials created for __SpotifyPlus__, then you can proceed to [Integration Install](#integration-install) instructions.  __Note that HA Spotify Application Credentials CANNOT be used with the SpotifyPlus integration__.
+> If you only have 1 Spotify Account to add, or you already have HA Application Credentials created for __SpotifyPlus__, then you can proceed to the [Integration Install](#integration-install) instructions.  __Note that HA Spotify Application Credentials CANNOT be used with the SpotifyPlus integration__.
 
 We are now ready to add Home Assistant Application Credentials for each of the Spotify Developer Applications that were created in [Step 2](#step-2---create-spotify-developer-applications).
 
@@ -196,6 +196,9 @@ Fill in the Credential Form fields (see Figure 3a):
 - OAuth client ID: The Client ID value for the Spotify User.
 - OAuth client secret: The Client Secret value for the Spotify User.
 - click `Add` to add the credential.
+
+> [!WARNING]
+> Some users have reported receiving a `No application_credentials platform for spotifyplus` error when trying to add credentials using the [Application Credentials](http://homeassistant.local:8123/config/application_credentials) page.  If you receive this error, then proceed to [Integration Install](#integration-install) instructions.
 
 _Figure 3a - Home Assistant Application Credentials Form_  
 <img src="images/DeviceConfig/AppCredentials_Add.png?v01_20240225">
@@ -339,7 +342,11 @@ To fix this, you need to do ALL of the following:
 4) Restart Home Assistant.  After HA is restarted, force a browser refresh to clear any system cache entries.  You might also clear the browser cache as well, to be on the safe side.  HA does some weird things with cache, and it's better to ensure that the cache is fully cleared before trying to reauthenticate the OAuth Application Credentials.
 
 #### OAuth Error - No application_credentials platform for spotifyplus
-This error can occur when unexpected HA OAuth installation errors occur.  To be honest, I still do not have a clue on what causes it. I’m thinking it has something to do with the way HA mis-handles OAuth2 related errors which then cause something in the HA internals to get screwed up, but not for sure. This has only happened a handful of times in the life of the integration, but has never happened to me personally. The users it HAS happened to had to remove things manually or restore from a previous backup in order to get it going again.  One user also reported that it was not related to SpotifyPlus, after still having issues after a complete system restore that was taken prior to installing SpotifyPlus.
+This error can occur when unexpected HA OAuth installation errors occur.  To be honest, I still do not have a clue on what causes it. I’m thinking it has something to do with the way HA mis-handles OAuth2 related errors which then cause something in the HA internals to get screwed up, but not for sure. This has only happened a handful of times in the life of the integration, but has never happened to me personally. 
+
+Some users have reported success by going to `Settings \ Devices & Services` and just adding the SpotifyPlus integration using the "Add Integration"; it will then prompt you to enter new Application Credentials.
+
+Some users have reported having to remove things manually or restore from a previous backup in order to get it going again.  One user also reported that it was not related to SpotifyPlus, after still having issues after a complete system restore that was taken prior to installing SpotifyPlus.
 
 Per HA internal code, you should see one of the following messages in the HA System Log when you see the `No application_credentials platform for XXXX` error message in a dialog:
 - `Integration 'spotifyplus' does not exist: ...`
