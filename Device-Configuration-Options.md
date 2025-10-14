@@ -198,7 +198,7 @@ Fill in the Credential Form fields (see Figure 3a):
 - click `Add` to add the credential.
 
 > [!WARNING]
-> Some users have reported receiving a `No application_credentials platform for spotifyplus` error when trying to add credentials using the [Application Credentials](http://homeassistant.local:8123/config/application_credentials) page.  If you receive this error, then proceed to [Integration Install](#integration-install) instructions.
+> Some users have reported receiving a `No application_credentials platform for spotifyplus` error when trying to add credentials using the [Application Credentials](http://homeassistant.local:8123/config/application_credentials) page.  If you receive this error, then just use the `Add Integration` method described in the [Integration Install](#integration-install) instructions.
 
 _Figure 3a - Home Assistant Application Credentials Form_  
 <img src="images/DeviceConfig/AppCredentials_Add.png?v01_20240225">
