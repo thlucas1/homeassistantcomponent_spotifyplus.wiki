@@ -3,9 +3,10 @@ The following section documents the various components that make up the HA Voice
 Use the following index to get you where you want to be.
 
 - [Intents Index](#intent-index)
-- [Installing Sentence Templates](#installing-sentence-templates)
 - [Common Intent Responses](#common-intent-responses)
 - [Common Intent Slot Lists](#common-intent-slot-lists)
+- [Common Intent Expansion Rules](#common-intent-expansion-rules)
+- [Installing Sentence Templates](#installing-sentence-templates)
 - [Exposing SpotifyPlus Media Player Entities](#exposing-spotifyplus-media-player-entities)
 
 
