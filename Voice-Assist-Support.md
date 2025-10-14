@@ -700,7 +700,7 @@ __Slot Parameters__
   Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
 __How it Works__  
-This intent calls the HA media_player [Volume Down](./Media-Player-Service-Enhancements#volume-set-step-level) service.
+This intent calls the HA media_player [Volume Down](https://www.home-assistant.io/integrations/media_player/#media-control-actions) service.
 
 __Sentence Definitions__
   - `spotify [player] volume [level] (decrease[d]|down|lower)`
@@ -763,7 +763,7 @@ __Slot Parameters__
   Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
 __How it Works__  
-This intent calls the HA media_player [Volume Mute](./Media-Player-Service-Enhancements#volume-set-step-level) service with `is_volume_muted` set to False.
+This intent calls the HA media_player [Volume Mute](https://www.home-assistant.io/integrations/media_player/#action-media_playervolume_mute) service with `is_volume_muted` set to False.
 
 __Sentence Definitions__
   - `(unmute|restore) spotify [player] [volume] [level]`
@@ -825,7 +825,7 @@ __Slot Parameters__
   Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
 __How it Works__  
-This intent calls the HA media_player [Volume Mute](./Media-Player-Service-Enhancements#volume-set-step-level) service with `is_volume_muted` set to True.
+This intent calls the HA media_player [Volume Mute](https://www.home-assistant.io/integrations/media_player/#action-media_playervolume_mute) service with `is_volume_muted` set to True.
 
 __Sentence Definitions__
   - `mute spotify [player] [volume] [level]`
@@ -945,7 +945,7 @@ __Slot Parameters__
   Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
 __How it Works__  
-This intent calls the HA media_player [Volume Up](./Media-Player-Service-Enhancements#volume-set-step-level) service.
+This intent calls the HA media_player [Volume Up](https://www.home-assistant.io/integrations/media_player/#media-control-actions) service.
 
 __Sentence Definitions__
   - `spotify [player] volume [level] (increase[d]|up|higher|raise)`
