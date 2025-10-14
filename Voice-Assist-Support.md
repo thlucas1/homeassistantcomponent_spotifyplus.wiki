@@ -124,6 +124,8 @@ __Slot Parameters__
 __How it Works__  
 This intent calls the [Get Artist Info](./Services-Provided#get-artist-info) service to retrieve bio information about the currently playing track artist.
 
+A [`player_not_playing_media`](#response-player_not_playing_media) response is returned if the resolved media player state is not one of the following: `playing`, `paused`.
+
 __Sentence Definitions__
   - `[get] spotify [nowplaying|now playing] artist (info|information|details|bio)`
 
@@ -182,6 +184,8 @@ __Slot Parameters__
 
 __How it Works__  
 This intent calls the [Player Media Pause](./Services-Provided#player-media-pause) service.
+
+A [`player_not_playing_media`](#response-player_not_playing_media) response is returned if the resolved media player state is not one of the following: `playing`.
 
 __Sentence Definitions__
   - `spotify (pause|stop) [[<the>] (track|song)]`
@@ -247,6 +251,8 @@ __Slot Parameters__
 __How it Works__  
 This intent calls the [Player Media Resume](./Services-Provided#player-media-resume) service.
 
+A [`player_not_playing_media`](#response-player_not_playing_media) response is returned if the resolved media player state is not one of the following: `paused`, `off`, `on`, `idle`, `unknown`.
+
 __Sentence Definitions__
   - `spotify (resume|start) [[<the>] (play[er]|track|song)]`
 
@@ -310,6 +316,8 @@ __Slot Parameters__
 
 __How it Works__  
 This intent calls the [Player Media Skip Next](./Services-Provided#player-media-skip-next) service.
+
+A [`player_not_playing_media`](#response-player_not_playing_media) response is returned if the resolved media player state is not one of the following: `playing`, `paused`.
 
 __Sentence Definitions__
   - `spotify ([play] [<the>] next|skip|skip (to|2) [<the>] next) (track|song)`
@@ -376,6 +384,8 @@ __Slot Parameters__
 __How it Works__  
 This intent calls the [Player Media Skip Previous](./Services-Provided#player-media-skip-previous) service.
 
+A [`player_not_playing_media`](#response-player_not_playing_media) response is returned if the resolved media player state is not one of the following: `playing`, `paused`.
+
 __Sentence Definitions__
   - `spotify ([play] [<the>] previous|skip|skip (to|2) [<the>] previous) (track|song)`
 
@@ -439,6 +449,8 @@ __Slot Parameters__
 __How it Works__  
 This intent calls the [Player Media Seek](./Services-Provided#player-media-seek) service with a position value of zero to restart the track.
 
+A [`player_not_playing_media`](#response-player_not_playing_media) response is returned if the resolved media player state is not one of the following: `playing`, `paused`.
+
 __Sentence Definitions__
   - `spotify (restart|skip (to|2) [<the>] start of [<the>]) (track|song)`
 
@@ -499,6 +511,8 @@ __Slot Parameters__
 
 __How it Works__  
 This intent calls the [Player Set Repeat Mode](./Services-Provided#player-set-repeat-mode) service.
+
+A [`player_not_playing_media`](#response-player_not_playing_media) response is returned if the resolved media player state is not one of the following: `playing`, `paused`.
 
 __Sentence Definitions__
   - `spotify repeat [mode] {player_repeat_mode}`
@@ -566,6 +580,8 @@ __Slot Parameters__
 
 __How it Works__  
 This intent calls the [Player Set Shuffle Mode](./Services-Provided#player-set-shuffle-mode) service.
+
+A [`player_not_playing_media`](#response-player_not_playing_media) response is returned if the resolved media player state is not one of the following: `playing`, `paused`.
 
 __Sentence Definitions__
   - `spotify shuffle [mode] {player_shuffle_mode}`
