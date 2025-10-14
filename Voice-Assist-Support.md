@@ -984,9 +984,13 @@ The following responses are shared among all intent definitions.
 - ### Now Playing Information Related Messages
   Messages that relate to media player selection.
 
-  - #### Response `player_not_playing_media`
-    Returned when the intent requires that media be playing, but the specified (or default) player is currently not playing anything.  The current state of the player must be `playing` or `idle`.  
-    Use the `Developer Tools \ States` to check the current state of the specified player.
+  - #### Response `player_features_not_supported`
+    Returned when the resolved media player does not support the feature the intent is requesting.  
+    For example, Spotify Free account are not allowed to request player transport functions; this message will be returned in that case, since the Free account cannot control the player.
+
+  - #### Response `player_not_exposed_to_voice`
+    Returned when the resolved media player has not been exposed to Voice Assistant.  
+    Check out the [Exposing Media Player Entities](#exposing-spotifyplus-media-player-entities) section for how to correct this.
 
   - #### Response `player_not_matched`
     Returned when the intent could not resolve a SpotifyPlus media player by the specified player name, alias(es), or it's specific entity_id value (e.g. "Spotify Premium", "Todds Player", etc).
@@ -994,16 +998,12 @@ The following responses are shared among all intent definitions.
   - #### Response `player_not_matched_area`
     Returned when the intent could not resolve a SpotifyPlus media player by the specified area name (e.g. "Living Room", "Kitchen", etc).
 
+  - #### Response `player_not_playing_media`
+    Returned when the intent requires that media be playing, but the specified (or default) player is currently not playing anything.  The current state of the player must be `playing` or `idle`.  
+    Use the `Developer Tools \ States` to check the current state of the specified player.
+
   - #### Response `player_not_spotifyplus`
     Returned when the resolved media player is not a SpotifyPlus media player.  A SpotifyPlus media player instance is required in order to call the underlying service that processes the intended function.
-
-  - #### Response `player_not_exposed_to_voice`
-    Returned when the resolved media player has not been exposed to Voice Assistant.  
-    Check out the [Exposing Media Player Entities](#exposing-spotifyplus-media-player-entities) section for how to correct this.
-
-  - #### Response `player_features_not_supported`
-    Returned when the resolved media player does not support the feature the intent is requesting.  
-    For example, Spotify Free account are not allowed to request player transport functions; this message will be returned in that case, since the Free account cannot control the player.
 
 - ### Now Playing Information Related Messages
   Messages that relate to media player now-playing information.
