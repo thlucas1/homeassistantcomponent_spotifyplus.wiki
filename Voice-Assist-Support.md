@@ -1035,6 +1035,14 @@ The following responses are shared among all intent definitions.
 # Common Intent Slot Lists
 The following slot lists are shared among all intent definitions.
 
+- ### Slot List `artist_name`
+  Contains the allowed artist name values.  
+  This value is a wildcard, and can match on anything.
+  ```
+  artist_name:
+    wildcard: true  # Wildcard lists can match any text.
+  ```
+
 - ### Slot List `player_repeat_mode`
   Contains the allowed media player repeat modes.  
   Out value must be one of the following: `track`, `context`, `off`.
@@ -1074,7 +1082,7 @@ The following slot lists are shared among all intent definitions.
   ```
 
 - ### Slot List `player_volume_level_pct`
-  Contains the allowed media player volume step level percentage range.  
+  Contains the allowed media player volume level percentage range.  
   ```
   player_volume_level_pct:
     range:
