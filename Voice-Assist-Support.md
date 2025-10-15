@@ -1173,15 +1173,15 @@ Messages that relate to media player information queries.
 ### Media Player Related Messages
 Messages that relate to media player selection.
 
-- ### Response `player_features_not_supported`
+- ### `player_features_not_supported` Response
   Returned when the resolved media player does not support the feature the intent is requesting.  
   For example, Spotify Free account is not allowed to request player transport functions; this message will be returned in that case, since the Free account cannot control the player.
 
-- ### Response `player_not_exposed_to_voice`
+- ### `player_not_exposed_to_voice` Response
   Returned when the resolved media player has not been exposed to Voice Assistant.  
   Check out the [Exposing Media Player Entities](#exposing-spotifyplus-media-player-entities) section for how to correct this.
 
-- ### Response `player_not_matched`
+- ### `player_not_matched` Response
   Returned when the intent could not resolve a SpotifyPlus media player by the specified player name, alias(es), or it's specific entity_id value (e.g. "Spotify Premium", "Todds Player", etc).
 
 - ### Response `player_not_matched_area`
