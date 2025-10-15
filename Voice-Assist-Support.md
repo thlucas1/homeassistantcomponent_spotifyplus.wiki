@@ -1175,7 +1175,7 @@ Messages that relate to media player selection.
 
 - #### Response `player_features_not_supported`
   Returned when the resolved media player does not support the feature the intent is requesting.  
-  For example, Spotify Free account are not allowed to request player transport functions; this message will be returned in that case, since the Free account cannot control the player.
+  For example, Spotify Free account is not allowed to request player transport functions; this message will be returned in that case, since the Free account cannot control the player.
 
 - #### Response `player_not_exposed_to_voice`
   Returned when the resolved media player has not been exposed to Voice Assistant.  
