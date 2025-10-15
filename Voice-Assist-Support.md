@@ -113,7 +113,7 @@ __How it Works__
 This intent queries exposed media player attributes that contain information about the currently playing audiobook.
 
 __Sentence Definitions__
-  - `[get] spotify [nowplaying|now playing] (audiobook|audio book|book) (info|information|details|bio)`
+  - `[get] spotify [nowplaying|now playing] (audiobook|audio book|book) (info|information|details)`
 
     Base sentence phrases for this intent.  
     This sentence is recognized when a name / area is NOT provided in the spoken command.  
@@ -124,7 +124,7 @@ __Sentence Definitions__
     - "spotify audiobook info"
     - "get spotify audiobook info"
 
-  - `[get] spotify [nowplaying|now playing] (audiobook|audio book|book) (info|information|details|bio) <on_spotifyplus_player_name>`
+  - `[get] spotify [nowplaying|now playing] (audiobook|audio book|book) (info|information|details) <on_spotifyplus_player_name>`
 
     This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
     Supports the same base sentence phrases for this intent.  
@@ -133,7 +133,7 @@ __Sentence Definitions__
     - "get spotify audiobook info on player spotify premium"
     - "get spotify audiobook info on spotify premium player"
 
-  - `[get] spotify [nowplaying|now playing] (audiobook|audio book|book) (info|information|details|bio) <in_spotifyplus_player_area>`
+  - `[get] spotify [nowplaying|now playing] (audiobook|audio book|book) (info|information|details) <in_spotifyplus_player_area>`
 
     This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
     Supports the same base sentence phrases for this intent.
@@ -181,7 +181,7 @@ __How it Works__
 This intent queries exposed media player attributes that contain information about the currently playing audiobook.
 
 __Sentence Definitions__
-  - `[get] spotify [nowplaying|now playing] (audiobook|audio book|book) (info|information|details|bio)`
+  - `[get] spotify [nowplaying|now playing] (audiobook|audio book|book) (info|information|details)`
 
     Base sentence phrases for this intent.  
     This sentence is recognized when a name / area is NOT provided in the spoken command.  
@@ -192,7 +192,7 @@ __Sentence Definitions__
     - "spotify audiobook info"
     - "get spotify audiobook info"
 
-  - `[get] spotify [nowplaying|now playing] (audiobook|audio book|book) (info|information|details|bio) <on_spotifyplus_player_name>`
+  - `[get] spotify [nowplaying|now playing] (audiobook|audio book|book) (info|information|details) <on_spotifyplus_player_name>`
 
     This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
     Supports the same base sentence phrases for this intent.  
@@ -201,7 +201,7 @@ __Sentence Definitions__
     - "get spotify audiobook info on player spotify premium"
     - "get spotify audiobook info on spotify premium player"
 
-  - `[get] spotify [nowplaying|now playing] (audiobook|audio book|book) (info|information|details|bio) <in_spotifyplus_player_area>`
+  - `[get] spotify [nowplaying|now playing] (audiobook|audio book|book) (info|information|details) <in_spotifyplus_player_area>`
 
     This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
     Supports the same base sentence phrases for this intent.
