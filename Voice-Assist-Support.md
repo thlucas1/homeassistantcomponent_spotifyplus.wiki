@@ -56,7 +56,7 @@ __Slot Parameters__
 - `artist_bio` - Artist bio information that was resolved from the currently playing media.  Only returned if artist bio information could be found.  
   Example: `{text=Phil Wickham is a GRAMMY nominated artist ... value=}`
 
-- `artist_url` (output) - External url that contains more information about the specified artist.  
+- `artist_url` - External url that contains more information about the specified artist.  
   Example: `{text=Spotify, value=https://open.spotify.com/artist/5d1JhBfyb58upMXCZOdbQu}`
 
 __How it Works__  
@@ -159,6 +159,8 @@ __Sentence Definitions__
 __Responses__
   - `default` "Artist bio for \"{{ slots.artist_title.text }}\": \r\n\r\n {{ slots.artist_bio.text | truncate(400, end=' ...') }}"
 
+  - `default_with_url` "Artist bio for \"{{ slots.artist_title.text }}\": \r\n\r\n {{ slots.artist_bio.text | truncate(400, end=' ...') }} [more info at {{ slots.artist_url.text }}]({{ slots.artist_url.value }})"
+
   - [`nowplaying_no_media_audiobook`](#response-nowplaying_no_media_audiobook) - if media player is not playing media that contains Audiobook information.
 
   - [`player_not_playing_media`](#response-player_not_playing_media) - if media player state is not one of the following: `playing`, `paused`.
@@ -185,6 +187,9 @@ __Slot Parameters__
 
 - `artist_title` - Artist title that was resolved for the currently playing track.  
   Example: `{text=Phil Wickham, value=5d1JhBfyb58upMXCZOdbQu}`
+
+- `artist_url` - External url that contains more information about the specified artist.  
+  Example: `{text=Spotify, value=https://open.spotify.com/artist/5d1JhBfyb58upMXCZOdbQu}`
 
 __How it Works__  
 This intent calls the [Get Artist Info](./Services-Provided#get-artist-info) service to retrieve bio information about the currently playing track artist.
@@ -221,6 +226,8 @@ __Sentence Definitions__
 
 __Responses__
   - `default` "Artist bio for \"{{ slots.artist_title.text }}\": \r\n\r\n {{ slots.artist_bio.text | truncate(400, end=' ...') }}"
+
+  - `default_with_url` "Artist bio for \"{{ slots.artist_title.text }}\": \r\n\r\n {{ slots.artist_bio.text | truncate(400, end=' ...') }} [more info at {{ slots.artist_url.text }}]({{ slots.artist_url.value }})"
 
   - [`nowplaying_no_media_artist`](#response-spotify_no_artist_info) - if media player is not playing media that contains Artist information.
 
