@@ -16,6 +16,7 @@ The following voice assist intents are provided by this integration.
 * [SpotifyPlusGetInfoArtistBio](#spotifyplusgetinfoartistbio)
 * [SpotifyPlusNowPlayingInfoArtistBio](#spotifyplusnowplayinginfoartistbio)
 * [SpotifyPlusNowPlayingInfoAudiobook](#spotifyplusnowplayinginfoaudiobook)
+* [SpotifyPlusNowPlayingInfoPodcast](#spotifyplusnowplayinginfopodcast)
 * [SpotifyPlusPlayerMediaPause](#spotifyplusplayermediapause)
 * [SpotifyPlusPlayerMediaResume](#spotifyplusplayermediaresume)
 * [SpotifyPlusPlayerMediaSkipNext](#spotifyplusplayermediaskipnext)
@@ -50,11 +51,14 @@ __Slot Parameters__
 - `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
   Example: `{value=0.5, text=0.5}`
 
-- `artist_title` - Artist title that was resolved for the specified artist name.  
-  Example: `{text=Phil Wickham, value=5d1JhBfyb58upMXCZOdbQu}`
+- `artist_name` - Artist name search criteria, resolved from the conversation input.  
+  Example: `{value=Phil Wickham, text=Phil Wickham}`
 
-- `artist_bio` - Artist bio information that was resolved from the currently playing media.  Only returned if artist bio information could be found.  
+- `artist_bio` - Artist bio information; only returned if artist information contains a bio.  
   Example: `{text=Phil Wickham is a GRAMMY nominated artist ... value=}`
+
+- `artist_title` - Artist name and URI value.  
+  Example: `{text=Phil Wickham, value=spotify:artist:5d1JhBfyb58upMXCZOdbQu}`
 
 - `artist_url` - External url that contains more information about the specified artist.  
   Example: `{text=Spotify, value=https://open.spotify.com/artist/5d1JhBfyb58upMXCZOdbQu}`
@@ -70,8 +74,8 @@ __Sentence Definitions__
     In this case, the first active SpotifyPlus media player is used.  
 
     __Example Phrases - Default Player__  
-    - "spotify artist info for Phil Wickam"
-    - "get spotify artist info for Phil Wickam"
+    - "spotify artist info for Phil Wickham"
+    - "get spotify artist info for Phil Wickham"
 
   - `[get] spotify artist (info|information|details|bio) [for|4] {artist_name} <on_spotifyplus_player_name>`
 
@@ -79,8 +83,8 @@ __Sentence Definitions__
     Supports the same base sentence phrases for this intent.  
 
     __Example Phrases - By Player Name__  
-    - "get spotify artist info for Phil Wickam on player spotify premium"
-    - "get spotify artist info for Phil Wickam on spotify premium player"
+    - "get spotify artist info for Phil Wickham on player spotify premium"
+    - "get spotify artist info for Phil Wickham on spotify premium player"
 
   - `[get] spotify artist (info|information|details|bio) [for|4] {artist_name} <in_spotifyplus_player_area>`
 
@@ -88,8 +92,8 @@ __Sentence Definitions__
     Supports the same base sentence phrases for this intent.
 
     __Example Phrases - By Player Area__  
-    - "get spotify artist info for Phil Wickam in the Office area"
-    - "get spotify artist info for Phil Wickam in the Office"
+    - "get spotify artist info for Phil Wickham in the Office area"
+    - "get spotify artist info for Phil Wickham in the Office"
 
 __Responses__
   - [`get_info_artist_bio`](#response-get_info_artist_bio) - if intent returned the requested information.
@@ -114,16 +118,16 @@ __Slot Parameters__
 - `target_player` - The media player that was resolved from the specified name / area / default player value.  
   Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
-- `audiobook_title` - Audiobook title that was resolved for the currently playing audiobook. 
+- `audiobook_title` - Audiobook name and URI value. 
   Example: `{text=The Elfstones of Shannara, value=spotify:show:74aydHJKgYz3AIq3jjBSv1}`
 
 - `audiobook_url` - External url that contains more information about the specified audiobook.  
   Example: `{text=Spotify, value=https://open.spotify.com/artist/5d1JhBfyb58upMXCZOdbQu}`
 
-- `author_title` - Author title that was resolved for the currently playing audiobook. 
+- `author_title` - Audiobook author name. 
   Example: `{text=Terry Brooks, value=}`
 
-- `chapter_title` - Chapter title that was resolved for the currently playing audiobook. 
+- `chapter_title` - Audiobook chapter name and URI value. 
   Example: `{text=Chapter 5, value=spotify:episode:3npL6aA9rshrP85Gl1EK1V}`
 
 __How it Works__  
@@ -169,6 +173,71 @@ __Responses__
 _end of intent tpoic_
 
 
+## SpotifyPlusNowPlayingInfoPodcast
+Gets Spotify information for the currently playing podcast episode.  
+
+__Slot Parameters__  
+- `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#expansion-rule-on_spotifyplus_player_name) expansion rule was inferred, or if a default player name was implied.  
+  Example: `{value=Spotify Premium, text=Spotify Premium}`
+
+- `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#expansion-rule-in_spotifyplus_player_area) expansion rule was inferred.  
+  Example: `{value=Living Room, text=Living Room}`
+
+- `target_player` - The media player that was resolved from the specified name / area / default player value.  
+  Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
+
+- `podcast_title` - Podcast name.  
+  Example: `{text=Armchair Expert with Dax Shepard, value=}`
+
+- `episode_title` - Podcast episode name and URI value. 
+  Example: `{text=Wyatt & Kurt Russell, value=spotify:episode:3F97boSWlXi8OzuhWClZHQ}`
+
+- `episode_url` - External url that contains more information about the podcast episode.  
+  Example: `{text=Spotify, value=https://open.spotify.com/episode/3F97boSWlXi8OzuhWClZHQ}`
+
+__How it Works__  
+This intent queries exposed media player attributes that contain information about the currently playing audiobook.
+
+__Sentence Definitions__
+  - `[get] spotify [nowplaying|now playing] (audiobook|audio book|book) (info|information|details|bio)`
+
+    Base sentence phrases for this intent.  
+    This sentence is recognized when a name / area is NOT provided in the spoken command.  
+    In this case, the first active SpotifyPlus media player is used.  
+
+    __Example Phrases - Default Player__  
+    - "spotify nowplaying audiobook info"
+    - "spotify audiobook info"
+    - "get spotify audiobook info"
+
+  - `[get] spotify [nowplaying|now playing] (audiobook|audio book|book) (info|information|details|bio) <on_spotifyplus_player_name>`
+
+    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
+    Supports the same base sentence phrases for this intent.  
+
+    __Example Phrases - By Player Name__  
+    - "get spotify audiobook info on player spotify premium"
+    - "get spotify audiobook info on spotify premium player"
+
+  - `[get] spotify [nowplaying|now playing] (audiobook|audio book|book) (info|information|details|bio) <in_spotifyplus_player_area>`
+
+    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
+    Supports the same base sentence phrases for this intent.
+
+    __Example Phrases - By Player Area__  
+    - "get spotify audiobook info in the Office area"
+    - "get spotify audiobook info in the Office"
+
+__Responses__
+  - [`nowplaying_info_podcast`](#response-nowplaying_info_podcast) - if media player is playing media that contains podcast information.
+
+  - [`nowplaying_no_media_podcast`](#response-nowplaying_no_media_podcast) - if media player is not playing media that contains podcast information.
+
+  - [`player_not_playing_media`](#response-player_not_playing_media) - if media player state is not one of the following: `playing`, `paused`.
+
+_end of intent tpoic_
+
+
 ## SpotifyPlusNowPlayingInfoArtistBio
 Gets Spotify artist bio information for the currently playing track.  
 Up to 400 characters of information are returned (if bio was found).
@@ -183,13 +252,13 @@ __Slot Parameters__
 - `target_player` - The media player that was resolved from the specified name / area / default player value.  
   Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
-- `artist_bio` - Artist bio information that was resolved from the currently playing media.  Only returned if artist bio information could be found.  
+- `artist_bio` - Artist bio information; only returned if artist information contains a bio.  
   Example: `{text=Phil Wickham is a GRAMMY nominated artist ... value=}`
 
-- `artist_title` - Artist title that was resolved for the currently playing track.  
-  Example: `{text=Phil Wickham, value=5d1JhBfyb58upMXCZOdbQu}`
+- `artist_title` - Artist name and URI value.  
+  Example: `{text=Phil Wickham, value=spotify:artist:5d1JhBfyb58upMXCZOdbQu}`
 
-- `artist_url` - External url that contains more information about the specified artist.  
+- `artist_url` - External url that contains more information about the artist.  
   Example: `{text=Spotify, value=https://open.spotify.com/artist/5d1JhBfyb58upMXCZOdbQu}`
 
 __How it Works__  
@@ -1127,6 +1196,12 @@ The following responses are shared among all intent definitions.
 - ### Now Playing Information Related Messages
   Messages that relate to media player now-playing information.
 
+  - #### Response `nowplaying_info_audiobook`
+    "Media player is playing \"{{ slots.chapter_title.text }}\", from audiobook \"{{ slots.audiobook_title.text }}\", by author \"{{ slots.author_title.text }}\".\n\n[more info at {{ slots.audiobook_url.text }}]({{ slots.audiobook_url.value }})"
+
+  - #### Response `nowplaying_info_podcast`
+    "Media player is playing episode \"{{ slots.episode_title.text }}\", from podcast \"{{ slots.podcast_title.text }}\".\n\n[more info at {{ slots.episode_url.text }}]({{ slots.episode_url.value }})"
+
   - #### Response `nowplaying_no_media_album`
     Returned when the resolved media player is currently not playing media that contains Track Album information.
 
@@ -1144,9 +1219,6 @@ The following responses are shared among all intent definitions.
 
   - #### Response `nowplaying_no_media_track`
     Returned when the resolved media player is currently not playing media that contains Track information.
-
-  - #### Response `nowplaying_info_audiobook`
-    "Media player is playing \"{{ slots.chapter_title.text }}\", from audiobook \"{{ slots.audiobook_title.text }}\", by author \"{{ slots.author_title.text }}\".\n\n[more info at {{ slots.audiobook_url.text }}]({{ slots.audiobook_url.value }})"
 
 - ### General Spotify Information Related Messages
   Messages that relate to processing Spotify requests.
