@@ -14,8 +14,8 @@ Use the following index to get you where you want to be.
 The following voice assist intents are provided by this integration.
 
 * [SpotifyPlusArtistInfoBio](#spotifyplusartistinfobio)
+* [SpotifyPlusNowPlayingInfoArtistBio](#spotifyplusnowplayinginfoartistbio)
 * [SpotifyPlusNowPlayingInfoAudiobook](#spotifyplusnowplayinginfoaudiobook)
-* [SpotifyPlusNowPlayingInfoTrackArtist](#spotifyplusnowplayinginfotrackartist)
 * [SpotifyPlusPlayerMediaPause](#spotifyplusplayermediapause)
 * [SpotifyPlusPlayerMediaResume](#spotifyplusplayermediaresume)
 * [SpotifyPlusPlayerMediaSkipNext](#spotifyplusplayermediaskipnext)
@@ -166,7 +166,7 @@ __Responses__
 _end of intent tpoic_
 
 
-## SpotifyPlusNowPlayingInfoTrackArtist
+## SpotifyPlusNowPlayingInfoArtistBio
 Queries Spotify artist bio information for the currently playing track.  
 Up to 400 characters of information are returned (if bio was found).
 
