@@ -97,11 +97,11 @@ __Slot Parameters__
   Example: `{text=Spotify, value=https://open.spotify.com/artist/5d1JhBfyb58upMXCZOdbQu}`
 
 __Responses__
-  - [`get_info_artist_bio`](#response-get_info_artist_bio) - if intent returned the requested information.
+  - [`get_info_artist_bio`](#get_info_artist_bio-response) - if intent returned the requested information.
 
-  - [`nowplaying_no_media_artist`](#response-spotify_no_artist_info) - if media player is not playing media that contains Artist information.
+  - [`nowplaying_no_media_artist`](#spotify_no_artist_info-response) - if media player is not playing media that contains Artist information.
 
-  - [`spotify_no_artist_info`](#response-spotify_no_artist_info) - if Spotify artist bio information was not found for the artist.
+  - [`spotify_no_artist_info`](#spotify_no_artist_info-response) - if Spotify artist bio information was not found for the artist.
 
 _end of intent tpoic_
 
@@ -165,11 +165,11 @@ __Slot Parameters__
   Example: `{text=Chapter 5, value=spotify:episode:3npL6aA9rshrP85Gl1EK1V}`
 
 __Responses__
-  - [`nowplaying_info_audiobook`](#response-nowplaying_info_audiobook) - if media player is playing media that contains Audiobook information.
+  - [`nowplaying_info_audiobook`](#nowplaying_info_audiobook-response) - if media player is playing media that contains Audiobook information.
 
-  - [`nowplaying_no_media_audiobook`](#response-nowplaying_no_media_audiobook) - if media player is not playing media that contains Audiobook information.
+  - [`nowplaying_no_media_audiobook`](#nowplaying_no_media_audiobook-response) - if media player is not playing media that contains Audiobook information.
 
-  - [`player_not_playing_media`](#response-player_not_playing_media) - if media player state is not one of the following: `playing`, `paused`.
+  - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`, `paused`.
 
 _end of intent tpoic_
 
@@ -230,11 +230,11 @@ __Slot Parameters__
   Example: `{text=Spotify, value=https://open.spotify.com/episode/3F97boSWlXi8OzuhWClZHQ}`
 
 __Responses__
-  - [`nowplaying_info_podcast`](#response-nowplaying_info_podcast) - if media player is playing media that contains podcast information.
+  - [`nowplaying_info_podcast`](#nowplaying_info_podcast-response) - if media player is playing media that contains podcast information.
 
-  - [`nowplaying_no_media_podcast`](#response-nowplaying_no_media_podcast) - if media player is not playing media that contains podcast information.
+  - [`nowplaying_no_media_podcast`](#nowplaying_no_media_podcast-response) - if media player is not playing media that contains podcast information.
 
-  - [`player_not_playing_media`](#response-player_not_playing_media) - if media player state is not one of the following: `playing`, `paused`.
+  - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`, `paused`.
 
 _end of intent tpoic_
 
@@ -296,13 +296,13 @@ __Slot Parameters__
   Example: `{text=Spotify, value=https://open.spotify.com/artist/5d1JhBfyb58upMXCZOdbQu}`
 
 __Responses__
-  - [`get_info_artist_bio`](#response-get_info_artist_bio) - if intent returned the requested information.
+  - [`get_info_artist_bio`](#get_info_artist_bio-response) - if intent returned the requested information.
 
-  - [`nowplaying_no_media_artist`](#response-spotify_no_artist_info) - if media player is not playing media that contains Artist information.
+  - [`nowplaying_no_media_artist`](#spotify_no_artist_info-response) - if media player is not playing media that contains Artist information.
 
-  - [`player_not_playing_media`](#response-player_not_playing_media) - if media player state is not one of the following: `playing`, `paused`.
+  - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`, `paused`.
 
-  - [`spotify_no_artist_info`](#response-spotify_no_artist_info) - if Spotify artist bio information was not found for the artist.
+  - [`spotify_no_artist_info`](#spotify_no_artist_info-response) - if Spotify artist bio information was not found for the artist.
 
 _end of intent tpoic_
 
@@ -370,7 +370,7 @@ __Responses__
   
   - `default_by_area` "Okay, Spotify paused the track in the \"{{ slots.target_player.text }}\" area."
 
-  - [`player_not_playing_media`](#response-player_not_playing_media) - if media player state is not one of the following: `playing`.
+  - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`.
 
 _end of intent tpoic_
 
@@ -438,7 +438,7 @@ __Responses__
 
   - `default_by_area` "Okay, Spotify resumed play in the \"{{ slots.target_player.text }}\" area."
 
-  - [`player_not_playing_media`](#response-player_not_playing_media) - if media player state is not one of the following: `paused`, `off`, `on`, `idle`, `unknown`.
+  - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `paused`, `off`, `on`, `idle`, `unknown`.
 
 _end of intent tpoic_
 
@@ -507,7 +507,7 @@ __Responses__
   
   - `default_by_area` "Okay, Spotify skipped to next track in the \"{{ slots.target_player.text }}\" area."
 
-  - [`player_not_playing_media`](#response-player_not_playing_media) - if media player state is not one of the following: `playing`, `paused`.
+  - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`, `paused`.
 
 _end of intent tpoic_
 
@@ -574,7 +574,7 @@ __Responses__
   
   - `default_by_area` "Okay, Spotify skipped to previous track in the \"{{ slots.target_player.text }}\" area."
 
-  - [`player_not_playing_media`](#response-player_not_playing_media) - if media player state is not one of the following: `playing`, `paused`.
+  - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`, `paused`.
 
 _end of intent tpoic_
 
@@ -636,7 +636,7 @@ __Responses__
   
   - `default_by_area` "Okay, Spotify restarted the track in the \"{{ slots.target_player.text }}\" area."
 
-  - [`player_not_playing_media`](#response-player_not_playing_media) - if media player state is not one of the following: `playing`, `paused`.
+  - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`, `paused`.
 
 _end of intent tpoic_
 
@@ -707,7 +707,7 @@ __Responses__
   
   - `default_no_player` "Okay, Spotify repeat mode is \"{{ slots.player_repeat_mode.text }}\" for default player \"{{ slots.target_player.text }}\"."
 
-  - [`player_not_playing_media`](#response-player_not_playing_media) - if media player state is not one of the following: `playing`, `paused`.
+  - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`, `paused`.
 
 _end of intent tpoic_
 
@@ -774,7 +774,7 @@ __Responses__
   
   - `default_by_area` "Okay, Spotify shuffle mode is \"{{ slots.player_shuffle_mode.text }}\" in the \"{{ slots.target_player.text }}\" area."
 
-  - [`player_not_playing_media`](#response-player_not_playing_media) - if media player state is not one of the following: `playing`, `paused`.
+  - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`, `paused`.
 
 _end of intent tpoic_
 
@@ -1167,7 +1167,7 @@ The following responses are shared among all intent definitions.
 ### Get Information Request Related Messages
 Messages that relate to media player information queries.
 
-- ### Response `get_info_artist_bio`
+- ### `get_info_artist_bio` Response
   "Artist bio for \"{{ slots.artist_title.text }}\" ... \n\n{{ slots.artist_bio.text | truncate(400, end=' ...') }}\n\n[more info at {{ slots.artist_url.text }}]({{ slots.artist_url.value }})"
 
 ### Media Player Related Messages
@@ -1184,47 +1184,47 @@ Messages that relate to media player selection.
 - ### `player_not_matched` Response
   Returned when the intent could not resolve a SpotifyPlus media player by the specified player name, alias(es), or it's specific entity_id value (e.g. "Spotify Premium", "Todds Player", etc).
 
-- ### Response `player_not_matched_area`
+- ### `player_not_matched_area` Response
   Returned when the intent could not resolve a SpotifyPlus media player by the specified area name (e.g. "Living Room", "Kitchen", etc).
 
-- ### Response `player_not_playing_media`
+- ### `player_not_playing_media` Response
   Returned when the intent requires that media be playing, but the specified (or default) player is currently not playing anything.  The current state of the player must be `playing` or `idle`.  
   Use the `Developer Tools \ States` to check the current state of the specified player.
 
-- ### Response `player_not_spotifyplus`
+- ### `player_not_spotifyplus` Response
   Returned when the resolved media player is not a SpotifyPlus media player.  A SpotifyPlus media player instance is required in order to call the underlying service that processes the intended function.
 
 ### Now Playing Information Related Messages
 Messages that relate to media player now-playing information.
 
-- ### Response `nowplaying_info_audiobook`
+- ### `nowplaying_info_audiobook` Response
   "Media player is playing \"{{ slots.chapter_title.text }}\", from audiobook \"{{ slots.audiobook_title.text }}\", by author \"{{ slots.author_title.text }}\".\n\n[more info at {{ slots.audiobook_url.text }}]({{ slots.audiobook_url.value }})"
 
-- ### Response `nowplaying_info_podcast`
+- ### `nowplaying_info_podcast` Response
   "Media player is playing episode \"{{ slots.episode_title.text }}\", from podcast \"{{ slots.podcast_title.text }}\".\n\n[more info at {{ slots.episode_url.text }}]({{ slots.episode_url.value }})"
 
-- ### Response `nowplaying_no_media_album`
+- ### `nowplaying_no_media_album` Response
   Returned when the resolved media player is currently not playing media that contains Track Album information.
 
-- ### Response `nowplaying_no_media_artist`
+- ### `nowplaying_no_media_artist` Response
   Returned when the resolved media player is currently not playing media that contains Track Artist information.
 
-- ### Response `nowplaying_no_media_audiobook`
+- ### `nowplaying_no_media_audiobook` Response
   Returned when the resolved media player is currently not playing media that contains Audiobook information.
 
-- ### Response `nowplaying_no_media_playlist`
+- ### `nowplaying_no_media_playlist` Response
   Returned when the resolved media player is currently not playing media that contains Playlist information.
 
-- ### Response `nowplaying_no_media_podcast`
+- ### `nowplaying_no_media_podcast` Response
   Returned when the resolved media player is currently not playing media that contains Podcast information.
 
-- ### Response `nowplaying_no_media_track`
+- ### `nowplaying_no_media_track` Response
   Returned when the resolved media player is currently not playing media that contains Track information.
 
 ### General Spotify Information Related Messages
 Messages that relate to processing Spotify requests.
 
-- ### Response `spotify_no_artist_info`
+- ### `spotify_no_artist_info` Response
   Returned when Artist information could not be found for the specified criteria.  
 
 
