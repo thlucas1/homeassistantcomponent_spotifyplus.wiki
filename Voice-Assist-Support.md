@@ -92,8 +92,8 @@ __Sentence Definitions__
     - "get spotify artist info for Phil Wickam in the Office"
 
 __Responses__
-  - `default` "Media player is playing \"{{ slots.chapter_title.text }}\", from audiobook \"{{ slots.audiobook_title.text }}\", by author \"{{ slots.author_title.text }}\".
-  
+  - [`get_info_artist_bio`](#response-get_info_artist_bio) - if intent returned the requested information.
+
   - [`nowplaying_no_media_artist`](#response-spotify_no_artist_info) - if media player is not playing media that contains Artist information.
 
   - [`spotify_no_artist_info`](#response-spotify_no_artist_info) - if Spotify artist bio information was not found for the artist.
@@ -116,6 +116,9 @@ __Slot Parameters__
 
 - `audiobook_title` - Audiobook title that was resolved for the currently playing audiobook. 
   Example: `{text=The Elfstones of Shannara, value=spotify:show:74aydHJKgYz3AIq3jjBSv1}`
+
+- `audiobook_url` - External url that contains more information about the specified audiobook.  
+  Example: `{text=Spotify, value=https://open.spotify.com/artist/5d1JhBfyb58upMXCZOdbQu}`
 
 - `author_title` - Author title that was resolved for the currently playing audiobook. 
   Example: `{text=Terry Brooks, value=}`
@@ -157,9 +160,7 @@ __Sentence Definitions__
     - "get spotify audiobook info in the Office"
 
 __Responses__
-  - `default` "Artist bio for \"{{ slots.artist_title.text }}\": \r\n\r\n {{ slots.artist_bio.text | truncate(400, end=' ...') }}"
-
-  - `default_with_url` "Artist bio for \"{{ slots.artist_title.text }}\": \r\n\r\n {{ slots.artist_bio.text | truncate(400, end=' ...') }} [more info at {{ slots.artist_url.text }}]({{ slots.artist_url.value }})"
+  - [`nowplaying_info_audiobook`](#response-nowplaying_info_audiobook) - if media player is playing media that contains Audiobook information.
 
   - [`nowplaying_no_media_audiobook`](#response-nowplaying_no_media_audiobook) - if media player is not playing media that contains Audiobook information.
 
@@ -225,9 +226,7 @@ __Sentence Definitions__
     - "get spotify artist info in the Office"
 
 __Responses__
-  - `default` "Artist bio for \"{{ slots.artist_title.text }}\": \r\n\r\n {{ slots.artist_bio.text | truncate(400, end=' ...') }}"
-
-  - `default_with_url` "Artist bio for \"{{ slots.artist_title.text }}\": \r\n\r\n {{ slots.artist_bio.text | truncate(400, end=' ...') }} [more info at {{ slots.artist_url.text }}]({{ slots.artist_url.value }})"
+  - [`get_info_artist_bio`](#response-get_info_artist_bio) - if intent returned the requested information.
 
   - [`nowplaying_no_media_artist`](#response-spotify_no_artist_info) - if media player is not playing media that contains Artist information.
 
@@ -1095,6 +1094,12 @@ _end of intent tpoic_
 # Common Intent Responses
 The following responses are shared among all intent definitions.
 
+- ### Get Information Request Related Messages
+  Messages that relate to media player information queries.
+
+  - #### Response `get_info_artist_bio`
+    "Artist bio for \"{{ slots.artist_title.text }}\" ... \n\n{{ slots.artist_bio.text | truncate(400, end=' ...') }}\n\n[more info at {{ slots.artist_url.text }}]({{ slots.artist_url.value }})"
+
 - ### Now Playing Information Related Messages
   Messages that relate to media player selection.
 
@@ -1139,6 +1144,9 @@ The following responses are shared among all intent definitions.
 
   - #### Response `nowplaying_no_media_track`
     Returned when the resolved media player is currently not playing media that contains Track information.
+
+  - #### Response `nowplaying_info_audiobook`
+    "Media player is playing \"{{ slots.chapter_title.text }}\", from audiobook \"{{ slots.audiobook_title.text }}\", by author \"{{ slots.author_title.text }}\".\n\n[more info at {{ slots.audiobook_url.text }}]({{ slots.audiobook_url.value }})"
 
 - ### General Spotify Information Related Messages
   Messages that relate to processing Spotify requests.
