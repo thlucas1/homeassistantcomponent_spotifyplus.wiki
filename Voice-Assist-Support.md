@@ -13,7 +13,7 @@ Use the following index to get you where you want to be.
 # Intents Index
 The following voice assist intents are provided by this integration.
 
-* [SpotifyPlusArtistInfoBio](#spotifyplusartistinfobio)
+* [SpotifyPlusGetInfoArtistBio](#spotifyplusgetinfoartistbio)
 * [SpotifyPlusNowPlayingInfoArtistBio](#spotifyplusnowplayinginfoartistbio)
 * [SpotifyPlusNowPlayingInfoAudiobook](#spotifyplusnowplayinginfoaudiobook)
 * [SpotifyPlusPlayerMediaPause](#spotifyplusplayermediapause)
@@ -33,8 +33,8 @@ The following voice assist intents are provided by this integration.
 Intent index end.
 
 
-## SpotifyPlusArtistInfoBio
-Queries Spotify artist bio information for the specified artist name.  
+## SpotifyPlusGetInfoArtistBio
+Get Spotify artist bio information for the specified artist name.  
 Up to 400 characters of information are returned (if bio was found).
 
 __Slot Parameters__  
