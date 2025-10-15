@@ -92,8 +92,8 @@ __Sentence Definitions__
     - "get spotify artist info for Phil Wickam in the Office"
 
 __Responses__
-  - `default` "Artist bio for \"{{ slots.artist_title.text }}\": \r\n\r\n {{ slots.artist_bio.text | truncate(400, end=' ...') }}"
-
+  - `default` "Media player is playing \"{{ slots.chapter_title.text }}\", from audiobook \"{{ slots.audiobook_title.text }}\", by author \"{{ slots.author_title.text }}\".
+  
   - [`nowplaying_no_media_artist`](#response-spotify_no_artist_info) - if media player is not playing media that contains Artist information.
 
   - [`spotify_no_artist_info`](#response-spotify_no_artist_info) - if Spotify artist bio information was not found for the artist.
