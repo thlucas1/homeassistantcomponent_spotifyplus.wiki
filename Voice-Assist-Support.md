@@ -38,33 +38,9 @@ Intent index end.
 Get Spotify artist bio information for the specified artist name.  
 Up to 400 characters of information are returned (if bio was found).
 
-__Slot Parameters__  
-- `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#expansion-rule-on_spotifyplus_player_name) expansion rule was inferred, or if a default player name was implied.  
-  Example: `{value=Spotify Premium, text=Spotify Premium}`
-
-- `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#expansion-rule-in_spotifyplus_player_area) expansion rule was inferred.  
-  Example: `{value=Living Room, text=Living Room}`
-
-- `target_player` - The media player that was resolved from the specified name / area / default player value.  
-  Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
-
-- `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
-  Example: `{value=0.5, text=0.5}`
-
-- `artist_name` - Artist name search criteria, resolved from the conversation input.  
-  Example: `{value=Phil Wickham, text=Phil Wickham}`
-
-- `artist_bio` - Artist bio information; only returned if artist information contains a bio.  
-  Example: `{text=Phil Wickham is a GRAMMY nominated artist ... value=}`
-
-- `artist_title` - Artist name and URI value.  
-  Example: `{text=Phil Wickham, value=spotify:artist:5d1JhBfyb58upMXCZOdbQu}`
-
-- `artist_url` - External url that contains more information about the specified artist.  
-  Example: `{text=Spotify, value=https://open.spotify.com/artist/5d1JhBfyb58upMXCZOdbQu}`
-
 __How it Works__  
-This intent calls the [Get Artist Info](./Services-Provided#get-artist-info) service to retrieve bio information about the currently playing track artist.
+This intent calls the [Search Artists](./Services-Provided#search-artists) service to find a matching artist.  
+It then calls the [Get Artist Info](./Services-Provided#get-artist-info) service to retrieve bio information about the artist.
 
 __Sentence Definitions__
   - `[get] spotify artist (info|information|details|bio) [for|4] {artist_name}`
@@ -95,6 +71,31 @@ __Sentence Definitions__
     - "get spotify artist info for Phil Wickham in the Office area"
     - "get spotify artist info for Phil Wickham in the Office"
 
+__Slot Parameters__  
+- `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#expansion-rule-on_spotifyplus_player_name) expansion rule was inferred, or if a default player name was implied.  
+  Example: `{value=Spotify Premium, text=Spotify Premium}`
+
+- `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#expansion-rule-in_spotifyplus_player_area) expansion rule was inferred.  
+  Example: `{value=Living Room, text=Living Room}`
+
+- `target_player` - The media player that was resolved from the specified name / area / default player value.  
+  Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
+
+- `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
+  Example: `{value=0.5, text=0.5}`
+
+- `artist_name` - Artist name search criteria, resolved from the conversation input.  
+  Example: `{value=Phil Wickham, text=Phil Wickham}`
+
+- `artist_bio` - Artist bio information; only returned if artist information contains a bio.  
+  Example: `{text=Phil Wickham is a GRAMMY nominated artist ... value=}`
+
+- `artist_title` - Artist name and URI value.  
+  Example: `{text=Phil Wickham, value=spotify:artist:5d1JhBfyb58upMXCZOdbQu}`
+
+- `artist_url` - External url that contains more information about the specified artist.  
+  Example: `{text=Spotify, value=https://open.spotify.com/artist/5d1JhBfyb58upMXCZOdbQu}`
+
 __Responses__
   - [`get_info_artist_bio`](#response-get_info_artist_bio) - if intent returned the requested information.
 
@@ -107,6 +108,39 @@ _end of intent tpoic_
 
 ## SpotifyPlusNowPlayingInfoAudiobook
 Gets Spotify information for the currently playing audiobook chapter.  
+
+__How it Works__  
+This intent queries exposed media player attributes that contain information about the currently playing audiobook.
+
+__Sentence Definitions__
+  - `[get] spotify [nowplaying|now playing] (audiobook|audio book|book) (info|information|details|bio)`
+
+    Base sentence phrases for this intent.  
+    This sentence is recognized when a name / area is NOT provided in the spoken command.  
+    In this case, the first active SpotifyPlus media player is used.  
+
+    __Example Phrases - Default Player__  
+    - "spotify nowplaying audiobook info"
+    - "spotify audiobook info"
+    - "get spotify audiobook info"
+
+  - `[get] spotify [nowplaying|now playing] (audiobook|audio book|book) (info|information|details|bio) <on_spotifyplus_player_name>`
+
+    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
+    Supports the same base sentence phrases for this intent.  
+
+    __Example Phrases - By Player Name__  
+    - "get spotify audiobook info on player spotify premium"
+    - "get spotify audiobook info on spotify premium player"
+
+  - `[get] spotify [nowplaying|now playing] (audiobook|audio book|book) (info|information|details|bio) <in_spotifyplus_player_area>`
+
+    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
+    Supports the same base sentence phrases for this intent.
+
+    __Example Phrases - By Player Area__  
+    - "get spotify audiobook info in the Office area"
+    - "get spotify audiobook info in the Office"
 
 __Slot Parameters__  
 - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#expansion-rule-on_spotifyplus_player_name) expansion rule was inferred, or if a default player name was implied.  
@@ -130,6 +164,19 @@ __Slot Parameters__
 - `chapter_title` - Audiobook chapter name and URI value. 
   Example: `{text=Chapter 5, value=spotify:episode:3npL6aA9rshrP85Gl1EK1V}`
 
+__Responses__
+  - [`nowplaying_info_audiobook`](#response-nowplaying_info_audiobook) - if media player is playing media that contains Audiobook information.
+
+  - [`nowplaying_no_media_audiobook`](#response-nowplaying_no_media_audiobook) - if media player is not playing media that contains Audiobook information.
+
+  - [`player_not_playing_media`](#response-player_not_playing_media) - if media player state is not one of the following: `playing`, `paused`.
+
+_end of intent tpoic_
+
+
+## SpotifyPlusNowPlayingInfoPodcast
+Gets Spotify information for the currently playing podcast episode.  
+
 __How it Works__  
 This intent queries exposed media player attributes that contain information about the currently playing audiobook.
 
@@ -162,19 +209,6 @@ __Sentence Definitions__
     __Example Phrases - By Player Area__  
     - "get spotify audiobook info in the Office area"
     - "get spotify audiobook info in the Office"
-
-__Responses__
-  - [`nowplaying_info_audiobook`](#response-nowplaying_info_audiobook) - if media player is playing media that contains Audiobook information.
-
-  - [`nowplaying_no_media_audiobook`](#response-nowplaying_no_media_audiobook) - if media player is not playing media that contains Audiobook information.
-
-  - [`player_not_playing_media`](#response-player_not_playing_media) - if media player state is not one of the following: `playing`, `paused`.
-
-_end of intent tpoic_
-
-
-## SpotifyPlusNowPlayingInfoPodcast
-Gets Spotify information for the currently playing podcast episode.  
 
 __Slot Parameters__  
 - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#expansion-rule-on_spotifyplus_player_name) expansion rule was inferred, or if a default player name was implied.  
@@ -195,39 +229,6 @@ __Slot Parameters__
 - `episode_url` - External url that contains more information about the podcast episode.  
   Example: `{text=Spotify, value=https://open.spotify.com/episode/3F97boSWlXi8OzuhWClZHQ}`
 
-__How it Works__  
-This intent queries exposed media player attributes that contain information about the currently playing audiobook.
-
-__Sentence Definitions__
-  - `[get] spotify [nowplaying|now playing] (audiobook|audio book|book) (info|information|details|bio)`
-
-    Base sentence phrases for this intent.  
-    This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the first active SpotifyPlus media player is used.  
-
-    __Example Phrases - Default Player__  
-    - "spotify nowplaying audiobook info"
-    - "spotify audiobook info"
-    - "get spotify audiobook info"
-
-  - `[get] spotify [nowplaying|now playing] (audiobook|audio book|book) (info|information|details|bio) <on_spotifyplus_player_name>`
-
-    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
-    Supports the same base sentence phrases for this intent.  
-
-    __Example Phrases - By Player Name__  
-    - "get spotify audiobook info on player spotify premium"
-    - "get spotify audiobook info on spotify premium player"
-
-  - `[get] spotify [nowplaying|now playing] (audiobook|audio book|book) (info|information|details|bio) <in_spotifyplus_player_area>`
-
-    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
-    Supports the same base sentence phrases for this intent.
-
-    __Example Phrases - By Player Area__  
-    - "get spotify audiobook info in the Office area"
-    - "get spotify audiobook info in the Office"
-
 __Responses__
   - [`nowplaying_info_podcast`](#response-nowplaying_info_podcast) - if media player is playing media that contains podcast information.
 
@@ -241,25 +242,6 @@ _end of intent tpoic_
 ## SpotifyPlusNowPlayingInfoArtistBio
 Gets Spotify artist bio information for the currently playing track.  
 Up to 400 characters of information are returned (if bio was found).
-
-__Slot Parameters__  
-- `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#expansion-rule-on_spotifyplus_player_name) expansion rule was inferred, or if a default player name was implied.  
-  Example: `{value=Spotify Premium, text=Spotify Premium}`
-
-- `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#expansion-rule-in_spotifyplus_player_area) expansion rule was inferred.  
-  Example: `{value=Living Room, text=Living Room}`
-
-- `target_player` - The media player that was resolved from the specified name / area / default player value.  
-  Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
-
-- `artist_bio` - Artist bio information; only returned if artist information contains a bio.  
-  Example: `{text=Phil Wickham is a GRAMMY nominated artist ... value=}`
-
-- `artist_title` - Artist name and URI value.  
-  Example: `{text=Phil Wickham, value=spotify:artist:5d1JhBfyb58upMXCZOdbQu}`
-
-- `artist_url` - External url that contains more information about the artist.  
-  Example: `{text=Spotify, value=https://open.spotify.com/artist/5d1JhBfyb58upMXCZOdbQu}`
 
 __How it Works__  
 This intent calls the [Get Artist Info](./Services-Provided#get-artist-info) service to retrieve bio information about the currently playing track artist.
@@ -294,6 +276,25 @@ __Sentence Definitions__
     - "get spotify artist info in the Office area"
     - "get spotify artist info in the Office"
 
+__Slot Parameters__  
+- `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#expansion-rule-on_spotifyplus_player_name) expansion rule was inferred, or if a default player name was implied.  
+  Example: `{value=Spotify Premium, text=Spotify Premium}`
+
+- `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#expansion-rule-in_spotifyplus_player_area) expansion rule was inferred.  
+  Example: `{value=Living Room, text=Living Room}`
+
+- `target_player` - The media player that was resolved from the specified name / area / default player value.  
+  Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
+
+- `artist_bio` - Artist bio information; only returned if artist information contains a bio.  
+  Example: `{text=Phil Wickham is a GRAMMY nominated artist ... value=}`
+
+- `artist_title` - Artist name and URI value.  
+  Example: `{text=Phil Wickham, value=spotify:artist:5d1JhBfyb58upMXCZOdbQu}`
+
+- `artist_url` - External url that contains more information about the artist.  
+  Example: `{text=Spotify, value=https://open.spotify.com/artist/5d1JhBfyb58upMXCZOdbQu}`
+
 __Responses__
   - [`get_info_artist_bio`](#response-get_info_artist_bio) - if intent returned the requested information.
 
@@ -308,19 +309,6 @@ _end of intent tpoic_
 
 ## SpotifyPlusPlayerMediaPause
 Pause media play for the specified SpotifyPlus media player.
-
-__Slot Parameters__  
-- `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#expansion-rule-on_spotifyplus_player_name) expansion rule was inferred, or if a default player name was implied.  
-  Example: `{value=Spotify Premium, text=Spotify Premium}`
-
-- `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#expansion-rule-in_spotifyplus_player_area) expansion rule was inferred.  
-  Example: `{value=Living Room, text=Living Room}`
-
-- `target_player` - The media player that was resolved from the specified name / area / default player value.  
-  Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
-
-- `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
-  Example: `{value=0.5, text=0.5}`
 
 __How it Works__  
 This intent calls the [Player Media Pause](./Services-Provided#player-media-pause) service.
@@ -362,6 +350,19 @@ __Sentence Definitions__
     - "spotify pause track in the Office area"
     - "spotify pause track in the Office"
 
+__Slot Parameters__  
+- `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#expansion-rule-on_spotifyplus_player_name) expansion rule was inferred, or if a default player name was implied.  
+  Example: `{value=Spotify Premium, text=Spotify Premium}`
+
+- `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#expansion-rule-in_spotifyplus_player_area) expansion rule was inferred.  
+  Example: `{value=Living Room, text=Living Room}`
+
+- `target_player` - The media player that was resolved from the specified name / area / default player value.  
+  Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
+
+- `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
+  Example: `{value=0.5, text=0.5}`
+
 __Responses__
   - `default_no_player` "Okay, Spotify paused the track on default player \"{{ slots.target_player.text }}\"."
   
@@ -376,19 +377,6 @@ _end of intent tpoic_
 
 ## SpotifyPlusPlayerMediaResume
 Resume media play for the specified SpotifyPlus media player.
-
-__Slot Parameters__  
-- `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#expansion-rule-on_spotifyplus_player_name) expansion rule was inferred, or if a default player name was implied.  
-  Example: `{value=Spotify Premium, text=Spotify Premium}`
-
-- `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#expansion-rule-in_spotifyplus_player_area) expansion rule was inferred.  
-  Example: `{value=Living Room, text=Living Room}`
-
-- `target_player` - The media player that was resolved from the specified name / area / default player value.  
-  Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
-
-- `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
-  Example: `{value=0.5, text=0.5}`
 
 __How it Works__  
 This intent calls the [Player Media Resume](./Services-Provided#player-media-resume) service.
@@ -430,6 +418,19 @@ __Sentence Definitions__
     - "spotify resume track in the Office area"
     - "spotify resume track in the Office"
 
+__Slot Parameters__  
+- `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#expansion-rule-on_spotifyplus_player_name) expansion rule was inferred, or if a default player name was implied.  
+  Example: `{value=Spotify Premium, text=Spotify Premium}`
+
+- `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#expansion-rule-in_spotifyplus_player_area) expansion rule was inferred.  
+  Example: `{value=Living Room, text=Living Room}`
+
+- `target_player` - The media player that was resolved from the specified name / area / default player value.  
+  Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
+
+- `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
+  Example: `{value=0.5, text=0.5}`
+
 __Responses__
   - `default_no_player` "Okay, Spotify resumed play on default player \"{{ slots.target_player.text }}\"."
 
@@ -444,19 +445,6 @@ _end of intent tpoic_
 
 ## SpotifyPlusPlayerMediaSkipNext
 Skips to next track in the user's queue for the specified SpotifyPlus media player.
-
-__Slot Parameters__  
-- `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#expansion-rule-on_spotifyplus_player_name) expansion rule was inferred, or if a default player name was implied.  
-  Example: `{value=Spotify Premium, text=Spotify Premium}`
-
-- `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#expansion-rule-in_spotifyplus_player_area) expansion rule was inferred.  
-  Example: `{value=Living Room, text=Living Room}`
-
-- `target_player` - The media player that was resolved from the specified name / area / default player value.  
-  Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
-
-- `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
-  Example: `{value=0.5, text=0.5}`
 
 __How it Works__  
 This intent calls the [Player Media Skip Next](./Services-Provided#player-media-skip-next) service.
@@ -499,6 +487,19 @@ __Sentence Definitions__
     - "spotify next track in the Office area"
     - "spotify next track in the Office"
 
+__Slot Parameters__  
+- `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#expansion-rule-on_spotifyplus_player_name) expansion rule was inferred, or if a default player name was implied.  
+  Example: `{value=Spotify Premium, text=Spotify Premium}`
+
+- `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#expansion-rule-in_spotifyplus_player_area) expansion rule was inferred.  
+  Example: `{value=Living Room, text=Living Room}`
+
+- `target_player` - The media player that was resolved from the specified name / area / default player value.  
+  Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
+
+- `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
+  Example: `{value=0.5, text=0.5}`
+
 __Responses__
   - `default_no_player` "Okay, Spotify skipped to next track on default player \"{{ slots.target_player.text }}\"."
   
@@ -513,19 +514,6 @@ _end of intent tpoic_
 
 ## SpotifyPlusPlayerMediaSkipPrevious
 Skips to previous track in the user's queue for the specified SpotifyPlus media player.
-
-__Slot Parameters__  
-- `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#expansion-rule-on_spotifyplus_player_name) expansion rule was inferred, or if a default player name was implied.  
-  Example: `{value=Spotify Premium, text=Spotify Premium}`
-
-- `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#expansion-rule-in_spotifyplus_player_area) expansion rule was inferred.  
-  Example: `{value=Living Room, text=Living Room}`
-
-- `target_player` - The media player that was resolved from the specified name / area / default player value.  
-  Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
-
-- `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
-  Example: `{value=0.5, text=0.5}`
 
 __How it Works__  
 This intent calls the [Player Media Skip Previous](./Services-Provided#player-media-skip-previous) service.
@@ -566,6 +554,19 @@ __Sentence Definitions__
     - "spotify previous track in the Office area"
     - "spotify previous track in the Office"
 
+__Slot Parameters__  
+- `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#expansion-rule-on_spotifyplus_player_name) expansion rule was inferred, or if a default player name was implied.  
+  Example: `{value=Spotify Premium, text=Spotify Premium}`
+
+- `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#expansion-rule-in_spotifyplus_player_area) expansion rule was inferred.  
+  Example: `{value=Living Room, text=Living Room}`
+
+- `target_player` - The media player that was resolved from the specified name / area / default player value.  
+  Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
+
+- `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
+  Example: `{value=0.5, text=0.5}`
+
 __Responses__
   - `default_no_player` "Okay, Spotify skipped to previous track on default player \"{{ slots.target_player.text }}\"."
   
@@ -580,19 +581,6 @@ _end of intent tpoic_
 
 ## SpotifyPlusPlayerMediaSkipStart
 Restarts the currently playing track for the specified SpotifyPlus media player.
-
-__Slot Parameters__  
-- `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#expansion-rule-on_spotifyplus_player_name) expansion rule was inferred, or if a default player name was implied.  
-  Example: `{value=Spotify Premium, text=Spotify Premium}`
-
-- `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#expansion-rule-in_spotifyplus_player_area) expansion rule was inferred.  
-  Example: `{value=Living Room, text=Living Room}`
-
-- `target_player` - The media player that was resolved from the specified name / area / default player value.  
-  Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
-
-- `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
-  Example: `{value=0.5, text=0.5}`
 
 __How it Works__  
 This intent calls the [Player Media Seek](./Services-Provided#player-media-seek) service with a position value of zero to restart the track.
@@ -628,6 +616,19 @@ __Sentence Definitions__
     - "spotify restart track in the Office area"
     - "spotify restart track in the Office"
 
+__Slot Parameters__  
+- `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#expansion-rule-on_spotifyplus_player_name) expansion rule was inferred, or if a default player name was implied.  
+  Example: `{value=Spotify Premium, text=Spotify Premium}`
+
+- `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#expansion-rule-in_spotifyplus_player_area) expansion rule was inferred.  
+  Example: `{value=Living Room, text=Living Room}`
+
+- `target_player` - The media player that was resolved from the specified name / area / default player value.  
+  Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
+
+- `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
+  Example: `{value=0.5, text=0.5}`
+
 __Responses__
   - `default_no_player` "Okay, Spotify restarted the track on default player \"{{ slots.target_player.text }}\"."
   
@@ -642,22 +643,6 @@ _end of intent tpoic_
 
 ## SpotifyPlusPlayerSetRepeatMode
 Set repeat mode for the specified SpotifyPlus media player.
-
-__Slot Parameters__  
-- `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#expansion-rule-on_spotifyplus_player_name) expansion rule was inferred, or if a default player name was implied.  
-  Example: `{value=Spotify Premium, text=Spotify Premium}`
-
-- `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#expansion-rule-in_spotifyplus_player_area) expansion rule was inferred.  
-  Example: `{value=Living Room, text=Living Room}`
-
-- `target_player` - The media player that was resolved from the specified name / area / default player value.  
-  Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
-
-- `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
-  Example: `{value=0.5, text=0.5}`
-
-- `player_repeat_mode` - The repeat mode to set.  The [`player_repeat_mode` slot list](#slot-list-player_repeat_mode) contains the allowed phrases.  
-  Example: `{value=off, text=disabled}`
 
 __How it Works__  
 This intent calls the [Player Set Repeat Mode](./Services-Provided#player-set-repeat-mode) service.
@@ -699,6 +684,22 @@ __Sentence Definitions__
     - "spotify repeat track in the Office area"
     - "spotify repeat track in the Office"
 
+__Slot Parameters__  
+- `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#expansion-rule-on_spotifyplus_player_name) expansion rule was inferred, or if a default player name was implied.  
+  Example: `{value=Spotify Premium, text=Spotify Premium}`
+
+- `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#expansion-rule-in_spotifyplus_player_area) expansion rule was inferred.  
+  Example: `{value=Living Room, text=Living Room}`
+
+- `target_player` - The media player that was resolved from the specified name / area / default player value.  
+  Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
+
+- `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
+  Example: `{value=0.5, text=0.5}`
+
+- `player_repeat_mode` - The repeat mode to set.  The [`player_repeat_mode` slot list](#slot-list-player_repeat_mode) contains the allowed phrases.  
+  Example: `{value=off, text=disabled}`
+
 __Responses__
   - `default_by_name` "Okay, Spotify repeat mode is \"{{ slots.player_repeat_mode.text }}\" for named player \"{{ slots.target_player.text }}\"."
   
@@ -713,22 +714,6 @@ _end of intent tpoic_
 
 ## SpotifyPlusPlayerSetShuffleMode
 Set shuffle mode for the specified SpotifyPlus media player.
-
-__Slot Parameters__  
-- `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#expansion-rule-on_spotifyplus_player_name) expansion rule was inferred, or if a default player name was implied.  
-  Example: `{value=Spotify Premium, text=Spotify Premium}`
-
-- `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#expansion-rule-in_spotifyplus_player_area) expansion rule was inferred.  
-  Example: `{value=Living Room, text=Living Room}`
-
-- `target_player` - The media player that was resolved from the specified name / area / default player value.  
-  Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
-
-- `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
-  Example: `{value=0.5, text=0.5}`
-
-- `player_shuffle_mode` - The shuffle mode to set.  The [`player_shuffle_mode` slot list](#slot-list-player_shuffle_mode) contains the allowed phrases.  
-  Example: `{value=off, text=disabled}`
 
 __How it Works__  
 This intent calls the [Player Set Shuffle Mode](./Services-Provided#player-set-shuffle-mode) service.
@@ -766,6 +751,22 @@ __Sentence Definitions__
     - "spotify shuffle mode on in the Office area"
     - "spotify shuffle mode on in the Office"
 
+__Slot Parameters__  
+- `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#expansion-rule-on_spotifyplus_player_name) expansion rule was inferred, or if a default player name was implied.  
+  Example: `{value=Spotify Premium, text=Spotify Premium}`
+
+- `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#expansion-rule-in_spotifyplus_player_area) expansion rule was inferred.  
+  Example: `{value=Living Room, text=Living Room}`
+
+- `target_player` - The media player that was resolved from the specified name / area / default player value.  
+  Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
+
+- `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
+  Example: `{value=0.5, text=0.5}`
+
+- `player_shuffle_mode` - The shuffle mode to set.  The [`player_shuffle_mode` slot list](#slot-list-player_shuffle_mode) contains the allowed phrases.  
+  Example: `{value=off, text=disabled}`
+
 __Responses__
   - `default_no_player` "Okay, Spotify shuffle mode is \"{{ slots.player_shuffle_mode.text }}\" for default player \"{{ slots.target_player.text }}\"."
   
@@ -780,22 +781,6 @@ _end of intent tpoic_
 
 ## SpotifyPlusPlayerSetVolumeLevel
 Set volume level for the specified SpotifyPlus media player.
-
-__Slot Parameters__  
-- `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#expansion-rule-on_spotifyplus_player_name) expansion rule was inferred, or if a default player name was implied.  
-  Example: `{value=Spotify Premium, text=Spotify Premium}`
-
-- `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#expansion-rule-in_spotifyplus_player_area) expansion rule was inferred.  
-  Example: `{value=Living Room, text=Living Room}`
-
-- `target_player` - The media player that was resolved from the specified name / area / default player value.  
-  Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
-
-- `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
-  Example: `{value=0.5, text=0.5}`
-
-- `player_volume_level_pct` - The volume level percentage to set.  The [`player_volume_level_pct` slot list](#slot-list-player_volume_level_pct) contains the allowed range.  
-  Example: `{value=6, text=6}`
 
 __How it Works__  
 This intent calls the [Player Set Volume Level](./Services-Provided#player-set-volume-level) service.
@@ -832,6 +817,22 @@ __Sentence Definitions__
     - "set spotify volume 10 percent in the Office area"
     - "set spotify volume 10 percent in the Office"
 
+__Slot Parameters__  
+- `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#expansion-rule-on_spotifyplus_player_name) expansion rule was inferred, or if a default player name was implied.  
+  Example: `{value=Spotify Premium, text=Spotify Premium}`
+
+- `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#expansion-rule-in_spotifyplus_player_area) expansion rule was inferred.  
+  Example: `{value=Living Room, text=Living Room}`
+
+- `target_player` - The media player that was resolved from the specified name / area / default player value.  
+  Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
+
+- `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
+  Example: `{value=0.5, text=0.5}`
+
+- `player_volume_level_pct` - The volume level percentage to set.  The [`player_volume_level_pct` slot list](#slot-list-player_volume_level_pct) contains the allowed range.  
+  Example: `{value=6, text=6}`
+
 __Responses__
   - `default_no_player` "Okay, Spotify volume level set to \"{{ slots.player_volume_level_pct.text }}\" for default player \"{{ slots.target_player.text }}\"."
   
@@ -844,16 +845,6 @@ _end of intent tpoic_
 
 ## SpotifyPlusVolumeDown
 Decrease volume by the specified volume step level amount for the specified SpotifyPlus media player.
-
-__Slot Parameters__  
-- `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#expansion-rule-on_spotifyplus_player_name) expansion rule was inferred, or if a default player name was implied.  
-  Example: `{value=Spotify Premium, text=Spotify Premium}`
-
-- `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#expansion-rule-in_spotifyplus_player_area) expansion rule was inferred.  
-  Example: `{value=Living Room, text=Living Room}`
-
-- `target_player` - The media player that was resolved from the specified name / area / default player value.  
-  Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
 __How it Works__  
 This intent calls the HA media_player [Volume Down](https://www.home-assistant.io/integrations/media_player/#media-control-actions) service.
@@ -897,6 +888,16 @@ __Sentence Definitions__
     - "spotify volume decrease in the Office area"
     - "spotify volume decrease in the Office"
 
+__Slot Parameters__  
+- `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#expansion-rule-on_spotifyplus_player_name) expansion rule was inferred, or if a default player name was implied.  
+  Example: `{value=Spotify Premium, text=Spotify Premium}`
+
+- `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#expansion-rule-in_spotifyplus_player_area) expansion rule was inferred.  
+  Example: `{value=Living Room, text=Living Room}`
+
+- `target_player` - The media player that was resolved from the specified name / area / default player value.  
+  Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
+
 __Responses__
   - `default_no_player` "Okay, Spotify volume level was decreased for default player \"{{ slots.target_player.text }}\"."
   
@@ -909,16 +910,6 @@ _end of intent tpoic_
 
 ## SpotifyPlusVolumeMuteOff
 Unmute (restore) volume for the specified SpotifyPlus media player.
-
-__Slot Parameters__  
-- `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#expansion-rule-on_spotifyplus_player_name) expansion rule was inferred, or if a default player name was implied.  
-  Example: `{value=Spotify Premium, text=Spotify Premium}`
-
-- `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#expansion-rule-in_spotifyplus_player_area) expansion rule was inferred.  
-  Example: `{value=Living Room, text=Living Room}`
-
-- `target_player` - The media player that was resolved from the specified name / area / default player value.  
-  Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
 __How it Works__  
 This intent calls the HA media_player [Volume Mute](https://www.home-assistant.io/integrations/media_player/#action-media_playervolume_mute) service with `is_volume_muted` set to False.
@@ -961,6 +952,16 @@ __Sentence Definitions__
     - "spotify unmute in the Office area"
     - "spotify unmute in the Office"
 
+__Slot Parameters__  
+- `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#expansion-rule-on_spotifyplus_player_name) expansion rule was inferred, or if a default player name was implied.  
+  Example: `{value=Spotify Premium, text=Spotify Premium}`
+
+- `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#expansion-rule-in_spotifyplus_player_area) expansion rule was inferred.  
+  Example: `{value=Living Room, text=Living Room}`
+
+- `target_player` - The media player that was resolved from the specified name / area / default player value.  
+  Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
+
 __Responses__
   - `default_no_player` "Okay, Spotify volume was restored for default player \"{{ slots.target_player.text }}\"."
   
@@ -973,16 +974,6 @@ _end of intent tpoic_
 
 ## SpotifyPlusVolumeMuteOn
 Mute volume for the specified SpotifyPlus media player.
-
-__Slot Parameters__  
-- `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#expansion-rule-on_spotifyplus_player_name) expansion rule was inferred, or if a default player name was implied.  
-  Example: `{value=Spotify Premium, text=Spotify Premium}`
-
-- `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#expansion-rule-in_spotifyplus_player_area) expansion rule was inferred.  
-  Example: `{value=Living Room, text=Living Room}`
-
-- `target_player` - The media player that was resolved from the specified name / area / default player value.  
-  Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
 __How it Works__  
 This intent calls the HA media_player [Volume Mute](https://www.home-assistant.io/integrations/media_player/#action-media_playervolume_mute) service with `is_volume_muted` set to True.
@@ -1025,6 +1016,16 @@ __Sentence Definitions__
     - "spotify mute volume in the Office area"
     - "spotify mute volume in the Office"
 
+__Slot Parameters__  
+- `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#expansion-rule-on_spotifyplus_player_name) expansion rule was inferred, or if a default player name was implied.  
+  Example: `{value=Spotify Premium, text=Spotify Premium}`
+
+- `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#expansion-rule-in_spotifyplus_player_area) expansion rule was inferred.  
+  Example: `{value=Living Room, text=Living Room}`
+
+- `target_player` - The media player that was resolved from the specified name / area / default player value.  
+  Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
+
 __Responses__
   - `default_no_player` "Okay, Spotify volume was muted for default player \"{{ slots.target_player.text }}\"."
   
@@ -1037,19 +1038,6 @@ _end of intent tpoic_
 
 ## SpotifyPlusVolumeSetStep
 Set level used for volume step services for the specified SpotifyPlus media player.
-
-__Slot Parameters__  
-- `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#expansion-rule-on_spotifyplus_player_name) expansion rule was inferred, or if a default player name was implied.  
-  Example: `{value=Spotify Premium, text=Spotify Premium}`
-
-- `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#expansion-rule-in_spotifyplus_player_area) expansion rule was inferred.  
-  Example: `{value=Living Room, text=Living Room}`
-
-- `target_player` - The media player that was resolved from the specified name / area / default player value.  
-  Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
-
-- `player_volume_step_pct` - The allowed percentage range of the volume step value (1-100).  The [`player_volume_step_pct` slot list](#slot-list-player_volume_step_pct) contains the allowed ranges.  
-  Example: `{value=5, text=5}`
 
 __How it Works__  
 This intent calls the [Volume Set Step Level](./Media-Player-Service-Enhancements#volume-set-step-level) service.
@@ -1085,6 +1073,19 @@ __Sentence Definitions__
     - "spotify volume step level to 10 percent in the Office area"
     - "spotify volume step level to 10 percent in the Office"
 
+__Slot Parameters__  
+- `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#expansion-rule-on_spotifyplus_player_name) expansion rule was inferred, or if a default player name was implied.  
+  Example: `{value=Spotify Premium, text=Spotify Premium}`
+
+- `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#expansion-rule-in_spotifyplus_player_area) expansion rule was inferred.  
+  Example: `{value=Living Room, text=Living Room}`
+
+- `target_player` - The media player that was resolved from the specified name / area / default player value.  
+  Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
+
+- `player_volume_step_pct` - The allowed percentage range of the volume step value (1-100).  The [`player_volume_step_pct` slot list](#slot-list-player_volume_step_pct) contains the allowed ranges.  
+  Example: `{value=5, text=5}`
+
 __Responses__
   - `default_no_player` "Okay, Spotify volume step level is \"{{ slots.player_volume_step_pct.text }}%\" for default player \"{{ slots.target_player.text }}\"."
   
@@ -1097,16 +1098,6 @@ _end of intent tpoic_
 
 ## SpotifyPlusVolumeUp
 Increase volume by the specified volume step level amount for the specified SpotifyPlus media player.
-
-__Slot Parameters__  
-- `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#expansion-rule-on_spotifyplus_player_name) expansion rule was inferred, or if a default player name was implied.  
-  Example: `{value=Spotify Premium, text=Spotify Premium}`
-
-- `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#expansion-rule-in_spotifyplus_player_area) expansion rule was inferred.  
-  Example: `{value=Living Room, text=Living Room}`
-
-- `target_player` - The media player that was resolved from the specified name / area / default player value.  
-  Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
 __How it Works__  
 This intent calls the HA media_player [Volume Up](https://www.home-assistant.io/integrations/media_player/#media-control-actions) service.
@@ -1149,6 +1140,16 @@ __Sentence Definitions__
     __Example Phrases - By Player Area__  
     - "spotify volume down in the Office area"
     - "spotify volume down in the Office"
+
+__Slot Parameters__  
+- `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#expansion-rule-on_spotifyplus_player_name) expansion rule was inferred, or if a default player name was implied.  
+  Example: `{value=Spotify Premium, text=Spotify Premium}`
+
+- `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#expansion-rule-in_spotifyplus_player_area) expansion rule was inferred.  
+  Example: `{value=Living Room, text=Living Room}`
+
+- `target_player` - The media player that was resolved from the specified name / area / default player value.  
+  Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
 __Responses__
   - `default_no_player` "Okay, Spotify volume level was increased for default player \"{{ slots.target_player.text }}\"."
