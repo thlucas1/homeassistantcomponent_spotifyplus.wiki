@@ -1164,17 +1164,13 @@ _end of intent tpoic_
 # Common Intent Responses
 The following responses are shared among all intent definitions.
 
-<br/>
-
-__Get Information Request Related Messages__  
+### Get Information Request Related Messages
 Messages that relate to media player information queries.
 
 - ### Response `get_info_artist_bio`
   "Artist bio for \"{{ slots.artist_title.text }}\" ... \n\n{{ slots.artist_bio.text | truncate(400, end=' ...') }}\n\n[more info at {{ slots.artist_url.text }}]({{ slots.artist_url.value }})"
 
-<br/>
-
-__Media Player Related Messages__  
+### Media Player Related Messages
 Messages that relate to media player selection.
 
 - ### Response `player_features_not_supported`
@@ -1198,9 +1194,7 @@ Messages that relate to media player selection.
 - ### Response `player_not_spotifyplus`
   Returned when the resolved media player is not a SpotifyPlus media player.  A SpotifyPlus media player instance is required in order to call the underlying service that processes the intended function.
 
-<br/>
-
-__Now Playing Information Related Messages__  
+### Now Playing Information Related Messages
 Messages that relate to media player now-playing information.
 
 - ### Response `nowplaying_info_audiobook`
@@ -1227,9 +1221,7 @@ Messages that relate to media player now-playing information.
 - ### Response `nowplaying_no_media_track`
   Returned when the resolved media player is currently not playing media that contains Track information.
 
-<br/>
-
-__General Spotify Information Related Messages__  
+### General Spotify Information Related Messages
 Messages that relate to processing Spotify requests.
 
 - ### Response `spotify_no_artist_info`
