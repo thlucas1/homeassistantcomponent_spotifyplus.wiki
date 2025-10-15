@@ -14,7 +14,7 @@ Use the following index to get you where you want to be.
 The following voice assist intents are provided by this integration.
 
 * [SpotifyPlusArtistInfoBio](#spotifyplusartistinfobio)
-* [SpotifyPlusNowPlayingInfoAudiobookChapter](#spotifyplusnowplayinginfoaudiobookchapter)
+* [SpotifyPlusNowPlayingInfoAudiobook](#spotifyplusnowplayinginfoaudiobook)
 * [SpotifyPlusNowPlayingInfoTrackArtist](#spotifyplusnowplayinginfotrackartist)
 * [SpotifyPlusPlayerMediaPause](#spotifyplusplayermediapause)
 * [SpotifyPlusPlayerMediaResume](#spotifyplusplayermediaresume)
@@ -101,7 +101,7 @@ __Responses__
 _end of intent tpoic_
 
 
-## SpotifyPlusNowPlayingInfoAudiobookChapter
+## SpotifyPlusNowPlayingInfoAudiobook
 Queries Spotify information for the currently playing audiobook chapter.  
 
 __Slot Parameters__  
