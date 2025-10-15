@@ -102,7 +102,7 @@ _end of intent tpoic_
 
 
 ## SpotifyPlusNowPlayingInfoAudiobook
-Queries Spotify information for the currently playing audiobook chapter.  
+Gets Spotify information for the currently playing audiobook chapter.  
 
 __Slot Parameters__  
 - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#expansion-rule-on_spotifyplus_player_name) expansion rule was inferred, or if a default player name was implied.  
@@ -167,7 +167,7 @@ _end of intent tpoic_
 
 
 ## SpotifyPlusNowPlayingInfoArtistBio
-Queries Spotify artist bio information for the currently playing track.  
+Gets Spotify artist bio information for the currently playing track.  
 Up to 400 characters of information are returned (if bio was found).
 
 __Slot Parameters__  
