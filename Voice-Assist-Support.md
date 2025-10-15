@@ -14,6 +14,7 @@ Use the following index to get you where you want to be.
 The following voice assist intents are provided by this integration.
 
 * [SpotifyPlusArtistInfoBio](#spotifyplusartistinfobio)
+* [SpotifyPlusNowPlayingInfoAudiobookChapter](#spotifyplusnowplayinginfoaudiobookchapter)
 * [SpotifyPlusNowPlayingInfoTrackArtist](#spotifyplusnowplayinginfotrackartist)
 * [SpotifyPlusPlayerMediaPause](#spotifyplusplayermediapause)
 * [SpotifyPlusPlayerMediaResume](#spotifyplusplayermediaresume)
@@ -62,41 +63,105 @@ __How it Works__
 This intent calls the [Get Artist Info](./Services-Provided#get-artist-info) service to retrieve bio information about the currently playing track artist.
 
 __Sentence Definitions__
-  - `[get] spotify [nowplaying|now playing] artist (info|information|details|bio)`
+  - `[get] spotify artist (info|information|details|bio) [for|4] {artist_name}`
 
     Base sentence phrases for this intent.  
     This sentence is recognized when a name / area is NOT provided in the spoken command.  
     In this case, the first active SpotifyPlus media player is used.  
 
     __Example Phrases - Default Player__  
-    - "spotify nowplaying artist info"
-    - "spotify artist info"
-    - "get spotify artist info"
+    - "spotify artist info for Phil Wickam"
+    - "get spotify artist info for Phil Wickam"
 
-  - `[get] spotify [nowplaying|now playing] artist (info|information|details|bio) <on_spotifyplus_player_name>`
+  - `[get] spotify artist (info|information|details|bio) [for|4] {artist_name} <on_spotifyplus_player_name>`
 
     This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
     Supports the same base sentence phrases for this intent.  
 
     __Example Phrases - By Player Name__  
-    - "get spotify artist info on player spotify premium"
-    - "get spotify artist info on spotify premium player"
+    - "get spotify artist info for Phil Wickam on player spotify premium"
+    - "get spotify artist info for Phil Wickam on spotify premium player"
 
-  - `[get] spotify [nowplaying|now playing] artist (info|information|details|bio) <in_spotifyplus_player_area>`
+  - `[get] spotify artist (info|information|details|bio) [for|4] {artist_name} <in_spotifyplus_player_area>`
 
     This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
     Supports the same base sentence phrases for this intent.
 
     __Example Phrases - By Player Area__  
-    - "get spotify artist info in the Office area"
-    - "get spotify artist info in the Office"
+    - "get spotify artist info for Phil Wickam in the Office area"
+    - "get spotify artist info for Phil Wickam in the Office"
 
 __Responses__
   - `default` "Artist bio for \"{{ slots.artist_title.text }}\": \r\n\r\n {{ slots.artist_bio.text | truncate(400, end=' ...') }}"
 
-  - `nowplaying_no_media_artist` common message returned if media player is currently not playing media that contains Artist information.
+  - [`nowplaying_no_media_artist`](#response-spotify_no_artist_info) - if media player is not playing media that contains Artist information.
 
-  - `spotify_no_artist_info` common message returned if Spotify artist bio information was not found for the artist.
+  - [`spotify_no_artist_info`](#response-spotify_no_artist_info) - if Spotify artist bio information was not found for the artist.
+
+_end of intent tpoic_
+
+
+## SpotifyPlusNowPlayingInfoAudiobookChapter
+Queries Spotify information for the currently playing audiobook chapter.  
+
+__Slot Parameters__  
+- `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#expansion-rule-on_spotifyplus_player_name) expansion rule was inferred, or if a default player name was implied.  
+  Example: `{value=Spotify Premium, text=Spotify Premium}`
+
+- `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#expansion-rule-in_spotifyplus_player_area) expansion rule was inferred.  
+  Example: `{value=Living Room, text=Living Room}`
+
+- `target_player` - The media player that was resolved from the specified name / area / default player value.  
+  Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
+
+- `audiobook_title` - Audiobook title that was resolved for the currently playing audiobook. 
+  Example: `{text=The Elfstones of Shannara, value=spotify:show:74aydHJKgYz3AIq3jjBSv1}`
+
+- `author_title` - Author title that was resolved for the currently playing audiobook. 
+  Example: `{text=Terry Brooks, value=}`
+
+- `chapter_title` - Chapter title that was resolved for the currently playing audiobook. 
+  Example: `{text=Chapter 5, value=spotify:episode:3npL6aA9rshrP85Gl1EK1V}`
+
+__How it Works__  
+This intent queries exposed media player attributes that contain information about the currently playing audiobook.
+
+__Sentence Definitions__
+  - `[get] spotify [nowplaying|now playing] (audiobook|audio book|book) (info|information|details|bio)`
+
+    Base sentence phrases for this intent.  
+    This sentence is recognized when a name / area is NOT provided in the spoken command.  
+    In this case, the first active SpotifyPlus media player is used.  
+
+    __Example Phrases - Default Player__  
+    - "spotify nowplaying audiobook info"
+    - "spotify audiobook info"
+    - "get spotify audiobook info"
+
+  - `[get] spotify [nowplaying|now playing] (audiobook|audio book|book) (info|information|details|bio) <on_spotifyplus_player_name>`
+
+    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
+    Supports the same base sentence phrases for this intent.  
+
+    __Example Phrases - By Player Name__  
+    - "get spotify audiobook info on player spotify premium"
+    - "get spotify audiobook info on spotify premium player"
+
+  - `[get] spotify [nowplaying|now playing] (audiobook|audio book|book) (info|information|details|bio) <in_spotifyplus_player_area>`
+
+    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
+    Supports the same base sentence phrases for this intent.
+
+    __Example Phrases - By Player Area__  
+    - "get spotify audiobook info in the Office area"
+    - "get spotify audiobook info in the Office"
+
+__Responses__
+  - `default` "Artist bio for \"{{ slots.artist_title.text }}\": \r\n\r\n {{ slots.artist_bio.text | truncate(400, end=' ...') }}"
+
+  - [`nowplaying_no_media_audiobook`](#response-nowplaying_no_media_audiobook) - if media player is not playing media that contains Audiobook information.
+
+  - [`player_not_playing_media`](#response-player_not_playing_media) - if media player state is not one of the following: `playing`, `paused`.
 
 _end of intent tpoic_
 
@@ -118,13 +183,11 @@ __Slot Parameters__
 - `artist_bio` - Artist bio information that was resolved from the currently playing media.  Only returned if artist bio information could be found.  
   Example: `{text=Phil Wickham is a GRAMMY nominated artist ... value=}`
 
-- `artist_title` - Artist title that was resolved for the specified artist name.  
+- `artist_title` - Artist title that was resolved for the currently playing track.  
   Example: `{text=Phil Wickham, value=5d1JhBfyb58upMXCZOdbQu}`
 
 __How it Works__  
 This intent calls the [Get Artist Info](./Services-Provided#get-artist-info) service to retrieve bio information about the currently playing track artist.
-
-A [`player_not_playing_media`](#response-player_not_playing_media) response is returned if the resolved media player state is not one of the following: `playing`, `paused`.
 
 __Sentence Definitions__
   - `[get] spotify [nowplaying|now playing] artist (info|information|details|bio)`
@@ -159,9 +222,11 @@ __Sentence Definitions__
 __Responses__
   - `default` "Artist bio for \"{{ slots.artist_title.text }}\": \r\n\r\n {{ slots.artist_bio.text | truncate(400, end=' ...') }}"
 
-  - `nowplaying_no_media_artist` common message returned if media player is currently not playing media that contains Artist information.
+  - [`nowplaying_no_media_artist`](#response-spotify_no_artist_info) - if media player is not playing media that contains Artist information.
 
-  - `spotify_no_artist_info` common message returned if Spotify artist bio information was not found for the artist.
+  - [`player_not_playing_media`](#response-player_not_playing_media) - if media player state is not one of the following: `playing`, `paused`.
+
+  - [`spotify_no_artist_info`](#response-spotify_no_artist_info) - if Spotify artist bio information was not found for the artist.
 
 _end of intent tpoic_
 
@@ -184,8 +249,6 @@ __Slot Parameters__
 
 __How it Works__  
 This intent calls the [Player Media Pause](./Services-Provided#player-media-pause) service.
-
-A [`player_not_playing_media`](#response-player_not_playing_media) response is returned if the resolved media player state is not one of the following: `playing`.
 
 __Sentence Definitions__
   - `spotify (pause|stop) [[<the>] (track|song)]`
@@ -226,8 +289,12 @@ __Sentence Definitions__
 
 __Responses__
   - `default_no_player` "Okay, Spotify paused the track on default player \"{{ slots.target_player.text }}\"."
+  
   - `default_by_name` "Okay, Spotify paused the track on named player \"{{ slots.target_player.text }}\"."
+  
   - `default_by_area` "Okay, Spotify paused the track in the \"{{ slots.target_player.text }}\" area."
+
+  - [`player_not_playing_media`](#response-player_not_playing_media) - if media player state is not one of the following: `playing`.
 
 _end of intent tpoic_
 
@@ -250,8 +317,6 @@ __Slot Parameters__
 
 __How it Works__  
 This intent calls the [Player Media Resume](./Services-Provided#player-media-resume) service.
-
-A [`player_not_playing_media`](#response-player_not_playing_media) response is returned if the resolved media player state is not one of the following: `paused`, `off`, `on`, `idle`, `unknown`.
 
 __Sentence Definitions__
   - `spotify (resume|start) [[<the>] (play[er]|track|song)]`
@@ -292,8 +357,12 @@ __Sentence Definitions__
 
 __Responses__
   - `default_no_player` "Okay, Spotify resumed play on default player \"{{ slots.target_player.text }}\"."
+
   - `default_by_name` "Okay, Spotify resumed play on named player \"{{ slots.target_player.text }}\"."
+
   - `default_by_area` "Okay, Spotify resumed play in the \"{{ slots.target_player.text }}\" area."
+
+  - [`player_not_playing_media`](#response-player_not_playing_media) - if media player state is not one of the following: `paused`, `off`, `on`, `idle`, `unknown`.
 
 _end of intent tpoic_
 
@@ -316,8 +385,6 @@ __Slot Parameters__
 
 __How it Works__  
 This intent calls the [Player Media Skip Next](./Services-Provided#player-media-skip-next) service.
-
-A [`player_not_playing_media`](#response-player_not_playing_media) response is returned if the resolved media player state is not one of the following: `playing`, `paused`.
 
 __Sentence Definitions__
   - `spotify ([play] [<the>] next|skip|skip (to|2) [<the>] next) (track|song)`
@@ -359,8 +426,12 @@ __Sentence Definitions__
 
 __Responses__
   - `default_no_player` "Okay, Spotify skipped to next track on default player \"{{ slots.target_player.text }}\"."
+  
   - `default_by_name` "Okay, Spotify skipped to next track on named player \"{{ slots.target_player.text }}\"."
+  
   - `default_by_area` "Okay, Spotify skipped to next track in the \"{{ slots.target_player.text }}\" area."
+
+  - [`player_not_playing_media`](#response-player_not_playing_media) - if media player state is not one of the following: `playing`, `paused`.
 
 _end of intent tpoic_
 
@@ -383,8 +454,6 @@ __Slot Parameters__
 
 __How it Works__  
 This intent calls the [Player Media Skip Previous](./Services-Provided#player-media-skip-previous) service.
-
-A [`player_not_playing_media`](#response-player_not_playing_media) response is returned if the resolved media player state is not one of the following: `playing`, `paused`.
 
 __Sentence Definitions__
   - `spotify ([play] [<the>] previous|skip|skip (to|2) [<the>] previous) (track|song)`
@@ -424,8 +493,12 @@ __Sentence Definitions__
 
 __Responses__
   - `default_no_player` "Okay, Spotify skipped to previous track on default player \"{{ slots.target_player.text }}\"."
+  
   - `default_by_name` "Okay, Spotify skipped to previous track on named player \"{{ slots.target_player.text }}\"."
+  
   - `default_by_area` "Okay, Spotify skipped to previous track in the \"{{ slots.target_player.text }}\" area."
+
+  - [`player_not_playing_media`](#response-player_not_playing_media) - if media player state is not one of the following: `playing`, `paused`.
 
 _end of intent tpoic_
 
@@ -448,8 +521,6 @@ __Slot Parameters__
 
 __How it Works__  
 This intent calls the [Player Media Seek](./Services-Provided#player-media-seek) service with a position value of zero to restart the track.
-
-A [`player_not_playing_media`](#response-player_not_playing_media) response is returned if the resolved media player state is not one of the following: `playing`, `paused`.
 
 __Sentence Definitions__
   - `spotify (restart|skip (to|2) [<the>] start of [<the>]) (track|song)`
@@ -484,8 +555,12 @@ __Sentence Definitions__
 
 __Responses__
   - `default_no_player` "Okay, Spotify restarted the track on default player \"{{ slots.target_player.text }}\"."
+  
   - `default_by_name` "Okay, Spotify restarted the track on named player \"{{ slots.target_player.text }}\"."
+  
   - `default_by_area` "Okay, Spotify restarted the track in the \"{{ slots.target_player.text }}\" area."
+
+  - [`player_not_playing_media`](#response-player_not_playing_media) - if media player state is not one of the following: `playing`, `paused`.
 
 _end of intent tpoic_
 
@@ -511,8 +586,6 @@ __Slot Parameters__
 
 __How it Works__  
 This intent calls the [Player Set Repeat Mode](./Services-Provided#player-set-repeat-mode) service.
-
-A [`player_not_playing_media`](#response-player_not_playing_media) response is returned if the resolved media player state is not one of the following: `playing`, `paused`.
 
 __Sentence Definitions__
   - `spotify repeat [mode] {player_repeat_mode}`
@@ -553,8 +626,12 @@ __Sentence Definitions__
 
 __Responses__
   - `default_by_name` "Okay, Spotify repeat mode is \"{{ slots.player_repeat_mode.text }}\" for named player \"{{ slots.target_player.text }}\"."
+  
   - `default_by_area` "Okay, Spotify repeat mode is \"{{ slots.player_repeat_mode.text }}\" in the \"{{ slots.target_player.text }}\" area."
+  
   - `default_no_player` "Okay, Spotify repeat mode is \"{{ slots.player_repeat_mode.text }}\" for default player \"{{ slots.target_player.text }}\"."
+
+  - [`player_not_playing_media`](#response-player_not_playing_media) - if media player state is not one of the following: `playing`, `paused`.
 
 _end of intent tpoic_
 
@@ -580,8 +657,6 @@ __Slot Parameters__
 
 __How it Works__  
 This intent calls the [Player Set Shuffle Mode](./Services-Provided#player-set-shuffle-mode) service.
-
-A [`player_not_playing_media`](#response-player_not_playing_media) response is returned if the resolved media player state is not one of the following: `playing`, `paused`.
 
 __Sentence Definitions__
   - `spotify shuffle [mode] {player_shuffle_mode}`
@@ -618,8 +693,12 @@ __Sentence Definitions__
 
 __Responses__
   - `default_no_player` "Okay, Spotify shuffle mode is \"{{ slots.player_shuffle_mode.text }}\" for default player \"{{ slots.target_player.text }}\"."
+  
   - `default_by_name` "Okay, Spotify shuffle mode is \"{{ slots.player_shuffle_mode.text }}\" for named player \"{{ slots.target_player.text }}\"."
+  
   - `default_by_area` "Okay, Spotify shuffle mode is \"{{ slots.player_shuffle_mode.text }}\" in the \"{{ slots.target_player.text }}\" area."
+
+  - [`player_not_playing_media`](#response-player_not_playing_media) - if media player state is not one of the following: `playing`, `paused`.
 
 _end of intent tpoic_
 
@@ -680,7 +759,9 @@ __Sentence Definitions__
 
 __Responses__
   - `default_no_player` "Okay, Spotify volume level set to \"{{ slots.player_volume_level_pct.text }}\" for default player \"{{ slots.target_player.text }}\"."
+  
   - `default_by_name` "Okay, Spotify volume level set to \"{{ slots.player_volume_level_pct.text }}\" for named player \"{{ slots.target_player.text }}\"."
+  
   - `default_by_area` "Okay, Spotify volume level set to \"{{ slots.player_volume_level_pct.text }}\" in the \"{{ slots.target_player.text }}\" area."
 
 _end of intent tpoic_
@@ -743,7 +824,9 @@ __Sentence Definitions__
 
 __Responses__
   - `default_no_player` "Okay, Spotify volume level was decreased for default player \"{{ slots.target_player.text }}\"."
+  
   - `default_by_name` "Okay, Spotify volume level was decreased for named player \"{{ slots.target_player.text }}\"."
+  
   - `default_by_area` "Okay, Spotify volume level was decreased in the \"{{ slots.target_player.text }}\" area."
 
 _end of intent tpoic_
@@ -805,7 +888,9 @@ __Sentence Definitions__
 
 __Responses__
   - `default_no_player` "Okay, Spotify volume was restored for default player \"{{ slots.target_player.text }}\"."
+  
   - `default_by_name` "Okay, Spotify volume was restored for named player \"{{ slots.target_player.text }}\"."
+  
   - `default_by_area` "Okay, Spotify volume was restored in the \"{{ slots.target_player.text }}\" area."
 
 _end of intent tpoic_
@@ -867,7 +952,9 @@ __Sentence Definitions__
 
 __Responses__
   - `default_no_player` "Okay, Spotify volume was muted for default player \"{{ slots.target_player.text }}\"."
+  
   - `default_by_name` "Okay, Spotify volume was muted for named player \"{{ slots.target_player.text }}\"."
+  
   - `default_by_area` "Okay, Spotify volume was muted in the \"{{ slots.target_player.text }}\" area."
 
 _end of intent tpoic_
@@ -925,7 +1012,9 @@ __Sentence Definitions__
 
 __Responses__
   - `default_no_player` "Okay, Spotify volume step level is \"{{ slots.player_volume_step_pct.text }}%\" for default player \"{{ slots.target_player.text }}\"."
+  
   - `default_by_name` "Okay, Spotify volume step level is \"{{ slots.player_volume_step_pct.text }}%\" for named player \"{{ slots.target_player.text }}\"."
+  
   - `default_by_area` "Okay, Spotify volume step level is \"{{ slots.player_volume_step_pct.text }}%\" in the \"{{ slots.target_player.text }}\" area."
 
 _end of intent tpoic_
@@ -988,7 +1077,9 @@ __Sentence Definitions__
 
 __Responses__
   - `default_no_player` "Okay, Spotify volume level was increased for default player \"{{ slots.target_player.text }}\"."
+  
   - `default_by_name` "Okay, Spotify volume level was increased for named player \"{{ slots.target_player.text }}\"."
+  
   - `default_by_area` "Okay, Spotify volume level was increased in the \"{{ slots.target_player.text }}\" area."
 
 _end of intent tpoic_
