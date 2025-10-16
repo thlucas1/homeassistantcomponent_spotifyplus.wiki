@@ -2318,6 +2318,14 @@ The following slot lists are shared among all intent definitions.
       to: 100
   ```
 
+- ### `playlist_name` Slot List
+  Contains the allowed playlist name values.  
+  This value is a wildcard, and can match on anything.
+  ```
+  playlist_name:
+    wildcard: true  # Wildcard lists can match any text.
+  ```
+
 
 # Common Intent Expansion Rules
 The following sentence expansion rules are shared among all intent definitions.
