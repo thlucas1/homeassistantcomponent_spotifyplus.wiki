@@ -19,6 +19,8 @@ The following voice assist intents are provided by this integration.
 * [SpotifyPlusFavoriteArtistRemove](#spotifyplusfavoriteartistremove)
 * [SpotifyPlusFavoriteAudiobookAdd](#spotifyplusfavoriteaudiobookadd)
 * [SpotifyPlusFavoriteAudiobookRemove](#spotifyplusfavoriteaudiobookremove)
+* [SpotifyPlusFavoritePodcastAdd](#spotifyplusfavoritepodcastadd)
+* [SpotifyPlusFavoritePodcastRemove](#spotifyplusfavoritepodcastremove)
 * [SpotifyPlusFavoriteTrackAdd](#spotifyplusfavoritetrackadd)
 * [SpotifyPlusFavoriteTrackRemove](#spotifyplusfavoritetrackremove)
 * [SpotifyPlusGetInfoArtistBio](#spotifyplusgetinfoartistbio)
