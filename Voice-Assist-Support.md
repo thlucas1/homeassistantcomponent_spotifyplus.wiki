@@ -13,10 +13,10 @@ Use the following index to get you where you want to be.
 # Intents Index
 The following voice assist intents are provided by this integration.
 
-* [SpotifyPlusFavotriteArtistAdd](#spotifyplusfavoriteartistadd)
-* [SpotifyPlusFavotriteArtistRemove](#spotifyplusfavoriteartistremove)
-* [SpotifyPlusFavotriteTrackAdd](#spotifyplusfavoritetrackadd)
-* [SpotifyPlusFavotriteTrackRemove](#spotifyplusfavoritetrackremove)
+* [SpotifyPlusFavoriteArtistAdd](#spotifyplusfavoriteartistadd)
+* [SpotifyPlusFavoriteArtistRemove](#spotifyplusfavoriteartistremove)
+* [SpotifyPlusFavoriteTrackAdd](#spotifyplusfavoritetrackadd)
+* [SpotifyPlusFavoriteTrackRemove](#spotifyplusfavoritetrackremove)
 * [SpotifyPlusGetInfoArtistBio](#spotifyplusgetinfoartistbio)
 * [SpotifyPlusNowPlayingInfoArtistBio](#spotifyplusnowplayinginfoartistbio)
 * [SpotifyPlusNowPlayingInfoAudiobook](#spotifyplusnowplayinginfoaudiobook)
@@ -39,7 +39,7 @@ The following voice assist intents are provided by this integration.
 _end of intents index_
 
 
-## SpotifyPlusFavotriteArtistAdd
+## SpotifyPlusFavoriteArtistAdd
 Adds the currently playing track artist to Spotify user artist favorites.
 
 __How it Works__  
@@ -101,7 +101,7 @@ __Responses__
 _end of intent topic_
 
 
-## SpotifyPlusFavotriteArtistRemove
+## SpotifyPlusFavoriteArtistRemove
 Removes the currently playing track artist from Spotify user artist favorites.
 
 __How it Works__  
@@ -163,7 +163,7 @@ __Responses__
 _end of intent topic_
 
 
-## SpotifyPlusFavotriteTrackAdd
+## SpotifyPlusFavoriteTrackAdd
 Adds the currently playing track to Spotify user track favorites.
 
 __How it Works__  
@@ -231,7 +231,7 @@ __Responses__
 _end of intent topic_
 
 
-## SpotifyPlusFavotriteTrackRemove
+## SpotifyPlusFavoriteTrackRemove
 Removes the currently playing track from Spotify user track favorites.
 
 __How it Works__  
