@@ -21,6 +21,8 @@ The following voice assist intents are provided by this integration.
 * [SpotifyPlusFavoriteAudiobookRemove](#spotifyplusfavoriteaudiobookremove)
 * [SpotifyPlusFavoritePodcastAdd](#spotifyplusfavoritepodcastadd)
 * [SpotifyPlusFavoritePodcastRemove](#spotifyplusfavoritepodcastremove)
+* [SpotifyPlusFavoritePodcastEpisodeAdd](#spotifyplusfavoritepodcastepisodeadd)
+* [SpotifyPlusFavoritePodcastEpisodeRemove](#spotifyplusfavoritepodcastepisoderemove)
 * [SpotifyPlusFavoriteTrackAdd](#spotifyplusfavoritetrackadd)
 * [SpotifyPlusFavoriteTrackRemove](#spotifyplusfavoritetrackremove)
 * [SpotifyPlusGetInfoArtistBio](#spotifyplusgetinfoartistbio)
@@ -547,6 +549,142 @@ __Slot Parameters__
 
   - `podcast_url` - External url that contains more information about the specified podcast show.  
     Example: `{text=Spotify, value=https://open.spotify.com/show/6kAsbP8pxwaU2kPibKTuHE}`
+
+__Responses__
+  - `default` - if operation was successful.  
+  Use slot keys to convey more details (see the YAML file for this intent for an example).
+
+  - [`nowplaying_no_media_podcast`](#nowplaying_no_media_podcast-response) - if media player is not playing media that contains podcast information.
+
+  - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`, `paused`.
+
+_end of intent topic_
+
+
+## SpotifyPlusFavoritePodcastEpisodeAdd
+Adds the currently playing podcast show episode to Spotify user podcast show episode favorites.
+
+__How it Works__  
+This intent calls the [Save Episode Favorites](./Services-Provided#save-episode-favorites) service to add the currently playing podcast show episode to the users' Spotify podcast show episode favorites.
+
+__Sentence Definitions__
+  - `add spotify (podcast|pod cast|show) episode [to|2] (favorite|favorites)`
+
+    Base sentence phrases for this intent.  
+    This sentence is recognized when a name / area is NOT provided in the spoken command.  
+    In this case, the first active SpotifyPlus media player is used.  
+
+    __Example Phrases - Default Player__  
+    - "add spotify podcast episode to favorites"
+    - "add spotify podcast episode favorite"
+
+  - `add spotify (podcast|pod cast|show) episode [to|2] (favorite|favorites) <on_spotifyplus_player_name>`
+
+    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
+    Supports the same base sentence phrases for this intent.  
+
+    __Example Phrases - By Player Name__  
+    - "add spotify podcast episode favorite on player spotify premium"
+    - "add spotify podcast episode favorite on spotify premium player"
+
+  - `add spotify (podcast|pod cast|show) episode [to|2] (favorite|favorites) <in_spotifyplus_player_area>`
+
+    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
+    Supports the same base sentence phrases for this intent.
+
+    __Example Phrases - By Player Area__  
+    - "add spotify podcast episode favorite in the Office area"
+    - "add spotify podcast episode favorite in the Office"
+
+__Slot Parameters__  
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
+    Example: `{value=Spotify Premium, text=Spotify Premium}`
+
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
+    Example: `{value=Living Room, text=Living Room}`
+
+  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
+    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
+
+  - `podcast_title` - Podcast show name and URI value.  
+    Example: `{text=Armchair Expert with Dax Shepard, value=spotify:show:6kAsbP8pxwaU2kPibKTuHE}`
+
+  - `podcast_url` - External url that contains more information about the specified podcast show.  
+    Example: `{text=Spotify, value=https://open.spotify.com/show/6kAsbP8pxwaU2kPibKTuHE}`
+
+  - `episode_title` - Podcast episode name and URI value. 
+    Example: `{text=Wyatt & Kurt Russell, value=spotify:episode:3F97boSWlXi8OzuhWClZHQ}`
+
+  - `episode_url` - External url that contains more information about the podcast episode.  
+    Example: `{text=Spotify, value=https://open.spotify.com/episode/3F97boSWlXi8OzuhWClZHQ}`
+
+__Responses__
+  - `default` - if operation was successful.  
+  Use slot keys to convey more details (see the YAML file for this intent for an example).
+
+  - [`nowplaying_no_media_podcast`](#nowplaying_no_media_podcast-response) - if media player is not playing media that contains podcast information.
+
+  - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`, `paused`.
+
+_end of intent topic_
+
+
+## SpotifyPlusFavoritePodcastEpisodeRemove
+Removes the currently playing podcast show episode from Spotify user podcast show episode favorites.
+
+__How it Works__  
+This intent calls the [Remove Episode Favorites](./Services-Provided#remove-episoew-favorites) service to remove the currently playing podcast show episode from the users' Spotify podcast show episode favorites.
+
+__Sentence Definitions__
+  - `remove spotify (podcast|pod cast|show) episode [from] (favorite|favorites)`
+
+    Base sentence phrases for this intent.  
+    This sentence is recognized when a name / area is NOT provided in the spoken command.  
+    In this case, the first active SpotifyPlus media player is used.  
+
+    __Example Phrases - Default Player__  
+    - "remove spotify podcast episode from favorites"
+    - "remove spotify podcast episode favorite"
+
+  - `remove spotify (podcast|pod cast|show) episode [from] (favorite|favorites) <on_spotifyplus_player_name>`
+
+    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
+    Supports the same base sentence phrases for this intent.  
+
+    __Example Phrases - By Player Name__  
+    - "remove spotify podcast episode favorite on player spotify premium"
+    - "remove spotify podcast episode favorite on spotify premium player"
+
+  - `remove spotify (podcast|pod cast|show) episode [from] (favorite|favorites) <in_spotifyplus_player_area>`
+
+    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
+    Supports the same base sentence phrases for this intent.
+
+    __Example Phrases - By Player Area__  
+    - "remove spotify podcast episode favorite in the Office area"
+    - "remove spotify podcast episode favorite in the Office"
+
+__Slot Parameters__  
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
+    Example: `{value=Spotify Premium, text=Spotify Premium}`
+
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
+    Example: `{value=Living Room, text=Living Room}`
+
+  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
+    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
+
+  - `podcast_title` - Podcast show name and URI value.  
+    Example: `{text=Armchair Expert with Dax Shepard, value=spotify:show:6kAsbP8pxwaU2kPibKTuHE}`
+
+  - `podcast_url` - External url that contains more information about the specified podcast show.  
+    Example: `{text=Spotify, value=https://open.spotify.com/show/6kAsbP8pxwaU2kPibKTuHE}`
+
+  - `episode_title` - Podcast episode name and URI value. 
+    Example: `{text=Wyatt & Kurt Russell, value=spotify:episode:3F97boSWlXi8OzuhWClZHQ}`
+
+  - `episode_url` - External url that contains more information about the podcast episode.  
+    Example: `{text=Spotify, value=https://open.spotify.com/episode/3F97boSWlXi8OzuhWClZHQ}`
 
 __Responses__
   - `default` - if operation was successful.  
