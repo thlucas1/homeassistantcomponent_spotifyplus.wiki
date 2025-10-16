@@ -490,6 +490,9 @@ __Slot Parameters__
   - `playlist_url` - External url that contains more information about the playlist.  
     Example: `{???}`
 
+  - `public` - True if playlist will be included in user's public playlists, false to remain private.  
+    Example: `{???}`
+
 __Responses__
   - `default` - if operation was successful.  
   Use slot keys to convey more details (see the YAML file for this intent for an example).
