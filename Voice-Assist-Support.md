@@ -1501,22 +1501,20 @@ _end of intent topic_
 
 
 # Common Intent Responses
-The following responses are shared among all intent definitions.
+The following responses are shared among all intent definitions.  
 
-### Favorites Management Related Messages
-Messages that relate to user favorite requests.
-
-- ### `favorite_track_add` Response
-  "Added track \"{{ slots.track_title.text }}\", by artist \"{{ slots.artist_title.text }}\" to Spotify user favorites."
+These definitions can be found in the `spotifyplus_common_<lang>.yaml` file, where `<lang>` is the language code (e.g. `en` for English, etc).
 
 ### Get Information Request Related Messages
-Messages that relate to media player information queries.
+Messages that relate to media player information queries.  
+Use slot keys of the calling intent to convey details in the response (see the common YAML file for an example).
 
 - ### `get_info_artist_bio` Response
-  "Artist bio for \"{{ slots.artist_title.text }}\" ... \n\n{{ slots.artist_bio.text | truncate(400, end=' ...') }}\n\n[more info at {{ slots.artist_url.text }}]({{ slots.artist_url.value }})"
+  Returned when artist bio information was retrieved successfully.  
 
 ### Media Player Related Messages
-Messages that relate to media player selection.
+Messages that relate to media player selection.  
+Use slot keys of the calling intent to convey details in the response (see the common YAML file for an example).
 
 - ### `player_features_not_supported` Response
   Returned when the resolved media player does not support the feature the intent is requesting.  
@@ -1540,16 +1538,17 @@ Messages that relate to media player selection.
   Returned when the resolved media player is not a SpotifyPlus media player.  A SpotifyPlus media player instance is required in order to call the underlying service that processes the intended function.
 
 ### Now Playing Information Related Messages
-Messages that relate to media player now-playing information.
+Messages that relate to media player now-playing information.  
+Use slot keys of the calling intent to convey details in the response (see the common YAML file for an example).
 
 - ### `nowplaying_info_audiobook` Response
-  "Media player is playing \"{{ slots.chapter_title.text }}\", from audiobook \"{{ slots.audiobook_title.text }}\", by author \"{{ slots.author_title.text }}\".\n\n[more info at {{ slots.audiobook_url.text }}]({{ slots.audiobook_url.value }})"
+  Returned when now-playing audiobook information was retrieved successfully.  
 
 - ### `nowplaying_info_podcast` Response
-  "Media player is playing episode \"{{ slots.episode_title.text }}\", from podcast \"{{ slots.podcast_title.text }}\".\n\n[more info at {{ slots.episode_url.text }}]({{ slots.episode_url.value }})"
+  Returned when now-playing podcast information was retrieved successfully.  
 
 - ### `nowplaying_info_track` Response
-  "Media player is playing track \"{{ slots.track_title.text }}\", from album \"{{ slots.album_title.text }}\", by artist \"{{ slots.artist_title.text }}\".\n\n[more info at {{ slots.album_url.text }}]({{ slots.album_url.value }})"
+  Returned when now-playing track information was retrieved successfully.  
 
 - ### `nowplaying_no_media_album` Response
   Returned when the resolved media player is currently not playing media that contains Track Album information.
@@ -1559,6 +1558,9 @@ Messages that relate to media player now-playing information.
 
 - ### `nowplaying_no_media_audiobook` Response
   Returned when the resolved media player is currently not playing media that contains Audiobook information.
+
+- ### `nowplaying_no_media_episode` Response
+  Returned when the resolved media player is currently not playing media that contains Episode information.
 
 - ### `nowplaying_no_media_playlist` Response
   Returned when the resolved media player is currently not playing media that contains Playlist information.
@@ -1570,7 +1572,8 @@ Messages that relate to media player now-playing information.
   Returned when the resolved media player is currently not playing media that contains Track information.
 
 ### General Spotify Information Related Messages
-Messages that relate to processing Spotify requests.
+Messages that relate to processing Spotify requests.  
+Use slot keys of the calling intent to convey details in the response (see the common YAML file for an example).
 
 - ### `spotify_no_artist_info` Response
   Returned when Artist information could not be found for the specified criteria.  
