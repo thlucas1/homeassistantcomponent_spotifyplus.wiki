@@ -58,7 +58,7 @@ __Sentence Definitions__
 
     Base sentence phrases for this intent.  
     This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the first active SpotifyPlus media player is used.  
+    In this case, the default SpotifyPlus media player is used.  
 
     __Example Phrases - Default Player__  
     - "add spotify album to favorites"
@@ -123,7 +123,7 @@ __Sentence Definitions__
 
     Base sentence phrases for this intent.  
     This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the first active SpotifyPlus media player is used.  
+    In this case, the default SpotifyPlus media player is used.  
 
     __Example Phrases - Default Player__  
     - "remove spotify album from favorites"
@@ -188,7 +188,7 @@ __Sentence Definitions__
 
     Base sentence phrases for this intent.  
     This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the first active SpotifyPlus media player is used.  
+    In this case, the default SpotifyPlus media player is used.  
 
     __Example Phrases - Default Player__  
     - "add spotify artist to favorites"
@@ -250,7 +250,7 @@ __Sentence Definitions__
 
     Base sentence phrases for this intent.  
     This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the first active SpotifyPlus media player is used.  
+    In this case, the default SpotifyPlus media player is used.  
 
     __Example Phrases - Default Player__  
     - "remove spotify artist from favorites"
@@ -312,7 +312,7 @@ __Sentence Definitions__
 
     Base sentence phrases for this intent.  
     This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the first active SpotifyPlus media player is used.  
+    In this case, the default SpotifyPlus media player is used.  
 
     __Example Phrases - Default Player__  
     - "add spotify audiobook to favorites"
@@ -380,7 +380,7 @@ __Sentence Definitions__
 
     Base sentence phrases for this intent.  
     This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the first active SpotifyPlus media player is used.  
+    In this case, the default SpotifyPlus media player is used.  
 
     __Example Phrases - Default Player__  
     - "remove spotify audiobook from favorites"
@@ -448,7 +448,7 @@ __Sentence Definitions__
 
     Base sentence phrases for this intent.  
     This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the first active SpotifyPlus media player is used.  
+    In this case, the default SpotifyPlus media player is used.  
 
     __Example Phrases - Default Player__  
     - "add spotify podcast to favorites"
@@ -510,7 +510,7 @@ __Sentence Definitions__
 
     Base sentence phrases for this intent.  
     This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the first active SpotifyPlus media player is used.  
+    In this case, the default SpotifyPlus media player is used.  
 
     __Example Phrases - Default Player__  
     - "remove spotify podcast from favorites"
@@ -572,7 +572,7 @@ __Sentence Definitions__
 
     Base sentence phrases for this intent.  
     This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the first active SpotifyPlus media player is used.  
+    In this case, the default SpotifyPlus media player is used.  
 
     __Example Phrases - Default Player__  
     - "add spotify podcast episode to favorites"
@@ -640,7 +640,7 @@ __Sentence Definitions__
 
     Base sentence phrases for this intent.  
     This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the first active SpotifyPlus media player is used.  
+    In this case, the default SpotifyPlus media player is used.  
 
     __Example Phrases - Default Player__  
     - "remove spotify podcast episode from favorites"
@@ -708,7 +708,7 @@ __Sentence Definitions__
 
     Base sentence phrases for this intent.  
     This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the first active SpotifyPlus media player is used.  
+    In this case, the default SpotifyPlus media player is used.  
 
     __Example Phrases - Default Player__  
     - "add spotify track to favorites"
@@ -776,7 +776,7 @@ __Sentence Definitions__
 
     Base sentence phrases for this intent.  
     This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the first active SpotifyPlus media player is used.  
+    In this case, the default SpotifyPlus media player is used.  
 
     __Example Phrases - Default Player__  
     - "remove spotify track from favorites"
@@ -846,7 +846,7 @@ __Sentence Definitions__
 
     Base sentence phrases for this intent.  
     This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the first active SpotifyPlus media player is used.  
+    In this case, the default SpotifyPlus media player is used.  
 
     __Example Phrases - Default Player__  
     - "spotify artist info for Phil Wickham"
@@ -917,7 +917,7 @@ __Sentence Definitions__
 
     Base sentence phrases for this intent.  
     This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the first active SpotifyPlus media player is used.  
+    In this case, the default SpotifyPlus media player is used.  
 
     __Example Phrases - Default Player__  
     - "spotify nowplaying artist info"
@@ -984,7 +984,7 @@ __Sentence Definitions__
 
     Base sentence phrases for this intent.  
     This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the first active SpotifyPlus media player is used.  
+    In this case, the default SpotifyPlus media player is used.  
 
     __Example Phrases - Default Player__  
     - "spotify nowplaying audiobook info"
@@ -1052,7 +1052,7 @@ __Sentence Definitions__
 
     Base sentence phrases for this intent.  
     This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the first active SpotifyPlus media player is used.  
+    In this case, the default SpotifyPlus media player is used.  
 
     __Example Phrases - Default Player__  
     - "spotify nowplaying podcast info"
@@ -1120,7 +1120,7 @@ __Sentence Definitions__
 
     Base sentence phrases for this intent.  
     This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the first active SpotifyPlus media player is used.  
+    In this case, the default SpotifyPlus media player is used.  
 
     __Example Phrases - Default Player__  
     - "spotify nowplaying track info"
@@ -1194,7 +1194,7 @@ __Sentence Definitions__
 
     Base sentence phrases for this intent.  
     This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the first active SpotifyPlus media player is used.  
+    In this case, the default SpotifyPlus media player is used.  
 
     __Example Phrases - Default Player__  
     - "spotify pause"
@@ -1262,7 +1262,7 @@ __Sentence Definitions__
 
     Base sentence phrases for this intent.  
     This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the first active SpotifyPlus media player is used.  
+    In this case, the default SpotifyPlus media player is used.  
 
     __Example Phrases - Default Player__  
     - "spotify resume"
@@ -1330,7 +1330,7 @@ __Sentence Definitions__
 
     Base sentence phrases for this intent.  
     This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the first active SpotifyPlus media player is used.  
+    In this case, the default SpotifyPlus media player is used.  
 
     __Example Phrases - Default Player__  
     - "spotify next track"
@@ -1399,7 +1399,7 @@ __Sentence Definitions__
 
     Base sentence phrases for this intent.  
     This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the first active SpotifyPlus media player is used.  
+    In this case, the default SpotifyPlus media player is used.  
 
     __Example Phrases - Default Player__  
     - "spotify previous track"
@@ -1466,7 +1466,7 @@ __Sentence Definitions__
 
     Base sentence phrases for this intent.  
     This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the first active SpotifyPlus media player is used.  
+    In this case, the default SpotifyPlus media player is used.  
 
     __Example Phrases - Default Player__  
     - "spotify restart track"
@@ -1528,7 +1528,7 @@ __Sentence Definitions__
 
     Base sentence phrases for this intent.  
     This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the first active SpotifyPlus media player is used.  
+    In this case, the default SpotifyPlus media player is used.  
 
     __Example Phrases - Default Player__  
     - "spotify repeat on"
@@ -1599,7 +1599,7 @@ __Sentence Definitions__
 
     Base sentence phrases for this intent.  
     This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the first active SpotifyPlus media player is used.  
+    In this case, the default SpotifyPlus media player is used.  
 
     __Example Phrases - Default Player__  
     - "spotify shuffle mode on"
@@ -1666,7 +1666,7 @@ __Sentence Definitions__
 
     Base sentence phrases for this intent.  
     This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the first active SpotifyPlus media player is used.  
+    In this case, the default SpotifyPlus media player is used.  
 
     __Example Phrases - Default Player__  
     - "spotify volume level to 10 percent"
@@ -1731,7 +1731,7 @@ __Sentence Definitions__
 
     Base sentence phrases for this intent.  
     This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the first active SpotifyPlus media player is used.  
+    In this case, the default SpotifyPlus media player is used.  
 
     __Example Phrases - Default Player__  
     - "spotify player volume level down"
@@ -1796,7 +1796,7 @@ __Sentence Definitions__
 
     Base sentence phrases for this intent.  
     This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the first active SpotifyPlus media player is used.  
+    In this case, the default SpotifyPlus media player is used.  
 
     __Example Phrases - Default Player__  
     - "spotify unmute player volume level"
@@ -1860,7 +1860,7 @@ __Sentence Definitions__
 
     Base sentence phrases for this intent.  
     This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the first active SpotifyPlus media player is used.  
+    In this case, the default SpotifyPlus media player is used.  
 
     __Example Phrases - Default Player__  
     - "spotify mute player volume level"
@@ -1923,7 +1923,7 @@ __Sentence Definitions__
 
     Base sentence phrases for this intent.  
     This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the first active SpotifyPlus media player is used.  
+    In this case, the default SpotifyPlus media player is used.  
 
     __Example Phrases - Default Player__  
     - "spotify volume step level to 10 percent"
@@ -1984,7 +1984,7 @@ __Sentence Definitions__
 
     Base sentence phrases for this intent.  
     This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the first active SpotifyPlus media player is used.  
+    In this case, the default SpotifyPlus media player is used.  
 
     __Example Phrases - Default Player__  
     - "spotify player volume level up"
