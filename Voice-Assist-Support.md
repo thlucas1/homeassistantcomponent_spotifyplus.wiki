@@ -13,6 +13,8 @@ Use the following index to get you where you want to be.
 # Intents Index
 The following voice assist intents are provided by this integration.
 
+* [SpotifyPlusFavotriteArtistAdd](#spotifyplusfavoriteartistadd)
+* [SpotifyPlusFavotriteArtistRemove](#spotifyplusfavoriteartistremove)
 * [SpotifyPlusFavotriteTrackAdd](#spotifyplusfavoritetrackadd)
 * [SpotifyPlusFavotriteTrackRemove](#spotifyplusfavoritetrackremove)
 * [SpotifyPlusGetInfoArtistBio](#spotifyplusgetinfoartistbio)
@@ -37,11 +39,135 @@ The following voice assist intents are provided by this integration.
 _end of intents index_
 
 
+## SpotifyPlusFavotriteArtistAdd
+Adds the currently playing track artist to Spotify user artist favorites.
+
+__How it Works__  
+This intent calls the [Follow Artists](./Services-Provided#follow-artists) service to add the currently playing track artist to the users' Spotify artist favorites.
+
+__Sentence Definitions__
+  - `add spotify artist [to|2] (favorite|favorites)`
+
+    Base sentence phrases for this intent.  
+    This sentence is recognized when a name / area is NOT provided in the spoken command.  
+    In this case, the first active SpotifyPlus media player is used.  
+
+    __Example Phrases - Default Player__  
+    - "add spotify artist to favorites"
+    - "add spotify artist favorite"
+
+  - `add spotify artist [to|2] (favorite|favorites) <on_spotifyplus_player_name>`
+
+    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
+    Supports the same base sentence phrases for this intent.  
+
+    __Example Phrases - By Player Name__  
+    - "add spotify artist favorite on player spotify premium"
+    - "add spotify artist favorite on spotify premium player"
+
+  - `add spotify artist [to|2] (favorite|favorites) <in_spotifyplus_player_area>`
+
+    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
+    Supports the same base sentence phrases for this intent.
+
+    __Example Phrases - By Player Area__  
+    - "add spotify artist favorite in the Office area"
+    - "add spotify artist favorite in the Office"
+
+__Slot Parameters__  
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
+    Example: `{value=Spotify Premium, text=Spotify Premium}`
+
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
+    Example: `{value=Living Room, text=Living Room}`
+
+  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
+    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
+
+  - `artist_title` - Artist name and URI value.  
+    Example: `{text=Seventh Day Slumber, value=spotify:artist:6kFLnclYFc3gzpNt13wim5}`
+
+  - `artist_url` - External url that contains more information about the artist.  
+    Example: `{text=Spotify, value=https://open.spotify.com/artist/6kFLnclYFc3gzpNt13wim5}`
+
+__Responses__
+  - `default` - if operation was successful.  
+  Use slot keys to convey more details (see the YAML file for this intent for an example).
+
+  - [`nowplaying_no_media_track`](#nowplaying_no_media_track-response) - if media player is not playing media that contains track information.
+
+  - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`, `paused`.
+
+_end of intent topic_
+
+
+## SpotifyPlusFavotriteArtistRemove
+Removes the currently playing track artist from Spotify user artist favorites.
+
+__How it Works__  
+This intent calls the [Unfollow Artists](./Services-Provided#unfollow-artists) service to remove the currently playing track artist from the users' Spotify artist favorites.
+
+__Sentence Definitions__
+  - `remove spotify artist [from] (favorite|favorites)`
+
+    Base sentence phrases for this intent.  
+    This sentence is recognized when a name / area is NOT provided in the spoken command.  
+    In this case, the first active SpotifyPlus media player is used.  
+
+    __Example Phrases - Default Player__  
+    - "remove spotify artist from favorites"
+    - "remove spotify artist favorite"
+
+  - `remove spotify artist [from] (favorite|favorites) <on_spotifyplus_player_name>`
+
+    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
+    Supports the same base sentence phrases for this intent.  
+
+    __Example Phrases - By Player Name__  
+    - "remove spotify artist favorite on player spotify premium"
+    - "remove spotify artist favorite on spotify premium player"
+
+  - `remove spotify artist [from] (favorite|favorites) <in_spotifyplus_player_area>`
+
+    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
+    Supports the same base sentence phrases for this intent.
+
+    __Example Phrases - By Player Area__  
+    - "remove spotify artist favorite in the Office area"
+    - "remove spotify artist favorite in the Office"
+
+__Slot Parameters__  
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
+    Example: `{value=Spotify Premium, text=Spotify Premium}`
+
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
+    Example: `{value=Living Room, text=Living Room}`
+
+  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
+    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
+
+  - `artist_title` - Artist name and URI value.  
+    Example: `{text=Seventh Day Slumber, value=spotify:artist:6kFLnclYFc3gzpNt13wim5}`
+
+  - `artist_url` - External url that contains more information about the artist.  
+    Example: `{text=Spotify, value=https://open.spotify.com/artist/6kFLnclYFc3gzpNt13wim5}`
+
+__Responses__
+  - `default` - if operation was successful.  
+  Use slot keys to convey more details (see the YAML file for this intent for an example).
+
+  - [`nowplaying_no_media_track`](#nowplaying_no_media_track-response) - if media player is not playing media that contains track information.
+
+  - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`, `paused`.
+
+_end of intent topic_
+
+
 ## SpotifyPlusFavotriteTrackAdd
 Adds the currently playing track to Spotify user track favorites.
 
 __How it Works__  
-This intent calls the [Save Track Favorites](./Services-Provided#save-track-favorites) service to add the currently playing track to a Spotify users' favorites.
+This intent calls the [Save Track Favorites](./Services-Provided#save-track-favorites) service to add the currently playing track to the users' Spotify track favorites.
 
 __Sentence Definitions__
   - `add spotify (track|song) [to|2] (favorite|favorites)`
@@ -109,10 +235,10 @@ _end of intent topic_
 Removes the currently playing track from Spotify user track favorites.
 
 __How it Works__  
-This intent calls the [Remove Track Favorites](./Services-Provided#remove-track-favorites) service to remove the currently playing track from a Spotify users' favorites.
+This intent calls the [Remove Track Favorites](./Services-Provided#remove-track-favorites) service to remove the currently playing track from the users' Spotify track favorites.
 
 __Sentence Definitions__
-  - `aremove spotify (track|song) [from] (favorite|favorites)`
+  - `remove spotify (track|song) [from] (favorite|favorites)`
 
     Base sentence phrases for this intent.  
     This sentence is recognized when a name / area is NOT provided in the spoken command.  
@@ -122,7 +248,7 @@ __Sentence Definitions__
     - "remove spotify track from favorites"
     - "remove spotify track favorite"
 
-  - `aremove spotify (track|song) [from] (favorite|favorites) <on_spotifyplus_player_name>`
+  - `remove spotify (track|song) [from] (favorite|favorites) <on_spotifyplus_player_name>`
 
     This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
     Supports the same base sentence phrases for this intent.  
@@ -131,7 +257,7 @@ __Sentence Definitions__
     - "remove spotify track favorite on player spotify premium"
     - "remove spotify track favorite on spotify premium player"
 
-  - `aremove spotify (track|song) [from] (favorite|favorites) <in_spotifyplus_player_area>`
+  - `remove spotify (track|song) [from] (favorite|favorites) <in_spotifyplus_player_area>`
 
     This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
     Supports the same base sentence phrases for this intent.
