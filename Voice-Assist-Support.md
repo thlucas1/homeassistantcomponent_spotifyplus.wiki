@@ -480,7 +480,7 @@ __Slot Parameters__
   - `target_player` - The media player that was resolved from the specified name / area / default player value.  
     Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
-  - `podcast_title` - Podcast show name and URI value. 
+  - `podcast_title` - Podcast show name and URI value.  
     Example: `{text=Armchair Expert with Dax Shepard, value=spotify:show:6kAsbP8pxwaU2kPibKTuHE}`
 
   - `podcast_url` - External url that contains more information about the specified podcast show.  
@@ -542,7 +542,7 @@ __Slot Parameters__
   - `target_player` - The media player that was resolved from the specified name / area / default player value.  
     Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
-  - `podcast_title` - Podcast show name and URI value. 
+  - `podcast_title` - Podcast show name and URI value.  
     Example: `{text=Armchair Expert with Dax Shepard, value=spotify:show:6kAsbP8pxwaU2kPibKTuHE}`
 
   - `podcast_url` - External url that contains more information about the specified podcast show.  
@@ -949,7 +949,7 @@ __Slot Parameters__
   - `target_player` - The media player that was resolved from the specified name / area / default player value.  
     Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
-  - `podcast_title` - Podcast show name and URI value. 
+  - `podcast_title` - Podcast show name and URI value.  
     Example: `{text=Armchair Expert with Dax Shepard, value=spotify:show:6kAsbP8pxwaU2kPibKTuHE}`
 
   - `podcast_url` - External url that contains more information about the specified podcast show.  
