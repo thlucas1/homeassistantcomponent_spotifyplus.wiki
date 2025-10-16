@@ -13,6 +13,8 @@ Use the following index to get you where you want to be.
 # Intents Index
 The following voice assist intents are provided by this integration.
 
+* [SpotifyPlusFavoriteAlbumAdd](#spotifyplusfavoritealbumadd)
+* [SpotifyPlusFavoriteAlbumRemove](#spotifyplusfavoritealbumremove)
 * [SpotifyPlusFavoriteArtistAdd](#spotifyplusfavoriteartistadd)
 * [SpotifyPlusFavoriteArtistRemove](#spotifyplusfavoriteartistremove)
 * [SpotifyPlusFavoriteTrackAdd](#spotifyplusfavoritetrackadd)
@@ -37,6 +39,136 @@ The following voice assist intents are provided by this integration.
 * [SpotifyPlusVolumeUp](#spotifyplusvolumeup)
 
 _end of intents index_
+
+
+## SpotifyPlusFavoriteAlbumAdd
+Adds the currently playing track albumSpotify user albumorites.
+
+__How it Works__  
+This intent calls the [Save Album Favorites](./Services-Provided#save-album-favorites) service to add the currently playing track album to the users' Spotify album favorites.
+
+__Sentence Definitions__
+  - `add spotify album [to|2] (favorite|favorites)`
+
+    Base sentence phrases for this intent.  
+    This sentence is recognized when a name / area is NOT provided in the spoken command.  
+    In this case, the first active SpotifyPlus media player is used.  
+
+    __Example Phrases - Default Player__  
+    - "add spotify album to favorites"
+    - "add spotify album favorite"
+
+  - `add spotify album [to|2] (favorite|favorites) <on_spotifyplus_player_name>`
+
+    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
+    Supports the same base sentence phrases for this intent.  
+
+    __Example Phrases - By Player Name__  
+    - "add spotify album favorite on player spotify premium"
+    - "add spotify album favorite on spotify premium player"
+
+  - `add spotify album [to|2] (favorite|favorites) <in_spotifyplus_player_area>`
+
+    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
+    Supports the same base sentence phrases for this intent.
+
+    __Example Phrases - By Player Area__  
+    - "add spotify album favorite in the Office area"
+    - "add spotify album favorite in the Office"
+
+__Slot Parameters__  
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
+    Example: `{value=Spotify Premium, text=Spotify Premium}`
+
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
+    Example: `{value=Living Room, text=Living Room}`
+
+  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
+    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
+
+  - `artist_title` - Artist name and URI value.  
+    Example: `{text=Seventh Day Slumber, value=spotify:artist:6kFLnclYFc3gzpNt13wim5}`
+
+  - `artist_url` - External url that contains more information about the artist.  
+    Example: `{text=Spotify, value=https://open.spotify.com/artist/6kFLnclYFc3gzpNt13wim5}`
+
+  - `album_title` - Album name.  
+    Example: `{text=Unseen: The Lion And The Lamb (Deluxe Edition), value=""}`
+
+__Responses__
+  - `default` - if operation was successful.  
+  Use slot keys to convey more details (see the YAML file for this intent for an example).
+
+  - [`nowplaying_no_media_album`](#nowplaying_no_media_album-response) - if media player is not playing media that contains track album information.
+
+  - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`, `paused`.
+
+_end of intent topic_
+
+
+## SpotifyPlusFavoriteAlbumRemove
+Removes the currently playing track album from Spotify user album favorites.
+
+__How it Works__  
+This intent calls the [Remove Album Favorites](./Services-Provided#remove-album-favorites) service to remove the currently playing track album from the users' Spotify album favorites.
+
+__Sentence Definitions__
+  - `remove spotify album [from] (favorite|favorites)`
+
+    Base sentence phrases for this intent.  
+    This sentence is recognized when a name / area is NOT provided in the spoken command.  
+    In this case, the first active SpotifyPlus media player is used.  
+
+    __Example Phrases - Default Player__  
+    - "remove spotify album from favorites"
+    - "remove spotify album favorite"
+
+  - `remove spotify album [from] (favorite|favorites) <on_spotifyplus_player_name>`
+
+    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
+    Supports the same base sentence phrases for this intent.  
+
+    __Example Phrases - By Player Name__  
+    - "remove spotify album favorite on player spotify premium"
+    - "remove spotify album favorite on spotify premium player"
+
+  - `remove spotify album [from] (favorite|favorites) <in_spotifyplus_player_area>`
+
+    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
+    Supports the same base sentence phrases for this intent.
+
+    __Example Phrases - By Player Area__  
+    - "remove spotify album favorite in the Office area"
+    - "remove spotify album favorite in the Office"
+
+__Slot Parameters__  
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
+    Example: `{value=Spotify Premium, text=Spotify Premium}`
+
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
+    Example: `{value=Living Room, text=Living Room}`
+
+  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
+    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
+
+  - `artist_title` - Artist name and URI value.  
+    Example: `{text=Seventh Day Slumber, value=spotify:artist:6kFLnclYFc3gzpNt13wim5}`
+
+  - `artist_url` - External url that contains more information about the artist.  
+    Example: `{text=Spotify, value=https://open.spotify.com/artist/6kFLnclYFc3gzpNt13wim5}`
+
+  - `album_title` - Album name.  
+    Example: `{text=Unseen: The Lion And The Lamb (Deluxe Edition), value=""}`
+
+__Responses__
+  - `default` - if operation was successful.  
+  Use slot keys to convey more details (see the YAML file for this intent for an example).
+
+  - [`nowplaying_no_media_album`](#nowplaying_no_media_album-response) - if media player is not playing media that contains track album information.
+
+  - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`, `paused`.
+
+_end of intent topic_
 
 
 ## SpotifyPlusFavoriteArtistAdd
@@ -94,7 +226,7 @@ __Responses__
   - `default` - if operation was successful.  
   Use slot keys to convey more details (see the YAML file for this intent for an example).
 
-  - [`nowplaying_no_media_track`](#nowplaying_no_media_track-response) - if media player is not playing media that contains track information.
+  - [`nowplaying_no_media_artist`](#nowplaying_no_media_artist-response) - if media player is not playing media that contains track artist information.
 
   - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`, `paused`.
 
@@ -156,7 +288,143 @@ __Responses__
   - `default` - if operation was successful.  
   Use slot keys to convey more details (see the YAML file for this intent for an example).
 
-  - [`nowplaying_no_media_track`](#nowplaying_no_media_track-response) - if media player is not playing media that contains track information.
+  - [`nowplaying_no_media_artist`](#nowplaying_no_media_artist-response) - if media player is not playing media that contains track artist information.
+
+  - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`, `paused`.
+
+_end of intent topic_
+
+
+## SpotifyPlusFavoriteAudiobookAdd
+Adds the currently playing audiobook to Spotify user audiobook favorites.
+
+__How it Works__  
+This intent calls the [Save Audiobook Favorites](./Services-Provided#save-audiobook-favorites) service to add the currently playing audiobook to the users' Spotify audiobook favorites.
+
+__Sentence Definitions__
+  - `add spotify (audiobook|audio book|book) [to|2] (favorite|favorites)`
+
+    Base sentence phrases for this intent.  
+    This sentence is recognized when a name / area is NOT provided in the spoken command.  
+    In this case, the first active SpotifyPlus media player is used.  
+
+    __Example Phrases - Default Player__  
+    - "add spotify audiobook to favorites"
+    - "add spotify audiobook favorite"
+
+  - `add spotify (audiobook|audio book|book) [to|2] (favorite|favorites) <on_spotifyplus_player_name>`
+
+    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
+    Supports the same base sentence phrases for this intent.  
+
+    __Example Phrases - By Player Name__  
+    - "add spotify audiobook favorite on player spotify premium"
+    - "add spotify audiobook favorite on spotify premium player"
+
+  - `add spotify (audiobook|audio book|book) [to|2] (favorite|favorites) <in_spotifyplus_player_area>`
+
+    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
+    Supports the same base sentence phrases for this intent.
+
+    __Example Phrases - By Player Area__  
+    - "add spotify audiobook favorite in the Office area"
+    - "add spotify audiobook favorite in the Office"
+
+__Slot Parameters__  
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
+    Example: `{value=Spotify Premium, text=Spotify Premium}`
+
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
+    Example: `{value=Living Room, text=Living Room}`
+
+  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
+    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
+
+  - `audiobook_title` - Audiobook name and URI value. 
+    Example: `{text=The Elfstones of Shannara, value=spotify:show:74aydHJKgYz3AIq3jjBSv1}`
+
+  - `audiobook_url` - External url that contains more information about the specified audiobook.  
+    Example: `{text=Spotify, value=https://open.spotify.com/show/74aydHJKgYz3AIq3jjBSv1}`
+
+  - `author_title` - Audiobook author name. 
+    Example: `{text=Terry Brooks, value=}`
+
+  - `chapter_title` - Audiobook chapter name and URI value. 
+    Example: `{text=Chapter 5, value=spotify:episode:3npL6aA9rshrP85Gl1EK1V}`
+
+__Responses__
+  - `default` - if operation was successful.  
+  Use slot keys to convey more details (see the YAML file for this intent for an example).
+
+  - [`nowplaying_no_media_audiobook`](#nowplaying_no_media_audiobook-response) - if media player is not playing media that contains audiobook information.
+
+  - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`, `paused`.
+
+_end of intent topic_
+
+
+## SpotifyPlusFavoriteAudiobookRemove
+Removes the currently playing audiobook from Spotify user audiobook favorites.
+
+__How it Works__  
+This intent calls the [Remove Audiobook Favorites](./Services-Provided#remove-audiobook-favorites) service to remove the currently playing audiobook from the users' Spotify audiobook favorites.
+
+__Sentence Definitions__
+  - `remove spotify (audiobook|audio book|book) [from] (favorite|favorites)`
+
+    Base sentence phrases for this intent.  
+    This sentence is recognized when a name / area is NOT provided in the spoken command.  
+    In this case, the first active SpotifyPlus media player is used.  
+
+    __Example Phrases - Default Player__  
+    - "remove spotify audiobook from favorites"
+    - "remove spotify audiobook favorite"
+
+  - `remove spotify (audiobook|audio book|book) [from] (favorite|favorites) <on_spotifyplus_player_name>`
+
+    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
+    Supports the same base sentence phrases for this intent.  
+
+    __Example Phrases - By Player Name__  
+    - "remove spotify audiobook favorite on player spotify premium"
+    - "remove spotify audiobook favorite on spotify premium player"
+
+  - `remove spotify (audiobook|audio book|book) [from] (favorite|favorites) <in_spotifyplus_player_area>`
+
+    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
+    Supports the same base sentence phrases for this intent.
+
+    __Example Phrases - By Player Area__  
+    - "remove spotify audiobook favorite in the Office area"
+    - "remove spotify audiobook favorite in the Office"
+
+__Slot Parameters__  
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
+    Example: `{value=Spotify Premium, text=Spotify Premium}`
+
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
+    Example: `{value=Living Room, text=Living Room}`
+
+  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
+    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
+
+  - `audiobook_title` - Audiobook name and URI value. 
+    Example: `{text=The Elfstones of Shannara, value=spotify:show:74aydHJKgYz3AIq3jjBSv1}`
+
+  - `audiobook_url` - External url that contains more information about the specified audiobook.  
+    Example: `{text=Spotify, value=https://open.spotify.com/show/74aydHJKgYz3AIq3jjBSv1}`
+
+  - `author_title` - Audiobook author name. 
+    Example: `{text=Terry Brooks, value=}`
+
+  - `chapter_title` - Audiobook chapter name and URI value. 
+    Example: `{text=Chapter 5, value=spotify:episode:3npL6aA9rshrP85Gl1EK1V}`
+
+__Responses__
+  - `default` - if operation was successful.  
+  Use slot keys to convey more details (see the YAML file for this intent for an example).
+
+  - [`nowplaying_no_media_audiobook`](#nowplaying_no_media_audiobook-response) - if media player is not playing media that contains audiobook information.
 
   - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`, `paused`.
 
@@ -489,7 +757,7 @@ __Slot Parameters__
     Example: `{text=The Elfstones of Shannara, value=spotify:show:74aydHJKgYz3AIq3jjBSv1}`
 
   - `audiobook_url` - External url that contains more information about the specified audiobook.  
-    Example: `{text=Spotify, value=https://open.spotify.com/artist/5d1JhBfyb58upMXCZOdbQu}`
+    Example: `{text=Spotify, value=https://open.spotify.com/show/74aydHJKgYz3AIq3jjBSv1}`
 
   - `author_title` - Audiobook author name. 
     Example: `{text=Terry Brooks, value=}`
