@@ -781,37 +781,37 @@ _end of intent topic_
 Gets Spotify information for the currently playing podcast episode.  
 
 __How it Works__  
-This intent queries exposed media player attributes that contain information about the currently playing audiobook.
+This intent queries exposed media player attributes that contain information about the currently playing podcast episode.
 
 __Sentence Definitions__
-  - `[get] spotify [nowplaying|now playing] (audiobook|audio book|book) (info|information|details)`
+  - `[get] spotify [nowplaying|now playing] (podcast|pod cast|show) (info|information|details)`
 
     Base sentence phrases for this intent.  
     This sentence is recognized when a name / area is NOT provided in the spoken command.  
     In this case, the first active SpotifyPlus media player is used.  
 
     __Example Phrases - Default Player__  
-    - "spotify nowplaying audiobook info"
-    - "spotify audiobook info"
-    - "get spotify audiobook info"
+    - "spotify nowplaying podcast info"
+    - "spotify podcast info"
+    - "get spotify podcast info"
 
-  - `[get] spotify [nowplaying|now playing] (audiobook|audio book|book) (info|information|details) <on_spotifyplus_player_name>`
+  - `[get] spotify [nowplaying|now playing] (podcast|pod cast|show) (info|information|details) <on_spotifyplus_player_name>`
 
     This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
     Supports the same base sentence phrases for this intent.  
 
     __Example Phrases - By Player Name__  
-    - "get spotify audiobook info on player spotify premium"
-    - "get spotify audiobook info on spotify premium player"
+    - "get spotify podcast info on player spotify premium"
+    - "get spotify podcast info on spotify premium player"
 
-  - `[get] spotify [nowplaying|now playing] (audiobook|audio book|book) (info|information|details) <in_spotifyplus_player_area>`
+  - `[get] spotify [nowplaying|now playing] (podcast|pod cast|show) (info|information|details) <in_spotifyplus_player_area>`
 
     This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
     Supports the same base sentence phrases for this intent.
 
     __Example Phrases - By Player Area__  
-    - "get spotify audiobook info in the Office area"
-    - "get spotify audiobook info in the Office"
+    - "get spotify podcast info in the Office area"
+    - "get spotify podcast info in the Office"
 
 __Slot Parameters__  
   - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
