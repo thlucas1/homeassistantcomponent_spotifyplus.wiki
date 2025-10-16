@@ -445,6 +445,8 @@ Adds the currently playing playlist to Spotify user playlist favorites.
 __How it Works__  
 This intent calls the [Follow Playlist](./Services-Provided#follow-playlist) service to add the currently playing playlist to the users' Spotify playlist favorites.
 
+ If the currently playing playlist contains Spotify generated content (e.g. "Daily Mix 01", artist radio, or other "Made For You" variants), then the playlist name will show as "`Spotify Algorithmic Playlist`".  This is due to the fact that the Spotify Web Services API does not allow the playlist information to be queried.
+
 __Sentence Definitions__
   - `add spotify playlist [to|2] (favorite|favorites)`
 
@@ -509,6 +511,8 @@ Removes the currently playing playlist from Spotify user playlist favorites.
 
 __How it Works__  
 This intent calls the [Unfollow Playlist](./Services-Provided#unfollow-playlist) service to remove the currently playing playlist from the users' Spotify playlist favorites.
+
+ If the currently playing playlist contains Spotify generated content (e.g. "Daily Mix 01", artist radio, or other "Made For You" variants), then the playlist name will show as "`Spotify Algorithmic Playlist`".  This is due to the fact that the Spotify Web Services API does not allow the playlist information to be queried.
 
 __Sentence Definitions__
   - `remove spotify playlist [from] (favorite|favorites)`
