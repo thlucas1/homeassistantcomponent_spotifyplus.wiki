@@ -2211,6 +2211,9 @@ Use slot keys of the calling intent to convey details in the response (see the c
 Messages that relate to media player now-playing information.  
 Use slot keys of the calling intent to convey details in the response (see the common YAML file for an example).
 
+- ### `play_playlist` Response
+  Returned when a playlist name was resolved and started playing on a specified device name.
+
 - ### `nowplaying_info_audiobook` Response
   Returned when now-playing audiobook information was retrieved successfully.  
 
@@ -2247,6 +2250,9 @@ Use slot keys of the calling intent to convey details in the response (see the c
 
 - ### `spotify_no_artist_info` Response
   Returned when Artist information could not be found for the specified criteria.  
+
+- ### `spotify_search_no_items_playlist` Response
+  Returned when no matches were returned after searching the Spotify catalog for the specified playlist name.
 
 
 # Common Intent Slot Lists
@@ -2346,10 +2352,10 @@ The following sentence expansion rules are shared among all intent definitions.
 
 # Installing Sentence Templates
 
-The SpotifyPlus sentence template files can be accessed via the web on the [SpotifyPlus GitHub project](https://github.com/thlucas1/homeassistantcomponent_spotifyplus/tree/master/custom_components/spotifyplus/samplecode/intents).   
+The SpotifyPlus sentence template files can be accessed via the web on the [SpotifyPlus GitHub project](https://github.com/thlucas1/homeassistantcomponent_spotifyplus/tree/master/custom_components/spotifyplus/sentences/en/).   
 The templates are also stored in the local copy of the repository downloaded by HACS:
 ```
-<config>/custom_components/spotifyplus/samplecode/intents
+<config>/custom_components/spotifyplus/sentences/<lang>
 ```
 
 As of this writing, custom sentence templates for the integration only exist for the English (en) language.  I expect that to change in the future though, and would love some help with language translations if you're willing.
@@ -2359,9 +2365,9 @@ As of this writing, custom sentence templates for the integration only exist for
 
 ### How to Install Sentence Templates
 
-To install the SpotifyPlus custom sentence templates, simply copy the files from the `samplecode\intents\<lang>` location to the HA configuration directory `<config>/custom_sentences/<lang>` location, where `<lang>` is the 2 character language code of your choice (or `en` if your language code does not exist).  You may need to create the `custom_sentences` directory, followed by the `en` (or your language code) sub-directory if they do not exist.
+To install the SpotifyPlus custom sentence templates, simply copy the files from the `<config>/custom_components/spotifyplus/sentencess/<lang>` location to the HA configuration directory `<config>/custom_sentences/<lang>` location, where `<lang>` is the 2 character language code of your choice (or `en` if your language code does not exist).  You may need to create the `custom_sentences` directory, followed by the `en` (or your language code) sub-directory if they do not exist.
 
-After copying, you can use the `Developer Tools \ YAML configuration reloading \ Conversation` button to load the templates (or just restart HA if you like).
+After copying, you can use the `Developer Tools \ YAML configuration reloading \ Conversation` button to load the custom sentence templates (or just restart HA if you like).
 
 __More Information__
 - [HA Sentence Template Syntax](https://developers.home-assistant.io/docs/voice/intent-recognition/template-sentence-syntax)
