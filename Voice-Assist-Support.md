@@ -40,6 +40,7 @@ The following voice assist intents are provided by this integration.
 * [SpotifyPlusPlayerSetRepeatMode](#spotifyplusplayersetrepeatmode)
 * [SpotifyPlusPlayerSetShuffleMode](#spotifyplusplayersetshufflemode)
 * [SpotifyPlusPlayerSetVolumeLevel](#spotifyplusplayersetvolumelevel)
+* [SpotifyPlusPlayPlaylist](#spotifyplusplayplaylist)
 * [SpotifyPlusVolumeDown](#spotifyplusvolumedown)
 * [SpotifyPlusVolumeMuteOff](#spotifyplusvolumemuteoff)
 * [SpotifyPlusVolumeMuteOn](#spotifyplusvolumemuteon)
@@ -1852,6 +1853,84 @@ __Responses__
 _end of intent topic_
 
 
+## SpotifyPlusPlayPlaylist
+Searches the Spotify catalog for a playlist name, and starts playing it if found.
+
+__How it Works__  
+This intent calls the [Search Playlists](./Services-Provided#search-playlists) service to search for the specified playlist name.  If found, it then calls the [Player Media Play Context](./Services-Provided#player-media-play-context) service to play the first match returned.
+
+__Sentence Definitions__
+  - `play spotify (playlist|play list) {spotify_playlist_names:playlist_name}`
+  - `play spotify (playlist|play list) {freeform:playlist_name}`
+  - `play spotify (playlist|play list) {spotify_playlist_names:playlist_name} <on_spotifyplus_device_name>`
+  - `play spotify (playlist|play list) {freeform:playlist_name} <on_spotifyplus_device_name>`
+
+    Base sentence phrases for this intent.  
+    This sentence is recognized when a name / area is NOT provided in the spoken command.  
+    In this case, the default SpotifyPlus media player is used.  
+
+    __Example Phrases - Default Player__  
+    - "play spotify playlist Daily Mix 1 on device Nest Audio 01"
+    - "play spotify playlist Daily Mix 1 on device Bose-ST10-1"
+    - "play spotify playlist Seventh Day Slumber"
+
+  - `play spotify (playlist|play list) {spotify_playlist_names:playlist_name <on_spotifyplus_player_name>`
+  - `play spotify (playlist|play list) {freeform:playlist_name} <on_spotifyplus_player_name>`
+  - `play spotify (playlist|play list) {spotify_playlist_names:playlist_name} <on_spotifyplus_device_name> <on_spotifyplus_player_name>`
+  - `play spotify (playlist|play list) {freeform:playlist_name} <on_spotifyplus_device_name> <on_spotifyplus_player_name>`
+
+    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
+    Supports the same base sentence phrases for this intent.  
+
+    __Example Phrases - By Player Name__  
+    - "play spotify playlist Daily Mix 1 on device Nest Audio 01 for player spotify premium"
+
+  - `play spotify (playlist|play list) {spotify_playlist_names:playlist_name} <in_spotifyplus_player_area>`
+  - `play spotify (playlist|play list) {freeform:playlist_name} <in_spotifyplus_player_area>`
+  - `play spotify (playlist|play list) {spotify_playlist_names:playlist_name} <on_spotifyplus_device_name> <in_spotifyplus_player_area>`
+  - `play spotify (playlist|play list) {freeform:playlist_name} <on_spotifyplus_device_name> <in_spotifyplus_player_area>`
+
+    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
+    Supports the same base sentence phrases for this intent.
+
+    __Example Phrases - By Player Area__  
+    - "play spotify playlist Daily Mix 1 on device Nest Audio 01 in the Office area"
+
+__Slot Parameters__  
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
+    Example: `{value=Spotify Premium, text=Spotify Premium}`
+
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
+    Example: `{value=Living Room, text=Living Room}`
+
+  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
+    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
+
+  - `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
+    Example: `{value=0.5, text=0.5}`
+
+  - `device_name` - The name of the Spotify Connect Player device this command is targeting.  
+    Example: `{value=Bose-ST10-1, text=Bose-ST10-1}`
+
+  - `playlist_name` - Playlist name search criteria, resolved from the conversation input.  The [`playlist_name` slot list](#playlist_name-slot-list) contains the allowed phrases (wildcard). The [`spotify_playlist_names` slot list](#spotify_playlist_names-slot-list) is also used for a pre-defined list of commonly used playlist name and URI values.  
+    Example: `{value=Seventh Day Slumber, text=Seventh Day Slumber}` (freeform)  
+    Example: `{value=spotify:playlist:37i9dQZF1E39vTG3GurFPW, text=Daily Mix 1}` (slot list)  
+
+  - `playlist_title` - Playlist name and URI value.  
+    Example: `{value=spotify:playlist:657CDwrAnuLtPMMbergytH, text=Seventh Day Slumber: Essentials}`
+
+  - `playlist_url` - External url that contains more information about the specified playlist.  
+    Example: `{value=https://open.spotify.com/playlist/657CDwrAnuLtPMMbergytH, text=Spotify}`
+
+  - `player_shuffle_mode` - The player shuffle mode to set.  The [`player_shuffle_mode` slot list](#player_shuffle_mode-slot-list) contains the allowed values.  
+    Example: `{value=off, text=off}`
+
+__Responses__
+  - `play_playlist` "Playing found Spotify playlist \"{{ slots.playlist_title.text }}\", on the \"{{ slots.device_name.text }}\" device."  
+
+_end of intent topic_
+
+
 ## SpotifyPlusVolumeDown
 Decrease volume by the specified volume step level amount for the specified SpotifyPlus media player.
 
@@ -2266,6 +2345,14 @@ The following slot lists are shared among all intent definitions.
     wildcard: true  # Wildcard lists can match any text.
   ```
 
+- ### `device_name` Slot List
+  Contains the allowed Spotify Connect device (i.e. remote) name values.  
+  This value is a wildcard, and can match on anything.
+  ```
+  device_name:
+    wildcard: true  # Wildcard lists can match any text.
+  ```
+
 - ### `player_repeat_mode` Slot List
   Contains the allowed media player repeat modes.  
   Out value must be one of the following: `track`, `context`, `off`.
@@ -2330,6 +2417,23 @@ The following slot lists are shared among all intent definitions.
   ```
   playlist_name:
     wildcard: true  # Wildcard lists can match any text.
+  ```
+
+- ### `spotify_playlist_names` Slot List
+  This slot is used for pre-defined Spotify playlist identifiers.
+  ```
+  spotify_playlist_names:
+    values:
+      - in: "Daily Mix (1|One)"
+        out: "spotify:playlist:37i9dQZF1E39vTG3GurFPW"
+      - in: "Daily Mix (2|Two)"
+        out: "spotify:playlist:37i9dQZF1E39DIjrju3A9t"
+      - in: "Daily Mix (3|Three)"
+        out: "spotify:playlist:37i9dQZF1E36yv9pXdC1Mb"
+      - in: "Discover Weekly"
+        out: "spotify:playlist:37i9dQZEVXcTh0pBxo9pZe"
+      - in: "(DJ|deejay|dee jay)"
+        out: "spotify:playlist:37i9dQZF1EYkqdzj48dyYq"
   ```
 
 
