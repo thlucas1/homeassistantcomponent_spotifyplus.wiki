@@ -41,7 +41,7 @@ The following voice assist intents are provided by this integration.
 * [SpotifyPlusPlayerSetShuffleMode](#spotifyplusplayersetshufflemode)
 * [SpotifyPlusPlayerSetVolumeLevel](#spotifyplusplayersetvolumelevel)
 * [SpotifyPlusPlayerTransferPlayback](#spotifyplusplayertransferplayback)
-* [SpotifyPlusPlayPlaylist](#spotifyplusplayplaylist)
+* [SpotifyPlusSearchPlayPlaylist](#spotifyplussearchplayplaylist)
 * [SpotifyPlusVolumeDown](#spotifyplusvolumedown)
 * [SpotifyPlusVolumeMuteOff](#spotifyplusvolumemuteoff)
 * [SpotifyPlusVolumeMuteOn](#spotifyplusvolumemuteon)
@@ -1918,48 +1918,51 @@ __Responses__
 _end of intent topic_
 
 
-## SpotifyPlusPlayPlaylist
+## SpotifyPlusSearchPlayPlaylist
 Searches the Spotify catalog for a playlist name, and starts playing it if found.
 
 __How it Works__  
 This intent calls the [Search Playlists](./Services-Provided#search-playlists) service to search for the specified playlist name.  If found, it then calls the [Player Media Play Context](./Services-Provided#player-media-play-context) service to play the first match returned.
 
 __Sentence Definitions__
-  - `play spotify (playlist|play list) {spotify_playlist_names:playlist_name}`
-  - `play spotify (playlist|play list) {freeform:playlist_name}`
-  - `play spotify (playlist|play list) {spotify_playlist_names:playlist_name} <on_spotifyplus_device_name>`
-  - `play spotify (playlist|play list) {freeform:playlist_name} <on_spotifyplus_device_name>`
+  - `spotify play (playlist|play list) {spotifyplus_playlist_names:playlist_name}`  
+  - `spotify play (playlist|play list) {freeform:playlist_name}`  
+  - `play spotify (playlist|play list) {spotifyplus_playlist_names:playlist_name}`  
+  - `play spotify (playlist|play list) {freeform:playlist_name}`  
 
     Base sentence phrases for this intent.  
     This sentence is recognized when a name / area is NOT provided in the spoken command.  
     In this case, the default SpotifyPlus media player is used.  
 
     __Example Phrases - Default Player__  
-    - "play spotify playlist Daily Mix 1 on device Nest Audio 01"
-    - "play spotify playlist Daily Mix 1 on device Bose-ST10-1"
+    - "spotify play playlist Daily Mix 1"
+    - "spotify play playlist Seventh Day Slumber"
+    - "play spotify playlist Daily Mix 1"
     - "play spotify playlist Seventh Day Slumber"
 
-  - `play spotify (playlist|play list) {spotify_playlist_names:playlist_name <on_spotifyplus_player_name>`
-  - `play spotify (playlist|play list) {freeform:playlist_name} <on_spotifyplus_player_name>`
-  - `play spotify (playlist|play list) {spotify_playlist_names:playlist_name} <on_spotifyplus_device_name> <on_spotifyplus_player_name>`
-  - `play spotify (playlist|play list) {freeform:playlist_name} <on_spotifyplus_device_name> <on_spotifyplus_player_name>`
+    - `spotify play (playlist|play list) {spotifyplus_playlist_names:playlist_name} <on_spotifyplus_player_name>`
+    - `spotify play (playlist|play list) {freeform:playlist_name} <on_spotifyplus_player_name>`
+    - `play spotify (playlist|play list) {spotifyplus_playlist_names:playlist_name} <on_spotifyplus_player_name>`
+    - `play spotify (playlist|play list) {freeform:playlist_name} <on_spotifyplus_player_name>`
 
     This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
     Supports the same base sentence phrases for this intent.  
 
     __Example Phrases - By Player Name__  
-    - "play spotify playlist Daily Mix 1 on device Nest Audio 01 for player spotify premium"
+    - "spotify play playlist Daily Mix 1 on player spotify premium"
+    - "play spotify playlist Daily Mix 1 on player spotify premium"
 
-  - `play spotify (playlist|play list) {spotify_playlist_names:playlist_name} <in_spotifyplus_player_area>`
-  - `play spotify (playlist|play list) {freeform:playlist_name} <in_spotifyplus_player_area>`
-  - `play spotify (playlist|play list) {spotify_playlist_names:playlist_name} <on_spotifyplus_device_name> <in_spotifyplus_player_area>`
-  - `play spotify (playlist|play list) {freeform:playlist_name} <on_spotifyplus_device_name> <in_spotifyplus_player_area>`
+    - `spotify play (playlist|play list) {spotifyplus_playlist_names:playlist_name} <in_spotifyplus_player_area>`
+    - `spotify play (playlist|play list) {freeform:playlist_name} <in_spotifyplus_player_area>`
+    - `play spotify (playlist|play list) {spotifyplus_playlist_names:playlist_name} <in_spotifyplus_player_area>`
+    - `play spotify (playlist|play list) {freeform:playlist_name} <in_spotifyplus_player_area>`
 
     This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
     Supports the same base sentence phrases for this intent.
 
     __Example Phrases - By Player Area__  
-    - "play spotify playlist Daily Mix 1 on device Nest Audio 01 in the Office area"
+    - "spotify play playlist Daily Mix 1 in the Office"
+    - "play spotify playlist Daily Mix 1 in the Office"
 
 __Slot Parameters__  
   - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
@@ -1974,8 +1977,9 @@ __Slot Parameters__
   - `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
     Example: `{value=0.5, text=0.5}`
 
-  - `device_name` - The name of the Spotify Connect Player device this command is targeting.  
+  - `device_name` - The name (or id) of the Spotify Connect Player device this command is targeting.  If an empty string is supplied, the user's currently active device is the target.  If no device is active (or an '*' is specified), then the SpotifyPlus default device is activated.
     Example: `{value=Bose-ST10-1, text=Bose-ST10-1}`
+    Example: `{value=*, text=*}`
 
   - `playlist_name` - Playlist name search criteria, resolved from the conversation input.  The [`playlist_name` slot list](#playlist_name-slot-list) contains the allowed phrases (wildcard). The [`spotify_playlist_names` slot list](#spotify_playlist_names-slot-list) is also used for a pre-defined list of commonly used playlist name and URI values.  
     Example: `{value=Seventh Day Slumber, text=Seventh Day Slumber}` (freeform)  
@@ -1991,7 +1995,7 @@ __Slot Parameters__
     Example: `{value=off, text=off}`
 
 __Responses__
-  - `play_playlist` "Playing found Spotify playlist \"{{ slots.playlist_title.text }}\", on the \"{{ slots.device_name.text }}\" device."  
+  - `play_playlist` "Playing Spotify playlist \"{{ slots.playlist_title.text }}\"."  
 
 _end of intent topic_
 
