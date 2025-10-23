@@ -41,6 +41,7 @@ The following voice assist intents are provided by this integration.
 * [SpotifyPlusPlayerSetShuffleMode](#spotifyplusplayersetshufflemode)
 * [SpotifyPlusPlayerSetVolumeLevel](#spotifyplusplayersetvolumelevel)
 * [SpotifyPlusPlayerTransferPlayback](#spotifyplusplayertransferplayback)
+* [SpotifyPlusSearchPlayArtistAlbum](#spotifyplussearchplayartistalbum)
 * [SpotifyPlusSearchPlayPlaylist](#spotifyplussearchplayplaylist)
 * [SpotifyPlusVolumeDown](#spotifyplusvolumedown)
 * [SpotifyPlusVolumeMuteOff](#spotifyplusvolumemuteoff)
@@ -1918,6 +1919,88 @@ __Responses__
 _end of intent topic_
 
 
+## SpotifyPlusSearchPlayArtistAlbum
+Searches the Spotify catalog for an album name by a specific artist, and starts playing it if found.
+
+__How it Works__  
+This intent calls the [Search Albums](./Services-Provided#search-albums) service to search for the specified album name.  If found, it then calls the [Player Media Play Context](./Services-Provided#player-media-play-context) service to play the first match returned.
+
+__Sentence Definitions__
+  - `spotify play artist (album|LP) {freeform:album_name} (by|for) artist {freeform:artist_name}`
+  - `play spotify artist (album|LP) {freeform:album_name} (by|for) artist {freeform:artist_name}`
+
+    Base sentence phrases for this intent.  
+    This sentence is recognized when a name / area is NOT provided in the spoken command.  
+    In this case, the default SpotifyPlus media player is used.  
+
+    __Example Phrases - Default Player__  
+    - "spotify play artist album Take Everything by artist Seventh Day Slumber"
+    - "play spotify artist album Take Everything by artist Seventh Day Slumber"
+
+  - `spotify play artist (album|LP) {freeform:album_name} (by|for) artist {freeform:artist_name} <on_spotifyplus_player_name>`
+  - `play spotify artist (album|LP) {freeform:album_name} (by|for) artist {freeform:artist_name} <on_spotifyplus_player_name>`
+
+    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
+    Supports the same base sentence phrases for this intent.  
+
+    __Example Phrases - By Player Name__  
+    - "spotify play artist album Take Everything by artist Seventh Day Slumber on player spotify premium"
+    - "play spotify artist album Take Everything by artist Seventh Day Slumber on player spotify premium"
+
+  - `spotify play artist (album|LP) {freeform:album_name} (by|for) artist {freeform:artist_name} <in_spotifyplus_player_area>`
+  - `play spotify artist (album|LP) {freeform:album_name} (by|for) artist {freeform:artist_name} <in_spotifyplus_player_area>`
+
+    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
+    Supports the same base sentence phrases for this intent.
+
+    __Example Phrases - By Player Area__  
+    - "spotify play artist album Take Everything by artist Seventh Day Slumber in the Office"
+    - "play spotify artist album Take Everything by artist Seventh Day Slumber in the Office"
+
+__Slot Parameters__  
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
+    Example: `{value=Spotify Premium, text=Spotify Premium}`
+
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
+    Example: `{value=Living Room, text=Living Room}`
+
+  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
+    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
+
+  - `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
+    Example: `{value=0.5, text=0.5}`
+
+  - `device_name` - The name (or id) of the Spotify Connect Player device this command is targeting.  If an empty string is supplied, the user's currently active device is the target.  If no device is active (or an '*' is specified), then the SpotifyPlus default device is activated.  
+    Example: `{value=Bose-ST10-1, text=Bose-ST10-1}`
+    Example: `{value=*, text=*}`
+
+  - `album_name` - Album name search criteria, resolved from the conversation input.  The [`album_name` slot list](#album_name-slot-list) contains the allowed phrases (wildcard).  
+    Example: `{value=Lion and the Lamb Deluxe Edition, text=Lion and the Lamb Deluxe Edition}`
+
+  - `album_title` - Album name and URI value.  
+    Example: `{text=I Need You, value=spotify:track:6zd8T1PBe9JFHmuVnurdRp}`
+
+  - `album_url` - External url that contains more information about the album.  
+    Example: `{text=Spotify, value=https://open.spotify.com/track/6zd8T1PBe9JFHmuVnurdRp}`
+
+  - `artist_name` - Artist name search criteria, resolved from the conversation input.  The [`artist_name` slot list](#artist_name-slot-list) contains the allowed phrases (wildcard).  
+    Example: `{value=Seventh Day Slumber, text=Seventh Day Slumber}`
+
+  - `artist_title` - Artist name and URI value.  
+    Example: `{text=Seventh Day Slumber, value=spotify:artist:6kFLnclYFc3gzpNt13wim5}`
+
+  - `artist_url` - External url that contains more information about the artist.  
+    Example: `{text=Spotify, value=https://open.spotify.com/artist/6kFLnclYFc3gzpNt13wim5}`
+
+  - `player_shuffle_mode` - The player shuffle mode to set.  The [`player_shuffle_mode` slot list](#player_shuffle_mode-slot-list) contains the allowed values.  
+    Example: `{value=off, text=off}`
+
+__Responses__
+  - `play_album_with_artist` "Playing Spotify album \"{{ slots.album_title.text }}\", by artist \"{{ slots.artist_title.text }}\"."
+
+_end of intent topic_
+
+
 ## SpotifyPlusSearchPlayPlaylist
 Searches the Spotify catalog for a playlist name, and starts playing it if found.
 
@@ -1981,7 +2064,7 @@ __Slot Parameters__
     Example: `{value=Bose-ST10-1, text=Bose-ST10-1}`
     Example: `{value=*, text=*}`
 
-  - `playlist_name` - Playlist name search criteria, resolved from the conversation input.  The [`playlist_name` slot list](#playlist_name-slot-list) contains the allowed phrases (wildcard). The [`spotify_playlist_names` slot list](#spotify_playlist_names-slot-list) is also used for a pre-defined list of commonly used playlist name and URI values.  
+  - `playlist_name` - Playlist name search criteria, resolved from the conversation input.  The [`playlist_name` slot list](#playlist_name-slot-list) contains the allowed phrases (wildcard). The [`spotifyplus_playlist_names` slot list](#spotifyplus_playlist_names-slot-list) is also used for a pre-defined list of commonly used playlist name and URI values.  
     Example: `{value=Seventh Day Slumber, text=Seventh Day Slumber}` (freeform)  
     Example: `{value=spotify:playlist:37i9dQZF1E39vTG3GurFPW, text=Daily Mix 1}` (slot list)  
 
@@ -2488,10 +2571,62 @@ The following slot lists are shared among all intent definitions.
     wildcard: true  # Wildcard lists can match any text.
   ```
 
-- ### `spotify_playlist_names` Slot List
-  This slot is used for pre-defined Spotify playlist identifiers.
+- ### `spotifyplus_album_names` Slot List
+  This list is used primarily to identify Spotify Albums that either get misinterpreted when a spoken phrase is used, or if you want a specific album of multiple album renditions.  For example, do you want Journey's original 1981 version of the "Escape" album tour, or the 2022 remastered version?
   ```
-  spotify_playlist_names:
+  # --------------------------------------------------------------------------------------
+  # SpotifyPlus voice-friendly album identifiers.
+  #
+  # This list is used primarily to identify Spotify Albums that either get misinterpreted
+  # when a spoken phrase is used, or if you want a specific album of multiple album
+  # renditions.  For example, do you want Journey's original 1981 version of the 
+  # "Escape" album tour, or the 2022 remastered version?
+  #
+  #  in: Voice friendly identifier.
+  # out: Spotify album uri value.
+  # --------------------------------------------------------------------------------------
+  spotifyplus_album_names:
+    values:
+      - in: "Escape"
+        out: "spotify:album:4guAwaniEAEQSW0NCpo4gm" # Journey, 2022 Remaster
+      - in: "Escape 1981"
+        out: "spotify:album:0gHmMKZ9s3ztqeMfAzwxRL" # Journey, 1981 Live, Escape Tour
+  ```
+
+- ### `spotifyplus_device_names` Slot List
+  This list is used to identify Spotify Connect device names.  
+  These should align with what's in the `source_list` attribute of the media player.
+  ```
+  # --------------------------------------------------------------------------------------
+  # SpotifyPlus voice-friendly device name identifiers.
+  #
+  # This list is used to identify Spotify Connect device names.
+  # These should align with what's in the `source_list` attribute of the media player.
+  #
+  #  in: Voice friendly identifier.
+  # out: SpotifyPlus media_player source_list entry.
+  # --------------------------------------------------------------------------------------
+  spotifyplus_device_names:
+    values:
+      - in: "Office"
+        out: "Office Speaker"
+
+  ```
+
+- ### `spotifyplus_playlist_names` Slot List
+  This list is used primarily to identify Spotify Algorithmic Playlists, which cannot be returned by the Spotify Web API due to the [2024/11/27 Deprecation Event](https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api).
+  ```
+  # --------------------------------------------------------------------------------------
+  # SpotifyPlus voice-friendly playlist identifiers.
+  #
+  # This list is used primarily to identify Spotify Algorithmic Playlists, which
+  # cannot be returned by the Spotify Web API as of 2024/11/27.
+  # More info: https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api
+  #
+  #  in: Voice friendly identifier.
+  # out: Spotify playlist uri value.
+  # --------------------------------------------------------------------------------------
+  spotifyplus_playlist_names:
     values:
       - in: "Daily Mix (1|One)"
         out: "spotify:playlist:37i9dQZF1E39vTG3GurFPW"
@@ -2499,12 +2634,37 @@ The following slot lists are shared among all intent definitions.
         out: "spotify:playlist:37i9dQZF1E39DIjrju3A9t"
       - in: "Daily Mix (3|Three)"
         out: "spotify:playlist:37i9dQZF1E36yv9pXdC1Mb"
+      - in: "Daily Mix (4|Four)"
+        out: "spotify:playlist:37i9dQZF1E35Ejqg6yJW0p"
+      - in: "Daily Mix (5|Five)"
+        out: "spotify:playlist:37i9dQZF1E35nVVgp8iMex"
       - in: "Discover Weekly"
         out: "spotify:playlist:37i9dQZEVXcTh0pBxo9pZe"
       - in: "(DJ|deejay|dee jay)"
         out: "spotify:playlist:37i9dQZF1EYkqdzj48dyYq"
   ```
-
+  
+- ### `spotifyplus_track_names` Slot List
+  This list is used primarily to identify Spotify Tracks that either get misinterpreted when a spoken phrase is used, or if you want a specific track of multiple track renditions.  For example, do you want Journey's original 1981 version of the "Don't Stop Believin" track, or the 2022 remastered version?
+  ```
+  # --------------------------------------------------------------------------------------
+  # SpotifyPlus voice-friendly track identifiers.
+  #
+  # This list is used primarily to identify Spotify Tracks that either get misinterpreted
+  # when a spoken phrase is used, or if you want a specific track of multiple track
+  # renditions.  For example, do you want Journey's original 1981 version of the 
+  # "Don't Stop Believin" track, or the 2022 remastered version?
+  #
+  #  in: Voice friendly identifier.
+  # out: Spotify track uri value.
+  # --------------------------------------------------------------------------------------
+  spotifyplus_track_names:
+    values:
+      - in: "Don't Stop Believing"
+        out: "spotify:track:5ehcf6UL1TkwozB386cRAp" # Journey, 2024 Remaster
+      - in: "Don't Stop Believing 1981"
+        out: "spotify:track:3Ab9C0oz70wDyigunvnG5N" # Journey, 1981 Live, Escape Tour
+  ```
 
 # Common Intent Expansion Rules
 The following sentence expansion rules are shared among all intent definitions.
@@ -2540,7 +2700,7 @@ As of this writing, custom sentence templates for the integration only exist for
 
 To install the SpotifyPlus custom sentence templates, simply copy the files from the `<config>/custom_components/spotifyplus/sentencess/<lang>` location to the HA configuration directory `<config>/custom_sentences/<lang>` location, where `<lang>` is the 2 character language code of your choice (or `en` if your language code does not exist).  You may need to create the `custom_sentences` directory, followed by the `en` (or your language code) sub-directory if they do not exist.
 
-After copying, you can use the `Developer Tools \ YAML configuration reloading \ Conversation` button to load the custom sentence templates (or just restart HA if you like).
+You can use the `Developer Tools \ YAML configuration reloading \ Conversation` button to reload the custom sentence templates (or just restart HA) if you decide to make changes to the sentence templates while testing.  This causes your template changes to be picked up immediately.
 
 __More Information__
 - [HA Sentence Template Syntax](https://developers.home-assistant.io/docs/voice/intent-recognition/template-sentence-syntax)
