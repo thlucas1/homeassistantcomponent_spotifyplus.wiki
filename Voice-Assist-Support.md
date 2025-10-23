@@ -40,6 +40,7 @@ The following voice assist intents are provided by this integration.
 * [SpotifyPlusPlayerSetRepeatMode](#spotifyplusplayersetrepeatmode)
 * [SpotifyPlusPlayerSetShuffleMode](#spotifyplusplayersetshufflemode)
 * [SpotifyPlusPlayerSetVolumeLevel](#spotifyplusplayersetvolumelevel)
+* [SpotifyPlusPlayerTransferPlayback](#spotifyplusplayertransferplayback)
 * [SpotifyPlusPlayPlaylist](#spotifyplusplayplaylist)
 * [SpotifyPlusVolumeDown](#spotifyplusvolumedown)
 * [SpotifyPlusVolumeMuteOff](#spotifyplusvolumemuteoff)
@@ -1849,6 +1850,70 @@ __Responses__
   - `default_by_name` "Okay, Spotify volume level set to \"{{ slots.player_volume_level_pct.text }}\" for named player \"{{ slots.target_player.text }}\"."
   
   - `default_by_area` "Okay, Spotify volume level set to \"{{ slots.player_volume_level_pct.text }}\" in the \"{{ slots.target_player.text }}\" area."
+
+_end of intent topic_
+
+
+## SpotifyPlusPlayerTransferPlayback
+Transfer playback to another Spotify Connect device name.
+
+__How it Works__  
+This intent calls the [Player Transfer Playback](./Services-Provided#player-transfer-playback) service to transfer playback to the specified device name.
+
+__Sentence Definitions__
+  - `spotify transfer playback [to] [device] {spotifyplus_device_names:device_name}`
+  - `spotify transfer playback [to] [device] {device_name}`
+
+    Base sentence phrases for this intent.  
+    This sentence is recognized when a name / area is NOT provided in the spoken command.  
+    In this case, the default SpotifyPlus media player is used.  
+
+    __Example Phrases - Default Player__  
+    - "spotify transfer playback to device Bose-ST10-1"
+    - "spotify transfer playback to Bose-ST10-1"
+    - "spotify transfer playback Bose-ST10-1"
+
+  - `spotify transfer playback [to] [device] {spotifyplus_device_names:device_name} <on_spotifyplus_player_name>`
+  - `spotify transfer playback [to] [device] {device_name} <on_spotifyplus_player_name>`
+
+    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
+    Supports the same base sentence phrases for this intent.  
+
+    __Example Phrases - By Player Name__  
+    - "spotify transfer playback to Bose-ST10-1 for player spotify premium"
+
+  - `spotify transfer playback [to] [device] {spotifyplus_device_names:device_name} <in_spotifyplus_player_area>`
+  - `spotify transfer playback [to] [device] {device_name} <in_spotifyplus_player_area>`
+
+    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
+    Supports the same base sentence phrases for this intent.
+
+    __Example Phrases - By Player Area__  
+    - "spotify transfer playback to Bose-ST10-1 in the Office area"
+
+__Slot Parameters__  
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
+    Example: `{value=Spotify Premium, text=Spotify Premium}`
+
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
+    Example: `{value=Living Room, text=Living Room}`
+
+  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
+    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
+
+  - `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
+    Example: `{value=0.5, text=0.5}`
+
+  - `device_name` - The name of the Spotify Connect Player device this command is targeting.    The [`device_name` slot list](#device_name-slot-list) contains the allowed phrases (wildcard). The [`spotifyplus_device_names` slot list](#spotifyplus_device_names-slot-list) is also used for a pre-defined list of source device names and their aliases.  
+    Example: `{value=Bose-ST10-1, text=Bose-ST10-1}`  (freeform)  
+    Example: `{value=Bose-ST10-1, text=bose 1}`  (slot list)  
+
+__Responses__
+  - `default_no_player` "Okay, playback transferred to device \"{{ slots.device_name.text }}\", for default player \"{{ slots.target_player.text }}\"."
+  
+  - `default_by_name` "Okay, playback transferred to device \"{{ slots.device_name.text }}\", for named player \"{{ slots.target_player.text }}\"."
+  
+  - `default_by_area` "Okay, playback transferred to device \"{{ slots.device_name.text }}\", in the \"{{ slots.target_player.text }}\" area."
 
 _end of intent topic_
 
