@@ -2023,10 +2023,10 @@ __Sentence Definitions__
     - "play spotify playlist Daily Mix 1"
     - "play spotify playlist Seventh Day Slumber"
 
-    - `spotify play (playlist|play list) {spotifyplus_playlist_names:playlist_name} <on_spotifyplus_player_name>`
-    - `spotify play (playlist|play list) {freeform:playlist_name} <on_spotifyplus_player_name>`
-    - `play spotify (playlist|play list) {spotifyplus_playlist_names:playlist_name} <on_spotifyplus_player_name>`
-    - `play spotify (playlist|play list) {freeform:playlist_name} <on_spotifyplus_player_name>`
+  - `spotify play (playlist|play list) {spotifyplus_playlist_names:playlist_name} <on_spotifyplus_player_name>`
+  - `spotify play (playlist|play list) {freeform:playlist_name} <on_spotifyplus_player_name>`
+  - `play spotify (playlist|play list) {spotifyplus_playlist_names:playlist_name} <on_spotifyplus_player_name>`
+  - `play spotify (playlist|play list) {freeform:playlist_name} <on_spotifyplus_player_name>`
 
     This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
     Supports the same base sentence phrases for this intent.  
@@ -2035,10 +2035,10 @@ __Sentence Definitions__
     - "spotify play playlist Daily Mix 1 on player spotify premium"
     - "play spotify playlist Daily Mix 1 on player spotify premium"
 
-    - `spotify play (playlist|play list) {spotifyplus_playlist_names:playlist_name} <in_spotifyplus_player_area>`
-    - `spotify play (playlist|play list) {freeform:playlist_name} <in_spotifyplus_player_area>`
-    - `play spotify (playlist|play list) {spotifyplus_playlist_names:playlist_name} <in_spotifyplus_player_area>`
-    - `play spotify (playlist|play list) {freeform:playlist_name} <in_spotifyplus_player_area>`
+  - `spotify play (playlist|play list) {spotifyplus_playlist_names:playlist_name} <in_spotifyplus_player_area>`
+  - `spotify play (playlist|play list) {freeform:playlist_name} <in_spotifyplus_player_area>`
+  - `play spotify (playlist|play list) {spotifyplus_playlist_names:playlist_name} <in_spotifyplus_player_area>`
+  - `play spotify (playlist|play list) {freeform:playlist_name} <in_spotifyplus_player_area>`
 
     This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
     Supports the same base sentence phrases for this intent.
