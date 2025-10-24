@@ -44,6 +44,7 @@ The following voice assist intents are provided by this integration.
 * [SpotifyPlusSearchPlayArtistAlbum](#spotifyplussearchplayartistalbum)
 * [SpotifyPlusSearchPlayArtistTrack](#spotifyplussearchplayartisttrack)
 * [SpotifyPlusSearchPlayPlaylist](#spotifyplussearchplayplaylist)
+* [SpotifyPlusSearchPlayTrack](#spotifyplussearchplaytrack)
 * [SpotifyPlusVolumeDown](#spotifyplusvolumedown)
 * [SpotifyPlusVolumeMuteOff](#spotifyplusvolumemuteoff)
 * [SpotifyPlusVolumeMuteOn](#spotifyplusvolumemuteon)
