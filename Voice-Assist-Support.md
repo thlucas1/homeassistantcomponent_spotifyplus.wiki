@@ -53,7 +53,7 @@ _end of intents index_
 
 
 ## SpotifyPlusFavoriteAlbumAdd
-Adds the currently playing track albumSpotify user albumorites.
+Adds the currently playing track album to Spotify user album favorites.
 
 __How it Works__  
 This intent calls the [Save Album Favorites](./Services-Provided#save-album-favorites) service to add the currently playing track album to the users' Spotify album favorites.
