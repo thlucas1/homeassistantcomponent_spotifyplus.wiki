@@ -58,41 +58,20 @@ Adds the currently playing track albumSpotify user albumorites.
 __How it Works__  
 This intent calls the [Save Album Favorites](./Services-Provided#save-album-favorites) service to add the currently playing track album to the users' Spotify album favorites.
 
-__Sentence Definitions__
-  - `add spotify album [to|2] (favorite|favorites)`
+__Example Phrases__  
+  - "add spotify album to favorites"
+  - "add spotify album favorite"
+  - "add spotify album favorite on player spotify premium"
+  - "add spotify album favorite on spotify premium player"
+  - "add spotify album favorite in the Office area"
+  - "add spotify album favorite in the Office"
 
-    Base sentence phrases for this intent.  
-    This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the default SpotifyPlus media player is used.  
+__Input Slot Parameters__  
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
 
-    __Example Phrases - Default Player__  
-    - "add spotify album to favorites"
-    - "add spotify album favorite"
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
 
-  - `add spotify album [to|2] (favorite|favorites) <on_spotifyplus_player_name>`
-
-    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
-    Supports the same base sentence phrases for this intent.  
-
-    __Example Phrases - By Player Name__  
-    - "add spotify album favorite on player spotify premium"
-    - "add spotify album favorite on spotify premium player"
-
-  - `add spotify album [to|2] (favorite|favorites) <in_spotifyplus_player_area>`
-
-    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
-    Supports the same base sentence phrases for this intent.
-
-    __Example Phrases - By Player Area__  
-    - "add spotify album favorite in the Office area"
-    - "add spotify album favorite in the Office"
-
-__Slot Parameters__  
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
-    Example: `{value=Spotify Premium, text=Spotify Premium}`
-
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
-    Example: `{value=Living Room, text=Living Room}`
+__Response Slot Parameters__  
 
   - `target_player` - The media player that was resolved from the specified name / area / default player value.  
     Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
@@ -108,7 +87,6 @@ __Slot Parameters__
 
 __Responses__
   - `default` - if operation was successful.  
-  Use slot keys to convey more details (see the YAML file for this intent for an example).
 
   - [`nowplaying_no_media_album`](#nowplaying_no_media_album-response) - if media player is not playing media that contains track album information.
 
@@ -153,8 +131,8 @@ __Sentence Definitions__
     - "remove spotify album favorite in the Office"
 
 __Slot Parameters__  
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
-    Example: `{value=Spotify Premium, text=Spotify Premium}`
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
+
 
   - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
     Example: `{value=Living Room, text=Living Room}`
@@ -218,8 +196,8 @@ __Sentence Definitions__
     - "add spotify artist favorite in the Office"
 
 __Slot Parameters__  
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
-    Example: `{value=Spotify Premium, text=Spotify Premium}`
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
+
 
   - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
     Example: `{value=Living Room, text=Living Room}`
@@ -280,8 +258,8 @@ __Sentence Definitions__
     - "remove spotify artist favorite in the Office"
 
 __Slot Parameters__  
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
-    Example: `{value=Spotify Premium, text=Spotify Premium}`
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
+
 
   - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
     Example: `{value=Living Room, text=Living Room}`
@@ -342,8 +320,8 @@ __Sentence Definitions__
     - "add spotify audiobook favorite in the Office"
 
 __Slot Parameters__  
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
-    Example: `{value=Spotify Premium, text=Spotify Premium}`
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
+
 
   - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
     Example: `{value=Living Room, text=Living Room}`
@@ -410,8 +388,8 @@ __Sentence Definitions__
     - "remove spotify audiobook favorite in the Office"
 
 __Slot Parameters__  
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
-    Example: `{value=Spotify Premium, text=Spotify Premium}`
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
+
 
   - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
     Example: `{value=Living Room, text=Living Room}`
@@ -480,8 +458,8 @@ __Sentence Definitions__
     - "add spotify playlist favorite in the Office"
 
 __Slot Parameters__  
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
-    Example: `{value=Spotify Premium, text=Spotify Premium}`
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
+
 
   - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
     Example: `{value=Living Room, text=Living Room}`
@@ -547,8 +525,8 @@ __Sentence Definitions__
     - "remove spotify playlist favorite in the Office"
 
 __Slot Parameters__  
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
-    Example: `{value=Spotify Premium, text=Spotify Premium}`
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
+
 
   - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
     Example: `{value=Living Room, text=Living Room}`
@@ -609,8 +587,8 @@ __Sentence Definitions__
     - "add spotify podcast favorite in the Office"
 
 __Slot Parameters__  
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
-    Example: `{value=Spotify Premium, text=Spotify Premium}`
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
+
 
   - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
     Example: `{value=Living Room, text=Living Room}`
@@ -671,8 +649,8 @@ __Sentence Definitions__
     - "remove spotify podcast favorite in the Office"
 
 __Slot Parameters__  
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
-    Example: `{value=Spotify Premium, text=Spotify Premium}`
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
+
 
   - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
     Example: `{value=Living Room, text=Living Room}`
@@ -733,8 +711,8 @@ __Sentence Definitions__
     - "add spotify podcast episode favorite in the Office"
 
 __Slot Parameters__  
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
-    Example: `{value=Spotify Premium, text=Spotify Premium}`
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
+
 
   - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
     Example: `{value=Living Room, text=Living Room}`
@@ -801,8 +779,8 @@ __Sentence Definitions__
     - "remove spotify podcast episode favorite in the Office"
 
 __Slot Parameters__  
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
-    Example: `{value=Spotify Premium, text=Spotify Premium}`
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
+
 
   - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
     Example: `{value=Living Room, text=Living Room}`
@@ -869,8 +847,8 @@ __Sentence Definitions__
     - "add spotify track favorite in the Office"
 
 __Slot Parameters__  
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
-    Example: `{value=Spotify Premium, text=Spotify Premium}`
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
+
 
   - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
     Example: `{value=Living Room, text=Living Room}`
@@ -937,8 +915,8 @@ __Sentence Definitions__
     - "remove spotify track favorite in the Office"
 
 __Slot Parameters__  
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
-    Example: `{value=Spotify Premium, text=Spotify Premium}`
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
+
 
   - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
     Example: `{value=Living Room, text=Living Room}`
@@ -1007,8 +985,8 @@ __Sentence Definitions__
     - "get spotify artist info for Phil Wickham in the Office"
 
 __Slot Parameters__  
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
-    Example: `{value=Spotify Premium, text=Spotify Premium}`
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
+
 
   - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
     Example: `{value=Living Room, text=Living Room}`
@@ -1079,8 +1057,8 @@ __Sentence Definitions__
     - "get spotify artist info in the Office"
 
 __Slot Parameters__  
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
-    Example: `{value=Spotify Premium, text=Spotify Premium}`
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
+
 
   - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
     Example: `{value=Living Room, text=Living Room}`
@@ -1146,8 +1124,8 @@ __Sentence Definitions__
     - "get spotify audiobook info in the Office"
 
 __Slot Parameters__  
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
-    Example: `{value=Spotify Premium, text=Spotify Premium}`
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
+
 
   - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
     Example: `{value=Living Room, text=Living Room}`
@@ -1214,8 +1192,8 @@ __Sentence Definitions__
     - "get spotify podcast info in the Office"
 
 __Slot Parameters__  
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
-    Example: `{value=Spotify Premium, text=Spotify Premium}`
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
+
 
   - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
     Example: `{value=Living Room, text=Living Room}`
@@ -1282,8 +1260,8 @@ __Sentence Definitions__
     - "get spotify track info in the Office"
 
 __Slot Parameters__  
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
-    Example: `{value=Spotify Premium, text=Spotify Premium}`
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
+
 
   - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
     Example: `{value=Living Room, text=Living Room}`
@@ -1363,8 +1341,8 @@ __Sentence Definitions__
     - "spotify pause track in the Office"
 
 __Slot Parameters__  
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
-    Example: `{value=Spotify Premium, text=Spotify Premium}`
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
+
 
   - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
     Example: `{value=Living Room, text=Living Room}`
@@ -1431,8 +1409,8 @@ __Sentence Definitions__
     - "spotify resume track in the Office"
 
 __Slot Parameters__  
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
-    Example: `{value=Spotify Premium, text=Spotify Premium}`
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
+
 
   - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
     Example: `{value=Living Room, text=Living Room}`
@@ -1500,8 +1478,8 @@ __Sentence Definitions__
     - "spotify next track in the Office"
 
 __Slot Parameters__  
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
-    Example: `{value=Spotify Premium, text=Spotify Premium}`
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
+
 
   - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
     Example: `{value=Living Room, text=Living Room}`
@@ -1567,8 +1545,8 @@ __Sentence Definitions__
     - "spotify previous track in the Office"
 
 __Slot Parameters__  
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
-    Example: `{value=Spotify Premium, text=Spotify Premium}`
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
+
 
   - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
     Example: `{value=Living Room, text=Living Room}`
@@ -1629,8 +1607,8 @@ __Sentence Definitions__
     - "spotify restart track in the Office"
 
 __Slot Parameters__  
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
-    Example: `{value=Spotify Premium, text=Spotify Premium}`
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
+
 
   - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
     Example: `{value=Living Room, text=Living Room}`
@@ -1697,8 +1675,8 @@ __Sentence Definitions__
     - "spotify repeat track in the Office"
 
 __Slot Parameters__  
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
-    Example: `{value=Spotify Premium, text=Spotify Premium}`
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
+
 
   - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
     Example: `{value=Living Room, text=Living Room}`
@@ -1764,8 +1742,8 @@ __Sentence Definitions__
     - "spotify shuffle mode on in the Office"
 
 __Slot Parameters__  
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
-    Example: `{value=Spotify Premium, text=Spotify Premium}`
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
+
 
   - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
     Example: `{value=Living Room, text=Living Room}`
@@ -1830,8 +1808,8 @@ __Sentence Definitions__
     - "set spotify volume 10 percent in the Office"
 
 __Slot Parameters__  
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
-    Example: `{value=Spotify Premium, text=Spotify Premium}`
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
+
 
   - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
     Example: `{value=Living Room, text=Living Room}`
@@ -1893,8 +1871,8 @@ __Sentence Definitions__
     - "spotify transfer playback to Bose-ST10-1 in the Office area"
 
 __Slot Parameters__  
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
-    Example: `{value=Spotify Premium, text=Spotify Premium}`
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
+
 
   - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
     Example: `{value=Living Room, text=Living Room}`
@@ -1958,8 +1936,8 @@ __Sentence Definitions__
     - "play spotify artist album Take Everything by artist Seventh Day Slumber in the Office"
 
 __Slot Parameters__  
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
-    Example: `{value=Spotify Premium, text=Spotify Premium}`
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
+
 
   - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
     Example: `{value=Living Room, text=Living Room}`
@@ -2007,78 +1985,42 @@ Searches the Spotify catalog for a playlist name, and starts playing it if found
 __How it Works__  
 This intent calls the [Search Playlists](./Services-Provided#search-playlists) service to search for the specified playlist name.  If found, it then calls the [Player Media Play Context](./Services-Provided#player-media-play-context) service to play the first match returned.
 
-__Sentence Definitions__
-  - `spotify play (playlist|play list) {spotifyplus_playlist_names:playlist_name}`  
-  - `spotify play (playlist|play list) {freeform:playlist_name}`  
-  - `play spotify (playlist|play list) {spotifyplus_playlist_names:playlist_name}`  
-  - `play spotify (playlist|play list) {freeform:playlist_name}`  
+__Example Phrases__  
+  - "spotify play playlist Daily Mix 1"
+  - "spotify play playlist Seventh Day Slumber"
+  - "play spotify playlist Daily Mix 1"
+  - "play spotify playlist Seventh Day Slumber"
+  - "spotify play playlist Daily Mix 1 on player spotify premium"
+  - "play spotify playlist Daily Mix 1 on player spotify premium"
+  - "spotify play playlist Daily Mix 1 in the Office"
+  - "play spotify playlist Daily Mix 1 in the Office"
 
-    Base sentence phrases for this intent.  
-    This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the default SpotifyPlus media player is used.  
+__Input Slot Parameters__  
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
 
-    __Example Phrases - Default Player__  
-    - "spotify play playlist Daily Mix 1"
-    - "spotify play playlist Seventh Day Slumber"
-    - "play spotify playlist Daily Mix 1"
-    - "play spotify playlist Seventh Day Slumber"
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
 
-  - `spotify play (playlist|play list) {spotifyplus_playlist_names:playlist_name} <on_spotifyplus_player_name>`
-  - `spotify play (playlist|play list) {freeform:playlist_name} <on_spotifyplus_player_name>`
-  - `play spotify (playlist|play list) {spotifyplus_playlist_names:playlist_name} <on_spotifyplus_player_name>`
-  - `play spotify (playlist|play list) {freeform:playlist_name} <on_spotifyplus_player_name>`
+  - `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
 
-    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
-    Supports the same base sentence phrases for this intent.  
+  - `device_name` - The name (or id) of the Spotify Connect Player device this command is targeting.  If an empty string is supplied, the user's currently active device is the target.  If no device is active (or an '*' is specified), then the SpotifyPlus default device is activated.
 
-    __Example Phrases - By Player Name__  
-    - "spotify play playlist Daily Mix 1 on player spotify premium"
-    - "play spotify playlist Daily Mix 1 on player spotify premium"
+  - `player_shuffle_mode` - The player shuffle mode to set.  The [player shuffle mode slot list](#player_shuffle_mode-slot-list) contains the allowed values.  
 
-  - `spotify play (playlist|play list) {spotifyplus_playlist_names:playlist_name} <in_spotifyplus_player_area>`
-  - `spotify play (playlist|play list) {freeform:playlist_name} <in_spotifyplus_player_area>`
-  - `play spotify (playlist|play list) {spotifyplus_playlist_names:playlist_name} <in_spotifyplus_player_area>`
-  - `play spotify (playlist|play list) {freeform:playlist_name} <in_spotifyplus_player_area>`
+  - `playlist_name` - Playlist name search criteria.  The value can be freeform text, or the [playlist names slot list](#spotifyplus_playlist_names-slot-list) can be used for a pre-defined list of commonly used playlist name / URI values.  
 
-    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
-    Supports the same base sentence phrases for this intent.
+__Response Slot Parameters__  
 
-    __Example Phrases - By Player Area__  
-    - "spotify play playlist Daily Mix 1 in the Office"
-    - "play spotify playlist Daily Mix 1 in the Office"
+  - `playlist_title` - The resolved playlist name and URI value.  
+    Example: `{value=spotify:playlist:657CDwrAnuLtPMMbergytH, text=Seventh Day Slumber: Essentials}`
 
-__Slot Parameters__  
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
-    Example: `{value=Spotify Premium, text=Spotify Premium}`
-
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
-    Example: `{value=Living Room, text=Living Room}`
+  - `playlist_url` - External url that contains more information about the resolved playlist.  
+    Example: `{value=https://open.spotify.com/playlist/x, text=Spotify}`
 
   - `target_player` - The media player that was resolved from the specified name / area / default player value.  
     Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
-  - `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
-    Example: `{value=0.5, text=0.5}`
-
-  - `device_name` - The name (or id) of the Spotify Connect Player device this command is targeting.  If an empty string is supplied, the user's currently active device is the target.  If no device is active (or an '*' is specified), then the SpotifyPlus default device is activated.
-    Example: `{value=Bose-ST10-1, text=Bose-ST10-1}`
-    Example: `{value=*, text=*}`
-
-  - `playlist_name` - Playlist name search criteria, resolved from the conversation input.  The [`playlist_name` slot list](#playlist_name-slot-list) contains the allowed phrases (wildcard). The [`spotifyplus_playlist_names` slot list](#spotifyplus_playlist_names-slot-list) is also used for a pre-defined list of commonly used playlist name and URI values.  
-    Example: `{value=Seventh Day Slumber, text=Seventh Day Slumber}` (freeform)  
-    Example: `{value=spotify:playlist:37i9dQZF1E39vTG3GurFPW, text=Daily Mix 1}` (slot list)  
-
-  - `playlist_title` - Playlist name and URI value.  
-    Example: `{value=spotify:playlist:657CDwrAnuLtPMMbergytH, text=Seventh Day Slumber: Essentials}`
-
-  - `playlist_url` - External url that contains more information about the specified playlist.  
-    Example: `{value=https://open.spotify.com/playlist/657CDwrAnuLtPMMbergytH, text=Spotify}`
-
-  - `player_shuffle_mode` - The player shuffle mode to set.  The [`player_shuffle_mode` slot list](#player_shuffle_mode-slot-list) contains the allowed values.  
-    Example: `{value=off, text=off}`
-
 __Responses__
-  - `play_playlist` "Playing Spotify playlist \"{{ slots.playlist_title.text }}\"."  
+  - `play_playlist` - "Playing Spotify playlist \"{{ slots.playlist_title.text }}\"."  
 
 _end of intent topic_
 
@@ -2129,8 +2071,8 @@ __Sentence Definitions__
     - "spotify volume decrease in the Office"
 
 __Slot Parameters__  
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
-    Example: `{value=Spotify Premium, text=Spotify Premium}`
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
+
 
   - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
     Example: `{value=Living Room, text=Living Room}`
@@ -2193,8 +2135,7 @@ __Sentence Definitions__
     - "spotify unmute in the Office"
 
 __Slot Parameters__  
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
-    Example: `{value=Spotify Premium, text=Spotify Premium}`
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
 
   - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
     Example: `{value=Living Room, text=Living Room}`
@@ -2257,8 +2198,8 @@ __Sentence Definitions__
     - "spotify mute volume in the Office"
 
 __Slot Parameters__  
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
-    Example: `{value=Spotify Premium, text=Spotify Premium}`
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
+
 
   - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
     Example: `{value=Living Room, text=Living Room}`
@@ -2314,8 +2255,8 @@ __Sentence Definitions__
     - "spotify volume step level to 10 percent in the Office"
 
 __Slot Parameters__  
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
-    Example: `{value=Spotify Premium, text=Spotify Premium}`
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
+
 
   - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
     Example: `{value=Living Room, text=Living Room}`
@@ -2382,8 +2323,8 @@ __Sentence Definitions__
     - "spotify volume down in the Office"
 
 __Slot Parameters__  
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_name`](#on_spotifyplus_player_name-expansion-rule) expansion rule was inferred, or if a default player name was implied.  
-    Example: `{value=Spotify Premium, text=Spotify Premium}`
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
+
 
   - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
     Example: `{value=Living Room, text=Living Room}`
@@ -2443,7 +2384,7 @@ Messages that relate to media player now-playing information.
 Use slot keys of the calling intent to convey details in the response (see the common YAML file for an example).
 
 - ### `play_playlist` Response
-  Returned when a playlist name was resolved and started playing on a specified device name.
+  Returned when a playlist name was resolved and started playing on a specified device name.  
 
 - ### `nowplaying_info_audiobook` Response
   Returned when now-playing audiobook information was retrieved successfully.  
