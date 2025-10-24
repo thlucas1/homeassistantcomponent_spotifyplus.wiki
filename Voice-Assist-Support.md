@@ -76,17 +76,18 @@ __Response Slot Parameters__
   - `target_player` - The media player that was resolved from the specified name / area / default player value.  
     Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
+  - `album_title` - Album name.  
+    Example: `{text=Unseen: The Lion And The Lamb (Deluxe Edition), value=""}`
+
   - `artist_title` - Artist name and URI value.  
     Example: `{text=Seventh Day Slumber, value=spotify:artist:6kFLnclYFc3gzpNt13wim5}`
 
   - `artist_url` - External url that contains more information about the artist.  
     Example: `{text=Spotify, value=https://open.spotify.com/artist/6kFLnclYFc3gzpNt13wim5}`
 
-  - `album_title` - Album name.  
-    Example: `{text=Unseen: The Lion And The Lamb (Deluxe Edition), value=""}`
-
 __Responses__
   - `default` - if operation was successful.  
+    "Okay, album \"{{ slots.album_title.text }}\", by artist \"{{ slots.artist_title.text }}\" was added to your Spotify album favorites."
 
   - [`nowplaying_no_media_album`](#nowplaying_no_media_album-response) - if media player is not playing media that contains track album information.
 
