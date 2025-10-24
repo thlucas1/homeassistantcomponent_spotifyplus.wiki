@@ -42,6 +42,7 @@ The following voice assist intents are provided by this integration.
 * [SpotifyPlusPlayerSetVolumeLevel](#spotifyplusplayersetvolumelevel)
 * [SpotifyPlusPlayerTransferPlayback](#spotifyplusplayertransferplayback)
 * [SpotifyPlusSearchPlayArtistAlbum](#spotifyplussearchplayartistalbum)
+* [SpotifyPlusSearchPlayArtistTrack](#spotifyplussearchplayartisttrack)
 * [SpotifyPlusSearchPlayPlaylist](#spotifyplussearchplayplaylist)
 * [SpotifyPlusVolumeDown](#spotifyplusvolumedown)
 * [SpotifyPlusVolumeMuteOff](#spotifyplusvolumemuteoff)
@@ -1389,7 +1390,8 @@ _end of intent topic_
 Searches the Spotify catalog for an album name by a specific artist, and starts playing it if found.
 
 __How it Works__  
-This intent calls the [Search Albums](./Services-Provided#search-albums) service to search for the specified album name.  If found, it then calls the [Player Media Play Context](./Services-Provided#player-media-play-context) service to play the first match returned.
+This intent calls the [Search Albums](./Services-Provided#search-albums) service to search for the specified album name.  
+If found, it then calls the [Player Media Play Context](./Services-Provided#player-media-play-context) service to play the first match returned.
 
 __Example Phrases__  
 
@@ -1442,11 +1444,70 @@ __Responses__
 _end of intent topic_
 
 
+## SpotifyPlusSearchPlayArtistTrack
+Searches the Spotify catalog for a track name by a specific artist, and starts playing it if found.
+
+__How it Works__  
+This intent calls the [Search Tracks](./Services-Provided#search-tracks) service to search for the specified track name.  
+If found, it then calls the [Player Media Play Tracks](./Services-Provided#player-media-play-tracks) service to play the first match returned.
+
+__Example Phrases__  
+
+  - "spotify play artist track I Need You by artist Seventh Day Slumber"
+  - "play spotify artist track I Need You by artist Seventh Day Slumber"
+  - "spotify play artist track I Need You by artist Seventh Day Slumber on player spotify premium"
+  - "play spotify artist track I Need You by artist Seventh Day Slumber on player spotify premium"
+  - "spotify play artist track I Need You by artist Seventh Day Slumber in the Office"
+  - "play spotify artist track I Need You by artist Seventh Day Slumber in the Office"
+
+__Input Slot Parameters__  
+
+  - `track_name` - Track name search criteria (e.g. "I Need You", "Don't Stop Believing", etc).
+
+  - `artist_name` - Artist name search criteria (e.g. "Seventh Day Slumber", "Journey", etc).
+
+  - `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
+
+  - `device_name` - The name (or id) of the Spotify Connect Player device this command is targeting.  If an empty string is supplied, the user's currently active device is the target.  If no device is active (or an '*' is specified), then the SpotifyPlus default device is activated.  
+
+  - `player_shuffle_mode` - The player shuffle mode to set.  The [player shuffle mode slot list](#player_shuffle_mode-slot-list) contains the allowed values.  
+
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
+
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
+
+__Response Slot Parameters__  
+
+  - `artist_title` - The resolved Artist name and URI value.  
+    Example: `{text=Seventh Day Slumber, value=spotify:artist:6kFLnclYFc3gzpNt13wim5}`
+
+  - `artist_url` - External url that contains more information about the resolved artist.  
+    Example: `{text=Spotify, value=https://open.spotify.com/artist/6kFLnclYFc3gzpNt13wim5}`
+
+  - `track_title` - The resolved Track name and URI value.  
+    Example: `{text=I Need You, value=spotify:track:6zd8T1PBe9JFHmuVnurdRp}`
+
+  - `track_url` - External url that contains more information about the resolved track.  
+    Example: `{text=Spotify, value=https://open.spotify.com/track/6zd8T1PBe9JFHmuVnurdRp}`
+
+  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
+    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
+
+__Responses__
+
+  - [`play_track_with_artist`](#play_track_with_artist-response) - if intent was successful.
+
+  - [`spotify_search_no_items_track`](#spotify_search_no_items_track-response) - if the Spotify catalog search yielded no matches.
+
+_end of intent topic_
+
+
 ## SpotifyPlusSearchPlayPlaylist
 Searches the Spotify catalog for a playlist name, and starts playing it if found.
 
 __How it Works__  
-This intent calls the [Search Playlists](./Services-Provided#search-playlists) service to search for the specified playlist name.  If found, it then calls the [Player Media Play Context](./Services-Provided#player-media-play-context) service to play the first match returned.
+This intent calls the [Search Playlists](./Services-Provided#search-playlists) service to search for the specified playlist name.  
+If found, it then calls the [Player Media Play Context](./Services-Provided#player-media-play-context) service to play the first match returned.
 
 __Example Phrases__  
   - "spotify play playlist Daily Mix 1"
@@ -1459,9 +1520,8 @@ __Example Phrases__
   - "play spotify playlist Daily Mix 1 in the Office"
 
 __Input Slot Parameters__  
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
 
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
+  - `playlist_name` - Playlist name search criteria.  The value can be freeform text (e.g. "My Playlist", etc), or the [playlist names slot list](#spotifyplus_playlist_names-slot-list) can be used for a pre-defined list of commonly used playlist name / URI values (e.g. "Daily Mix 1", "Discover Weekly", etc).  
 
   - `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
 
@@ -1469,7 +1529,9 @@ __Input Slot Parameters__
 
   - `player_shuffle_mode` - The player shuffle mode to set.  The [player shuffle mode slot list](#player_shuffle_mode-slot-list) contains the allowed values.  
 
-  - `playlist_name` - Playlist name search criteria.  The value can be freeform text, or the [playlist names slot list](#spotifyplus_playlist_names-slot-list) can be used for a pre-defined list of commonly used playlist name / URI values.  
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
+
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
 
 __Response Slot Parameters__  
 
@@ -1487,6 +1549,64 @@ __Responses__
   - [`play_playlist`](#play_playlist-response) - if intent was successful.
 
   - [`spotify_search_no_items_playlist`](#spotify_search_no_items_playlist-response) - if the Spotify catalog search yielded no matches.
+
+_end of intent topic_
+
+
+## SpotifyPlusSearchPlayTrack
+Searches the Spotify catalog for a track name, and starts playing it if found.
+
+__How it Works__  
+This intent calls the [Search Tracks](./Services-Provided#search-tracks) service to search for the specified track name.  
+If found, it then calls the [Player Media Play Tracks](./Services-Provided#player-media-play-tracks) service to play the first match returned.
+
+__Example Phrases__  
+
+  - "spotify play track I Need You"
+  - "play spotify track I Need You"
+  - "spotify play track I Need You on player spotify premium"
+  - "play spotify track I Need You on player spotify premium"
+  - "spotify play track I Need You in the Office"
+  - "play spotify track I Need You in the Office"
+
+__Input Slot Parameters__  
+
+  - `track_name` - Track name search criteria.  The value can be freeform text (e.g. "I Need You", "Don't Stop Believing", etc), or the [track names slot list](#spotifyplus_track_names-slot-list) can be used for a pre-defined list of commonly used track name / URI values.  
+
+  - `artist_name` - Artist name search criteria (e.g. "Seventh Day Slumber", "Journey", etc).
+
+  - `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
+
+  - `device_name` - The name (or id) of the Spotify Connect Player device this command is targeting.  If an empty string is supplied, the user's currently active device is the target.  If no device is active (or an '*' is specified), then the SpotifyPlus default device is activated.  
+
+  - `player_shuffle_mode` - The player shuffle mode to set.  The [player shuffle mode slot list](#player_shuffle_mode-slot-list) contains the allowed values.  
+
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
+
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
+
+__Response Slot Parameters__  
+
+  - `artist_title` - The resolved Artist name and URI value.  
+    Example: `{text=Seventh Day Slumber, value=spotify:artist:6kFLnclYFc3gzpNt13wim5}`
+
+  - `artist_url` - External url that contains more information about the resolved artist.  
+    Example: `{text=Spotify, value=https://open.spotify.com/artist/6kFLnclYFc3gzpNt13wim5}`
+
+  - `track_title` - The resolved Track name and URI value.  
+    Example: `{text=I Need You, value=spotify:track:6zd8T1PBe9JFHmuVnurdRp}`
+
+  - `track_url` - External url that contains more information about the resolved track.  
+    Example: `{text=Spotify, value=https://open.spotify.com/track/6zd8T1PBe9JFHmuVnurdRp}`
+
+  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
+    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
+
+__Responses__
+
+  - [`play_track`](#play_track-response) - if intent was successful.
+
+  - [`spotify_search_no_items_track`](#spotify_search_no_items_track-response) - if the Spotify catalog search yielded no matches.
 
 _end of intent topic_
 
