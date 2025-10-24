@@ -59,6 +59,7 @@ __How it Works__
 This intent calls the [Save Album Favorites](./Services-Provided#save-album-favorites) service to add the currently playing track album to the users' Spotify album favorites.
 
 __Example Phrases__  
+
   - "add spotify album to favorites"
   - "add spotify album favorite"
   - "add spotify album favorite on player spotify premium"
@@ -67,27 +68,28 @@ __Example Phrases__
   - "add spotify album favorite in the Office"
 
 __Input Slot Parameters__  
+
   - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
 
   - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
 
 __Response Slot Parameters__  
 
+  - `album_title` - The resolved Album name.  
+    Example: `{text=Unseen: The Lion And The Lamb (Deluxe Edition), value=""}`
+
+  - `artist_title` - The resolved Artist name and URI value.  
+    Example: `{text=Seventh Day Slumber, value=spotify:artist:6kFLnclYFc3gzpNt13wim5}`
+
+  - `artist_url` - External url that contains more information about the resolved artist.  
+    Example: `{text=Spotify, value=https://open.spotify.com/artist/6kFLnclYFc3gzpNt13wim5}`
+
   - `target_player` - The media player that was resolved from the specified name / area / default player value.  
     Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
-  - `album_title` - Album name.  
-    Example: `{text=Unseen: The Lion And The Lamb (Deluxe Edition), value=""}`
-
-  - `artist_title` - Artist name and URI value.  
-    Example: `{text=Seventh Day Slumber, value=spotify:artist:6kFLnclYFc3gzpNt13wim5}`
-
-  - `artist_url` - External url that contains more information about the artist.  
-    Example: `{text=Spotify, value=https://open.spotify.com/artist/6kFLnclYFc3gzpNt13wim5}`
-
 __Responses__
-  - `default` - if operation was successful.  
-    "Okay, album \"{{ slots.album_title.text }}\", by artist \"{{ slots.artist_title.text }}\" was added to your Spotify album favorites."
+
+  - `default` - if intent was successful.  
 
   - [`nowplaying_no_media_album`](#nowplaying_no_media_album-response) - if media player is not playing media that contains track album information.
 
@@ -102,57 +104,38 @@ Removes the currently playing track album from Spotify user album favorites.
 __How it Works__  
 This intent calls the [Remove Album Favorites](./Services-Provided#remove-album-favorites) service to remove the currently playing track album from the users' Spotify album favorites.
 
-__Sentence Definitions__
-  - `remove spotify album [from] (favorite|favorites)`
+__Example Phrases__  
 
-    Base sentence phrases for this intent.  
-    This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the default SpotifyPlus media player is used.  
+  - "remove spotify album from favorites"
+  - "remove spotify album favorite"
+  - "remove spotify album favorite on player spotify premium"
+  - "remove spotify album favorite on spotify premium player"
+  - "remove spotify album favorite in the Office area"
+  - "remove spotify album favorite in the Office"
 
-    __Example Phrases - Default Player__  
-    - "remove spotify album from favorites"
-    - "remove spotify album favorite"
+__Input Slot Parameters__  
 
-  - `remove spotify album [from] (favorite|favorites) <on_spotifyplus_player_name>`
-
-    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
-    Supports the same base sentence phrases for this intent.  
-
-    __Example Phrases - By Player Name__  
-    - "remove spotify album favorite on player spotify premium"
-    - "remove spotify album favorite on spotify premium player"
-
-  - `remove spotify album [from] (favorite|favorites) <in_spotifyplus_player_area>`
-
-    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
-    Supports the same base sentence phrases for this intent.
-
-    __Example Phrases - By Player Area__  
-    - "remove spotify album favorite in the Office area"
-    - "remove spotify album favorite in the Office"
-
-__Slot Parameters__  
   - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
 
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
 
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
-    Example: `{value=Living Room, text=Living Room}`
+__Response Slot Parameters__  
+
+  - `album_title` - The resolved Album name.  
+    Example: `{text=Unseen: The Lion And The Lamb (Deluxe Edition), value=""}`
+
+  - `artist_title` - The resolved Artist name and URI value.  
+    Example: `{text=Seventh Day Slumber, value=spotify:artist:6kFLnclYFc3gzpNt13wim5}`
+
+  - `artist_url` - External url that contains more information about the resolved artist.  
+    Example: `{text=Spotify, value=https://open.spotify.com/artist/6kFLnclYFc3gzpNt13wim5}`
 
   - `target_player` - The media player that was resolved from the specified name / area / default player value.  
     Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
-  - `artist_title` - Artist name and URI value.  
-    Example: `{text=Seventh Day Slumber, value=spotify:artist:6kFLnclYFc3gzpNt13wim5}`
-
-  - `artist_url` - External url that contains more information about the artist.  
-    Example: `{text=Spotify, value=https://open.spotify.com/artist/6kFLnclYFc3gzpNt13wim5}`
-
-  - `album_title` - Album name.  
-    Example: `{text=Unseen: The Lion And The Lamb (Deluxe Edition), value=""}`
-
 __Responses__
-  - `default` - if operation was successful.  
-  Use slot keys to convey more details (see the YAML file for this intent for an example).
+
+  - `default` - if intent was successful.  
 
   - [`nowplaying_no_media_album`](#nowplaying_no_media_album-response) - if media player is not playing media that contains track album information.
 
@@ -167,54 +150,35 @@ Adds the currently playing track artist to Spotify user artist favorites.
 __How it Works__  
 This intent calls the [Follow Artists](./Services-Provided#follow-artists) service to add the currently playing track artist to the users' Spotify artist favorites.
 
-__Sentence Definitions__
-  - `add spotify artist [to|2] (favorite|favorites)`
+__Example Phrases__  
 
-    Base sentence phrases for this intent.  
-    This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the default SpotifyPlus media player is used.  
+  - "add spotify artist to favorites"
+  - "add spotify artist favorite"
+  - "add spotify artist favorite on player spotify premium"
+  - "add spotify artist favorite on spotify premium player"
+  - "add spotify artist favorite in the Office area"
+  - "add spotify artist favorite in the Office"
 
-    __Example Phrases - Default Player__  
-    - "add spotify artist to favorites"
-    - "add spotify artist favorite"
+__Input Slot Parameters__  
 
-  - `add spotify artist [to|2] (favorite|favorites) <on_spotifyplus_player_name>`
-
-    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
-    Supports the same base sentence phrases for this intent.  
-
-    __Example Phrases - By Player Name__  
-    - "add spotify artist favorite on player spotify premium"
-    - "add spotify artist favorite on spotify premium player"
-
-  - `add spotify artist [to|2] (favorite|favorites) <in_spotifyplus_player_area>`
-
-    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
-    Supports the same base sentence phrases for this intent.
-
-    __Example Phrases - By Player Area__  
-    - "add spotify artist favorite in the Office area"
-    - "add spotify artist favorite in the Office"
-
-__Slot Parameters__  
   - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
 
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
 
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
-    Example: `{value=Living Room, text=Living Room}`
+__Response Slot Parameters__  
+
+  - `artist_title` - The resolved Artist name and URI value.  
+    Example: `{text=Seventh Day Slumber, value=spotify:artist:6kFLnclYFc3gzpNt13wim5}`
+
+  - `artist_url` - External url that contains more information about the resolved artist.  
+    Example: `{text=Spotify, value=https://open.spotify.com/artist/6kFLnclYFc3gzpNt13wim5}`
 
   - `target_player` - The media player that was resolved from the specified name / area / default player value.  
     Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
-  - `artist_title` - Artist name and URI value.  
-    Example: `{text=Seventh Day Slumber, value=spotify:artist:6kFLnclYFc3gzpNt13wim5}`
-
-  - `artist_url` - External url that contains more information about the artist.  
-    Example: `{text=Spotify, value=https://open.spotify.com/artist/6kFLnclYFc3gzpNt13wim5}`
-
 __Responses__
-  - `default` - if operation was successful.  
-  Use slot keys to convey more details (see the YAML file for this intent for an example).
+
+  - `default` - if intent was successful.  
 
   - [`nowplaying_no_media_artist`](#nowplaying_no_media_artist-response) - if media player is not playing media that contains track artist information.
 
@@ -229,54 +193,35 @@ Removes the currently playing track artist from Spotify user artist favorites.
 __How it Works__  
 This intent calls the [Unfollow Artists](./Services-Provided#unfollow-artists) service to remove the currently playing track artist from the users' Spotify artist favorites.
 
-__Sentence Definitions__
-  - `remove spotify artist [from] (favorite|favorites)`
+__Example Phrases__  
 
-    Base sentence phrases for this intent.  
-    This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the default SpotifyPlus media player is used.  
+  - "remove spotify artist from favorites"
+  - "remove spotify artist favorite"
+  - "remove spotify artist favorite on player spotify premium"
+  - "remove spotify artist favorite on spotify premium player"
+  - "remove spotify artist favorite in the Office area"
+  - "remove spotify artist favorite in the Office"
 
-    __Example Phrases - Default Player__  
-    - "remove spotify artist from favorites"
-    - "remove spotify artist favorite"
+__Input Slot Parameters__  
 
-  - `remove spotify artist [from] (favorite|favorites) <on_spotifyplus_player_name>`
-
-    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
-    Supports the same base sentence phrases for this intent.  
-
-    __Example Phrases - By Player Name__  
-    - "remove spotify artist favorite on player spotify premium"
-    - "remove spotify artist favorite on spotify premium player"
-
-  - `remove spotify artist [from] (favorite|favorites) <in_spotifyplus_player_area>`
-
-    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
-    Supports the same base sentence phrases for this intent.
-
-    __Example Phrases - By Player Area__  
-    - "remove spotify artist favorite in the Office area"
-    - "remove spotify artist favorite in the Office"
-
-__Slot Parameters__  
   - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
 
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
 
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
-    Example: `{value=Living Room, text=Living Room}`
+__Response Slot Parameters__  
+
+  - `artist_title` - The resolved Artist name and URI value.  
+    Example: `{text=Seventh Day Slumber, value=spotify:artist:6kFLnclYFc3gzpNt13wim5}`
+
+  - `artist_url` - External url that contains more information about the resolved artist.  
+    Example: `{text=Spotify, value=https://open.spotify.com/artist/6kFLnclYFc3gzpNt13wim5}`
 
   - `target_player` - The media player that was resolved from the specified name / area / default player value.  
     Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
-  - `artist_title` - Artist name and URI value.  
-    Example: `{text=Seventh Day Slumber, value=spotify:artist:6kFLnclYFc3gzpNt13wim5}`
-
-  - `artist_url` - External url that contains more information about the artist.  
-    Example: `{text=Spotify, value=https://open.spotify.com/artist/6kFLnclYFc3gzpNt13wim5}`
-
 __Responses__
-  - `default` - if operation was successful.  
-  Use slot keys to convey more details (see the YAML file for this intent for an example).
+
+  - `default` - if intent was successful.  
 
   - [`nowplaying_no_media_artist`](#nowplaying_no_media_artist-response) - if media player is not playing media that contains track artist information.
 
@@ -291,60 +236,41 @@ Adds the currently playing audiobook to Spotify user audiobook favorites.
 __How it Works__  
 This intent calls the [Save Audiobook Favorites](./Services-Provided#save-audiobook-favorites) service to add the currently playing audiobook to the users' Spotify audiobook favorites.
 
-__Sentence Definitions__
-  - `add spotify (audiobook|audio book|book) [to|2] (favorite|favorites)`
+__Example Phrases__  
 
-    Base sentence phrases for this intent.  
-    This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the default SpotifyPlus media player is used.  
+  - "add spotify audiobook to favorites"
+  - "add spotify audiobook favorite"
+  - "add spotify audiobook favorite on player spotify premium"
+  - "add spotify audiobook favorite on spotify premium player"
+  - "add spotify audiobook favorite in the Office area"
+  - "add spotify audiobook favorite in the Office"
 
-    __Example Phrases - Default Player__  
-    - "add spotify audiobook to favorites"
-    - "add spotify audiobook favorite"
+__Input Slot Parameters__  
 
-  - `add spotify (audiobook|audio book|book) [to|2] (favorite|favorites) <on_spotifyplus_player_name>`
-
-    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
-    Supports the same base sentence phrases for this intent.  
-
-    __Example Phrases - By Player Name__  
-    - "add spotify audiobook favorite on player spotify premium"
-    - "add spotify audiobook favorite on spotify premium player"
-
-  - `add spotify (audiobook|audio book|book) [to|2] (favorite|favorites) <in_spotifyplus_player_area>`
-
-    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
-    Supports the same base sentence phrases for this intent.
-
-    __Example Phrases - By Player Area__  
-    - "add spotify audiobook favorite in the Office area"
-    - "add spotify audiobook favorite in the Office"
-
-__Slot Parameters__  
   - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
 
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
 
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
-    Example: `{value=Living Room, text=Living Room}`
+__Response Slot Parameters__  
+
+  - `audiobook_title` - The resolved Audiobook name and URI value. 
+    Example: `{text=The Elfstones of Shannara, value=spotify:show:74aydHJKgYz3AIq3jjBSv1}`
+
+  - `audiobook_url` - External url that contains more information about the resolved audiobook.  
+    Example: `{text=Spotify, value=https://open.spotify.com/show/74aydHJKgYz3AIq3jjBSv1}`
+
+  - `author_title` - The resolved Audiobook author name. 
+    Example: `{text=Terry Brooks, value=}`
+
+  - `chapter_title` - The resolved Audiobook chapter name and URI value. 
+    Example: `{text=Chapter 5, value=spotify:episode:3npL6aA9rshrP85Gl1EK1V}`
 
   - `target_player` - The media player that was resolved from the specified name / area / default player value.  
     Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
-  - `audiobook_title` - Audiobook name and URI value. 
-    Example: `{text=The Elfstones of Shannara, value=spotify:show:74aydHJKgYz3AIq3jjBSv1}`
-
-  - `audiobook_url` - External url that contains more information about the specified audiobook.  
-    Example: `{text=Spotify, value=https://open.spotify.com/show/74aydHJKgYz3AIq3jjBSv1}`
-
-  - `author_title` - Audiobook author name. 
-    Example: `{text=Terry Brooks, value=}`
-
-  - `chapter_title` - Audiobook chapter name and URI value. 
-    Example: `{text=Chapter 5, value=spotify:episode:3npL6aA9rshrP85Gl1EK1V}`
-
 __Responses__
-  - `default` - if operation was successful.  
-  Use slot keys to convey more details (see the YAML file for this intent for an example).
+
+  - `default` - if intent was successful.  
 
   - [`nowplaying_no_media_audiobook`](#nowplaying_no_media_audiobook-response) - if media player is not playing media that contains audiobook information.
 
@@ -359,60 +285,41 @@ Removes the currently playing audiobook from Spotify user audiobook favorites.
 __How it Works__  
 This intent calls the [Remove Audiobook Favorites](./Services-Provided#remove-audiobook-favorites) service to remove the currently playing audiobook from the users' Spotify audiobook favorites.
 
-__Sentence Definitions__
-  - `remove spotify (audiobook|audio book|book) [from] (favorite|favorites)`
+__Example Phrases__  
 
-    Base sentence phrases for this intent.  
-    This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the default SpotifyPlus media player is used.  
+  - "remove spotify audiobook from favorites"
+  - "remove spotify audiobook favorite"
+  - "remove spotify audiobook favorite on player spotify premium"
+  - "remove spotify audiobook favorite on spotify premium player"
+  - "remove spotify audiobook favorite in the Office area"
+  - "remove spotify audiobook favorite in the Office"
 
-    __Example Phrases - Default Player__  
-    - "remove spotify audiobook from favorites"
-    - "remove spotify audiobook favorite"
+__Input Slot Parameters__  
 
-  - `remove spotify (audiobook|audio book|book) [from] (favorite|favorites) <on_spotifyplus_player_name>`
-
-    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
-    Supports the same base sentence phrases for this intent.  
-
-    __Example Phrases - By Player Name__  
-    - "remove spotify audiobook favorite on player spotify premium"
-    - "remove spotify audiobook favorite on spotify premium player"
-
-  - `remove spotify (audiobook|audio book|book) [from] (favorite|favorites) <in_spotifyplus_player_area>`
-
-    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
-    Supports the same base sentence phrases for this intent.
-
-    __Example Phrases - By Player Area__  
-    - "remove spotify audiobook favorite in the Office area"
-    - "remove spotify audiobook favorite in the Office"
-
-__Slot Parameters__  
   - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
 
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
 
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
-    Example: `{value=Living Room, text=Living Room}`
+__Response Slot Parameters__  
+
+  - `audiobook_title` - The resolved Audiobook name and URI value. 
+    Example: `{text=The Elfstones of Shannara, value=spotify:show:74aydHJKgYz3AIq3jjBSv1}`
+
+  - `audiobook_url` - External url that contains more information about the resolved audiobook.  
+    Example: `{text=Spotify, value=https://open.spotify.com/show/74aydHJKgYz3AIq3jjBSv1}`
+
+  - `author_title` - The resolved Audiobook author name. 
+    Example: `{text=Terry Brooks, value=}`
+
+  - `chapter_title` - The resolved Audiobook chapter name and URI value. 
+    Example: `{text=Chapter 5, value=spotify:episode:3npL6aA9rshrP85Gl1EK1V}`
 
   - `target_player` - The media player that was resolved from the specified name / area / default player value.  
     Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
-  - `audiobook_title` - Audiobook name and URI value. 
-    Example: `{text=The Elfstones of Shannara, value=spotify:show:74aydHJKgYz3AIq3jjBSv1}`
-
-  - `audiobook_url` - External url that contains more information about the specified audiobook.  
-    Example: `{text=Spotify, value=https://open.spotify.com/show/74aydHJKgYz3AIq3jjBSv1}`
-
-  - `author_title` - Audiobook author name. 
-    Example: `{text=Terry Brooks, value=}`
-
-  - `chapter_title` - Audiobook chapter name and URI value. 
-    Example: `{text=Chapter 5, value=spotify:episode:3npL6aA9rshrP85Gl1EK1V}`
-
 __Responses__
-  - `default` - if operation was successful.  
-  Use slot keys to convey more details (see the YAML file for this intent for an example).
+
+  - `default` - if intent was successful.  
 
   - [`nowplaying_no_media_audiobook`](#nowplaying_no_media_audiobook-response) - if media player is not playing media that contains audiobook information.
 
@@ -429,57 +336,38 @@ This intent calls the [Follow Playlist](./Services-Provided#follow-playlist) ser
 
  If the currently playing playlist contains Spotify generated content (e.g. "Daily Mix 01", artist radio, or other "Made For You" variants), then the playlist name will show as "`Spotify Algorithmic Playlist`".  This is due to the fact that the Spotify Web Services API does not allow the playlist information to be queried.
 
-__Sentence Definitions__
-  - `add spotify playlist [to|2] (favorite|favorites)`
+__Example Phrases__  
 
-    Base sentence phrases for this intent.  
-    This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the default SpotifyPlus media player is used.  
+  - "add spotify playlist to favorites"
+  - "add spotify playlist favorite"
+  - "add spotify playlist favorite on player spotify premium"
+  - "add spotify playlist favorite on spotify premium player"
+  - "add spotify playlist favorite in the Office area"
+  - "add spotify playlist favorite in the Office"
 
-    __Example Phrases - Default Player__  
-    - "add spotify playlist to favorites"
-    - "add spotify playlist favorite"
+__Input Slot Parameters__  
 
-  - `add spotify playlist [to|2] (favorite|favorites) <on_spotifyplus_player_name>`
-
-    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
-    Supports the same base sentence phrases for this intent.  
-
-    __Example Phrases - By Player Name__  
-    - "add spotify playlist favorite on player spotify premium"
-    - "add spotify playlist favorite on spotify premium player"
-
-  - `add spotify playlist [to|2] (favorite|favorites) <in_spotifyplus_player_area>`
-
-    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
-    Supports the same base sentence phrases for this intent.
-
-    __Example Phrases - By Player Area__  
-    - "add spotify playlist favorite in the Office area"
-    - "add spotify playlist favorite in the Office"
-
-__Slot Parameters__  
   - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
 
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
 
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
-    Example: `{value=Living Room, text=Living Room}`
+  - `public` - True if playlist will be included in user's public playlists, false to remain private.  
+    Example: `{value=true, text=yes}`
+
+__Response Slot Parameters__  
+
+  - `playlist_title` - The resolved playlist name and URI value.  
+    Example: `{value=spotify:playlist:657CDwrAnuLtPMMbergytH, text=Seventh Day Slumber: Essentials}`
+
+  - `playlist_url` - External url that contains more information about the resolved playlist.  
+    Example: `{value=https://open.spotify.com/playlist/x, text=Spotify}`
 
   - `target_player` - The media player that was resolved from the specified name / area / default player value.  
     Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
-  - `playlist_title` - Playlist name and URI value.  
-    Example: `{???}`
-
-  - `playlist_url` - External url that contains more information about the playlist.  
-    Example: `{???}`
-
-  - `public` - True if playlist will be included in user's public playlists, false to remain private.  
-    Example: `{???}`
-
 __Responses__
-  - `default` - if operation was successful.  
-  Use slot keys to convey more details (see the YAML file for this intent for an example).
+
+  - `default` - if intent was successful.  
 
   - [`nowplaying_no_media_playlist`](#nowplaying_no_media_playlist-response) - if media player is not playing media that contains playlist information.
 
@@ -496,54 +384,35 @@ This intent calls the [Unfollow Playlist](./Services-Provided#unfollow-playlist)
 
  If the currently playing playlist contains Spotify generated content (e.g. "Daily Mix 01", artist radio, or other "Made For You" variants), then the playlist name will show as "`Spotify Algorithmic Playlist`".  This is due to the fact that the Spotify Web Services API does not allow the playlist information to be queried.
 
-__Sentence Definitions__
-  - `remove spotify playlist [from] (favorite|favorites)`
+__Example Phrases__  
 
-    Base sentence phrases for this intent.  
-    This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the default SpotifyPlus media player is used.  
+  - "remove spotify playlist from favorites"
+  - "remove spotify playlist favorite"
+  - "remove spotify playlist favorite on player spotify premium"
+  - "remove spotify playlist favorite on spotify premium player"
+  - "remove spotify playlist favorite in the Office area"
+  - "remove spotify playlist favorite in the Office"
 
-    __Example Phrases - Default Player__  
-    - "remove spotify playlist from favorites"
-    - "remove spotify playlist favorite"
+__Input Slot Parameters__  
 
-  - `remove spotify playlist [from] (favorite|favorites) <on_spotifyplus_player_name>`
-
-    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
-    Supports the same base sentence phrases for this intent.  
-
-    __Example Phrases - By Player Name__  
-    - "remove spotify playlist favorite on player spotify premium"
-    - "remove spotify playlist favorite on spotify premium player"
-
-  - `remove spotify playlist [from] (favorite|favorites) <in_spotifyplus_player_area>`
-
-    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
-    Supports the same base sentence phrases for this intent.
-
-    __Example Phrases - By Player Area__  
-    - "remove spotify playlist favorite in the Office area"
-    - "remove spotify playlist favorite in the Office"
-
-__Slot Parameters__  
   - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
 
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
 
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
-    Example: `{value=Living Room, text=Living Room}`
+__Response Slot Parameters__  
+
+  - `playlist_title` - The resolved playlist name and URI value.  
+    Example: `{value=spotify:playlist:657CDwrAnuLtPMMbergytH, text=Seventh Day Slumber: Essentials}`
+
+  - `playlist_url` - External url that contains more information about the resolved playlist.  
+    Example: `{value=https://open.spotify.com/playlist/x, text=Spotify}`
 
   - `target_player` - The media player that was resolved from the specified name / area / default player value.  
     Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
-  - `playlist_title` - Playlist name and URI value.  
-    Example: `{???}`
-
-  - `playlist_url` - External url that contains more information about the playlist.  
-    Example: `{???}`
-
 __Responses__
-  - `default` - if operation was successful.  
-  Use slot keys to convey more details (see the YAML file for this intent for an example).
+
+  - `default` - if intent was successful.  
 
   - [`nowplaying_no_media_playlist`](#nowplaying_no_media_playlist-response) - if media player is not playing media that contains playlist information.
 
@@ -558,53 +427,35 @@ Adds the currently playing podcast show to Spotify user podcast show favorites.
 __How it Works__  
 This intent calls the [Save Show Favorites](./Services-Provided#save-show-favorites) service to add the currently playing podcast show to the users' Spotify podcast show favorites.
 
-__Sentence Definitions__
-  - `add spotify (podcast|pod cast|show) [to|2] (favorite|favorites)`
+__Example Phrases__  
 
-    Base sentence phrases for this intent.  
-    This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the default SpotifyPlus media player is used.  
+  - "add spotify podcast to favorites"
+  - "add spotify podcast favorite"
+  - "add spotify podcast favorite on player spotify premium"
+  - "add spotify podcast favorite on spotify premium player"
+  - "add spotify podcast favorite in the Office area"
+  - "add spotify podcast favorite in the Office"
 
-    __Example Phrases - Default Player__  
-    - "add spotify podcast to favorites"
-    - "add spotify podcast favorite"
+__Input Slot Parameters__  
 
-  - `add spotify (podcast|pod cast|show) [to|2] (favorite|favorites) <on_spotifyplus_player_name>`
-
-    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
-    Supports the same base sentence phrases for this intent.  
-
-    __Example Phrases - By Player Name__  
-    - "add spotify podcast favorite on player spotify premium"
-    - "add spotify podcast favorite on spotify premium player"
-
-  - `add spotify (podcast|pod cast|show) [to|2] (favorite|favorites) <in_spotifyplus_player_area>`
-
-    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
-    Supports the same base sentence phrases for this intent.
-
-    __Example Phrases - By Player Area__  
-    - "add spotify podcast favorite in the Office area"
-    - "add spotify podcast favorite in the Office"
-
-__Slot Parameters__  
   - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
 
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
 
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
-    Example: `{value=Living Room, text=Living Room}`
+__Response Slot Parameters__  
+
+  - `podcast_title` - The resolved Podcast show name and URI value.  
+    Example: `{text=Armchair Expert with Dax Shepard, value=spotify:show:6kAsbP8pxwaU2kPibKTuHE}`
+
+  - `podcast_url` - External url that contains more information about the resolved podcast show.  
+    Example: `{text=Spotify, value=https://open.spotify.com/show/6kAsbP8pxwaU2kPibKTuHE}`
 
   - `target_player` - The media player that was resolved from the specified name / area / default player value.  
     Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
-  - `podcast_title` - Podcast show name and URI value.  
-    Example: `{text=Armchair Expert with Dax Shepard, value=spotify:show:6kAsbP8pxwaU2kPibKTuHE}`
-
-  - `podcast_url` - External url that contains more information about the specified podcast show.  
-    Example: `{text=Spotify, value=https://open.spotify.com/show/6kAsbP8pxwaU2kPibKTuHE}`
-
 __Responses__
-  - `default` - if operation was successful.  
+
+  - `default` - if intent was successful.  
   Use slot keys to convey more details (see the YAML file for this intent for an example).
 
   - [`nowplaying_no_media_podcast`](#nowplaying_no_media_podcast-response) - if media player is not playing media that contains podcast information.
@@ -620,54 +471,35 @@ Removes the currently playing podcast show from Spotify user podcast show favori
 __How it Works__  
 This intent calls the [Remove Show Favorites](./Services-Provided#remove-show-favorites) service to remove the currently playing podcast show from the users' Spotify podcast show favorites.
 
-__Sentence Definitions__
-  - `remove spotify (podcast|pod cast|show) [from] (favorite|favorites)`
+__Example Phrases__  
 
-    Base sentence phrases for this intent.  
-    This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the default SpotifyPlus media player is used.  
+  - "remove spotify podcast from favorites"
+  - "remove spotify podcast favorite"
+  - "remove spotify podcast favorite on player spotify premium"
+  - "remove spotify podcast favorite on spotify premium player"
+  - "remove spotify podcast favorite in the Office area"
+  - "remove spotify podcast favorite in the Office"
 
-    __Example Phrases - Default Player__  
-    - "remove spotify podcast from favorites"
-    - "remove spotify podcast favorite"
+__Input Slot Parameters__  
 
-  - `remove spotify (podcast|pod cast|show) [from] (favorite|favorites) <on_spotifyplus_player_name>`
-
-    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
-    Supports the same base sentence phrases for this intent.  
-
-    __Example Phrases - By Player Name__  
-    - "remove spotify podcast favorite on player spotify premium"
-    - "remove spotify podcast favorite on spotify premium player"
-
-  - `remove spotify (podcast|pod cast|show) [from] (favorite|favorites) <in_spotifyplus_player_area>`
-
-    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
-    Supports the same base sentence phrases for this intent.
-
-    __Example Phrases - By Player Area__  
-    - "remove spotify podcast favorite in the Office area"
-    - "remove spotify podcast favorite in the Office"
-
-__Slot Parameters__  
   - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
 
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
 
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
-    Example: `{value=Living Room, text=Living Room}`
+__Response Slot Parameters__  
+
+  - `podcast_title` - The resolved Podcast show name and URI value.  
+    Example: `{text=Armchair Expert with Dax Shepard, value=spotify:show:6kAsbP8pxwaU2kPibKTuHE}`
+
+  - `podcast_url` - External url that contains more information about the resolved podcast show.  
+    Example: `{text=Spotify, value=https://open.spotify.com/show/6kAsbP8pxwaU2kPibKTuHE}`
 
   - `target_player` - The media player that was resolved from the specified name / area / default player value.  
     Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
-  - `podcast_title` - Podcast show name and URI value.  
-    Example: `{text=Armchair Expert with Dax Shepard, value=spotify:show:6kAsbP8pxwaU2kPibKTuHE}`
-
-  - `podcast_url` - External url that contains more information about the specified podcast show.  
-    Example: `{text=Spotify, value=https://open.spotify.com/show/6kAsbP8pxwaU2kPibKTuHE}`
-
 __Responses__
-  - `default` - if operation was successful.  
-  Use slot keys to convey more details (see the YAML file for this intent for an example).
+
+  - `default` - if intent was successful.  
 
   - [`nowplaying_no_media_podcast`](#nowplaying_no_media_podcast-response) - if media player is not playing media that contains podcast information.
 
@@ -682,60 +514,41 @@ Adds the currently playing podcast show episode to Spotify user podcast show epi
 __How it Works__  
 This intent calls the [Save Episode Favorites](./Services-Provided#save-episode-favorites) service to add the currently playing podcast show episode to the users' Spotify podcast show episode favorites.
 
-__Sentence Definitions__
-  - `add spotify (podcast|pod cast|show) episode [to|2] (favorite|favorites)`
+__Example Phrases__  
 
-    Base sentence phrases for this intent.  
-    This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the default SpotifyPlus media player is used.  
+  - "add spotify podcast episode to favorites"
+  - "add spotify podcast episode favorite"
+  - "add spotify podcast episode favorite on player spotify premium"
+  - "add spotify podcast episode favorite on spotify premium player"
+  - "add spotify podcast episode favorite in the Office area"
+  - "add spotify podcast episode favorite in the Office"
 
-    __Example Phrases - Default Player__  
-    - "add spotify podcast episode to favorites"
-    - "add spotify podcast episode favorite"
+__Input Slot Parameters__  
 
-  - `add spotify (podcast|pod cast|show) episode [to|2] (favorite|favorites) <on_spotifyplus_player_name>`
-
-    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
-    Supports the same base sentence phrases for this intent.  
-
-    __Example Phrases - By Player Name__  
-    - "add spotify podcast episode favorite on player spotify premium"
-    - "add spotify podcast episode favorite on spotify premium player"
-
-  - `add spotify (podcast|pod cast|show) episode [to|2] (favorite|favorites) <in_spotifyplus_player_area>`
-
-    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
-    Supports the same base sentence phrases for this intent.
-
-    __Example Phrases - By Player Area__  
-    - "add spotify podcast episode favorite in the Office area"
-    - "add spotify podcast episode favorite in the Office"
-
-__Slot Parameters__  
   - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
 
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
 
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
-    Example: `{value=Living Room, text=Living Room}`
+__Response Slot Parameters__  
+
+  - `episode_title` - The resolved Podcast episode name and URI value.  
+    Example: `{text=Wyatt & Kurt Russell, value=spotify:episode:3F97boSWlXi8OzuhWClZHQ}`
+
+  - `episode_url` - External url that contains more information about the resolved podcast episode.  
+    Example: `{text=Spotify, value=https://open.spotify.com/episode/3F97boSWlXi8OzuhWClZHQ}`
+
+  - `podcast_title` - The resolved Podcast show name and URI value.  
+    Example: `{text=Armchair Expert with Dax Shepard, value=spotify:show:6kAsbP8pxwaU2kPibKTuHE}`
+
+  - `podcast_url` - External url that contains more information about the resolved podcast show.  
+    Example: `{text=Spotify, value=https://open.spotify.com/show/6kAsbP8pxwaU2kPibKTuHE}`
 
   - `target_player` - The media player that was resolved from the specified name / area / default player value.  
     Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
-  - `podcast_title` - Podcast show name and URI value.  
-    Example: `{text=Armchair Expert with Dax Shepard, value=spotify:show:6kAsbP8pxwaU2kPibKTuHE}`
-
-  - `podcast_url` - External url that contains more information about the specified podcast show.  
-    Example: `{text=Spotify, value=https://open.spotify.com/show/6kAsbP8pxwaU2kPibKTuHE}`
-
-  - `episode_title` - Podcast episode name and URI value. 
-    Example: `{text=Wyatt & Kurt Russell, value=spotify:episode:3F97boSWlXi8OzuhWClZHQ}`
-
-  - `episode_url` - External url that contains more information about the podcast episode.  
-    Example: `{text=Spotify, value=https://open.spotify.com/episode/3F97boSWlXi8OzuhWClZHQ}`
-
 __Responses__
-  - `default` - if operation was successful.  
-  Use slot keys to convey more details (see the YAML file for this intent for an example).
+
+  - `default` - if intent was successful.  
 
   - [`nowplaying_no_media_podcast`](#nowplaying_no_media_podcast-response) - if media player is not playing media that contains podcast information.
 
@@ -750,60 +563,41 @@ Removes the currently playing podcast show episode from Spotify user podcast sho
 __How it Works__  
 This intent calls the [Remove Episode Favorites](./Services-Provided#remove-episoew-favorites) service to remove the currently playing podcast show episode from the users' Spotify podcast show episode favorites.
 
-__Sentence Definitions__
-  - `remove spotify (podcast|pod cast|show) episode [from] (favorite|favorites)`
+__Example Phrases__  
 
-    Base sentence phrases for this intent.  
-    This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the default SpotifyPlus media player is used.  
+  - "remove spotify podcast episode from favorites"
+  - "remove spotify podcast episode favorite"
+  - "remove spotify podcast episode favorite on player spotify premium"
+  - "remove spotify podcast episode favorite on spotify premium player"
+  - "remove spotify podcast episode favorite in the Office area"
+  - "remove spotify podcast episode favorite in the Office"
 
-    __Example Phrases - Default Player__  
-    - "remove spotify podcast episode from favorites"
-    - "remove spotify podcast episode favorite"
+__Input Slot Parameters__  
 
-  - `remove spotify (podcast|pod cast|show) episode [from] (favorite|favorites) <on_spotifyplus_player_name>`
-
-    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
-    Supports the same base sentence phrases for this intent.  
-
-    __Example Phrases - By Player Name__  
-    - "remove spotify podcast episode favorite on player spotify premium"
-    - "remove spotify podcast episode favorite on spotify premium player"
-
-  - `remove spotify (podcast|pod cast|show) episode [from] (favorite|favorites) <in_spotifyplus_player_area>`
-
-    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
-    Supports the same base sentence phrases for this intent.
-
-    __Example Phrases - By Player Area__  
-    - "remove spotify podcast episode favorite in the Office area"
-    - "remove spotify podcast episode favorite in the Office"
-
-__Slot Parameters__  
   - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
 
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
 
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
-    Example: `{value=Living Room, text=Living Room}`
+__Response Slot Parameters__  
+
+  - `episode_title` - The resolved Podcast episode name and URI value.  
+    Example: `{text=Wyatt & Kurt Russell, value=spotify:episode:3F97boSWlXi8OzuhWClZHQ}`
+
+  - `episode_url` - External url that contains more information about the resolved podcast episode.  
+    Example: `{text=Spotify, value=https://open.spotify.com/episode/3F97boSWlXi8OzuhWClZHQ}`
+
+  - `podcast_title` - The resolved Podcast show name and URI value.  
+    Example: `{text=Armchair Expert with Dax Shepard, value=spotify:show:6kAsbP8pxwaU2kPibKTuHE}`
+
+  - `podcast_url` - External url that contains more information about the resolved podcast show.  
+    Example: `{text=Spotify, value=https://open.spotify.com/show/6kAsbP8pxwaU2kPibKTuHE}`
 
   - `target_player` - The media player that was resolved from the specified name / area / default player value.  
     Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
-  - `podcast_title` - Podcast show name and URI value.  
-    Example: `{text=Armchair Expert with Dax Shepard, value=spotify:show:6kAsbP8pxwaU2kPibKTuHE}`
-
-  - `podcast_url` - External url that contains more information about the specified podcast show.  
-    Example: `{text=Spotify, value=https://open.spotify.com/show/6kAsbP8pxwaU2kPibKTuHE}`
-
-  - `episode_title` - Podcast episode name and URI value. 
-    Example: `{text=Wyatt & Kurt Russell, value=spotify:episode:3F97boSWlXi8OzuhWClZHQ}`
-
-  - `episode_url` - External url that contains more information about the podcast episode.  
-    Example: `{text=Spotify, value=https://open.spotify.com/episode/3F97boSWlXi8OzuhWClZHQ}`
-
 __Responses__
-  - `default` - if operation was successful.  
-  Use slot keys to convey more details (see the YAML file for this intent for an example).
+
+  - `default` - if intent was successful.  
 
   - [`nowplaying_no_media_podcast`](#nowplaying_no_media_podcast-response) - if media player is not playing media that contains podcast information.
 
@@ -818,60 +612,41 @@ Adds the currently playing track to Spotify user track favorites.
 __How it Works__  
 This intent calls the [Save Track Favorites](./Services-Provided#save-track-favorites) service to add the currently playing track to the users' Spotify track favorites.
 
-__Sentence Definitions__
-  - `add spotify (track|song) [to|2] (favorite|favorites)`
+__Example Phrases__  
 
-    Base sentence phrases for this intent.  
-    This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the default SpotifyPlus media player is used.  
+  - "add spotify track to favorites"
+  - "add spotify track favorite"
+  - "add spotify track favorite on player spotify premium"
+  - "add spotify track favorite on spotify premium player"
+  - "add spotify track favorite in the Office area"
+  - "add spotify track favorite in the Office"
 
-    __Example Phrases - Default Player__  
-    - "add spotify track to favorites"
-    - "add spotify track favorite"
+__Input Slot Parameters__  
 
-  - `add spotify (track|song) [to|2] (favorite|favorites) <on_spotifyplus_player_name>`
-
-    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
-    Supports the same base sentence phrases for this intent.  
-
-    __Example Phrases - By Player Name__  
-    - "add spotify track favorite on player spotify premium"
-    - "add spotify track favorite on spotify premium player"
-
-  - `add spotify (track|song) [to|2] (favorite|favorites) <in_spotifyplus_player_area>`
-
-    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
-    Supports the same base sentence phrases for this intent.
-
-    __Example Phrases - By Player Area__  
-    - "add spotify track favorite in the Office area"
-    - "add spotify track favorite in the Office"
-
-__Slot Parameters__  
   - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
 
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
 
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
-    Example: `{value=Living Room, text=Living Room}`
+__Response Slot Parameters__  
+
+  - `artist_title` - The resolved Artist name and URI value.  
+    Example: `{text=Seventh Day Slumber, value=spotify:artist:6kFLnclYFc3gzpNt13wim5}`
+
+  - `artist_url` - External url that contains more information about the resolved artist.  
+    Example: `{text=Spotify, value=https://open.spotify.com/artist/6kFLnclYFc3gzpNt13wim5}`
+
+  - `track_title` - The resolved Track name and URI value.  
+    Example: `{text=I Need You, value=spotify:track:6zd8T1PBe9JFHmuVnurdRp}`
+
+  - `track_url` - External url that contains more information about the resolved track.  
+    Example: `{text=Spotify, value=https://open.spotify.com/track/6zd8T1PBe9JFHmuVnurdRp}`
 
   - `target_player` - The media player that was resolved from the specified name / area / default player value.  
     Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
-  - `artist_title` - Artist name and URI value.  
-    Example: `{text=Seventh Day Slumber, value=spotify:artist:6kFLnclYFc3gzpNt13wim5}`
-
-  - `artist_url` - External url that contains more information about the artist.  
-    Example: `{text=Spotify, value=https://open.spotify.com/artist/6kFLnclYFc3gzpNt13wim5}`
-
-  - `track_title` - Track name and URI value.  
-    Example: `{text=I Need You, value=spotify:track:6zd8T1PBe9JFHmuVnurdRp}`
-
-  - `track_url` - External url that contains more information about the track.  
-    Example: `{text=Spotify, value=https://open.spotify.com/track/6zd8T1PBe9JFHmuVnurdRp}`
-
 __Responses__
-  - `default` - if operation was successful.  
-  Use slot keys to convey more details (see the YAML file for this intent for an example).
+
+  - `default` - if intent was successful.  
 
   - [`nowplaying_no_media_track`](#nowplaying_no_media_track-response) - if media player is not playing media that contains track information.
 
@@ -886,60 +661,41 @@ Removes the currently playing track from Spotify user track favorites.
 __How it Works__  
 This intent calls the [Remove Track Favorites](./Services-Provided#remove-track-favorites) service to remove the currently playing track from the users' Spotify track favorites.
 
-__Sentence Definitions__
-  - `remove spotify (track|song) [from] (favorite|favorites)`
+__Example Phrases__  
 
-    Base sentence phrases for this intent.  
-    This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the default SpotifyPlus media player is used.  
+  - "remove spotify track from favorites"
+  - "remove spotify track favorite"
+  - "remove spotify track favorite on player spotify premium"
+  - "remove spotify track favorite on spotify premium player"
+  - "remove spotify track favorite in the Office area"
+  - "remove spotify track favorite in the Office"
 
-    __Example Phrases - Default Player__  
-    - "remove spotify track from favorites"
-    - "remove spotify track favorite"
+__Input Slot Parameters__  
 
-  - `remove spotify (track|song) [from] (favorite|favorites) <on_spotifyplus_player_name>`
-
-    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
-    Supports the same base sentence phrases for this intent.  
-
-    __Example Phrases - By Player Name__  
-    - "remove spotify track favorite on player spotify premium"
-    - "remove spotify track favorite on spotify premium player"
-
-  - `remove spotify (track|song) [from] (favorite|favorites) <in_spotifyplus_player_area>`
-
-    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
-    Supports the same base sentence phrases for this intent.
-
-    __Example Phrases - By Player Area__  
-    - "remove spotify track favorite in the Office area"
-    - "remove spotify track favorite in the Office"
-
-__Slot Parameters__  
   - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
 
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
 
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
-    Example: `{value=Living Room, text=Living Room}`
+__Response Slot Parameters__  
+
+  - `artist_title` - The resolved Artist name and URI value.  
+    Example: `{text=Seventh Day Slumber, value=spotify:artist:6kFLnclYFc3gzpNt13wim5}`
+
+  - `artist_url` - External url that contains more information about the resolved artist.  
+    Example: `{text=Spotify, value=https://open.spotify.com/artist/6kFLnclYFc3gzpNt13wim5}`
+
+  - `track_title` - The resolved Track name and URI value.  
+    Example: `{text=I Need You, value=spotify:track:6zd8T1PBe9JFHmuVnurdRp}`
+
+  - `track_url` - External url that contains more information about the resolved track.  
+    Example: `{text=Spotify, value=https://open.spotify.com/track/6zd8T1PBe9JFHmuVnurdRp}`
 
   - `target_player` - The media player that was resolved from the specified name / area / default player value.  
     Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
-  - `artist_title` - Artist name and URI value.  
-    Example: `{text=Seventh Day Slumber, value=spotify:artist:6kFLnclYFc3gzpNt13wim5}`
-
-  - `artist_url` - External url that contains more information about the artist.  
-    Example: `{text=Spotify, value=https://open.spotify.com/artist/6kFLnclYFc3gzpNt13wim5}`
-
-  - `track_title` - Track name and URI value.  
-    Example: `{text=I Need You, value=spotify:track:6zd8T1PBe9JFHmuVnurdRp}`
-
-  - `track_url` - External url that contains more information about the track.  
-    Example: `{text=Spotify, value=https://open.spotify.com/track/6zd8T1PBe9JFHmuVnurdRp}`
-
 __Responses__
-  - `default` - if operation was successful.  
-  Use slot keys to convey more details (see the YAML file for this intent for an example).
+
+  - `default` - if intent was successful.  
 
   - [`nowplaying_no_media_track`](#nowplaying_no_media_track-response) - if media player is not playing media that contains track information.
 
@@ -956,62 +712,42 @@ __How it Works__
 This intent calls the [Search Artists](./Services-Provided#search-artists) service to find a matching artist.  
 It then calls the [Get Artist Info](./Services-Provided#get-artist-info) service to retrieve bio information about the artist.
 
-__Sentence Definitions__
-  - `[get] spotify artist (info|information|details|bio) [for|4] {artist_name}`
+__Example Phrases__  
 
-    Base sentence phrases for this intent.  
-    This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the default SpotifyPlus media player is used.  
+  - "spotify artist info for Phil Wickham"
+  - "get spotify artist info for Phil Wickham"
+  - "get spotify artist info for Phil Wickham on player spotify premium"
+  - "get spotify artist info for Phil Wickham on spotify premium player"
+  - "get spotify artist info for Phil Wickham in the Office area"
+  - "get spotify artist info for Phil Wickham in the Office"
 
-    __Example Phrases - Default Player__  
-    - "spotify artist info for Phil Wickham"
-    - "get spotify artist info for Phil Wickham"
+__Input Slot Parameters__  
 
-  - `[get] spotify artist (info|information|details|bio) [for|4] {artist_name} <on_spotifyplus_player_name>`
-
-    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
-    Supports the same base sentence phrases for this intent.  
-
-    __Example Phrases - By Player Name__  
-    - "get spotify artist info for Phil Wickham on player spotify premium"
-    - "get spotify artist info for Phil Wickham on spotify premium player"
-
-  - `[get] spotify artist (info|information|details|bio) [for|4] {artist_name} <in_spotifyplus_player_area>`
-
-    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
-    Supports the same base sentence phrases for this intent.
-
-    __Example Phrases - By Player Area__  
-    - "get spotify artist info for Phil Wickham in the Office area"
-    - "get spotify artist info for Phil Wickham in the Office"
-
-__Slot Parameters__  
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
-
-
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
-    Example: `{value=Living Room, text=Living Room}`
-
-  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
-    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
+  - `artist_name` - Artist name search criteria (e.g. "Phil Wikham", "Journey", etc).
 
   - `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
-    Example: `{value=0.5, text=0.5}`
 
-  - `artist_name` - Artist name search criteria, resolved from the conversation input.  The [`artist_name` slot list](#artist_name-slot-list) contains the allowed phrases (wildcard).  
-    Example: `{value=Phil Wickham, text=Phil Wickham}`
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
+
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
+
+__Response Slot Parameters__  
 
   - `artist_bio` - Artist bio information; only returned if artist information contains a bio.  
     Example: `{text=Phil Wickham is a GRAMMY nominated artist ... value=}`
 
-  - `artist_title` - Artist name and URI value.  
+  - `artist_title` - The resolved Artist name and URI value.  
     Example: `{text=Phil Wickham, value=spotify:artist:5d1JhBfyb58upMXCZOdbQu}`
 
-  - `artist_url` - External url that contains more information about the specified artist.  
+  - `artist_url` - External url that contains more information about the resolved artist.  
     Example: `{text=Spotify, value=https://open.spotify.com/artist/5d1JhBfyb58upMXCZOdbQu}`
 
+  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
+    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
+
 __Responses__
-  - [`get_info_artist_bio`](#get_info_artist_bio-response) - if intent returned the requested information.
+
+  - [`get_info_artist_bio`](#get_info_artist_bio-response) - if intent was successful.  
 
   - [`nowplaying_no_media_artist`](#spotify_no_artist_info-response) - if media player is not playing media that contains Artist information.
 
@@ -1027,57 +763,39 @@ Up to 400 characters of information are returned (if bio was found).
 __How it Works__  
 This intent calls the [Get Artist Info](./Services-Provided#get-artist-info) service to retrieve bio information about the currently playing track artist.
 
-__Sentence Definitions__
-  - `[get] spotify [nowplaying|now playing] artist (info|information|details|bio)`
+__Example Phrases__  
 
-    Base sentence phrases for this intent.  
-    This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the default SpotifyPlus media player is used.  
+  - "spotify nowplaying artist info"
+  - "spotify artist info"
+  - "get spotify artist info"
+  - "get spotify artist info on player spotify premium"
+  - "get spotify artist info on spotify premium player"
+  - "get spotify artist info in the Office area"
+  - "get spotify artist info in the Office"
 
-    __Example Phrases - Default Player__  
-    - "spotify nowplaying artist info"
-    - "spotify artist info"
-    - "get spotify artist info"
+__Input Slot Parameters__  
 
-  - `[get] spotify [nowplaying|now playing] artist (info|information|details|bio) <on_spotifyplus_player_name>`
-
-    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
-    Supports the same base sentence phrases for this intent.  
-
-    __Example Phrases - By Player Name__  
-    - "get spotify artist info on player spotify premium"
-    - "get spotify artist info on spotify premium player"
-
-  - `[get] spotify [nowplaying|now playing] artist (info|information|details|bio) <in_spotifyplus_player_area>`
-
-    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
-    Supports the same base sentence phrases for this intent.
-
-    __Example Phrases - By Player Area__  
-    - "get spotify artist info in the Office area"
-    - "get spotify artist info in the Office"
-
-__Slot Parameters__  
   - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
 
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
 
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
-    Example: `{value=Living Room, text=Living Room}`
-
-  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
-    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
+__Response Slot Parameters__  
 
   - `artist_bio` - Artist bio information; only returned if artist information contains a bio.  
     Example: `{text=Phil Wickham is a GRAMMY nominated artist ... value=}`
 
-  - `artist_title` - Artist name and URI value.  
+  - `artist_title` - The resolved Artist name and URI value.  
     Example: `{text=Phil Wickham, value=spotify:artist:5d1JhBfyb58upMXCZOdbQu}`
 
-  - `artist_url` - External url that contains more information about the artist.  
+  - `artist_url` - External url that contains more information about the resolved artist.  
     Example: `{text=Spotify, value=https://open.spotify.com/artist/5d1JhBfyb58upMXCZOdbQu}`
 
+  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
+    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
+
 __Responses__
-  - [`get_info_artist_bio`](#get_info_artist_bio-response) - if intent returned the requested information.
+
+  - [`get_info_artist_bio`](#get_info_artist_bio-response) - if intent was successful.  
 
   - [`nowplaying_no_media_artist`](#spotify_no_artist_info-response) - if media player is not playing media that contains Artist information.
 
@@ -1094,60 +812,42 @@ Gets Spotify information for the currently playing audiobook chapter.
 __How it Works__  
 This intent queries exposed media player attributes that contain information about the currently playing audiobook.
 
-__Sentence Definitions__
-  - `[get] spotify [nowplaying|now playing] (audiobook|audio book|book) (info|information|details)`
+__Example Phrases__  
 
-    Base sentence phrases for this intent.  
-    This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the default SpotifyPlus media player is used.  
+  - "spotify nowplaying audiobook info"
+  - "spotify audiobook info"
+  - "get spotify audiobook info"
+  - "get spotify audiobook info on player spotify premium"
+  - "get spotify audiobook info on spotify premium player"
+  - "get spotify audiobook info in the Office area"
+  - "get spotify audiobook info in the Office"
 
-    __Example Phrases - Default Player__  
-    - "spotify nowplaying audiobook info"
-    - "spotify audiobook info"
-    - "get spotify audiobook info"
+__Input Slot Parameters__  
 
-  - `[get] spotify [nowplaying|now playing] (audiobook|audio book|book) (info|information|details) <on_spotifyplus_player_name>`
-
-    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
-    Supports the same base sentence phrases for this intent.  
-
-    __Example Phrases - By Player Name__  
-    - "get spotify audiobook info on player spotify premium"
-    - "get spotify audiobook info on spotify premium player"
-
-  - `[get] spotify [nowplaying|now playing] (audiobook|audio book|book) (info|information|details) <in_spotifyplus_player_area>`
-
-    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
-    Supports the same base sentence phrases for this intent.
-
-    __Example Phrases - By Player Area__  
-    - "get spotify audiobook info in the Office area"
-    - "get spotify audiobook info in the Office"
-
-__Slot Parameters__  
   - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
 
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
 
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
-    Example: `{value=Living Room, text=Living Room}`
+__Response Slot Parameters__  
+
+  - `audiobook_title` - The resolved Audiobook name and URI value. 
+    Example: `{text=The Elfstones of Shannara, value=spotify:show:74aydHJKgYz3AIq3jjBSv1}`
+
+  - `audiobook_url` - External url that contains more information about the resolved audiobook.  
+    Example: `{text=Spotify, value=https://open.spotify.com/show/74aydHJKgYz3AIq3jjBSv1}`
+
+  - `author_title` - The resolved Audiobook author name. 
+    Example: `{text=Terry Brooks, value=}`
+
+  - `chapter_title` - The resolved Audiobook chapter name and URI value. 
+    Example: `{text=Chapter 5, value=spotify:episode:3npL6aA9rshrP85Gl1EK1V}`
 
   - `target_player` - The media player that was resolved from the specified name / area / default player value.  
     Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
-  - `audiobook_title` - Audiobook name and URI value. 
-    Example: `{text=The Elfstones of Shannara, value=spotify:show:74aydHJKgYz3AIq3jjBSv1}`
-
-  - `audiobook_url` - External url that contains more information about the specified audiobook.  
-    Example: `{text=Spotify, value=https://open.spotify.com/show/74aydHJKgYz3AIq3jjBSv1}`
-
-  - `author_title` - Audiobook author name. 
-    Example: `{text=Terry Brooks, value=}`
-
-  - `chapter_title` - Audiobook chapter name and URI value. 
-    Example: `{text=Chapter 5, value=spotify:episode:3npL6aA9rshrP85Gl1EK1V}`
-
 __Responses__
-  - [`nowplaying_info_audiobook`](#nowplaying_info_audiobook-response) - if media player is playing media that contains Audiobook information.
+
+  - [`nowplaying_info_audiobook`](#nowplaying_info_audiobook-response) - if intent was successful.  
 
   - [`nowplaying_no_media_audiobook`](#nowplaying_no_media_audiobook-response) - if media player is not playing media that contains Audiobook information.
 
@@ -1162,60 +862,42 @@ Gets Spotify information for the currently playing podcast episode.
 __How it Works__  
 This intent queries exposed media player attributes that contain information about the currently playing podcast episode.
 
-__Sentence Definitions__
-  - `[get] spotify [nowplaying|now playing] (podcast|pod cast|show) (info|information|details)`
+__Example Phrases__  
 
-    Base sentence phrases for this intent.  
-    This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the default SpotifyPlus media player is used.  
+  - "spotify nowplaying podcast info"
+  - "spotify podcast info"
+  - "get spotify podcast info"
+  - "get spotify podcast info on player spotify premium"
+  - "get spotify podcast info on spotify premium player"
+  - "get spotify podcast info in the Office area"
+  - "get spotify podcast info in the Office"
 
-    __Example Phrases - Default Player__  
-    - "spotify nowplaying podcast info"
-    - "spotify podcast info"
-    - "get spotify podcast info"
+__Input Slot Parameters__  
 
-  - `[get] spotify [nowplaying|now playing] (podcast|pod cast|show) (info|information|details) <on_spotifyplus_player_name>`
-
-    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
-    Supports the same base sentence phrases for this intent.  
-
-    __Example Phrases - By Player Name__  
-    - "get spotify podcast info on player spotify premium"
-    - "get spotify podcast info on spotify premium player"
-
-  - `[get] spotify [nowplaying|now playing] (podcast|pod cast|show) (info|information|details) <in_spotifyplus_player_area>`
-
-    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
-    Supports the same base sentence phrases for this intent.
-
-    __Example Phrases - By Player Area__  
-    - "get spotify podcast info in the Office area"
-    - "get spotify podcast info in the Office"
-
-__Slot Parameters__  
   - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
 
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
 
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
-    Example: `{value=Living Room, text=Living Room}`
+__Response Slot Parameters__  
+
+  - `episode_title` - The resolved Podcast episode name and URI value. 
+    Example: `{text=Wyatt & Kurt Russell, value=spotify:episode:3F97boSWlXi8OzuhWClZHQ}`
+
+  - `episode_url` - External url that contains more information about the resolved podcast episode.  
+    Example: `{text=Spotify, value=https://open.spotify.com/episode/3F97boSWlXi8OzuhWClZHQ}`
+
+  - `podcast_title` - The resolved Podcast show name and URI value.  
+    Example: `{text=Armchair Expert with Dax Shepard, value=spotify:show:6kAsbP8pxwaU2kPibKTuHE}`
+
+  - `podcast_url` - External url that contains more information about the resolved podcast show.  
+    Example: `{text=Spotify, value=https://open.spotify.com/show/6kAsbP8pxwaU2kPibKTuHE}`
 
   - `target_player` - The media player that was resolved from the specified name / area / default player value.  
     Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
-  - `podcast_title` - Podcast show name and URI value.  
-    Example: `{text=Armchair Expert with Dax Shepard, value=spotify:show:6kAsbP8pxwaU2kPibKTuHE}`
-
-  - `podcast_url` - External url that contains more information about the specified podcast show.  
-    Example: `{text=Spotify, value=https://open.spotify.com/show/6kAsbP8pxwaU2kPibKTuHE}`
-
-  - `episode_title` - Podcast episode name and URI value. 
-    Example: `{text=Wyatt & Kurt Russell, value=spotify:episode:3F97boSWlXi8OzuhWClZHQ}`
-
-  - `episode_url` - External url that contains more information about the podcast episode.  
-    Example: `{text=Spotify, value=https://open.spotify.com/episode/3F97boSWlXi8OzuhWClZHQ}`
-
 __Responses__
-  - [`nowplaying_info_podcast`](#nowplaying_info_podcast-response) - if media player is playing media that contains podcast information.
+
+  - [`nowplaying_info_podcast`](#nowplaying_info_podcast-response) - if intent was successful.  
 
   - [`nowplaying_no_media_podcast`](#nowplaying_no_media_podcast-response) - if media player is not playing media that contains podcast information.
 
@@ -1230,66 +912,48 @@ Gets Spotify information for the currently playing track.
 __How it Works__  
 This intent calls the [Get Track](./Services-Provided#get-track) service to retrieve information about the currently playing track.
 
-__Sentence Definitions__
-  - `[get] spotify [nowplaying|now playing] (track|song|music) (info|information|details)`
+__Example Phrases__  
 
-    Base sentence phrases for this intent.  
-    This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the default SpotifyPlus media player is used.  
+  - "spotify nowplaying track info"
+  - "spotify track info"
+  - "get spotify track info"
+  - "get spotify track info on player spotify premium"
+  - "get spotify track info on spotify premium player"
+  - "get spotify track info in the Office area"
+  - "get spotify track info in the Office"
 
-    __Example Phrases - Default Player__  
-    - "spotify nowplaying track info"
-    - "spotify track info"
-    - "get spotify track info"
+__Input Slot Parameters__  
 
-  - `[get] spotify [nowplaying|now playing] (track|song|music) (info|information|details) <on_spotifyplus_player_name>`
-
-    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
-    Supports the same base sentence phrases for this intent.  
-
-    __Example Phrases - By Player Name__  
-    - "get spotify track info on player spotify premium"
-    - "get spotify track info on spotify premium player"
-
-  - `[get] spotify [nowplaying|now playing] (track|song|music) (info|information|details) <in_spotifyplus_player_area>`
-
-    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
-    Supports the same base sentence phrases for this intent.
-
-    __Example Phrases - By Player Area__  
-    - "get spotify track info in the Office area"
-    - "get spotify track info in the Office"
-
-__Slot Parameters__  
   - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
 
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
 
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
-    Example: `{value=Living Room, text=Living Room}`
+__Response Slot Parameters__  
+
+  - `album_title` - The resolved Album name and URI value.  
+    Example: `{text=Unseen: The Lion And The Lamb (Deluxe Edition), value=spotify:album:0LhYYU14RU6IPQ9vVMu3Yk}`
+
+  - `album_url` - External url that contains more information about the resolved album.  
+    Example: `{text=Spotify, value=https://open.spotify.com/album/0LhYYU14RU6IPQ9vVMu3Yk}`
+
+  - `artist_title` - The resolved Artist name and URI value.  
+    Example: `{text=Seventh Day Slumber, value=spotify:artist:6kFLnclYFc3gzpNt13wim5}`
+
+  - `artist_url` - External url that contains more information about the resolved artist.  
+    Example: `{text=Spotify, value=https://open.spotify.com/artist/6kFLnclYFc3gzpNt13wim5}`
+
+  - `track_title` - The resolved Track name and URI value.  
+    Example: `{text=I Need You, value=spotify:track:6zd8T1PBe9JFHmuVnurdRp}`
+
+  - `track_url` - External url that contains more information about the resolved track.  
+    Example: `{text=Spotify, value=https://open.spotify.com/track/6zd8T1PBe9JFHmuVnurdRp}`
 
   - `target_player` - The media player that was resolved from the specified name / area / default player value.  
     Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
-  - `album_title` - Album name and URI value.  
-    Example: `{text=Unseen: The Lion And The Lamb (Deluxe Edition), value=spotify:album:0LhYYU14RU6IPQ9vVMu3Yk}`
-
-  - `album_url` - External url that contains more information about the album.  
-    Example: `{text=Spotify, value=https://open.spotify.com/album/0LhYYU14RU6IPQ9vVMu3Yk}`
-
-  - `artist_title` - Artist name and URI value.  
-    Example: `{text=Seventh Day Slumber, value=spotify:artist:6kFLnclYFc3gzpNt13wim5}`
-
-  - `artist_url` - External url that contains more information about the artist.  
-    Example: `{text=Spotify, value=https://open.spotify.com/artist/6kFLnclYFc3gzpNt13wim5}`
-
-  - `track_title` - Track name and URI value.  
-    Example: `{text=I Need You, value=spotify:track:6zd8T1PBe9JFHmuVnurdRp}`
-
-  - `track_url` - External url that contains more information about the track.  
-    Example: `{text=Spotify, value=https://open.spotify.com/track/6zd8T1PBe9JFHmuVnurdRp}`
-
 __Responses__
-  - [`nowplaying_info_track`](#nowplaying_info_track-response) - if media player is playing media that contains track information.
+
+  - [`nowplaying_info_track`](#nowplaying_info_track-response) - if intent was successful.  
 
   - [`nowplaying_no_media_track`](#nowplaying_no_media_track-response) - if media player is not playing media that contains track information.
 
@@ -1304,62 +968,43 @@ Pause media play for the specified SpotifyPlus media player.
 __How it Works__  
 This intent calls the [Player Media Pause](./Services-Provided#player-media-pause) service.
 
-__Sentence Definitions__
-  - `spotify (pause|stop) [[<the>] (track|song)]`
+__Example Phrases__  
 
-    Base sentence phrases for this intent.  
-    This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the default SpotifyPlus media player is used.  
+  - "spotify pause"
+  - "spotify pause track"
+  - "spotify pause the track"
+  - "spotify pause song"
+  - "spotify pause the song"
+  - "spotify stop"
+  - "spotify stop track"
+  - "spotify stop the track"
+  - "spotify stop song"
+  - "spotify stop the song"
+  - "spotify pause track on player spotify premium"
+  - "spotify pause track on spotify premium player"
+  - "spotify pause track in the Office area"
+  - "spotify pause track in the Office"
 
-    __Example Phrases - Default Player__  
-    - "spotify pause"
-    - "spotify pause track"
-    - "spotify pause the track"
-    - "spotify pause song"
-    - "spotify pause the song"
-    - "spotify stop"
-    - "spotify stop track"
-    - "spotify stop the track"
-    - "spotify stop song"
-    - "spotify stop the song"
+__Input Slot Parameters__  
 
-  - `spotify (pause|stop) [<the>] (track|song) <on_spotifyplus_player_name>`
+  - `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
 
-    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
-    Supports the same base sentence phrases for this intent.  
-
-    __Example Phrases - By Player Name__  
-    - "spotify pause track on player spotify premium"
-    - "spotify pause track on spotify premium player"
-
-  - `spotify (pause|stop) [<the>] (track|song) <in_spotifyplus_player_area>`
-
-    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
-    Supports the same base sentence phrases for this intent.
-
-    __Example Phrases - By Player Area__  
-    - "spotify pause track in the Office area"
-    - "spotify pause track in the Office"
-
-__Slot Parameters__  
   - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
 
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
 
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
-    Example: `{value=Living Room, text=Living Room}`
+__Response Slot Parameters__  
 
   - `target_player` - The media player that was resolved from the specified name / area / default player value.  
     Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
-  - `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
-    Example: `{value=0.5, text=0.5}`
-
 __Responses__
-  - `default_no_player` "Okay, Spotify paused the track on default player \"{{ slots.target_player.text }}\"."
+
+  - `default_no_player` - if intent was successful for the default media player.
   
-  - `default_by_name` "Okay, Spotify paused the track on named player \"{{ slots.target_player.text }}\"."
+  - `default_by_name` - if intent was successful for the named media player.
   
-  - `default_by_area` "Okay, Spotify paused the track in the \"{{ slots.target_player.text }}\" area."
+  - `default_by_area` - if intent was successful for the area media player.
 
   - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`.
 
@@ -1372,62 +1017,43 @@ Resume media play for the specified SpotifyPlus media player.
 __How it Works__  
 This intent calls the [Player Media Resume](./Services-Provided#player-media-resume) service.
 
-__Sentence Definitions__
-  - `spotify (resume|start) [[<the>] (play[er]|track|song)]`
+__Example Phrases__  
 
-    Base sentence phrases for this intent.  
-    This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the default SpotifyPlus media player is used.  
+  - "spotify resume"
+  - "spotify resume play"
+  - "spotify resume player"
+  - "spotify resume track"
+  - "spotify resume song"
+  - "spotify start"
+  - "spotify start track"
+  - "spotify start song"
+  - "spotify start player"
+  - "spotify start play"
+  - "spotify resume song on player spotify premium"
+  - "spotify resume play on spotify premium player"
+  - "spotify resume track in the Office area"
+  - "spotify resume track in the Office"
 
-    __Example Phrases - Default Player__  
-    - "spotify resume"
-    - "spotify resume play"
-    - "spotify resume player"
-    - "spotify resume track"
-    - "spotify resume song"
-    - "spotify start"
-    - "spotify start track"
-    - "spotify start song"
-    - "spotify start player"
-    - "spotify start play"
+__Input Slot Parameters__  
 
-  - `spotify (resume|start) [<the>] (play[er]|track|song) <on_spotifyplus_player_name>`
+  - `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
 
-    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
-    Supports the same base sentence phrases for this intent.  
-
-    __Example Phrases - By Player Name__  
-    - "spotify resume song on player spotify premium"
-    - "spotify resume play on spotify premium player"
-
-  - `spotify (resume|start) [<the>] (play[er]|track|song) <in_spotifyplus_player_area>`
-
-    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
-    Supports the same base sentence phrases for this intent.
-
-    __Example Phrases - By Player Area__  
-    - "spotify resume track in the Office area"
-    - "spotify resume track in the Office"
-
-__Slot Parameters__  
   - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
 
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
 
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
-    Example: `{value=Living Room, text=Living Room}`
+__Response Slot Parameters__  
 
   - `target_player` - The media player that was resolved from the specified name / area / default player value.  
     Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
-  - `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
-    Example: `{value=0.5, text=0.5}`
-
 __Responses__
-  - `default_no_player` "Okay, Spotify resumed play on default player \"{{ slots.target_player.text }}\"."
 
-  - `default_by_name` "Okay, Spotify resumed play on named player \"{{ slots.target_player.text }}\"."
-
-  - `default_by_area` "Okay, Spotify resumed play in the \"{{ slots.target_player.text }}\" area."
+  - `default_no_player` - if intent was successful for the default media player.
+  
+  - `default_by_name` - if intent was successful for the named media player.
+  
+  - `default_by_area` - if intent was successful for the area media player.
 
   - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `paused`, `off`, `on`, `idle`, `unknown`.
 
@@ -1440,63 +1066,44 @@ Skips to next track in the user's queue for the specified SpotifyPlus media play
 __How it Works__  
 This intent calls the [Player Media Skip Next](./Services-Provided#player-media-skip-next) service.
 
-__Sentence Definitions__
-  - `spotify ([play] [<the>] next|skip|skip (to|2) [<the>] next) (track|song)`
+__Example Phrases__  
 
-    Base sentence phrases for this intent.  
-    This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the default SpotifyPlus media player is used.  
+  - "spotify next track"
+  - "spotify next song"
+  - "spotify play next track"
+  - "spotify play next song"
+  - "spotify play the next track"
+  - "spotify play the next song"
+  - "spotify skip to next track"
+  - "spotify skip to next song"
+  - "spotify skip to the next song"
+  - "spotify skip track"
+  - "spotify skip song"
+  - "spotify next track on player spotify premium"
+  - "spotify next track on spotify premium player"
+  - "spotify next track in the Office area"
+  - "spotify next track in the Office"
 
-    __Example Phrases - Default Player__  
-    - "spotify next track"
-    - "spotify next song"
-    - "spotify play next track"
-    - "spotify play next song"
-    - "spotify play the next track"
-    - "spotify play the next song"
-    - "spotify skip to next track"
-    - "spotify skip to next song"
-    - "spotify skip to the next song"
-    - "spotify skip track"
-    - "spotify skip song"
+__Input Slot Parameters__  
 
-  - `spotify [play] [<the>] (next|skip|skip (to|2) [<the>] next) (track|song) <on_spotifyplus_player_name>`
+  - `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
 
-    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
-    Supports the same base sentence phrases for this intent.  
-
-    __Example Phrases - By Player Name__  
-    - "spotify next track on player spotify premium"
-    - "spotify next track on spotify premium player"
-
-  - `spotify [play] [<the>] (next|skip|skip (to|2) [<the>] next) (track|song) <in_spotifyplus_player_area>`
-
-    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
-    Supports the same base sentence phrases for this intent.
-
-    __Example Phrases - By Player Area__  
-    - "spotify next track in the Office area"
-    - "spotify next track in the Office"
-
-__Slot Parameters__  
   - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
 
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
 
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
-    Example: `{value=Living Room, text=Living Room}`
+__Response Slot Parameters__  
 
   - `target_player` - The media player that was resolved from the specified name / area / default player value.  
     Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
-  - `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
-    Example: `{value=0.5, text=0.5}`
-
 __Responses__
-  - `default_no_player` "Okay, Spotify skipped to next track on default player \"{{ slots.target_player.text }}\"."
+
+  - `default_no_player` - if intent was successful for the default media player.
   
-  - `default_by_name` "Okay, Spotify skipped to next track on named player \"{{ slots.target_player.text }}\"."
+  - `default_by_name` - if intent was successful for the named media player.
   
-  - `default_by_area` "Okay, Spotify skipped to next track in the \"{{ slots.target_player.text }}\" area."
+  - `default_by_area` - if intent was successful for the area media player.
 
   - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`, `paused`.
 
@@ -1509,61 +1116,42 @@ Skips to previous track in the user's queue for the specified SpotifyPlus media 
 __How it Works__  
 This intent calls the [Player Media Skip Previous](./Services-Provided#player-media-skip-previous) service.
 
-__Sentence Definitions__
-  - `spotify ([play] [<the>] previous|skip|skip (to|2) [<the>] previous) (track|song)`
+__Example Phrases__  
 
-    Base sentence phrases for this intent.  
-    This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the default SpotifyPlus media player is used.  
+  - "spotify previous track"
+  - "spotify previous song"
+  - "spotify play previous track"
+  - "spotify play previous song"
+  - "spotify play the previous track"
+  - "spotify play the previous song"
+  - "spotify skip to previous track"
+  - "spotify skip to previous song"
+  - "spotify skip to the previous song"
+  - "spotify previous track on player spotify premium"
+  - "spotify previous track on spotify premium player"
+  - "spotify previous track in the Office area"
+  - "spotify previous track in the Office"
 
-    __Example Phrases - Default Player__  
-    - "spotify previous track"
-    - "spotify previous song"
-    - "spotify play previous track"
-    - "spotify play previous song"
-    - "spotify play the previous track"
-    - "spotify play the previous song"
-    - "spotify skip to previous track"
-    - "spotify skip to previous song"
-    - "spotify skip to the previous song"
+__Input Slot Parameters__  
 
-  - `spotify [play] [<the>] (previous|skip|skip (to|2) [<the>] previous) (track|song) <on_spotifyplus_player_name>`
+  - `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
 
-    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
-    Supports the same base sentence phrases for this intent.  
-
-    __Example Phrases - By Player Name__  
-    - "spotify previous track on player spotify premium"
-    - "spotify previous track on spotify premium player"
-
-  - `spotify [play] [<the>] (previous|skip|skip (to|2) [<the>] previous) (track|song) <in_spotifyplus_player_area>`
-
-    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
-    Supports the same base sentence phrases for this intent.
-
-    __Example Phrases - By Player Area__  
-    - "spotify previous track in the Office area"
-    - "spotify previous track in the Office"
-
-__Slot Parameters__  
   - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
 
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
 
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
-    Example: `{value=Living Room, text=Living Room}`
+__Response Slot Parameters__  
 
   - `target_player` - The media player that was resolved from the specified name / area / default player value.  
     Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
-  - `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
-    Example: `{value=0.5, text=0.5}`
-
 __Responses__
-  - `default_no_player` "Okay, Spotify skipped to previous track on default player \"{{ slots.target_player.text }}\"."
+
+  - `default_no_player` - if intent was successful for the default media player.
   
-  - `default_by_name` "Okay, Spotify skipped to previous track on named player \"{{ slots.target_player.text }}\"."
+  - `default_by_name` - if intent was successful for the named media player.
   
-  - `default_by_area` "Okay, Spotify skipped to previous track in the \"{{ slots.target_player.text }}\" area."
+  - `default_by_area` - if intent was successful for the area media player.
 
   - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`, `paused`.
 
@@ -1576,56 +1164,37 @@ Restarts the currently playing track for the specified SpotifyPlus media player.
 __How it Works__  
 This intent calls the [Player Media Seek](./Services-Provided#player-media-seek) service with a position value of zero to restart the track.
 
-__Sentence Definitions__
-  - `spotify (restart|skip (to|2) [<the>] start of [<the>]) (track|song)`
+__Example Phrases__  
 
-    Base sentence phrases for this intent.  
-    This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the default SpotifyPlus media player is used.  
+  - "spotify restart track"
+  - "spotify restart song"
+  - "spotify skip to start of track"
+  - "spotify skip to the start of the song"
+  - "spotify restart track on player spotify premium"
+  - "spotify restart track on spotify premium player"
+  - "spotify restart track in the Office area"
+  - "spotify restart track in the Office"
 
-    __Example Phrases - Default Player__  
-    - "spotify restart track"
-    - "spotify restart song"
-    - "spotify skip to start of track"
-    - "spotify skip to the start of the song"
+__Input Slot Parameters__  
 
-  - `spotify (restart|skip (to|2) [<the>] start of [<the>]) (track|song) <on_spotifyplus_player_name>`
+  - `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
 
-    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
-    Supports the same base sentence phrases for this intent.  
-
-    __Example Phrases - By Player Name__  
-    - "spotify restart track on player spotify premium"
-    - "spotify restart track on spotify premium player"
-
-  - `spotify (restart|skip (to|2) [<the>] start of [<the>]) (track|song) <in_spotifyplus_player_area>`
-
-    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
-    Supports the same base sentence phrases for this intent.
-
-    __Example Phrases - By Player Area__  
-    - "spotify restart track in the Office area"
-    - "spotify restart track in the Office"
-
-__Slot Parameters__  
   - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
 
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
 
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
-    Example: `{value=Living Room, text=Living Room}`
+__Response Slot Parameters__  
 
   - `target_player` - The media player that was resolved from the specified name / area / default player value.  
     Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
-  - `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
-    Example: `{value=0.5, text=0.5}`
-
 __Responses__
-  - `default_no_player` "Okay, Spotify restarted the track on default player \"{{ slots.target_player.text }}\"."
+
+  - `default_no_player` - if intent was successful for the default media player.
   
-  - `default_by_name` "Okay, Spotify restarted the track on named player \"{{ slots.target_player.text }}\"."
+  - `default_by_name` - if intent was successful for the named media player.
   
-  - `default_by_area` "Okay, Spotify restarted the track in the \"{{ slots.target_player.text }}\" area."
+  - `default_by_area` - if intent was successful for the area media player.
 
   - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`, `paused`.
 
@@ -1638,65 +1207,45 @@ Set repeat mode for the specified SpotifyPlus media player.
 __How it Works__  
 This intent calls the [Player Set Repeat Mode](./Services-Provided#player-set-repeat-mode) service.
 
-__Sentence Definitions__
-  - `spotify repeat [mode] {player_repeat_mode}`
+__Example Phrases__  
 
-    Base sentence phrases for this intent.  
-    This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the default SpotifyPlus media player is used.  
+  - "spotify repeat on"
+  - "spotify repeat track"
+  - "spotify repeat 1 track"
+  - "spotify repeat single track"
+  - "spotify repeat context"
+  - "spotify repeat all"
+  - "spotify repeat all tracks"
+  - "spotify repeat list"
+  - "spotify repeat off"
+  - "spotify repeat disabled"
+  - "spotify repeat track for player spotify premium"
+  - "spotify repeat track for spotify premium player"
+  - "spotify repeat track in the Office area"
+  - "spotify repeat track in the Office"
 
-    __Example Phrases - Default Player__  
-    - "spotify repeat on"
-    - "spotify repeat track"
-    - "spotify repeat 1 track"
-    - "spotify repeat single track"
-    - "spotify repeat context"
-    - "spotify repeat all"
-    - "spotify repeat all tracks"
-    - "spotify repeat list"
-    - "spotify repeat off"
-    - "spotify repeat disabled"
+__Input Slot Parameters__  
 
-  - `spotify repeat [mode] {player_repeat_mode} <on_spotifyplus_player_name>`
+  - `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
 
-    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
-    Supports the same base sentence phrases for this intent.  
+  - `player_repeat_mode` - The repeat mode to set.  The [player repeat mode slot list](#player_repeat_mode-slot-list) contains the allowed phrases.  
 
-    __Example Phrases - By Player Name__  
-    - "spotify repeat track for player spotify premium"
-    - "spotify repeat track for spotify premium player"
-
-  - `spotify repeat [mode] {player_repeat_mode} <in_spotifyplus_player_area>`
-
-    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
-    Supports the same base sentence phrases for this intent.
-
-    __Example Phrases - By Player Area__  
-    - "spotify repeat track in the Office area"
-    - "spotify repeat track in the Office"
-
-__Slot Parameters__  
   - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
 
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
 
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
-    Example: `{value=Living Room, text=Living Room}`
+__Response Slot Parameters__  
 
   - `target_player` - The media player that was resolved from the specified name / area / default player value.  
     Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
-  - `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
-    Example: `{value=0.5, text=0.5}`
-
-  - `player_repeat_mode` - The repeat mode to set.  The [`player_repeat_mode` slot list](#player_repeat_mode-slot-list) contains the allowed phrases.  
-    Example: `{value=off, text=disabled}`
-
 __Responses__
-  - `default_by_name` "Okay, Spotify repeat mode is \"{{ slots.player_repeat_mode.text }}\" for named player \"{{ slots.target_player.text }}\"."
+
+  - `default_no_player` - if intent was successful for the default media player.
   
-  - `default_by_area` "Okay, Spotify repeat mode is \"{{ slots.player_repeat_mode.text }}\" in the \"{{ slots.target_player.text }}\" area."
+  - `default_by_name` - if intent was successful for the named media player.
   
-  - `default_no_player` "Okay, Spotify repeat mode is \"{{ slots.player_repeat_mode.text }}\" for default player \"{{ slots.target_player.text }}\"."
+  - `default_by_area` - if intent was successful for the area media player.
 
   - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`, `paused`.
 
@@ -1709,61 +1258,41 @@ Set shuffle mode for the specified SpotifyPlus media player.
 __How it Works__  
 This intent calls the [Player Set Shuffle Mode](./Services-Provided#player-set-shuffle-mode) service.
 
-__Sentence Definitions__
-  - `spotify shuffle [mode] {player_shuffle_mode}`
+__Example Phrases__  
 
-    Base sentence phrases for this intent.  
-    This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the default SpotifyPlus media player is used.  
+  - "spotify shuffle mode on"
+  - "spotify shuffle mode off"
+  - "spotify shuffle on"
+  - "spotify shuffle off"
+  - "spotify shuffle enabled"
+  - "spotify shuffle disabled"
+  - "spotify shuffle mode on for player spotify premium"
+  - "spotify shuffle mode on for spotify premium player"
+  - "spotify shuffle mode on in the Office area"
+  - "spotify shuffle mode on in the Office"
 
-    __Example Phrases - Default Player__  
-    - "spotify shuffle mode on"
-    - "spotify shuffle mode off"
-    - "spotify shuffle on"
-    - "spotify shuffle off"
-    - "spotify shuffle enabled"
-    - "spotify shuffle disabled"
+__Input Slot Parameters__  
 
-  - `spotify shuffle [mode] {player_shuffle_mode} <on_spotifyplus_player_name>`
-
-    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
-    Supports the same base sentence phrases for this intent.  
-
-    __Example Phrases - By Player Name__  
-    - "spotify shuffle mode on for player spotify premium"
-    - "spotify shuffle mode on for spotify premium player"
-
-  - `spotify shuffle [mode] {player_shuffle_mode} <in_spotifyplus_player_area>`
-
-    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
-    Supports the same base sentence phrases for this intent.
-
-    __Example Phrases - By Player Area__  
-    - "spotify shuffle mode on in the Office area"
-    - "spotify shuffle mode on in the Office"
-
-__Slot Parameters__  
   - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
 
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
 
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
-    Example: `{value=Living Room, text=Living Room}`
+__Response Slot Parameters__  
+
+  - `player_shuffle_mode` - The shuffle mode to set.  The [player shuffle mode slot list](#player_shuffle_mode-slot-list) contains the allowed phrases.  
+
+  - `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
 
   - `target_player` - The media player that was resolved from the specified name / area / default player value.  
     Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
-  - `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
-    Example: `{value=0.5, text=0.5}`
-
-  - `player_shuffle_mode` - The shuffle mode to set.  The [`player_shuffle_mode` slot list](#player_shuffle_mode-slot-list) contains the allowed phrases.  
-    Example: `{value=off, text=disabled}`
-
 __Responses__
-  - `default_no_player` "Okay, Spotify shuffle mode is \"{{ slots.player_shuffle_mode.text }}\" for default player \"{{ slots.target_player.text }}\"."
+
+  - `default_no_player` - if intent was successful for the default media player.
   
-  - `default_by_name` "Okay, Spotify shuffle mode is \"{{ slots.player_shuffle_mode.text }}\" for named player \"{{ slots.target_player.text }}\"."
+  - `default_by_name` - if intent was successful for the named media player.
   
-  - `default_by_area` "Okay, Spotify shuffle mode is \"{{ slots.player_shuffle_mode.text }}\" in the \"{{ slots.target_player.text }}\" area."
+  - `default_by_area` - if intent was successful for the area media player.
 
   - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`, `paused`.
 
@@ -1776,60 +1305,42 @@ Set volume level for the specified SpotifyPlus media player.
 __How it Works__  
 This intent calls the [Player Set Volume Level](./Services-Provided#player-set-volume-level) service.
 
-__Sentence Definitions__
-  - `[set] spotify volume [level] [to|2] {player_volume_level_pct} [percent|%]`
+__Example Phrases__  
 
-    Base sentence phrases for this intent.  
-    This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the default SpotifyPlus media player is used.  
+  - "spotify volume level to 10 percent"
+  - "spotify volume level to 10 %"
+  - "spotify volume level 10 percent"
+  - "spotify volume 10 percent"
+  - "set spotify volume 10"
+  - "set spotify volume 10 percent for player spotify premium"
+  - "set spotify volume 10 percent for spotify premium player"
+  - "set spotify volume 10 percent in the Office area"
+  - "set spotify volume 10 percent in the Office"
 
-    __Example Phrases - Default Player__  
-    - "spotify volume level to 10 percent"
-    - "spotify volume level to 10 %"
-    - "spotify volume level 10 percent"
-    - "spotify volume 10 percent"
-    - "set spotify volume 10"
+__Input Slot Parameters__  
 
-  - `[set] spotify volume [level] [to|2] {player_volume_level_pct} [percent|%] <on_spotifyplus_player_name>`
-
-    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
-    Supports the same base sentence phrases for this intent.  
-
-    __Example Phrases - By Player Name__  
-    - "set spotify volume 10 percent for player spotify premium"
-    - "set spotify volume 10 percent for spotify premium player"
-
-  - `[set] spotify volume [level] [to|2] {player_volume_level_pct} [percent|%] <in_spotifyplus_player_area>`
-
-    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
-    Supports the same base sentence phrases for this intent.
-
-    __Example Phrases - By Player Area__  
-    - "set spotify volume 10 percent in the Office area"
-    - "set spotify volume 10 percent in the Office"
-
-__Slot Parameters__  
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
-
-
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
-    Example: `{value=Living Room, text=Living Room}`
-
-  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
-    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
+  - `player_volume_level_pct` - The volume level percentage to set.  The [player volume level pct slot list](#player_volume_level_pct-slot-list) contains the allowed range.  
+    Example: `{value=6, text=6}`
 
   - `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
     Example: `{value=0.5, text=0.5}`
 
-  - `player_volume_level_pct` - The volume level percentage to set.  The [`player_volume_level_pct` slot list](#player_volume_level_pct-slot-list) contains the allowed range.  
-    Example: `{value=6, text=6}`
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
+
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
+
+__Response Slot Parameters__  
+
+  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
+    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
 __Responses__
-  - `default_no_player` "Okay, Spotify volume level set to \"{{ slots.player_volume_level_pct.text }}\" for default player \"{{ slots.target_player.text }}\"."
+
+  - `default_no_player` - if intent was successful for the default media player.
   
-  - `default_by_name` "Okay, Spotify volume level set to \"{{ slots.player_volume_level_pct.text }}\" for named player \"{{ slots.target_player.text }}\"."
+  - `default_by_name` - if intent was successful for the named media player.
   
-  - `default_by_area` "Okay, Spotify volume level set to \"{{ slots.player_volume_level_pct.text }}\" in the \"{{ slots.target_player.text }}\" area."
+  - `default_by_area` - if intent was successful for the area media player.
 
 _end of intent topic_
 
@@ -1840,60 +1351,36 @@ Transfer playback to another Spotify Connect device name.
 __How it Works__  
 This intent calls the [Player Transfer Playback](./Services-Provided#player-transfer-playback) service to transfer playback to the specified device name.
 
-__Sentence Definitions__
-  - `spotify transfer playback [to] [device] {spotifyplus_device_names:device_name}`
-  - `spotify transfer playback [to] [device] {device_name}`
+__Example Phrases__  
 
-    Base sentence phrases for this intent.  
-    This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the default SpotifyPlus media player is used.  
+  - "spotify transfer playback to device Bose-ST10-1"
+  - "spotify transfer playback to Bose-ST10-1"
+  - "spotify transfer playback Bose-ST10-1"
+  - "spotify transfer playback to Bose-ST10-1 for player spotify premium"
+  - "spotify transfer playback to Bose-ST10-1 in the Office area"
 
-    __Example Phrases - Default Player__  
-    - "spotify transfer playback to device Bose-ST10-1"
-    - "spotify transfer playback to Bose-ST10-1"
-    - "spotify transfer playback Bose-ST10-1"
+__Input Slot Parameters__  
 
-  - `spotify transfer playback [to] [device] {spotifyplus_device_names:device_name} <on_spotifyplus_player_name>`
-  - `spotify transfer playback [to] [device] {device_name} <on_spotifyplus_player_name>`
+  - `device_name` - The name of the Spotify Connect Player device this command is targeting.  The [device name slot list](#device_name-slot-list) contains the allowed phrases (wildcard).  The [device names slot list](#spotifyplus_device_names-slot-list) is also used for a pre-defined list of source device names and their aliases (e.g. "Bose 1" for the "Bose-ST10-1" device, etc).  
 
-    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
-    Supports the same base sentence phrases for this intent.  
+  - `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
 
-    __Example Phrases - By Player Name__  
-    - "spotify transfer playback to Bose-ST10-1 for player spotify premium"
-
-  - `spotify transfer playback [to] [device] {spotifyplus_device_names:device_name} <in_spotifyplus_player_area>`
-  - `spotify transfer playback [to] [device] {device_name} <in_spotifyplus_player_area>`
-
-    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
-    Supports the same base sentence phrases for this intent.
-
-    __Example Phrases - By Player Area__  
-    - "spotify transfer playback to Bose-ST10-1 in the Office area"
-
-__Slot Parameters__  
   - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
 
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
 
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
-    Example: `{value=Living Room, text=Living Room}`
+__Response Slot Parameters__  
 
   - `target_player` - The media player that was resolved from the specified name / area / default player value.  
     Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
-  - `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
-    Example: `{value=0.5, text=0.5}`
-
-  - `device_name` - The name of the Spotify Connect Player device this command is targeting.    The [`device_name` slot list](#device_name-slot-list) contains the allowed phrases (wildcard). The [`spotifyplus_device_names` slot list](#spotifyplus_device_names-slot-list) is also used for a pre-defined list of source device names and their aliases.  
-    Example: `{value=Bose-ST10-1, text=Bose-ST10-1}`  (freeform)  
-    Example: `{value=Bose-ST10-1, text=bose 1}`  (slot list)  
-
 __Responses__
-  - `default_no_player` "Okay, playback transferred to device \"{{ slots.device_name.text }}\", for default player \"{{ slots.target_player.text }}\"."
+
+  - `default_no_player` - if intent was successful for the default media player.
   
-  - `default_by_name` "Okay, playback transferred to device \"{{ slots.device_name.text }}\", for named player \"{{ slots.target_player.text }}\"."
+  - `default_by_name` - if intent was successful for the named media player.
   
-  - `default_by_area` "Okay, playback transferred to device \"{{ slots.device_name.text }}\", in the \"{{ slots.target_player.text }}\" area."
+  - `default_by_area` - if intent was successful for the area media player.
 
 _end of intent topic_
 
@@ -1904,78 +1391,53 @@ Searches the Spotify catalog for an album name by a specific artist, and starts 
 __How it Works__  
 This intent calls the [Search Albums](./Services-Provided#search-albums) service to search for the specified album name.  If found, it then calls the [Player Media Play Context](./Services-Provided#player-media-play-context) service to play the first match returned.
 
-__Sentence Definitions__
-  - `spotify play artist (album|LP) {freeform:album_name} (by|for) artist {freeform:artist_name}`
-  - `play spotify artist (album|LP) {freeform:album_name} (by|for) artist {freeform:artist_name}`
+__Example Phrases__  
 
-    Base sentence phrases for this intent.  
-    This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the default SpotifyPlus media player is used.  
+  - "spotify play artist album Take Everything by artist Seventh Day Slumber"
+  - "play spotify artist album Take Everything by artist Seventh Day Slumber"
+  - "spotify play artist album Take Everything by artist Seventh Day Slumber on player spotify premium"
+  - "play spotify artist album Take Everything by artist Seventh Day Slumber on player spotify premium"
+  - "spotify play artist album Take Everything by artist Seventh Day Slumber in the Office"
+  - "play spotify artist album Take Everything by artist Seventh Day Slumber in the Office"
 
-    __Example Phrases - Default Player__  
-    - "spotify play artist album Take Everything by artist Seventh Day Slumber"
-    - "play spotify artist album Take Everything by artist Seventh Day Slumber"
+__Input Slot Parameters__  
 
-  - `spotify play artist (album|LP) {freeform:album_name} (by|for) artist {freeform:artist_name} <on_spotifyplus_player_name>`
-  - `play spotify artist (album|LP) {freeform:album_name} (by|for) artist {freeform:artist_name} <on_spotifyplus_player_name>`
+  - `album_name` - Album name search criteria (e.g. "Lion and the Lamb Deluxe Edition", "Greatest Hits", etc).
 
-    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
-    Supports the same base sentence phrases for this intent.  
+  - `artist_name` - Artist name search criteria (e.g. "Seventh Day Slumber", "Journey", etc).
 
-    __Example Phrases - By Player Name__  
-    - "spotify play artist album Take Everything by artist Seventh Day Slumber on player spotify premium"
-    - "play spotify artist album Take Everything by artist Seventh Day Slumber on player spotify premium"
+  - `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
 
-  - `spotify play artist (album|LP) {freeform:album_name} (by|for) artist {freeform:artist_name} <in_spotifyplus_player_area>`
-  - `play spotify artist (album|LP) {freeform:album_name} (by|for) artist {freeform:artist_name} <in_spotifyplus_player_area>`
+  - `device_name` - The name (or id) of the Spotify Connect Player device this command is targeting.  If an empty string is supplied, the user's currently active device is the target.  If no device is active (or an '*' is specified), then the SpotifyPlus default device is activated.  
 
-    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
-    Supports the same base sentence phrases for this intent.
+  - `player_shuffle_mode` - The player shuffle mode to set.  The [player shuffle mode slot list](#player_shuffle_mode-slot-list) contains the allowed values.  
 
-    __Example Phrases - By Player Area__  
-    - "spotify play artist album Take Everything by artist Seventh Day Slumber in the Office"
-    - "play spotify artist album Take Everything by artist Seventh Day Slumber in the Office"
-
-__Slot Parameters__  
   - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
 
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
 
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
-    Example: `{value=Living Room, text=Living Room}`
+__Response Slot Parameters__  
+
+  - `album_title` - The resolved Album name and URI value.  
+    Example: `{text=I Need You, value=spotify:track:6zd8T1PBe9JFHmuVnurdRp}`
+
+  - `album_url` - External url that contains more information about the resolved album.  
+    Example: `{text=Spotify, value=https://open.spotify.com/track/6zd8T1PBe9JFHmuVnurdRp}`
+
+  - `artist_title` - The resolved Artist name and URI value.  
+    Example: `{text=Seventh Day Slumber, value=spotify:artist:6kFLnclYFc3gzpNt13wim5}`
+
+  - `artist_url` - External url that contains more information about the resolved artist.  
+    Example: `{text=Spotify, value=https://open.spotify.com/artist/6kFLnclYFc3gzpNt13wim5}`
 
   - `target_player` - The media player that was resolved from the specified name / area / default player value.  
     Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
-  - `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
-    Example: `{value=0.5, text=0.5}`
-
-  - `device_name` - The name (or id) of the Spotify Connect Player device this command is targeting.  If an empty string is supplied, the user's currently active device is the target.  If no device is active (or an '*' is specified), then the SpotifyPlus default device is activated.  
-    Example: `{value=Bose-ST10-1, text=Bose-ST10-1}`
-    Example: `{value=*, text=*}`
-
-  - `album_name` - Album name search criteria, resolved from the conversation input.  The [`album_name` slot list](#album_name-slot-list) contains the allowed phrases (wildcard).  
-    Example: `{value=Lion and the Lamb Deluxe Edition, text=Lion and the Lamb Deluxe Edition}`
-
-  - `album_title` - Album name and URI value.  
-    Example: `{text=I Need You, value=spotify:track:6zd8T1PBe9JFHmuVnurdRp}`
-
-  - `album_url` - External url that contains more information about the album.  
-    Example: `{text=Spotify, value=https://open.spotify.com/track/6zd8T1PBe9JFHmuVnurdRp}`
-
-  - `artist_name` - Artist name search criteria, resolved from the conversation input.  The [`artist_name` slot list](#artist_name-slot-list) contains the allowed phrases (wildcard).  
-    Example: `{value=Seventh Day Slumber, text=Seventh Day Slumber}`
-
-  - `artist_title` - Artist name and URI value.  
-    Example: `{text=Seventh Day Slumber, value=spotify:artist:6kFLnclYFc3gzpNt13wim5}`
-
-  - `artist_url` - External url that contains more information about the artist.  
-    Example: `{text=Spotify, value=https://open.spotify.com/artist/6kFLnclYFc3gzpNt13wim5}`
-
-  - `player_shuffle_mode` - The player shuffle mode to set.  The [`player_shuffle_mode` slot list](#player_shuffle_mode-slot-list) contains the allowed values.  
-    Example: `{value=off, text=off}`
-
 __Responses__
-  - `play_album_with_artist` "Playing Spotify album \"{{ slots.album_title.text }}\", by artist \"{{ slots.artist_title.text }}\"."
+
+  - [`play_album_with_artist`](#play_album_with_artist_media-response) - if intent was successful.
+
+  - [`spotify_search_no_items_album`](#spotify_search_no_items_album-response) - if the Spotify catalog search yielded no matches.
 
 _end of intent topic_
 
@@ -2021,7 +1483,10 @@ __Response Slot Parameters__
     Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
 __Responses__
-  - `play_playlist` - "Playing Spotify playlist \"{{ slots.playlist_title.text }}\"."  
+
+  - [`play_playlist`](#play_playlist-response) - if intent was successful.
+
+  - [`spotify_search_no_items_playlist`](#spotify_search_no_items_playlist-response) - if the Spotify catalog search yielded no matches.
 
 _end of intent topic_
 
@@ -2032,61 +1497,40 @@ Decrease volume by the specified volume step level amount for the specified Spot
 __How it Works__  
 This intent calls the HA media_player [Volume Down](https://www.home-assistant.io/integrations/media_player/#media-control-actions) service.
 
-__Sentence Definitions__
-  - `spotify [player] volume [level] (decrease[d]|down|lower)`
-  - `(decrease[d]|lower) spotify [player] volume [level]`
+__Example Phrases__  
 
-    Base sentence phrases for this intent.  
-    This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the default SpotifyPlus media player is used.  
+  - "spotify player volume level down"
+  - "spotify player volume level decrease"
+  - "spotify volume level decrease"
+  - "spotify volume decrease"
+  - "spotify volume down"
+  - "decrease spotify player volume level"
+  - "decrease spotify player volume"
+  - "decrease spotify volume"
+  - "lower spotify volume"
+  - "spotify volume decrease for player spotify premium"
+  - "spotify volume decrease for spotify premium player"
+  - "spotify volume decrease in the Office area"
+  - "spotify volume decrease in the Office"
 
-    __Example Phrases - Default Player__  
-    - "spotify player volume level down"
-    - "spotify player volume level decrease"
-    - "spotify volume level decrease"
-    - "spotify volume decrease"
-    - "spotify volume down"
-    - "decrease spotify player volume level"
-    - "decrease spotify player volume"
-    - "decrease spotify volume"
-    - "lower spotify volume"
+__Input Slot Parameters__  
 
-  - `spotify [player] volume [level] (decrease[d]|down|lower) <on_spotifyplus_player_name>`
-  - `(decrease[d]|lower) spotify [player] volume [level] <on_spotifyplus_player_name>`
-
-    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
-    Supports the same base sentence phrases for this intent.  
-
-    __Example Phrases - By Player Name__  
-    - "spotify volume decrease for player spotify premium"
-    - "spotify volume decrease for spotify premium player"
-
-  - `spotify [player] volume [level] (decrease[d]|down|lower) <in_spotifyplus_player_area>`
-  - `(decrease[d]|lower) spotify [player] volume [level] <in_spotifyplus_player_area>`
-
-    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
-    Supports the same base sentence phrases for this intent.
-
-    __Example Phrases - By Player Area__  
-    - "spotify volume decrease in the Office area"
-    - "spotify volume decrease in the Office"
-
-__Slot Parameters__  
   - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
 
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
 
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
-    Example: `{value=Living Room, text=Living Room}`
+__Response Slot Parameters__  
 
   - `target_player` - The media player that was resolved from the specified name / area / default player value.  
     Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
 __Responses__
-  - `default_no_player` "Okay, Spotify volume level was decreased for default player \"{{ slots.target_player.text }}\"."
+
+  - `default_no_player` - if intent was successful for the default media player.
   
-  - `default_by_name` "Okay, Spotify volume level was decreased for named player \"{{ slots.target_player.text }}\"."
+  - `default_by_name` - if intent was successful for the named media player.
   
-  - `default_by_area` "Okay, Spotify volume level was decreased in the \"{{ slots.target_player.text }}\" area."
+  - `default_by_area` - if intent was successful for the area media player.
 
 _end of intent topic_
 
@@ -2097,59 +1541,39 @@ Unmute (restore) volume for the specified SpotifyPlus media player.
 __How it Works__  
 This intent calls the HA media_player [Volume Mute](https://www.home-assistant.io/integrations/media_player/#action-media_playervolume_mute) service with `is_volume_muted` set to False.
 
-__Sentence Definitions__
-  - `(unmute|restore) spotify [player] [volume] [level]`
-  - `spotify (unmute|restore) [player] [volume] [level]`
+__Example Phrases__  
 
-    Base sentence phrases for this intent.  
-    This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the default SpotifyPlus media player is used.  
+  - "spotify unmute player volume level"
+  - "spotify unmute player volume"
+  - "spotify unmute player"
+  - "spotify unmute"
+  - "unmute spotify player volume level"
+  - "unmute spotify player volume"
+  - "unmute spotify player"
+  - "unmute spotify"
+  - "spotify unmute for player spotify premium"
+  - "spotify unmute for spotify premium player"
+  - "spotify unmute in the Office area"
+  - "spotify unmute in the Office"
 
-    __Example Phrases - Default Player__  
-    - "spotify unmute player volume level"
-    - "spotify unmute player volume"
-    - "spotify unmute player"
-    - "spotify unmute"
-    - "unmute spotify player volume level"
-    - "unmute spotify player volume"
-    - "unmute spotify player"
-    - "unmute spotify"
+__Input Slot Parameters__  
 
-  - `(unmute|restore) spotify [player] [volume] [level] <on_spotifyplus_player_name>`
-  - `spotify (unmute|restore) [player] [volume] [level] <on_spotifyplus_player_name>`
-
-    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
-    Supports the same base sentence phrases for this intent.  
-
-    __Example Phrases - By Player Name__  
-    - "spotify unmute for player spotify premium"
-    - "spotify unmute for spotify premium player"
-
-  - `(unmute|restore) spotify [player] [volume] [level] <in_spotifyplus_player_area>`
-  - `spotify (unmute|restore) [player] [volume] [level] <in_spotifyplus_player_area>`
-
-    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
-    Supports the same base sentence phrases for this intent.
-
-    __Example Phrases - By Player Area__  
-    - "spotify unmute in the Office area"
-    - "spotify unmute in the Office"
-
-__Slot Parameters__  
   - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
 
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
-    Example: `{value=Living Room, text=Living Room}`
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
+
+__Response Slot Parameters__  
 
   - `target_player` - The media player that was resolved from the specified name / area / default player value.  
     Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
 __Responses__
-  - `default_no_player` "Okay, Spotify volume was restored for default player \"{{ slots.target_player.text }}\"."
+
+  - `default_no_player` - if intent was successful for the default media player.
   
-  - `default_by_name` "Okay, Spotify volume was restored for named player \"{{ slots.target_player.text }}\"."
+  - `default_by_name` - if intent was successful for the named media player.
   
-  - `default_by_area` "Okay, Spotify volume was restored in the \"{{ slots.target_player.text }}\" area."
+  - `default_by_area` - if intent was successful for the area media player.
 
 _end of intent topic_
 
@@ -2160,60 +1584,39 @@ Mute volume for the specified SpotifyPlus media player.
 __How it Works__  
 This intent calls the HA media_player [Volume Mute](https://www.home-assistant.io/integrations/media_player/#action-media_playervolume_mute) service with `is_volume_muted` set to True.
 
-__Sentence Definitions__
-  - `mute spotify [player] [volume] [level]`
-  - `spotify mute [player] [volume] [level]`
+__Example Phrases__  
 
-    Base sentence phrases for this intent.  
-    This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the default SpotifyPlus media player is used.  
+  - "spotify mute player volume level"
+  - "spotify mute player volume"
+  - "spotify mute player"
+  - "spotify mute"
+  - "mute spotify player volume level"
+  - "mute spotify player volume"
+  - "mute spotify player"
+  - "mute spotify"
+  - "spotify mute volume for player spotify premium"
+  - "spotify mute volume for spotify premium player"
+  - "spotify mute volume in the Office area"
+  - "spotify mute volume in the Office"
 
-    __Example Phrases - Default Player__  
-    - "spotify mute player volume level"
-    - "spotify mute player volume"
-    - "spotify mute player"
-    - "spotify mute"
-    - "mute spotify player volume level"
-    - "mute spotify player volume"
-    - "mute spotify player"
-    - "mute spotify"
+__Input Slot Parameters__  
 
-  - `mute spotify [player] [volume] [level] <on_spotifyplus_player_name>`
-  - `spotify mute [player] [volume] [level] <on_spotifyplus_player_name>`
-
-    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
-    Supports the same base sentence phrases for this intent.  
-
-    __Example Phrases - By Player Name__  
-    - "spotify mute volume for player spotify premium"
-    - "spotify mute volume for spotify premium player"
-
-  - `mute spotify [player] [volume] [level] <in_spotifyplus_player_area>`
-  - `spotify mute [player] [volume] [level] <in_spotifyplus_player_area>`
-
-    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
-    Supports the same base sentence phrases for this intent.
-
-    __Example Phrases - By Player Area__  
-    - "spotify mute volume in the Office area"
-    - "spotify mute volume in the Office"
-
-__Slot Parameters__  
   - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
 
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
 
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
-    Example: `{value=Living Room, text=Living Room}`
+__Response Slot Parameters__  
 
   - `target_player` - The media player that was resolved from the specified name / area / default player value.  
     Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
 __Responses__
-  - `default_no_player` "Okay, Spotify volume was muted for default player \"{{ slots.target_player.text }}\"."
+
+  - `default_no_player` - if intent was successful for the default media player.
   
-  - `default_by_name` "Okay, Spotify volume was muted for named player \"{{ slots.target_player.text }}\"."
+  - `default_by_name` - if intent was successful for the named media player.
   
-  - `default_by_area` "Okay, Spotify volume was muted in the \"{{ slots.target_player.text }}\" area."
+  - `default_by_area` - if intent was successful for the area media player.
 
 _end of intent topic_
 
@@ -2224,56 +1627,37 @@ Set level used for volume step services for the specified SpotifyPlus media play
 __How it Works__  
 This intent calls the [Volume Set Step Level](./Media-Player-Service-Enhancements#volume-set-step-level) service.
 
-__Sentence Definitions__
-  - `spotify volume step [level] [to|2] {player_volume_step_pct} [percent|%]`
+__Example Phrases__  
 
-    Base sentence phrases for this intent.  
-    This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the default SpotifyPlus media player is used.  
+  - "spotify volume step level to 10 percent"
+  - "spotify volume step level to 10 %"
+  - "spotify volume step level 10 percent"
+  - "spotify volume step 10 percent"
+  - "spotify volume step level to 10 percent for player spotify premium"
+  - "spotify volume step level to 10 percent for spotify premium player"
+  - "spotify volume step level to 10 percent in the Office area"
+  - "spotify volume step level to 10 percent in the Office"
 
-    __Example Phrases - Default Player__  
-    - "spotify volume step level to 10 percent"
-    - "spotify volume step level to 10 %"
-    - "spotify volume step level 10 percent"
-    - "spotify volume step 10 percent"
+__Input Slot Parameters__  
 
-  - `spotify volume step [level] [to|2] {player_volume_step_pct} [percent|%] <on_spotifyplus_player_name>`
+  - `player_volume_step_pct` - The allowed percentage range of the volume step value (1-100).  The [player volume step pct slot list](#player_volume_step_pct-slot-list) contains the allowed ranges.  
 
-    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
-    Supports the same base sentence phrases for this intent.  
-
-    __Example Phrases - By Player Name__  
-    - "spotify volume step level to 10 percent for player spotify premium"
-    - "spotify volume step level to 10 percent for spotify premium player"
-
-  - `spotify volume step [level] [to|2] {player_volume_step_pct} [percent|%] <in_spotifyplus_player_area>`
-
-    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
-    Supports the same base sentence phrases for this intent.
-
-    __Example Phrases - By Player Area__  
-    - "spotify volume step level to 10 percent in the Office area"
-    - "spotify volume step level to 10 percent in the Office"
-
-__Slot Parameters__  
   - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
 
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
 
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
-    Example: `{value=Living Room, text=Living Room}`
+__Response Slot Parameters__  
 
   - `target_player` - The media player that was resolved from the specified name / area / default player value.  
     Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
-  - `player_volume_step_pct` - The allowed percentage range of the volume step value (1-100).  The [`player_volume_step_pct` slot list](#player_volume_step_pct-slot-list) contains the allowed ranges.  
-    Example: `{value=5, text=5}`
-
 __Responses__
-  - `default_no_player` "Okay, Spotify volume step level is \"{{ slots.player_volume_step_pct.text }}%\" for default player \"{{ slots.target_player.text }}\"."
+
+  - `default_no_player` - if intent was successful for the default media player.
   
-  - `default_by_name` "Okay, Spotify volume step level is \"{{ slots.player_volume_step_pct.text }}%\" for named player \"{{ slots.target_player.text }}\"."
+  - `default_by_name` - if intent was successful for the named media player.
   
-  - `default_by_area` "Okay, Spotify volume step level is \"{{ slots.player_volume_step_pct.text }}%\" in the \"{{ slots.target_player.text }}\" area."
+  - `default_by_area` - if intent was successful for the area media player.
 
 _end of intent topic_
 
@@ -2284,61 +1668,40 @@ Increase volume by the specified volume step level amount for the specified Spot
 __How it Works__  
 This intent calls the HA media_player [Volume Up](https://www.home-assistant.io/integrations/media_player/#media-control-actions) service.
 
-__Sentence Definitions__
-  - `spotify [player] volume [level] (increase[d]|up|higher|raise)`
-  - `(increase[d]|raise) spotify [player] volume [level]`
+__Example Phrases__  
 
-    Base sentence phrases for this intent.  
-    This sentence is recognized when a name / area is NOT provided in the spoken command.  
-    In this case, the default SpotifyPlus media player is used.  
+  - "spotify player volume level up"
+  - "spotify player volume level increase"
+  - "spotify volume level increase"
+  - "spotify volume increase"
+  - "spotify volume up"
+  - "increase spotify player volume level"
+  - "increase spotify player volume"
+  - "increase spotify volume"
+  - "raise spotify volume"
+  - "spotify volume down for player spotify premium"
+  - "spotify volume down for spotify premium player"
+  - "spotify volume down in the Office area"
+  - "spotify volume down in the Office"
 
-    __Example Phrases - Default Player__  
-    - "spotify player volume level up"
-    - "spotify player volume level increase"
-    - "spotify volume level increase"
-    - "spotify volume increase"
-    - "spotify volume up"
-    - "increase spotify player volume level"
-    - "increase spotify player volume"
-    - "increase spotify volume"
-    - "raise spotify volume"
+__Input Slot Parameters__  
 
-  - `spotify [player] volume [level] (increase[d]|up|higher|raise) <on_spotifyplus_player_name>`
-  - `(increase[d]|raise) spotify [player] volume [level] <on_spotifyplus_player_name>`
-
-    This sentence is recognized when a player name is provided in the spoken command (e.g. "on player Spotify Premium", "on Todds player", etc).  
-    Supports the same base sentence phrases for this intent.  
-
-    __Example Phrases - By Player Name__  
-    - "spotify volume down for player spotify premium"
-    - "spotify volume down for spotify premium player"
-
-  - `spotify [player] volume [level] (increase[d]|up|higher|raise) <in_spotifyplus_player_area>`
-  - `(increase[d]|raise) spotify [player] volume [level] <in_spotifyplus_player_area>`
-
-    This sentence is recognized when a player area is provided in the spoken command (e.g. "in the Living Room area", "in the Living Room", etc).  
-    Supports the same base sentence phrases for this intent.
-
-    __Example Phrases - By Player Area__  
-    - "spotify volume down in the Office area"
-    - "spotify volume down in the Office"
-
-__Slot Parameters__  
   - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
 
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
 
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [`on_spotifyplus_player_area`](#in_spotifyplus_player_area-expansion-rule) expansion rule was inferred.  
-    Example: `{value=Living Room, text=Living Room}`
+__Response Slot Parameters__  
 
   - `target_player` - The media player that was resolved from the specified name / area / default player value.  
     Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
 __Responses__
-  - `default_no_player` "Okay, Spotify volume level was increased for default player \"{{ slots.target_player.text }}\"."
+
+  - `default_no_player` - if intent was successful for the default media player.
   
-  - `default_by_name` "Okay, Spotify volume level was increased for named player \"{{ slots.target_player.text }}\"."
+  - `default_by_name` - if intent was successful for the named media player.
   
-  - `default_by_area` "Okay, Spotify volume level was increased in the \"{{ slots.target_player.text }}\" area."
+  - `default_by_area` - if intent was successful for the area media player.
 
 _end of intent topic_
 
@@ -2358,6 +1721,21 @@ Use slot keys of the calling intent to convey details in the response (see the c
 ### Media Player Related Messages
 Messages that relate to media player selection.  
 Use slot keys of the calling intent to convey details in the response (see the common YAML file for an example).
+
+- ### `play_album_with_artist` Response
+  Returned when an album name by a specific artist was resolved and started playing on the specified media player.  
+
+- ### `play_album` Response
+  Returned when an album name was resolved and started playing on the specified media player.  
+
+- ### `play_playlist` Response
+  Returned when a playlist name was resolved and started playing on a specified media player.  
+
+- ### `play_track_with_artist` Response
+  Returned when a track name by a specific artist was resolved and started playing on the specified media player.  
+
+- ### `play_track` Response
+  Returned when a track name was resolved and started playing on the specified media player.  
 
 - ### `player_features_not_supported` Response
   Returned when the resolved media player does not support the feature the intent is requesting.  
@@ -2383,9 +1761,6 @@ Use slot keys of the calling intent to convey details in the response (see the c
 ### Now Playing Information Related Messages
 Messages that relate to media player now-playing information.  
 Use slot keys of the calling intent to convey details in the response (see the common YAML file for an example).
-
-- ### `play_playlist` Response
-  Returned when a playlist name was resolved and started playing on a specified device name.  
 
 - ### `nowplaying_info_audiobook` Response
   Returned when now-playing audiobook information was retrieved successfully.  
@@ -2424,8 +1799,17 @@ Use slot keys of the calling intent to convey details in the response (see the c
 - ### `spotify_no_artist_info` Response
   Returned when Artist information could not be found for the specified criteria.  
 
+- ### `spotify_search_no_items_album` Response
+  Returned when no matches were returned after searching the Spotify catalog for the specified album name.
+
 - ### `spotify_search_no_items_playlist` Response
   Returned when no matches were returned after searching the Spotify catalog for the specified playlist name.
+
+- ### `spotify_search_no_items_track` Response
+  Returned when no matches were returned after searching the Spotify catalog for the specified track name.
+
+- ### `spotify_premium_required` Response
+  Returned when the requested intent cannot be fulfilled because the resolved media player does not support Spotify Premium account features.
 
 
 # Common Intent Slot Lists
