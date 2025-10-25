@@ -42,6 +42,8 @@ The following voice assist intents are provided by this integration.
 * [SpotifyPlusPlayerSetShuffleMode](#spotifyplusplayersetshufflemode)
 * [SpotifyPlusPlayerSetVolumeLevel](#spotifyplusplayersetvolumelevel)
 * [SpotifyPlusPlayerTransferPlayback](#spotifyplusplayertransferplayback)
+* [SpotifyPlusPlayFavoriteTracks](#spotifyplusplayfavoritetracks)
+* [SpotifyPlusPlaylistCreate](#spotifyplusplaylistcreate)
 * [SpotifyPlusSearchPlayArtistAlbum](#spotifyplussearchplayartistalbum)
 * [SpotifyPlusSearchPlayArtistTrack](#spotifyplussearchplayartisttrack)
 * [SpotifyPlusSearchPlayAudiobook](#spotifyplussearchplayaudiobook)
@@ -1394,6 +1396,125 @@ __Responses__
 _end of intent topic_
 
 
+## SpotifyPlusPlayFavoriteTracks
+Searches the Spotify catalog for a playlist name, and starts playing it if found.
+
+__How it Works__  
+The [Player Media Play Track Favorites](./Services-Provided#player-media-play-track-favorites) service is called to play the user track favorites.  
+The `filter_artist` argument is used to optionally filter the list of favorites by the specified artist name freeform text, or from a [artist names slot list](#spotifyplus_artist_names-slot-list) entry.
+
+__Example Phrases__  
+  - "spotify play favorite tracks"
+  - "play spotify favorite tracks"
+  - "spotify play favorite tracks by artist Seventh Day Slumber"
+  - "play spotify favorite tracks by artist Seventh Day Slumber"
+  - "spotify play favorite tracks by artist Test Artist Slot Entry"
+  - "play spotify favorite tracks by artist Test Artist Slot Entry"
+  - "spotify play favorite tracks on player spotify premium"
+  - "play spotify favorite tracks on player spotify premium"
+  - "spotify play favorite tracks in the Office"
+  - "play spotify favorite tracks in the Office"
+
+__Input Slot Parameters__  
+
+  - `artist_name` - Artist name search criteria.  The value can be freeform text (e.g. "Seventh Day Slumber", etc), or the [artist names slot list](#spotifyplus_artist_names-slot-list) can be used for a pre-defined list of commonly used artist name / URI values (e.g. "Journey", "Test Artist List Entry", etc).  
+
+  - `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
+
+  - `device_name` - The name (or id) of the Spotify Connect Player device this command is targeting.  If an empty string is supplied, the user's currently active device is the target.  If no device is active (or an '*' is specified), then the SpotifyPlus default device is activated.
+
+  - `limit_total` - The maximum number of items to retrieve from favorites.  Default is 200; value range is 1 - 750.
+
+  - `player_shuffle_mode` - The player shuffle mode to set.  The [player shuffle mode slot list](#player_shuffle_mode-slot-list) contains the allowed values.  
+
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
+
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
+
+__Response Slot Parameters__  
+
+  - `artist_title` - The resolved artist name and URI value.  
+  What is returned will depend on if artist name was supplied as an [artist names slot list](#spotifyplus_artist_names-slot-list) entry, freeform text, or not supplied.
+    Example: `{value=spotify:artist:6kFLnclYFc3gzpNt13wim5, text=test artist list entry}`
+    Example: `{value=journey, text=journey}`
+    Example: `{value=, text=}`
+
+  - `artist_url` - External url that contains more information about the resolved playlist.  
+  What is returned will depend on if artist name was supplied as an [artist names slot list](#spotifyplus_artist_names-slot-list) entry, freeform text, or not supplied.
+    Example: `{value=https://open.spotify.com/artist/6kFLnclYFc3gzpNt13wim5, text=Spotify}`
+    Example: `{value=https://open.spotify.com, text=Spotify}`
+    Example: `{value=https://open.spotify.com, text=Spotify}`
+
+  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
+    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
+
+__Responses__
+
+  - [`play_favorite_tracks`](#play_favorite_tracks-response) - if intent was successful.
+
+  - [`play_favorite_tracks_for_artist`](#play_favorite_tracks_for_artist-response) - if intent was successful, and artist name criteria was specified.
+
+_end of intent topic_
+
+
+## SpotifyPlusPlaylistCreate
+Creates a new empty playlist for the current user.
+
+__How it Works__  
+The [Playlist Create](./Services-Provided#playlist-create) service is called to create the new playlist.
+
+__Example Phrases__  
+  - "spotify create playlist My New Playlist"
+  - "create spotify playlist My New Playlist"
+  - "spotify create playlist My New Playlist on player spotify premium"
+  - "create spotify playlist My New Playlist on player spotify premium"
+  - "spotify create playlist My New Playlist in the Office area"
+  - "create spotify playlist My New Playlist in the Office"
+
+__Input Slot Parameters__  
+
+  - `playlist_name` - Playlist name.  If the specified name already exists, then a duplicate names is created (with no items).
+
+            description: "Created by Home Assistant Voice Assist intent."
+          is_collaborative: False
+          is_public: False
+          image_path: ""  # example: "www/spotifyplus/spotify_playlist_default_image.png"
+
+
+  - `description` - A description that describes the contents of the playlist.  
+  This is argument is not part of the sentence phrase; it must be overridden in the intent definition to use a default value.
+
+  - `is_collaborative` - If true, the playlist will be collaborative (other users can modify it).  To create a collaborative playlist you must also set the public argument to false.  
+  This is argument is not part of the sentence phrase; it must be overridden in the intent definition to use a default value.
+
+  - `is_public` - If true, the playlist will be public; if false, it will be private.  
+  This is argument is not part of the sentence phrase; it must be overridden in the intent definition to use a default value.
+
+  - `image_path` - The fully-qualified path of the image to be uploaded (e.g. `www/spotifyplus/spotify_playlist_default_image.png`).  The image must be in PNG or JPEG format, and cannot exceed 256KB in Base64 encoded size.  Omit this parameter if you do not wish to add a playlist image.  
+  This is argument is not part of the sentence phrase; it must be overridden in the intent definition to use a default value.
+
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
+
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
+
+__Response Slot Parameters__  
+
+  - `playlist_title` - The resolved playlist name and URI value.  
+    Example: `{value=spotify:playlist:1NI8srVxYtajbTX55utkK6, text=My New Playlist}`
+
+  - `playlist_url` - External url that contains more information about the resolved playlist.  
+    Example: `{value=https://open.spotify.com/playlist/1NI8srVxYtajbTX55utkK6, text=Spotify}`
+
+  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
+    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
+
+__Responses__
+
+  - [`playlist_created`](#playlist_created-response) - if intent was successful.
+
+_end of intent topic_
+
+
 ## SpotifyPlusSearchPlayArtistAlbum
 Searches the Spotify catalog for an album name by a specific artist, and starts playing it if found.
 
@@ -2064,6 +2185,12 @@ Use slot keys of the calling intent to convey details in the response (see the c
 - ### `play_audiobook_with_author` Response
   Returned when an audiobook name by a specific author was resolved and started playing on the specified media player.  
 
+- ### `play_favorite_tracks` Response
+  Returned when a users favorite tracks are started playing on a specified media player.
+
+- ### `play_favorite_tracks_for_artist` Response
+  Returned when a users favorite tracks for an artist name are started playing on a specified media player.
+
 - ### `play_playlist` Response
   Returned when a playlist name was resolved and started playing on a specified media player.  
 
@@ -2099,6 +2226,9 @@ Use slot keys of the calling intent to convey details in the response (see the c
 
 - ### `player_not_spotifyplus` Response
   Returned when the resolved media player is not a SpotifyPlus media player.  A SpotifyPlus media player instance is required in order to call the underlying service that processes the intended function.
+
+- ### `playlist_created` Response
+  Returned when a new playlist has been created.
 
 ### Now Playing Information Related Messages
 Messages that relate to media player now-playing information.  
