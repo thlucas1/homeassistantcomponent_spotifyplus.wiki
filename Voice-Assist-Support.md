@@ -44,6 +44,7 @@ The following voice assist intents are provided by this integration.
 * [SpotifyPlusSearchPlayArtistAlbum](#spotifyplussearchplayartistalbum)
 * [SpotifyPlusSearchPlayArtistTrack](#spotifyplussearchplayartisttrack)
 * [SpotifyPlusSearchPlayPlaylist](#spotifyplussearchplayplaylist)
+* [SpotifyPlusSearchPlayPodcast](#spotifyplussearchplaypodcast)
 * [SpotifyPlusSearchPlayTrack](#spotifyplussearchplaytrack)
 * [SpotifyPlusVolumeDown](#spotifyplusvolumedown)
 * [SpotifyPlusVolumeMuteOff](#spotifyplusvolumemuteoff)
@@ -1554,6 +1555,72 @@ __Responses__
 _end of intent topic_
 
 
+## SpotifyPlusSearchPlayPodcast
+Searches the Spotify catalog for a podcast name, and starts playing it if found.
+
+__How it Works__  
+This intent calls the [Search Shows](./Services-Provided#search-shows) service to search for the specified podcast name.  
+If found, it then calls the [Player Media Play Context](./Services-Provided#player-media-play-context) service to play the first match returned.
+
+__Example Phrases__  
+  - "spotify play podcast Armchair Expert"
+  - "spotify play podcast Test Podcast List"
+  - "play spotify podcast Armchair Expert"
+  - "play spotify podcast Test Podcast List"
+  - "spotify play podcast Armchair Expert on player spotify premium"
+  - "play spotify podcast Armchair Expert on player spotify premium"
+  - "spotify play podcast Armchair Expert in the Office area"
+  - "play spotify podcast Armchair Expert in the Office"
+
+          episode_title: ""
+          episode_url: ""
+          podcast_title: ""
+          podcast_url: ""
+
+__Input Slot Parameters__  
+
+  - `podcast_name` - Podcast name search criteria.  The value can be freeform text (e.g. "Armchair Expert", etc), or the [podcast names slot list](#spotifyplus_podcast_names-slot-list) can be used for a pre-defined list of commonly used podcast name / URI values.  
+
+  - `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
+
+  - `device_name` - The name (or id) of the Spotify Connect Player device this command is targeting.  If an empty string is supplied, the user's currently active device is the target.  If no device is active (or an '*' is specified), then the SpotifyPlus default device is activated.
+
+  - `latest_episode` - Determines if the latest episode in the podcast is played from the start (`on`), or if the last played podcast is to resume from where it was previously paused (`off`).  Default is `on`.
+
+  - `player_shuffle_mode` - The player shuffle mode to set.  The [player shuffle mode slot list](#player_shuffle_mode-slot-list) contains the allowed values.  
+
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
+
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
+
+__Response Slot Parameters__  
+
+  - `podcast_title` - The resolved podcast name and URI value.  
+    Example: `{value=spotify:show:6kAsbP8pxwaU2kPibKTuHE, text=Armchair Expert with Dax Shepard}`
+
+  - `podcast_url` - External url that contains more information about the resolved podcast.  
+    Example: `{value=https://open.spotify.com/show/6kAsbP8pxwaU2kPibKTuHE, text=Spotify}`
+
+  - `episode_title` - The resolved podcast episode name and URI value.  
+    Example: `{value=spotify:episode:6JUsG5CfTNDFVNaTXZEqaC, text=Armchair Anonymous: Military}`
+
+  - `episode_url` - External url that contains more information about the resolved podcast episode.  
+    Example: `{value=https://open.spotify.com/episode/6JUsG5CfTNDFVNaTXZEqaC, text=Spotify}`
+
+  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
+    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
+
+__Responses__
+
+  - [`play_podcast`](#play_podcast-response) - if intent was successful, and the latest episode started playing.
+
+  - [`play_podcast_episode`](#play_podcast_episode-response) - if intent was successful, and play was resumed for an existing episode.
+
+  - [`spotify_search_no_items_podcast`](#spotify_search_no_items_podcast-response) - if the Spotify catalog search yielded no matches.
+
+_end of intent topic_
+
+
 ## SpotifyPlusSearchPlayTrack
 Searches the Spotify catalog for a track name, and starts playing it if found.
 
@@ -1852,6 +1919,12 @@ Use slot keys of the calling intent to convey details in the response (see the c
 - ### `play_playlist` Response
   Returned when a playlist name was resolved and started playing on a specified media player.  
 
+- ### `play_podcast` Response
+  Returned when a podcast name was resolved and started playing on a specified media player.  
+
+- ### `play_podcast_episode` Response
+  Returned when a podcast episode name was resolved and started playing on a specified media player.  
+
 - ### `play_track_with_artist` Response
   Returned when a track name by a specific artist was resolved and started playing on the specified media player.  
 
@@ -1926,6 +1999,9 @@ Use slot keys of the calling intent to convey details in the response (see the c
 - ### `spotify_search_no_items_playlist` Response
   Returned when no matches were returned after searching the Spotify catalog for the specified playlist name.
 
+- ### `spotify_search_no_items_podcast` Response
+  Returned when no matches were returned after searching the Spotify catalog for the specified podcast name.
+
 - ### `spotify_search_no_items_track` Response
   Returned when no matches were returned after searching the Spotify catalog for the specified track name.
 
@@ -1936,6 +2012,14 @@ Use slot keys of the calling intent to convey details in the response (see the c
 # Common Intent Slot Lists
 The following slot lists are shared among all intent definitions.
 
+- ### `album_name` Slot List
+  Contains the allowed album name values.  
+  This value is a wildcard, and can match on anything.
+  ```
+  album_name:
+    wildcard: true  # Wildcard lists can match any text.
+  ```
+
 - ### `artist_name` Slot List
   Contains the allowed artist name values.  
   This value is a wildcard, and can match on anything.
@@ -1944,11 +2028,51 @@ The following slot lists are shared among all intent definitions.
     wildcard: true  # Wildcard lists can match any text.
   ```
 
+- ### `audiobook_name` Slot List
+  Contains the allowed audiobook name values.  
+  This value is a wildcard, and can match on anything.
+  ```
+  audiobook_name:
+    wildcard: true  # Wildcard lists can match any text.
+  ```
+
 - ### `device_name` Slot List
   Contains the allowed Spotify Connect device (i.e. remote) name values.  
   This value is a wildcard, and can match on anything.
   ```
   device_name:
+    wildcard: true  # Wildcard lists can match any text.
+  ```
+
+- ### `episode_name` Slot List
+  Contains the allowed podcast episode name values.  
+  This value is a wildcard, and can match on anything.
+  ```
+  episode_name:
+    wildcard: true  # Wildcard lists can match any text.
+  ```
+
+- ### `playlist_name` Slot List
+  Contains the allowed playlist name values.  
+  This value is a wildcard, and can match on anything.
+  ```
+  playlist_name:
+    wildcard: true  # Wildcard lists can match any text.
+  ```
+
+- ### `podcast_name` Slot List
+  Contains the allowed podcast name values.  
+  This value is a wildcard, and can match on anything.
+  ```
+  podcast_name:
+    wildcard: true  # Wildcard lists can match any text.
+  ```
+
+- ### `track_name` Slot List
+  Contains the allowed track name values.  
+  This value is a wildcard, and can match on anything.
+  ```
+  track_name:
     wildcard: true  # Wildcard lists can match any text.
   ```
 
@@ -2008,14 +2132,6 @@ The following slot lists are shared among all intent definitions.
       type: "percentage"
       from: 1
       to: 100
-  ```
-
-- ### `playlist_name` Slot List
-  Contains the allowed playlist name values.  
-  This value is a wildcard, and can match on anything.
-  ```
-  playlist_name:
-    wildcard: true  # Wildcard lists can match any text.
   ```
 
 - ### `spotifyplus_album_names` Slot List
@@ -2091,6 +2207,28 @@ The following slot lists are shared among all intent definitions.
         out: "spotify:playlist:37i9dQZF1EYkqdzj48dyYq"
   ```
   
+- ### `spotifyplus_podcast_names` Slot List
+  This list is used primarily to identify Spotify Podcasts that either get misinterpreted when a spoken phrase is used, or if you want a specific podcast of multiple podcast renditions.  For example, do you want "The Joe Rogan Experience", or "The Joe Rogan AI Experience"?
+  ```
+  # --------------------------------------------------------------------------------------
+  # SpotifyPlus voice-friendly podcast identifiers.
+  #
+  # This list is used primarily to identify Spotify Podcasts that either get misinterpreted
+  # when a spoken phrase is used, or if you want a specific podcast of multiple podcast
+  # renditions.  For example, do you want "The Joe Rogan Experience", or "The Joe Rogan AI
+  # Experience"?
+  #
+  #  in: Voice friendly identifier.
+  # out: Spotify podcast uri value.
+  # --------------------------------------------------------------------------------------
+  spotifyplus_podcast_names:
+    values:
+      - in: "Armchair Expert"
+        out: "spotify:show:6kAsbP8pxwaU2kPibKTuHE"
+      - in: "Joe Rogan"
+        out: "spotify:show:4rOoJ6Egrf8K2IrywzwOMk"
+  ```
+
 - ### `spotifyplus_track_names` Slot List
   This list is used primarily to identify Spotify Tracks that either get misinterpreted when a spoken phrase is used, or if you want a specific track of multiple track renditions.  For example, do you want Journey's original 1981 version of the "Don't Stop Believin" track, or the 2022 remastered version?
   ```
@@ -2112,6 +2250,7 @@ The following slot lists are shared among all intent definitions.
       - in: "Don't Stop Believing 1981"
         out: "spotify:track:3Ab9C0oz70wDyigunvnG5N" # Journey, 1981 Live, Escape Tour
   ```
+
 
 # Common Intent Expansion Rules
 The following sentence expansion rules are shared among all intent definitions.
