@@ -2497,7 +2497,23 @@ lists:
         out: "spotify:album:4guAwaniEAEQSW0NCpo4gm" # Journey, 2022 Remaster
       - in: "Escape 1981"
         out: "spotify:album:0gHmMKZ9s3ztqeMfAzwxRL" # Journey, 1981 Live, Escape Tour
+      - in: "Test Album List Entry"
+        out: "spotify:album:4guAwaniEAEQSW0NCpo4gm" # Journey, Escape, 2022 Remaster
 
+  # --------------------------------------------------------------------------------------
+  # SpotifyPlus voice-friendly audiobook identifiers.
+  #
+  # This list is used primarily to identify Spotify Audiobooks that either get misinterpreted
+  # when a spoken phrase is used, or if you want a specific audiobook of multiple audiobook
+  # renditions.
+  #
+  #  in: Voice friendly identifier.
+  # out: Spotify audiobook uri value.
+  # --------------------------------------------------------------------------------------
+  spotifyplus_audiobook_names:
+    values:
+      - in: "Test Book List Entry"
+        out: "spotify:show:74aydHJKgYz3AIq3jjBSv1" # The Elfstones of Shannara
 
   # --------------------------------------------------------------------------------------
   # SpotifyPlus voice-friendly device name identifiers.
@@ -2527,7 +2543,6 @@ lists:
       - in: "(Sonos 01|Sonos 1|Sonos One)"
         out: "Sonos 01"
 
-
   # --------------------------------------------------------------------------------------
   # SpotifyPlus voice-friendly playlist identifiers.
   #
@@ -2554,7 +2569,26 @@ lists:
         out: "spotify:playlist:37i9dQZEVXcTh0pBxo9pZe"
       - in: "(DJ|deejay|dee jay)"
         out: "spotify:playlist:37i9dQZF1EYkqdzj48dyYq"
+      - in: "Test Playlist List Entry"
+        out: "spotify:playlist:37i9dQZF1E39vTG3GurFPW"  # Daily Mix 1
 
+  # --------------------------------------------------------------------------------------
+  # SpotifyPlus voice-friendly podcast identifiers.
+  #
+  # This list is used primarily to identify Spotify Podcasts that either get misinterpreted
+  # when a spoken phrase is used, or if you want a specific podcast of multiple podcast
+  # renditions.  For example, do you want "The Joe Rogan Experience", or "The Joe Rogan AI
+  # Experience"?
+  #
+  #  in: Voice friendly identifier.
+  # out: Spotify podcast uri value.
+  # --------------------------------------------------------------------------------------
+  spotifyplus_podcast_names:
+    values:
+      - in: "Armchair Expert"
+        out: "spotify:show:6kAsbP8pxwaU2kPibKTuHE"
+      - in: "Test Podcast List Entry"
+        out: "spotify:show:6kAsbP8pxwaU2kPibKTuHE"  # Armchair Expert with Dax Sheppard
 
   # --------------------------------------------------------------------------------------
   # SpotifyPlus voice-friendly track identifiers.
@@ -2569,12 +2603,12 @@ lists:
   # --------------------------------------------------------------------------------------
   spotifyplus_track_names:
     values:
-      - in: "I Need You"
-        out: "spotify:track:6zd8T1PBe9JFHmuVnurdRp" # Seventh Day Slumber
       - in: "Don't Stop Believing"
         out: "spotify:track:5ehcf6UL1TkwozB386cRAp" # Journey, 2024 Remaster
       - in: "Don't Stop Believing 1981"
         out: "spotify:track:3Ab9C0oz70wDyigunvnG5N" # Journey, 1981 Live, Escape Tour
+      - in: "Test Track List Entry"
+        out: "spotify:track:6zd8T1PBe9JFHmuVnurdRp" # Seventh Day Slumber, I Need You
 ```
 
 
