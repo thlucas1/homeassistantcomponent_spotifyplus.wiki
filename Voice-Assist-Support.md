@@ -44,6 +44,7 @@ The following voice assist intents are provided by this integration.
 * [SpotifyPlusPlayerTransferPlayback](#spotifyplusplayertransferplayback)
 * [SpotifyPlusSearchPlayArtistAlbum](#spotifyplussearchplayartistalbum)
 * [SpotifyPlusSearchPlayArtistTrack](#spotifyplussearchplayartisttrack)
+* [SpotifyPlusSearchPlayAudiobook](#spotifyplussearchplayaudiobook)
 * [SpotifyPlusSearchPlayPlaylist](#spotifyplussearchplayplaylist)
 * [SpotifyPlusSearchPlayPodcast](#spotifyplussearchplaypodcast)
 * [SpotifyPlusSearchPlayPodcastEpisode](#spotifyplussearchplaypodcastepisode)
@@ -1515,11 +1516,75 @@ __Responses__
 _end of intent topic_
 
 
+## SpotifyPlusSearchPlayAudiobook
+Searches the Spotify catalog for an audiobook name, and starts playing it if found.
+
+__How it Works__  
+If the `audiobook_name` is resolved from a [audiobook names slot list](#spotifyplus_audiobook_names-slot-list) entry, then it calls the [Player Media Play Context](./Services-Provided#player-media-play-context) service to play the content.
+
+If the `audiobook_name` is freeform text, then it calls the [Search Audiobooks](./Services-Provided#search-audiobooks) service to search for the specified audiobook name.  
+If found, it then calls the [Player Media Play Context](./Services-Provided#player-media-play-context) service to play the first match returned.
+
+__Example Phrases__  
+
+  - "spotify play audiobook The Elfstones of Shannara"
+  - "play spotify audiobook The Elfstones of Shannara"
+  - "spotify play audiobook Test Book List Entry"
+  - "play spotify audiobook Test Book List Entry"
+  - "spotify play audiobook The Elfstones of Shannara on player spotify premium"
+  - "play spotify audiobook The Elfstones of Shannara on player spotify premium"
+  - "spotify play audiobook The Elfstones of Shannara in the Office area"
+  - "spotify play audiobook The Elfstones of Shannara in the Office"
+
+__Input Slot Parameters__  
+
+  - `audiobook_name` - Audiobook name search criteria.  The value can be freeform text (e.g. "The Elfstones of Shannara", "Dune", etc), or the [audiobook names slot list](#spotifyplus_audiobook_names-slot-list) can be used for a pre-defined list of commonly used audiobook name / URI values.  
+
+  - `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
+
+  - `device_name` - The name (or id) of the Spotify Connect Player device this command is targeting.  If an empty string is supplied, the user's currently active device is the target.  If no device is active (or an '*' is specified), then the SpotifyPlus default device is activated.  
+
+  - `player_shuffle_mode` - The player shuffle mode to set.  The [player shuffle mode slot list](#player_shuffle_mode-slot-list) contains the allowed values.  
+
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
+
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
+
+__Response Slot Parameters__  
+
+  - `audiobook_title` - The resolved Audiobook name.  
+    Example: `{value=spotify:show:74aydHJKgYz3AIq3jjBSv1, text=The Elfstones of Shannara}`
+
+  - `audiobook_url` - External url that contains more information about the resolved audiobook.  
+    Example: `{value=https://open.spotify.com/show/74aydHJKgYz3AIq3jjBSv1, text=Spotify}`
+
+  - `author_title` - The author name of the resolved Audiobook.  
+    Example: `{text=Terry Brooks, value=Terry Brooks}`
+
+  - `search_criteria` - The criteria used to search for the podcast episode.  
+    Example: `{value=, text=The Elfstones of Shannara}`
+
+  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
+    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
+
+__Responses__
+
+  - [`play_audiobook_with_author`](#play_audiobook_with_author-response) - if intent was successful.
+
+  - [`play_audiobook`](#play_audiobook-response) - if intent was successful, and the `audiobook_name` was resolved from a [audiobook names slot list](#spotifyplus_audiobook_names-slot-list) entry.
+
+  - [`spotify_search_no_items_album`](#spotify_search_no_items_album-response) - if the Spotify catalog search yielded no matches.
+
+_end of intent topic_
+
+
 ## SpotifyPlusSearchPlayPlaylist
 Searches the Spotify catalog for a playlist name, and starts playing it if found.
 
 __How it Works__  
-This intent calls the [Search Playlists](./Services-Provided#search-playlists) service to search for the specified playlist name.  
+If the `playlist_name` is resolved from a [playlist names slot list](#spotifyplus_playlist_names-slot-list) entry, then it calls the [Player Media Play Context](./Services-Provided#player-media-play-context) service to play the content.
+
+If the `playlist_name` is freeform text, then it calls the [Search Playlists](./Services-Provided#search-playlists) service to search for the specified playlist name.  
 If found, it then calls the [Player Media Play Context](./Services-Provided#player-media-play-context) service to play the first match returned.
 
 __Example Phrases__  
@@ -1573,7 +1638,9 @@ _end of intent topic_
 Searches the Spotify catalog for a podcast name, and starts playing it if found.
 
 __How it Works__  
-This intent calls the [Search Shows](./Services-Provided#search-shows) service to search for the specified podcast name.  
+If the `podcast_name` is resolved from a [podcast names slot list](#spotifyplus_podcast_names-slot-list) entry, then it calls the [Player Media Play Context](./Services-Provided#player-media-play-context) service to play the content.
+
+If the `podcast_name` is freeform text, then it calls the [Search Shows](./Services-Provided#search-shows) service to search for the specified podcast name.  
 If found, it then calls the [Player Media Play Context](./Services-Provided#player-media-play-context) service to play the first match returned.
 
 __Example Phrases__  
@@ -1698,7 +1765,9 @@ _end of intent topic_
 Searches the Spotify catalog for a track name, and starts playing it if found.
 
 __How it Works__  
-This intent calls the [Search Tracks](./Services-Provided#search-tracks) service to search for the specified track name.  
+If the `track_name` is resolved from a [track names slot list](#spotifyplus_track_names-slot-list) entry, then it calls the [Player Media Play Context](./Services-Provided#player-media-play-context) service to play the content.
+
+If the `track_name` is freeform text, then it calls the [Search Tracks](./Services-Provided#search-tracks) service to search for the specified track name.  
 If found, it then calls the [Player Media Play Tracks](./Services-Provided#player-media-play-tracks) service to play the first match returned.
 
 __Example Phrases__  
@@ -1989,6 +2058,12 @@ Use slot keys of the calling intent to convey details in the response (see the c
 - ### `play_album` Response
   Returned when an album name was resolved and started playing on the specified media player.  
 
+- ### `play_audiobook` Response
+  Returned when an audiobook name was resolved and started playing on the specified media player.  
+
+- ### `play_audiobook_with_author` Response
+  Returned when an audiobook name by a specific author was resolved and started playing on the specified media player.  
+
 - ### `play_playlist` Response
   Returned when a playlist name was resolved and started playing on a specified media player.  
 
@@ -2230,6 +2305,25 @@ The following slot lists are shared among all intent definitions.
         out: "spotify:album:4guAwaniEAEQSW0NCpo4gm" # Journey, 2022 Remaster
       - in: "Escape 1981"
         out: "spotify:album:0gHmMKZ9s3ztqeMfAzwxRL" # Journey, 1981 Live, Escape Tour
+  ```
+
+- ### `spotifyplus_audiobook_names` Slot List
+  This list is used primarily to identify Spotify Audiobooks that either get misinterpreted when a spoken phrase is used, or if you want a specific audiobook of multiple audiobook renditions.
+  ```
+  # --------------------------------------------------------------------------------------
+  # SpotifyPlus voice-friendly audiobook identifiers.
+  #
+  # This list is used primarily to identify Spotify Audiobooks that either get misinterpreted
+  # when a spoken phrase is used, or if you want a specific audiobook of multiple audiobook
+  # renditions.
+  #
+  #  in: Voice friendly identifier.
+  # out: Spotify audiobook uri value.
+  # --------------------------------------------------------------------------------------
+  spotifyplus_audiobook_names:
+    values:
+      - in: "Test Book List Entry"
+        out: "spotify:show:74aydHJKgYz3AIq3jjBSv1" # The Elfstones of Shannara
   ```
 
 - ### `spotifyplus_device_names` Slot List
