@@ -45,6 +45,7 @@ The following voice assist intents are provided by this integration.
 * [SpotifyPlusSearchPlayArtistTrack](#spotifyplussearchplayartisttrack)
 * [SpotifyPlusSearchPlayPlaylist](#spotifyplussearchplayplaylist)
 * [SpotifyPlusSearchPlayPodcast](#spotifyplussearchplaypodcast)
+* [SpotifyPlusSearchPlayPodcastEpisode](#spotifyplussearchplaypodcastepisode)
 * [SpotifyPlusSearchPlayTrack](#spotifyplussearchplaytrack)
 * [SpotifyPlusVolumeDown](#spotifyplusvolumedown)
 * [SpotifyPlusVolumeMuteOff](#spotifyplusvolumemuteoff)
@@ -745,6 +746,9 @@ __Response Slot Parameters__
   - `artist_url` - External url that contains more information about the resolved artist.  
     Example: `{text=Spotify, value=https://open.spotify.com/artist/5d1JhBfyb58upMXCZOdbQu}`
 
+  - `search_criteria` - The criteria used to search for the podcast episode.  
+    Example: `{value=, text=artist:Phil Wickham}`
+
   - `target_player` - The media player that was resolved from the specified name / area / default player value.  
     Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
@@ -1422,8 +1426,8 @@ __Input Slot Parameters__
 
 __Response Slot Parameters__  
 
-  - `album_title` - The resolved Album name and URI value.  
-    Example: `{text=I Need You, value=spotify:track:6zd8T1PBe9JFHmuVnurdRp}`
+  - `album_title` - The resolved Album name.  
+    Example: `{text=Unseen: The Lion And The Lamb (Deluxe Edition), value=""}`
 
   - `album_url` - External url that contains more information about the resolved album.  
     Example: `{text=Spotify, value=https://open.spotify.com/track/6zd8T1PBe9JFHmuVnurdRp}`
@@ -1433,6 +1437,9 @@ __Response Slot Parameters__
 
   - `artist_url` - External url that contains more information about the resolved artist.  
     Example: `{text=Spotify, value=https://open.spotify.com/artist/6kFLnclYFc3gzpNt13wim5}`
+
+  - `search_criteria` - The criteria used to search for the podcast episode.  
+    Example: `{value=, text=Take Everything artist:Seventh Day Slumber}`
 
   - `target_player` - The media player that was resolved from the specified name / area / default player value.  
     Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
@@ -1492,6 +1499,9 @@ __Response Slot Parameters__
   - `track_url` - External url that contains more information about the resolved track.  
     Example: `{text=Spotify, value=https://open.spotify.com/track/6zd8T1PBe9JFHmuVnurdRp}`
 
+  - `search_criteria` - The criteria used to search for the podcast episode.  
+    Example: `{value=, text=I Need You artist:Seventh Day Slumber}`
+
   - `target_player` - The media player that was resolved from the specified name / area / default player value.  
     Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
@@ -1543,6 +1553,9 @@ __Response Slot Parameters__
   - `playlist_url` - External url that contains more information about the resolved playlist.  
     Example: `{value=https://open.spotify.com/playlist/x, text=Spotify}`
 
+  - `search_criteria` - The criteria used to search for the podcast episode.  
+    Example: `{value=, text=Seventh Day Slumber Essentials}`
+
   - `target_player` - The media player that was resolved from the specified name / area / default player value.  
     Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
@@ -1571,11 +1584,6 @@ __Example Phrases__
   - "play spotify podcast Armchair Expert on player spotify premium"
   - "spotify play podcast Armchair Expert in the Office area"
   - "play spotify podcast Armchair Expert in the Office"
-
-          episode_title: ""
-          episode_url: ""
-          podcast_title: ""
-          podcast_url: ""
 
 __Input Slot Parameters__  
 
@@ -1607,6 +1615,9 @@ __Response Slot Parameters__
   - `episode_url` - External url that contains more information about the resolved podcast episode.  
     Example: `{value=https://open.spotify.com/episode/6JUsG5CfTNDFVNaTXZEqaC, text=Spotify}`
 
+  - `search_criteria` - The criteria used to search for the podcast episode.  
+    Example: `{value=, text=Armchair Expert}`
+
   - `target_player` - The media player that was resolved from the specified name / area / default player value.  
     Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
@@ -1617,6 +1628,67 @@ __Responses__
   - [`play_podcast_episode`](#play_podcast_episode-response) - if intent was successful, and play was resumed for an existing episode.
 
   - [`spotify_search_no_items_podcast`](#spotify_search_no_items_podcast-response) - if the Spotify catalog search yielded no matches.
+
+_end of intent topic_
+
+
+## SpotifyPlusSearchPlayPodcastEpisode
+Searches the Spotify catalog for a podcast episode name, and starts playing it if found.
+
+__How it Works__  
+This intent calls the [Search Episodes](./Services-Provided#search-episodes) service to search for the specified podcast episode name.  
+If found, it then calls the [Get Episode](./Services-Provided#get-episode) service to retrieve the parent podcast details.  
+It then calls the [Player Media Play Tracks](./Services-Provided#player-media-play-tracks) service to play the episode.
+
+__Example Phrases__  
+  - "spotify play episode Kurt Russell for podcast Armchair Expert"
+  - "play spotify episode Kurt Russell for podcast Armchair Expert"
+  - "spotify play episode Kurt Russell for podcast Armchair Expert on player spotify premium"
+  - "play spotify episode Kurt Russell for podcast Armchair Expert on player spotify premium"
+  - "spotify play episode Kurt Russell for podcast Armchair Expert in the Office"
+  - "play spotify episode Kurt Russell for podcast Armchair Expert in the Office"
+
+__Input Slot Parameters__  
+
+  - `podcast_name` - Podcast name search criteria.  The value can be freeform text (e.g. "Armchair Expert", etc), or the [podcast names slot list](#spotifyplus_podcast_names-slot-list) can be used for a pre-defined list of commonly used podcast name / URI values.  
+
+  - `episode_name` - Podcast Episode name search criteria.  
+
+  - `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
+
+  - `device_name` - The name (or id) of the Spotify Connect Player device this command is targeting.  If an empty string is supplied, the user's currently active device is the target.  If no device is active (or an '*' is specified), then the SpotifyPlus default device is activated.
+
+  - `player_shuffle_mode` - The player shuffle mode to set.  The [player shuffle mode slot list](#player_shuffle_mode-slot-list) contains the allowed values.  
+
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
+
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
+
+__Response Slot Parameters__  
+
+  - `podcast_title` - The resolved podcast name and URI value.  
+    Example: `{value=spotify:show:6kAsbP8pxwaU2kPibKTuHE, text=Armchair Expert with Dax Shepard}`
+
+  - `podcast_url` - External url that contains more information about the resolved podcast.  
+    Example: `{value=https://open.spotify.com/show/6kAsbP8pxwaU2kPibKTuHE, text=Spotify}`
+
+  - `episode_title` - The resolved podcast episode name and URI value.  
+    Example: `{value=spotify:episode:6JUsG5CfTNDFVNaTXZEqaC, text=Armchair Anonymous: Military}`
+
+  - `episode_url` - External url that contains more information about the resolved podcast episode.  
+    Example: `{value=https://open.spotify.com/episode/6JUsG5CfTNDFVNaTXZEqaC, text=Spotify}`
+
+  - `search_criteria` - The criteria used to search for the podcast episode.  
+    Example: `{value=, text=Armchair Anonymous Military, Armchair Expert}`
+
+  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
+    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
+
+__Responses__
+
+  - [`play_podcast_episode`](#play_podcast_episode-response) - if intent was successful.
+
+  - [`spotify_search_no_items_podcast_episode`](#spotify_search_no_items_podcast_episode-response) - if the Spotify catalog search yielded no matches.
 
 _end of intent topic_
 
@@ -2001,6 +2073,9 @@ Use slot keys of the calling intent to convey details in the response (see the c
 
 - ### `spotify_search_no_items_podcast` Response
   Returned when no matches were returned after searching the Spotify catalog for the specified podcast name.
+
+- ### `spotify_search_no_items_podcast_episode` Response
+  Returned when no matches were returned after searching the Spotify catalog for the specified podcast episode name.
 
 - ### `spotify_search_no_items_track` Response
   Returned when no matches were returned after searching the Spotify catalog for the specified track name.
