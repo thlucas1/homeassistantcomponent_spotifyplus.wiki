@@ -7,6 +7,7 @@ Use the following index to get you where you want to be.
 - [Common Intent Slot Lists](#common-intent-slot-lists)
 - [Common Intent Expansion Rules](#common-intent-expansion-rules)
 - [Installing Sentence Templates](#installing-sentence-templates)
+  - [User Slot List Customizations](#user-slot-list-customizations)
 - [Exposing SpotifyPlus Media Player Entities](#exposing-spotifyplus-media-player-entities)
 
 
@@ -2365,6 +2366,122 @@ You can use the `Developer Tools \ YAML configuration reloading \ Conversation` 
 
 __More Information__
 - [HA Sentence Template Syntax](https://developers.home-assistant.io/docs/voice/intent-recognition/template-sentence-syntax)
+
+### User Slot List Customizations
+
+I recommend setting up a separate template file for user-specific customizations for various lists used by the integration.  This allows you to keep most of your customizations in one place, as well as prevent them from being accidentally overlaid if you update the custom sentence templates shipped with the integration.
+
+The user template file should reside in the `<config>/custom_sentences/<lang>` location, where `<lang>` is the 2 character language code of your choice (or `en` if your language code does not exist).  
+
+The user template file name should have a prefix of `spotifyplus_` and a file extension of `.yaml`.  For example, a file name of `spotifyplus_common_user_settings_en.yaml` would be perfect.
+
+The user tmeplate file will contain settings specific to your preferences.
+```
+# ============================================================================
+# SpotifyPlus integration intent common user list data.
+#
+# Location: custom_sentences/en/spotifyplus_common_user_lists_en.yaml
+# Language: en, English
+# ============================================================================
+language: en
+lists:
+
+  # --------------------------------------------------------------------------------------
+  # SpotifyPlus voice-friendly album identifiers.
+  #
+  # This list is used primarily to identify Spotify Albums that either get misinterpreted
+  # when a spoken phrase is used, or if you want a specific album of multiple album
+  # renditions.  For example, do you want Journey's original 1981 version of the 
+  # "Escape" album tour, or the 2022 remastered version?
+  #
+  #  in: Voice friendly identifier.
+  # out: Spotify album uri value.
+  # --------------------------------------------------------------------------------------
+  spotifyplus_album_names:
+    values:
+      - in: "Escape"
+        out: "spotify:album:4guAwaniEAEQSW0NCpo4gm" # Journey, 2022 Remaster
+      - in: "Escape 1981"
+        out: "spotify:album:0gHmMKZ9s3ztqeMfAzwxRL" # Journey, 1981 Live, Escape Tour
+
+
+  # --------------------------------------------------------------------------------------
+  # SpotifyPlus voice-friendly device name identifiers.
+  #
+  # This list is used to identify Spotify Connect device names.
+  # These should align with what's in the `source_list` attribute of the media player.
+  #
+  #  in: Voice friendly identifier.
+  # out: SpotifyPlus media_player source_list entry.
+  # --------------------------------------------------------------------------------------
+  spotifyplus_device_names:
+    values:
+      - in: "(Bose-ST10-1|Bose 1)"
+        out: "Bose-ST10-1"
+      - in: "(Bose-ST10-2|Bose 2)"
+        out: "Bose-ST10-2"
+      - in: "(Bose-ST10-3|Bose 3)"
+        out: "Bose-ST10-3"
+      - in: "(Bose-ST10-4|Bose 4)"
+        out: "Bose-ST10-4"
+      - in: "(Bose-ST300|Bose 300)"
+        out: "Bose-ST300"
+      - in: "(Google Home 1|Google Home One|Home 1|Home One)"
+        out: "Google Home 01"
+      - in: "(Nest Audio 1|Nest Audio One|Nest 1|Nest One)"
+        out: "Nest Audio 01"
+      - in: "(Sonos 01|Sonos 1|Sonos One)"
+        out: "Sonos 01"
+
+
+  # --------------------------------------------------------------------------------------
+  # SpotifyPlus voice-friendly playlist identifiers.
+  #
+  # This list is used primarily to identify Spotify Algorithmic Playlists, which
+  # cannot be returned by the Spotify Web API as of 2024/11/27.
+  # More info: https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api
+  #
+  #  in: Voice friendly identifier.
+  # out: Spotify playlist uri value.
+  # --------------------------------------------------------------------------------------
+  spotifyplus_playlist_names:
+    values:
+      - in: "Daily Mix (1|One)"
+        out: "spotify:playlist:37i9dQZF1E39vTG3GurFPW"
+      - in: "Daily Mix (2|Two)"
+        out: "spotify:playlist:37i9dQZF1E39DIjrju3A9t"
+      - in: "Daily Mix (3|Three)"
+        out: "spotify:playlist:37i9dQZF1E36yv9pXdC1Mb"
+      - in: "Daily Mix (4|Four)"
+        out: "spotify:playlist:37i9dQZF1E35Ejqg6yJW0p"
+      - in: "Daily Mix (5|Five)"
+        out: "spotify:playlist:37i9dQZF1E35nVVgp8iMex"
+      - in: "Discover Weekly"
+        out: "spotify:playlist:37i9dQZEVXcTh0pBxo9pZe"
+      - in: "(DJ|deejay|dee jay)"
+        out: "spotify:playlist:37i9dQZF1EYkqdzj48dyYq"
+
+
+  # --------------------------------------------------------------------------------------
+  # SpotifyPlus voice-friendly track identifiers.
+  #
+  # This list is used primarily to identify Spotify Tracks that either get misinterpreted
+  # when a spoken phrase is used, or if you want a specific track of multiple track
+  # renditions.  For example, do you want Journey's original 1981 version of the 
+  # "Don't Stop Believin" track, or the 2022 remastered version?
+  #
+  #  in: Voice friendly identifier.
+  # out: Spotify track uri value.
+  # --------------------------------------------------------------------------------------
+  spotifyplus_track_names:
+    values:
+      - in: "I Need You"
+        out: "spotify:track:6zd8T1PBe9JFHmuVnurdRp" # Seventh Day Slumber
+      - in: "Don't Stop Believing"
+        out: "spotify:track:5ehcf6UL1TkwozB386cRAp" # Journey, 2024 Remaster
+      - in: "Don't Stop Believing 1981"
+        out: "spotify:track:3Ab9C0oz70wDyigunvnG5N" # Journey, 1981 Live, Escape Tour
+```
 
 
 # Exposing SpotifyPlus Media Player Entities
