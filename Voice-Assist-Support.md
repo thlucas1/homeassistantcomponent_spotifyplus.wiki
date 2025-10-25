@@ -1650,7 +1650,7 @@ __Example Phrases__
 
 __Input Slot Parameters__  
 
-  - `podcast_name` - Podcast name search criteria.  The value can be freeform text (e.g. "Armchair Expert", etc), or the [podcast names slot list](#spotifyplus_podcast_names-slot-list) can be used for a pre-defined list of commonly used podcast name / URI values.  
+  - `podcast_name` - Podcast name search criteria.  
 
   - `episode_name` - Podcast Episode name search criteria.  
 
