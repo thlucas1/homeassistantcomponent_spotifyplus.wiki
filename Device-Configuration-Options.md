@@ -969,7 +969,7 @@ If you are new to Python, have a look at the [Installing Python from python.org]
 5) execute the following command to switch to the virtual environment.  
   -> `env\Scripts\activate.bat`  
 6) execute the following to install script requirements to the virtual environment.  
-  -> `pip install spotifywebapipython`  
+  -> `pip install spotifywebapipython - U`  
   -> `pip install lxml`  
 7) proceed to the [Token Creation Instructions](#token-creation-instructions).
 
@@ -987,7 +987,7 @@ Assumes `pyenv` is installed.
 5) execute the following command to switch to the virtual environment.  
   -> `source env311/bin/activate`  
 6) execute the following to install script requirements to the virtual environment.  
-  -> `pip install spotifywebapipython`  
+  -> `pip install spotifywebapipython -U`  
   -> `pip install lxml`  
 7) proceed to the [Token Creation Instructions](#token-creation-instructions).
 
