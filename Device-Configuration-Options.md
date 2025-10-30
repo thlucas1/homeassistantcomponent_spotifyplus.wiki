@@ -901,8 +901,8 @@ There are times when the Spotify Web API services become overloaded by circumsta
 
 ```
 2024-07-21 09:37:04.778 WARNING (MainThread) [homeassistant.components.media_player] Updating spotifyplus media_player took longer than the scheduled update interval 0:00:01
-2024-07-21 09:37:05.784 WARNING (MainThread) [homeassistant.components.media_player] Updating spotifyplus media_player took longer than the scheduled update interval 0:00:01
-2024-07-21 09:37:06.790 WARNING (MainThread) [homeassistant.components.media_player] Updating spotifyplus media_player took longer than the scheduled update interval 0:00:01
+
+2025-10-26 14:22:14.024 WARNING (MainThread) [homeassistant.helpers.entity] Updating state for media_player.spotifyplus_todd_l (<class 'custom_components.spotifyplus.media_player.SpotifyMediaPlayer'>) took 3.595 seconds. Please create a bug report at https://github.com/thlucas1/homeassistantcomponent_spotifyplus/issues
 ```
 
 To avoid numerous duplicated log messages, it is recommended that you add the following to your `configuration.yaml` to filter out these warning messages:
@@ -913,6 +913,8 @@ logger:
     # filter spotifyplus media_player log warnings for lengthy Spotify responses.
     homeassistant.components.media_player:
       - "Updating spotifyplus media_player took longer than the scheduled update interval"
+    homeassistant.helpers.entity:
+      - "Updating state for media_player.spotifyplus_"
 ```
 
 
