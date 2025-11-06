@@ -14,25 +14,9 @@ Use the following index to get you where you want to be.
 # Intents Index
 The following voice assist intents are provided by this integration.
 
-* [SpotifyPlusFavoriteAlbumAdd](#spotifyplusfavoritealbumadd)
-* [SpotifyPlusFavoriteAlbumRemove](#spotifyplusfavoritealbumremove)
-* [SpotifyPlusFavoriteArtistAdd](#spotifyplusfavoriteartistadd)
-* [SpotifyPlusFavoriteArtistRemove](#spotifyplusfavoriteartistremove)
-* [SpotifyPlusFavoriteAudiobookAdd](#spotifyplusfavoriteaudiobookadd)
-* [SpotifyPlusFavoriteAudiobookRemove](#spotifyplusfavoriteaudiobookremove)
-* [SpotifyPlusFavoritePlaylistAdd](#spotifyplusfavoriteplaylistadd)
-* [SpotifyPlusFavoritePlaylistRemove](#spotifyplusfavoriteplaylistremove)
-* [SpotifyPlusFavoritePodcastAdd](#spotifyplusfavoritepodcastadd)
-* [SpotifyPlusFavoritePodcastRemove](#spotifyplusfavoritepodcastremove)
-* [SpotifyPlusFavoritePodcastEpisodeAdd](#spotifyplusfavoritepodcastepisodeadd)
-* [SpotifyPlusFavoritePodcastEpisodeRemove](#spotifyplusfavoritepodcastepisoderemove)
-* [SpotifyPlusFavoriteTrackAdd](#spotifyplusfavoritetrackadd)
-* [SpotifyPlusFavoriteTrackRemove](#spotifyplusfavoritetrackremove)
+* [SpotifyPlusFavoriteAddRemove](#spotifyplusfavoriteaddremove)
 * [SpotifyPlusGetInfoArtistBio](#spotifyplusgetinfoartistbio)
-* [SpotifyPlusNowPlayingInfoArtistBio](#spotifyplusnowplayinginfoartistbio)
-* [SpotifyPlusNowPlayingInfoAudiobook](#spotifyplusnowplayinginfoaudiobook)
-* [SpotifyPlusNowPlayingInfoPodcast](#spotifyplusnowplayinginfopodcast)
-* [SpotifyPlusNowPlayingInfoTrack](#spotifyplusnowplayinginfotrack)
+* [SpotifyPlusGetNowPlayingInfo](#spotifyplusgetnowplayinginfo)
 * [SpotifyPlusPlayerMediaPause](#spotifyplusplayermediapause)
 * [SpotifyPlusPlayerMediaResume](#spotifyplusplayermediaresume)
 * [SpotifyPlusPlayerMediaSkipNext](#spotifyplusplayermediaskipnext)
@@ -60,16 +44,33 @@ The following voice assist intents are provided by this integration.
 _end of intents index_
 
 
-## SpotifyPlusFavoriteAlbumAdd
-Adds the currently playing track album to Spotify user album favorites.
+## SpotifyPlusFavoriteAddRemove
+Add / Remove the currently playing context type to / from Spotify user favorites.
 
 __How it Works__  
-This intent calls the [Save Album Favorites](./Services-Provided#save-album-favorites) service to add the currently playing track album to the users' Spotify album favorites.
+This intent will call the appropriate add / remove favorite service for the currently playing content.  For example, the [Save Album Favorites](./Services-Provided#save-album-favorites) service is called to add the currently playing track album to the users' Spotify album favorites.
+
+The response slot keys returned are dependent on the type of favorite that is being administered.  For example, the `album_title` key will not be returned if you administer an audiobook or podcast favorite since there is no album context.
+
+For Playlist favorites: if the currently playing playlist contains Spotify generated content (e.g. "Daily Mix 01", artist radio, or other "Made For You" variants), then the `playlist_name` response slot will show as "`Spotify Algorithmic Playlist`".  This is due to the fact that the Spotify Web Services API does not allow the playlist information to be queried.  
 
 __Example Phrases__  
 
   - "add spotify album to favorites"
   - "add spotify album favorite"
+  - "remove spotify album favorite"
+  - "add spotify artist favorite"
+  - "remove spotify artist favorite"
+  - "add spotify audiobook favorite"
+  - "remove spotify audiobook favorite"
+  - "add spotify playlist favorite"
+  - "remove spotify playlist favorite"
+  - "add spotify podcast favorite"
+  - "remove spotify podcast favorite"
+  - "add spotify podcast episode favorite"
+  - "remove spotify podcast episode favorite"
+  - "add spotify track favorite"
+  - "remove spotify track favorite"
   - "add spotify album favorite on player spotify premium"
   - "add spotify album favorite on spotify premium player"
   - "add spotify album favorite in the Office area"
@@ -77,51 +78,11 @@ __Example Phrases__
 
 __Input Slot Parameters__  
 
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
+  - `favorite_operator` - Favorite administration operator; the [favorite operator slot list](#favorite_operator-slot-list) contains the allowed phrases.  
 
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
+  - `spotifyplus_media_type` - Media type to administer; the [media type slot list](#spotifyplus_media_type-slot-list) contains the allowed phrases.  
 
-__Response Slot Parameters__  
-
-  - `album_title` - The resolved Album name.  
-    Example: `{text=Unseen: The Lion And The Lamb (Deluxe Edition), value=""}`
-
-  - `artist_title` - The resolved Artist name and URI value.  
-    Example: `{text=Seventh Day Slumber, value=spotify:artist:6kFLnclYFc3gzpNt13wim5}`
-
-  - `artist_url` - External url that contains more information about the resolved artist.  
-    Example: `{text=Spotify, value=https://open.spotify.com/artist/6kFLnclYFc3gzpNt13wim5}`
-
-  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
-    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
-
-__Responses__
-
-  - `default` - if intent was successful.  
-
-  - [`nowplaying_no_media_album`](#nowplaying_no_media_album-response) - if media player is not playing media that contains track album information.
-
-  - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`, `paused`.
-
-_end of intent topic_
-
-
-## SpotifyPlusFavoriteAlbumRemove
-Removes the currently playing track album from Spotify user album favorites.
-
-__How it Works__  
-This intent calls the [Remove Album Favorites](./Services-Provided#remove-album-favorites) service to remove the currently playing track album from the users' Spotify album favorites.
-
-__Example Phrases__  
-
-  - "remove spotify album from favorites"
-  - "remove spotify album favorite"
-  - "remove spotify album favorite on player spotify premium"
-  - "remove spotify album favorite on spotify premium player"
-  - "remove spotify album favorite in the Office area"
-  - "remove spotify album favorite in the Office"
-
-__Input Slot Parameters__  
+  - `public` - True if playlist favorite will be included in user's public playlists, false to remain private.  
 
   - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
 
@@ -138,572 +99,72 @@ __Response Slot Parameters__
   - `artist_url` - External url that contains more information about the resolved artist.  
     Example: `{text=Spotify, value=https://open.spotify.com/artist/6kFLnclYFc3gzpNt13wim5}`
 
+  - `audiobook_title` - The resolved Audiobook name and URI value. 
+    Example: `{text=The Elfstones of Shannara, value=spotify:show:74aydHJKgYz3AIq3jjBSv1}`
+
+  - `audiobook_url` - External url that contains more information about the resolved audiobook.  
+    Example: `{text=Spotify, value=https://open.spotify.com/show/74aydHJKgYz3AIq3jjBSv1}`
+
+  - `author_title` - The resolved Audiobook author name. 
+    Example: `{text=Terry Brooks, value=}`
+
+  - `chapter_title` - The resolved Audiobook chapter name and URI value. 
+    Example: `{text=Chapter 5, value=spotify:episode:3npL6aA9rshrP85Gl1EK1V}`
+
+  - `episode_title` - The resolved Podcast episode name and URI value.  
+    Example: `{text=Wyatt & Kurt Russell, value=spotify:episode:3F97boSWlXi8OzuhWClZHQ}`
+
+  - `episode_url` - External url that contains more information about the resolved podcast episode.  
+    Example: `{text=Spotify, value=https://open.spotify.com/episode/3F97boSWlXi8OzuhWClZHQ}`
+
+  - `playlist_title` - The resolved playlist name and URI value.  
+    Example: `{value=spotify:playlist:657CDwrAnuLtPMMbergytH, text=Seventh Day Slumber: Essentials}`
+
+  - `playlist_url` - External url that contains more information about the resolved playlist.  
+    Example: `{value=https://open.spotify.com/playlist/x, text=Spotify}`
+
+  - `podcast_title` - The resolved Podcast show name and URI value.  
+    Example: `{text=Armchair Expert with Dax Shepard, value=spotify:show:6kAsbP8pxwaU2kPibKTuHE}`
+
+  - `podcast_url` - External url that contains more information about the resolved podcast show.  
+    Example: `{text=Spotify, value=https://open.spotify.com/show/6kAsbP8pxwaU2kPibKTuHE}`
+
+  - `track_title` - The resolved Track name and URI value.  
+    Example: `{text=I Need You, value=spotify:track:6zd8T1PBe9JFHmuVnurdRp}`
+
+  - `track_url` - External url that contains more information about the resolved track.  
+    Example: `{text=Spotify, value=https://open.spotify.com/track/6zd8T1PBe9JFHmuVnurdRp}`
+
   - `target_player` - The media player that was resolved from the specified name / area / default player value.  
     Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
 
 __Responses__
 
-  - `default` - if intent was successful.  
+  - [`favorite_add_remove_album_ok`](#favorite_add_remove_album_ok-response) - if intent was successful for a favorite album operation.
+
+  - [`favorite_add_remove_artist_ok`](#favorite_add_remove_artist_ok-response) - if intent was successful for a favorite artist operation.
+
+  - [`favorite_add_remove_audiobook_ok`](#favorite_add_remove_audiobook_ok-response) - if intent was successful for a favorite audiobook operation.
+
+  - [`favorite_add_remove_playlist_ok`](#favorite_add_remove_playlist_ok-response) - if intent was successful for a favorite playlist operation.
+
+  - [`favorite_add_remove_podcast_ok`](#favorite_add_remove_podcast_ok-response) - if intent was successful for a favorite podcast operation.
+
+  - [`favorite_add_remove_podcast_episode_ok`](#favorite_add_remove_podcast_episode_ok-response) - if intent was successful for a favorite podcast episode operation.
+
+  - [`favorite_add_remove_track_ok`](#favorite_add_remove_track_ok-response) - if intent was successful for a favorite track operation.
 
   - [`nowplaying_no_media_album`](#nowplaying_no_media_album-response) - if media player is not playing media that contains track album information.
 
-  - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`, `paused`.
-
-_end of intent topic_
-
-
-## SpotifyPlusFavoriteArtistAdd
-Adds the currently playing track artist to Spotify user artist favorites.
-
-__How it Works__  
-This intent calls the [Follow Artists](./Services-Provided#follow-artists) service to add the currently playing track artist to the users' Spotify artist favorites.
-
-__Example Phrases__  
-
-  - "add spotify artist to favorites"
-  - "add spotify artist favorite"
-  - "add spotify artist favorite on player spotify premium"
-  - "add spotify artist favorite on spotify premium player"
-  - "add spotify artist favorite in the Office area"
-  - "add spotify artist favorite in the Office"
-
-__Input Slot Parameters__  
-
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
-
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
-
-__Response Slot Parameters__  
-
-  - `artist_title` - The resolved Artist name and URI value.  
-    Example: `{text=Seventh Day Slumber, value=spotify:artist:6kFLnclYFc3gzpNt13wim5}`
-
-  - `artist_url` - External url that contains more information about the resolved artist.  
-    Example: `{text=Spotify, value=https://open.spotify.com/artist/6kFLnclYFc3gzpNt13wim5}`
-
-  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
-    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
-
-__Responses__
-
-  - `default` - if intent was successful.  
-
-  - [`nowplaying_no_media_artist`](#nowplaying_no_media_artist-response) - if media player is not playing media that contains track artist information.
-
-  - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`, `paused`.
-
-_end of intent topic_
-
-
-## SpotifyPlusFavoriteArtistRemove
-Removes the currently playing track artist from Spotify user artist favorites.
-
-__How it Works__  
-This intent calls the [Unfollow Artists](./Services-Provided#unfollow-artists) service to remove the currently playing track artist from the users' Spotify artist favorites.
-
-__Example Phrases__  
-
-  - "remove spotify artist from favorites"
-  - "remove spotify artist favorite"
-  - "remove spotify artist favorite on player spotify premium"
-  - "remove spotify artist favorite on spotify premium player"
-  - "remove spotify artist favorite in the Office area"
-  - "remove spotify artist favorite in the Office"
-
-__Input Slot Parameters__  
-
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
-
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
-
-__Response Slot Parameters__  
-
-  - `artist_title` - The resolved Artist name and URI value.  
-    Example: `{text=Seventh Day Slumber, value=spotify:artist:6kFLnclYFc3gzpNt13wim5}`
-
-  - `artist_url` - External url that contains more information about the resolved artist.  
-    Example: `{text=Spotify, value=https://open.spotify.com/artist/6kFLnclYFc3gzpNt13wim5}`
-
-  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
-    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
-
-__Responses__
-
-  - `default` - if intent was successful.  
-
-  - [`nowplaying_no_media_artist`](#nowplaying_no_media_artist-response) - if media player is not playing media that contains track artist information.
-
-  - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`, `paused`.
-
-_end of intent topic_
-
-
-## SpotifyPlusFavoriteAudiobookAdd
-Adds the currently playing audiobook to Spotify user audiobook favorites.
-
-__How it Works__  
-This intent calls the [Save Audiobook Favorites](./Services-Provided#save-audiobook-favorites) service to add the currently playing audiobook to the users' Spotify audiobook favorites.
-
-__Example Phrases__  
-
-  - "add spotify audiobook to favorites"
-  - "add spotify audiobook favorite"
-  - "add spotify audiobook favorite on player spotify premium"
-  - "add spotify audiobook favorite on spotify premium player"
-  - "add spotify audiobook favorite in the Office area"
-  - "add spotify audiobook favorite in the Office"
-
-__Input Slot Parameters__  
-
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
-
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
-
-__Response Slot Parameters__  
-
-  - `audiobook_title` - The resolved Audiobook name and URI value. 
-    Example: `{text=The Elfstones of Shannara, value=spotify:show:74aydHJKgYz3AIq3jjBSv1}`
-
-  - `audiobook_url` - External url that contains more information about the resolved audiobook.  
-    Example: `{text=Spotify, value=https://open.spotify.com/show/74aydHJKgYz3AIq3jjBSv1}`
-
-  - `author_title` - The resolved Audiobook author name. 
-    Example: `{text=Terry Brooks, value=}`
-
-  - `chapter_title` - The resolved Audiobook chapter name and URI value. 
-    Example: `{text=Chapter 5, value=spotify:episode:3npL6aA9rshrP85Gl1EK1V}`
-
-  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
-    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
-
-__Responses__
-
-  - `default` - if intent was successful.  
+  - [`nowplaying_no_media_artist`](#nowplaying_no_media_artist-response) - if media player is not playing media that contains artist information.
 
   - [`nowplaying_no_media_audiobook`](#nowplaying_no_media_audiobook-response) - if media player is not playing media that contains audiobook information.
 
-  - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`, `paused`.
-
-_end of intent topic_
-
-
-## SpotifyPlusFavoriteAudiobookRemove
-Removes the currently playing audiobook from Spotify user audiobook favorites.
-
-__How it Works__  
-This intent calls the [Remove Audiobook Favorites](./Services-Provided#remove-audiobook-favorites) service to remove the currently playing audiobook from the users' Spotify audiobook favorites.
-
-__Example Phrases__  
-
-  - "remove spotify audiobook from favorites"
-  - "remove spotify audiobook favorite"
-  - "remove spotify audiobook favorite on player spotify premium"
-  - "remove spotify audiobook favorite on spotify premium player"
-  - "remove spotify audiobook favorite in the Office area"
-  - "remove spotify audiobook favorite in the Office"
-
-__Input Slot Parameters__  
-
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
-
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
-
-__Response Slot Parameters__  
-
-  - `audiobook_title` - The resolved Audiobook name and URI value. 
-    Example: `{text=The Elfstones of Shannara, value=spotify:show:74aydHJKgYz3AIq3jjBSv1}`
-
-  - `audiobook_url` - External url that contains more information about the resolved audiobook.  
-    Example: `{text=Spotify, value=https://open.spotify.com/show/74aydHJKgYz3AIq3jjBSv1}`
-
-  - `author_title` - The resolved Audiobook author name. 
-    Example: `{text=Terry Brooks, value=}`
-
-  - `chapter_title` - The resolved Audiobook chapter name and URI value. 
-    Example: `{text=Chapter 5, value=spotify:episode:3npL6aA9rshrP85Gl1EK1V}`
-
-  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
-    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
-
-__Responses__
-
-  - `default` - if intent was successful.  
-
-  - [`nowplaying_no_media_audiobook`](#nowplaying_no_media_audiobook-response) - if media player is not playing media that contains audiobook information.
-
-  - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`, `paused`.
-
-_end of intent topic_
-
-
-## SpotifyPlusFavoritePlaylistAdd
-Adds the currently playing playlist to Spotify user playlist favorites.
-
-__How it Works__  
-This intent calls the [Follow Playlist](./Services-Provided#follow-playlist) service to add the currently playing playlist to the users' Spotify playlist favorites.
-
- If the currently playing playlist contains Spotify generated content (e.g. "Daily Mix 01", artist radio, or other "Made For You" variants), then the playlist name will show as "`Spotify Algorithmic Playlist`".  This is due to the fact that the Spotify Web Services API does not allow the playlist information to be queried.
-
-__Example Phrases__  
-
-  - "add spotify playlist to favorites"
-  - "add spotify playlist favorite"
-  - "add spotify playlist favorite on player spotify premium"
-  - "add spotify playlist favorite on spotify premium player"
-  - "add spotify playlist favorite in the Office area"
-  - "add spotify playlist favorite in the Office"
-
-__Input Slot Parameters__  
-
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
-
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
-
-  - `public` - True if playlist will be included in user's public playlists, false to remain private.  
-    Example: `{value=true, text=yes}`
-
-__Response Slot Parameters__  
-
-  - `playlist_title` - The resolved playlist name and URI value.  
-    Example: `{value=spotify:playlist:657CDwrAnuLtPMMbergytH, text=Seventh Day Slumber: Essentials}`
-
-  - `playlist_url` - External url that contains more information about the resolved playlist.  
-    Example: `{value=https://open.spotify.com/playlist/x, text=Spotify}`
-
-  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
-    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
-
-__Responses__
-
-  - `default` - if intent was successful.  
-
   - [`nowplaying_no_media_playlist`](#nowplaying_no_media_playlist-response) - if media player is not playing media that contains playlist information.
 
-  - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`, `paused`.
-
-_end of intent topic_
-
-
-## SpotifyPlusFavoritePlaylistRemove
-Removes the currently playing playlist from Spotify user playlist favorites.
-
-__How it Works__  
-This intent calls the [Unfollow Playlist](./Services-Provided#unfollow-playlist) service to remove the currently playing playlist from the users' Spotify playlist favorites.
-
- If the currently playing playlist contains Spotify generated content (e.g. "Daily Mix 01", artist radio, or other "Made For You" variants), then the playlist name will show as "`Spotify Algorithmic Playlist`".  This is due to the fact that the Spotify Web Services API does not allow the playlist information to be queried.
-
-__Example Phrases__  
-
-  - "remove spotify playlist from favorites"
-  - "remove spotify playlist favorite"
-  - "remove spotify playlist favorite on player spotify premium"
-  - "remove spotify playlist favorite on spotify premium player"
-  - "remove spotify playlist favorite in the Office area"
-  - "remove spotify playlist favorite in the Office"
-
-__Input Slot Parameters__  
-
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
-
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
-
-__Response Slot Parameters__  
-
-  - `playlist_title` - The resolved playlist name and URI value.  
-    Example: `{value=spotify:playlist:657CDwrAnuLtPMMbergytH, text=Seventh Day Slumber: Essentials}`
-
-  - `playlist_url` - External url that contains more information about the resolved playlist.  
-    Example: `{value=https://open.spotify.com/playlist/x, text=Spotify}`
-
-  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
-    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
-
-__Responses__
-
-  - `default` - if intent was successful.  
-
-  - [`nowplaying_no_media_playlist`](#nowplaying_no_media_playlist-response) - if media player is not playing media that contains playlist information.
-
-  - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`, `paused`.
-
-_end of intent topic_
-
-
-## SpotifyPlusFavoritePodcastAdd
-Adds the currently playing podcast show to Spotify user podcast show favorites.
-
-__How it Works__  
-This intent calls the [Save Show Favorites](./Services-Provided#save-show-favorites) service to add the currently playing podcast show to the users' Spotify podcast show favorites.
-
-__Example Phrases__  
-
-  - "add spotify podcast to favorites"
-  - "add spotify podcast favorite"
-  - "add spotify podcast favorite on player spotify premium"
-  - "add spotify podcast favorite on spotify premium player"
-  - "add spotify podcast favorite in the Office area"
-  - "add spotify podcast favorite in the Office"
-
-__Input Slot Parameters__  
-
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
-
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
-
-__Response Slot Parameters__  
-
-  - `podcast_title` - The resolved Podcast show name and URI value.  
-    Example: `{text=Armchair Expert with Dax Shepard, value=spotify:show:6kAsbP8pxwaU2kPibKTuHE}`
-
-  - `podcast_url` - External url that contains more information about the resolved podcast show.  
-    Example: `{text=Spotify, value=https://open.spotify.com/show/6kAsbP8pxwaU2kPibKTuHE}`
-
-  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
-    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
-
-__Responses__
-
-  - `default` - if intent was successful.  
-  Use slot keys to convey more details (see the YAML file for this intent for an example).
-
   - [`nowplaying_no_media_podcast`](#nowplaying_no_media_podcast-response) - if media player is not playing media that contains podcast information.
 
-  - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`, `paused`.
-
-_end of intent topic_
-
-
-## SpotifyPlusFavoritePodcastRemove
-Removes the currently playing podcast show from Spotify user podcast show favorites.
-
-__How it Works__  
-This intent calls the [Remove Show Favorites](./Services-Provided#remove-show-favorites) service to remove the currently playing podcast show from the users' Spotify podcast show favorites.
-
-__Example Phrases__  
-
-  - "remove spotify podcast from favorites"
-  - "remove spotify podcast favorite"
-  - "remove spotify podcast favorite on player spotify premium"
-  - "remove spotify podcast favorite on spotify premium player"
-  - "remove spotify podcast favorite in the Office area"
-  - "remove spotify podcast favorite in the Office"
-
-__Input Slot Parameters__  
-
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
-
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
-
-__Response Slot Parameters__  
-
-  - `podcast_title` - The resolved Podcast show name and URI value.  
-    Example: `{text=Armchair Expert with Dax Shepard, value=spotify:show:6kAsbP8pxwaU2kPibKTuHE}`
-
-  - `podcast_url` - External url that contains more information about the resolved podcast show.  
-    Example: `{text=Spotify, value=https://open.spotify.com/show/6kAsbP8pxwaU2kPibKTuHE}`
-
-  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
-    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
-
-__Responses__
-
-  - `default` - if intent was successful.  
-
-  - [`nowplaying_no_media_podcast`](#nowplaying_no_media_podcast-response) - if media player is not playing media that contains podcast information.
-
-  - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`, `paused`.
-
-_end of intent topic_
-
-
-## SpotifyPlusFavoritePodcastEpisodeAdd
-Adds the currently playing podcast show episode to Spotify user podcast show episode favorites.
-
-__How it Works__  
-This intent calls the [Save Episode Favorites](./Services-Provided#save-episode-favorites) service to add the currently playing podcast show episode to the users' Spotify podcast show episode favorites.
-
-__Example Phrases__  
-
-  - "add spotify podcast episode to favorites"
-  - "add spotify podcast episode favorite"
-  - "add spotify podcast episode favorite on player spotify premium"
-  - "add spotify podcast episode favorite on spotify premium player"
-  - "add spotify podcast episode favorite in the Office area"
-  - "add spotify podcast episode favorite in the Office"
-
-__Input Slot Parameters__  
-
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
-
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
-
-__Response Slot Parameters__  
-
-  - `episode_title` - The resolved Podcast episode name and URI value.  
-    Example: `{text=Wyatt & Kurt Russell, value=spotify:episode:3F97boSWlXi8OzuhWClZHQ}`
-
-  - `episode_url` - External url that contains more information about the resolved podcast episode.  
-    Example: `{text=Spotify, value=https://open.spotify.com/episode/3F97boSWlXi8OzuhWClZHQ}`
-
-  - `podcast_title` - The resolved Podcast show name and URI value.  
-    Example: `{text=Armchair Expert with Dax Shepard, value=spotify:show:6kAsbP8pxwaU2kPibKTuHE}`
-
-  - `podcast_url` - External url that contains more information about the resolved podcast show.  
-    Example: `{text=Spotify, value=https://open.spotify.com/show/6kAsbP8pxwaU2kPibKTuHE}`
-
-  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
-    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
-
-__Responses__
-
-  - `default` - if intent was successful.  
-
-  - [`nowplaying_no_media_podcast`](#nowplaying_no_media_podcast-response) - if media player is not playing media that contains podcast information.
-
-  - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`, `paused`.
-
-_end of intent topic_
-
-
-## SpotifyPlusFavoritePodcastEpisodeRemove
-Removes the currently playing podcast show episode from Spotify user podcast show episode favorites.
-
-__How it Works__  
-This intent calls the [Remove Episode Favorites](./Services-Provided#remove-episoew-favorites) service to remove the currently playing podcast show episode from the users' Spotify podcast show episode favorites.
-
-__Example Phrases__  
-
-  - "remove spotify podcast episode from favorites"
-  - "remove spotify podcast episode favorite"
-  - "remove spotify podcast episode favorite on player spotify premium"
-  - "remove spotify podcast episode favorite on spotify premium player"
-  - "remove spotify podcast episode favorite in the Office area"
-  - "remove spotify podcast episode favorite in the Office"
-
-__Input Slot Parameters__  
-
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
-
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
-
-__Response Slot Parameters__  
-
-  - `episode_title` - The resolved Podcast episode name and URI value.  
-    Example: `{text=Wyatt & Kurt Russell, value=spotify:episode:3F97boSWlXi8OzuhWClZHQ}`
-
-  - `episode_url` - External url that contains more information about the resolved podcast episode.  
-    Example: `{text=Spotify, value=https://open.spotify.com/episode/3F97boSWlXi8OzuhWClZHQ}`
-
-  - `podcast_title` - The resolved Podcast show name and URI value.  
-    Example: `{text=Armchair Expert with Dax Shepard, value=spotify:show:6kAsbP8pxwaU2kPibKTuHE}`
-
-  - `podcast_url` - External url that contains more information about the resolved podcast show.  
-    Example: `{text=Spotify, value=https://open.spotify.com/show/6kAsbP8pxwaU2kPibKTuHE}`
-
-  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
-    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
-
-__Responses__
-
-  - `default` - if intent was successful.  
-
-  - [`nowplaying_no_media_podcast`](#nowplaying_no_media_podcast-response) - if media player is not playing media that contains podcast information.
-
-  - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`, `paused`.
-
-_end of intent topic_
-
-
-## SpotifyPlusFavoriteTrackAdd
-Adds the currently playing track to Spotify user track favorites.
-
-__How it Works__  
-This intent calls the [Save Track Favorites](./Services-Provided#save-track-favorites) service to add the currently playing track to the users' Spotify track favorites.
-
-__Example Phrases__  
-
-  - "add spotify track to favorites"
-  - "add spotify track favorite"
-  - "add spotify track favorite on player spotify premium"
-  - "add spotify track favorite on spotify premium player"
-  - "add spotify track favorite in the Office area"
-  - "add spotify track favorite in the Office"
-
-__Input Slot Parameters__  
-
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
-
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
-
-__Response Slot Parameters__  
-
-  - `artist_title` - The resolved Artist name and URI value.  
-    Example: `{text=Seventh Day Slumber, value=spotify:artist:6kFLnclYFc3gzpNt13wim5}`
-
-  - `artist_url` - External url that contains more information about the resolved artist.  
-    Example: `{text=Spotify, value=https://open.spotify.com/artist/6kFLnclYFc3gzpNt13wim5}`
-
-  - `track_title` - The resolved Track name and URI value.  
-    Example: `{text=I Need You, value=spotify:track:6zd8T1PBe9JFHmuVnurdRp}`
-
-  - `track_url` - External url that contains more information about the resolved track.  
-    Example: `{text=Spotify, value=https://open.spotify.com/track/6zd8T1PBe9JFHmuVnurdRp}`
-
-  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
-    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
-
-__Responses__
-
-  - `default` - if intent was successful.  
-
-  - [`nowplaying_no_media_track`](#nowplaying_no_media_track-response) - if media player is not playing media that contains track information.
-
-  - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`, `paused`.
-
-_end of intent topic_
-
-
-## SpotifyPlusFavoriteTrackRemove
-Removes the currently playing track from Spotify user track favorites.
-
-__How it Works__  
-This intent calls the [Remove Track Favorites](./Services-Provided#remove-track-favorites) service to remove the currently playing track from the users' Spotify track favorites.
-
-__Example Phrases__  
-
-  - "remove spotify track from favorites"
-  - "remove spotify track favorite"
-  - "remove spotify track favorite on player spotify premium"
-  - "remove spotify track favorite on spotify premium player"
-  - "remove spotify track favorite in the Office area"
-  - "remove spotify track favorite in the Office"
-
-__Input Slot Parameters__  
-
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
-
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
-
-__Response Slot Parameters__  
-
-  - `artist_title` - The resolved Artist name and URI value.  
-    Example: `{text=Seventh Day Slumber, value=spotify:artist:6kFLnclYFc3gzpNt13wim5}`
-
-  - `artist_url` - External url that contains more information about the resolved artist.  
-    Example: `{text=Spotify, value=https://open.spotify.com/artist/6kFLnclYFc3gzpNt13wim5}`
-
-  - `track_title` - The resolved Track name and URI value.  
-    Example: `{text=I Need You, value=spotify:track:6zd8T1PBe9JFHmuVnurdRp}`
-
-  - `track_url` - External url that contains more information about the resolved track.  
-    Example: `{text=Spotify, value=https://open.spotify.com/track/6zd8T1PBe9JFHmuVnurdRp}`
-
-  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
-    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
-
-__Responses__
-
-  - `default` - if intent was successful.  
+  - [`nowplaying_no_media_podcast_episode`](#nowplaying_no_media_podcast_episode-response) - if media player is not playing media that contains podcast episode information.
 
   - [`nowplaying_no_media_track`](#nowplaying_no_media_track-response) - if media player is not playing media that contains track information.
 
@@ -767,18 +228,41 @@ __Responses__
 _end of intent topic_
 
 
-## SpotifyPlusNowPlayingInfoArtistBio
-Gets Spotify artist bio information for the currently playing track.  
-Up to 400 characters of information are returned (if bio was found).
+## SpotifyPlusGetNowPlayingInfo
+Gets Spotify information for the currently playing context.  
+
+For media type `artist`, up to 400 characters of information are returned (if bio was found).
 
 __How it Works__  
-This intent calls the [Get Artist Info](./Services-Provided#get-artist-info) service to retrieve bio information about the currently playing track artist.
+This intent will retrieve currently playing information from the selected media player integration status attributes.  Some media types will call integration services to query extra information as well (e.g. artist bio, etc).
+
+The response slot keys returned are dependent on the media type that is currently playing.  For example, the `album_title` key will not be returned if an audiobook or podcast media type is currently playing.
+
+For Playlist media type: if the currently playing playlist contains Spotify generated content (e.g. "Daily Mix 01", artist radio, or other "Made For You" variants), then the [playlist names slot list](#spotifyplus_playlist_names-slot-list) will be queried to retrieve the playlist name.  This is required, since the Spotify Web API no longer returns playlist information (even basic details) for Spotify Algorithmic Playlists.  The phrase "`Spotify Algorithmic Playlist`" will be returned if it cannot match an existing URI value in the playlist names slot list.
 
 __Example Phrases__  
 
+  - "spotify nowplaying album info"
+  - "spotify album info"
+  - "get spotify album info"
   - "spotify nowplaying artist info"
   - "spotify artist info"
   - "get spotify artist info"
+  - "spotify nowplaying audiobook info"
+  - "spotify audiobook info"
+  - "get spotify audiobook info"
+  - "spotify nowplaying playlist info"
+  - "spotify playlist info"
+  - "get spotify playlist info"
+  - "spotify nowplaying podcast episode info"
+  - "spotify podcast episode info"
+  - "get spotify podcast episode info"
+  - "spotify nowplaying podcast info"
+  - "spotify podcast info"
+  - "get spotify podcast info"
+  - "spotify nowplaying track info"
+  - "spotify track info"
+  - "get spotify track info"
   - "get spotify artist info on player spotify premium"
   - "get spotify artist info on spotify premium player"
   - "get spotify artist info in the Office area"
@@ -786,60 +270,28 @@ __Example Phrases__
 
 __Input Slot Parameters__  
 
+  - `spotifyplus_media_type` - Media type to query; the [media type slot list](#spotifyplus_media_type-slot-list) contains the allowed phrases.  
+
   - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
 
   - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
 
 __Response Slot Parameters__  
+
+  - `album_title` - The resolved Album name.  
+    Example: `{text=Unseen: The Lion And The Lamb (Deluxe Edition), value=spotify:album:0LhYYU14RU6IPQ9vVMu3Yk}`
+
+  - `album_url` - External url that contains more information about the resolved album.  
+    Example: `{text=Spotify, value=https://open.spotify.com/album/0LhYYU14RU6IPQ9vVMu3Yk}`
 
   - `artist_bio` - Artist bio information; only returned if artist information contains a bio.  
     Example: `{text=Phil Wickham is a GRAMMY nominated artist ... value=}`
 
   - `artist_title` - The resolved Artist name and URI value.  
-    Example: `{text=Phil Wickham, value=spotify:artist:5d1JhBfyb58upMXCZOdbQu}`
+    Example: `{text=Seventh Day Slumber, value=spotify:artist:6kFLnclYFc3gzpNt13wim5}`
 
   - `artist_url` - External url that contains more information about the resolved artist.  
-    Example: `{text=Spotify, value=https://open.spotify.com/artist/5d1JhBfyb58upMXCZOdbQu}`
-
-  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
-    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
-
-__Responses__
-
-  - [`get_info_artist_bio`](#get_info_artist_bio-response) - if intent was successful.  
-
-  - [`nowplaying_no_media_artist`](#spotify_no_artist_info-response) - if media player is not playing media that contains Artist information.
-
-  - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`, `paused`.
-
-  - [`spotify_no_artist_info`](#spotify_no_artist_info-response) - if Spotify artist bio information was not found for the artist.
-
-_end of intent topic_
-
-
-## SpotifyPlusNowPlayingInfoAudiobook
-Gets Spotify information for the currently playing audiobook chapter.  
-
-__How it Works__  
-This intent queries exposed media player attributes that contain information about the currently playing audiobook.
-
-__Example Phrases__  
-
-  - "spotify nowplaying audiobook info"
-  - "spotify audiobook info"
-  - "get spotify audiobook info"
-  - "get spotify audiobook info on player spotify premium"
-  - "get spotify audiobook info on spotify premium player"
-  - "get spotify audiobook info in the Office area"
-  - "get spotify audiobook info in the Office"
-
-__Input Slot Parameters__  
-
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
-
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
-
-__Response Slot Parameters__  
+    Example: `{text=Spotify, value=https://open.spotify.com/artist/6kFLnclYFc3gzpNt13wim5}`
 
   - `audiobook_title` - The resolved Audiobook name and URI value. 
     Example: `{text=The Elfstones of Shannara, value=spotify:show:74aydHJKgYz3AIq3jjBSv1}`
@@ -853,105 +305,23 @@ __Response Slot Parameters__
   - `chapter_title` - The resolved Audiobook chapter name and URI value. 
     Example: `{text=Chapter 5, value=spotify:episode:3npL6aA9rshrP85Gl1EK1V}`
 
-  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
-    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
-
-__Responses__
-
-  - [`nowplaying_info_audiobook`](#nowplaying_info_audiobook-response) - if intent was successful.  
-
-  - [`nowplaying_no_media_audiobook`](#nowplaying_no_media_audiobook-response) - if media player is not playing media that contains Audiobook information.
-
-  - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`, `paused`.
-
-_end of intent topic_
-
-
-## SpotifyPlusNowPlayingInfoPodcast
-Gets Spotify information for the currently playing podcast episode.  
-
-__How it Works__  
-This intent queries exposed media player attributes that contain information about the currently playing podcast episode.
-
-__Example Phrases__  
-
-  - "spotify nowplaying podcast info"
-  - "spotify podcast info"
-  - "get spotify podcast info"
-  - "get spotify podcast info on player spotify premium"
-  - "get spotify podcast info on spotify premium player"
-  - "get spotify podcast info in the Office area"
-  - "get spotify podcast info in the Office"
-
-__Input Slot Parameters__  
-
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
-
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
-
-__Response Slot Parameters__  
-
-  - `episode_title` - The resolved Podcast episode name and URI value. 
+  - `episode_title` - The resolved Podcast episode name and URI value.  
     Example: `{text=Wyatt & Kurt Russell, value=spotify:episode:3F97boSWlXi8OzuhWClZHQ}`
 
   - `episode_url` - External url that contains more information about the resolved podcast episode.  
     Example: `{text=Spotify, value=https://open.spotify.com/episode/3F97boSWlXi8OzuhWClZHQ}`
+
+  - `playlist_title` - The resolved playlist name and URI value.  
+    Example: `{value=spotify:playlist:657CDwrAnuLtPMMbergytH, text=Seventh Day Slumber: Essentials}`
+
+  - `playlist_url` - External url that contains more information about the resolved playlist.  
+    Example: `{value=https://open.spotify.com/playlist/x, text=Spotify}`
 
   - `podcast_title` - The resolved Podcast show name and URI value.  
     Example: `{text=Armchair Expert with Dax Shepard, value=spotify:show:6kAsbP8pxwaU2kPibKTuHE}`
 
   - `podcast_url` - External url that contains more information about the resolved podcast show.  
     Example: `{text=Spotify, value=https://open.spotify.com/show/6kAsbP8pxwaU2kPibKTuHE}`
-
-  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
-    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
-
-__Responses__
-
-  - [`nowplaying_info_podcast`](#nowplaying_info_podcast-response) - if intent was successful.  
-
-  - [`nowplaying_no_media_podcast`](#nowplaying_no_media_podcast-response) - if media player is not playing media that contains podcast information.
-
-  - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`, `paused`.
-
-_end of intent topic_
-
-
-## SpotifyPlusNowPlayingInfoTrack
-Gets Spotify information for the currently playing track.  
-
-__How it Works__  
-This intent calls the [Get Track](./Services-Provided#get-track) service to retrieve information about the currently playing track.
-
-__Example Phrases__  
-
-  - "spotify nowplaying track info"
-  - "spotify track info"
-  - "get spotify track info"
-  - "get spotify track info on player spotify premium"
-  - "get spotify track info on spotify premium player"
-  - "get spotify track info in the Office area"
-  - "get spotify track info in the Office"
-
-__Input Slot Parameters__  
-
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
-
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
-
-__Response Slot Parameters__  
-
-  - `album_title` - The resolved Album name and URI value.  
-    Example: `{text=Unseen: The Lion And The Lamb (Deluxe Edition), value=spotify:album:0LhYYU14RU6IPQ9vVMu3Yk}`
-
-  - `album_url` - External url that contains more information about the resolved album.  
-    Example: `{text=Spotify, value=https://open.spotify.com/album/0LhYYU14RU6IPQ9vVMu3Yk}`
-
-  - `artist_title` - The resolved Artist name and URI value.  
-    Example: `{text=Seventh Day Slumber, value=spotify:artist:6kFLnclYFc3gzpNt13wim5}`
-
-  - `artist_url` - External url that contains more information about the resolved artist.  
-    Example: `{text=Spotify, value=https://open.spotify.com/artist/6kFLnclYFc3gzpNt13wim5}`
 
   - `track_title` - The resolved Track name and URI value.  
     Example: `{text=I Need You, value=spotify:track:6zd8T1PBe9JFHmuVnurdRp}`
@@ -964,11 +334,39 @@ __Response Slot Parameters__
 
 __Responses__
 
+  - [`get_info_artist_bio`](#get_info_artist_bio-response) - if intent was successful.  
+
+  - [`nowplaying_info_album`](#nowplaying_info_album-response) - if intent was successful.  
+  
+  - [`nowplaying_info_audiobook`](#nowplaying_info_audiobook-response) - if intent was successful.  
+  
+  - [`nowplaying_info_playlist`](#nowplaying_info_playlist-response) - if intent was successful.  
+  
+  - [`nowplaying_info_podcast`](#nowplaying_info_podcast-response) - if intent was successful.  
+  
+  - [`nowplaying_info_podcast_episode`](#nowplaying_info_podcast_episode-response) - if intent was successful.  
+  
   - [`nowplaying_info_track`](#nowplaying_info_track-response) - if intent was successful.  
+  
+  - [`nowplaying_info_album`](#nowplaying_info_album-response) - if intent was successful.  
+
+  - [`nowplaying_no_media_album`](#nowplaying_no_media_album-response) - if media player is not playing media that contains album information.
+
+  - [`nowplaying_no_media_artist`](#spotify_no_artist_info-response) - if media player is not playing media that contains artist information.
+
+  - [`nowplaying_no_media_audiobook`](#nowplaying_no_media_audiobook-response) - if media player is not playing media that contains audiobook information.
+
+  - [`nowplaying_no_media_playlist`](#nowplaying_no_media_playlist-response) - if media player is not playing media that contains playlist information.
+
+  - [`nowplaying_no_media_podcast`](#nowplaying_no_media_podcast-response) - if media player is not playing media that contains podcast information.
+
+  - [`nowplaying_no_media_podcast_episode`](#nowplaying_no_media_podcast_episode-response) - if media player is not playing media that contains podcast episode information.
 
   - [`nowplaying_no_media_track`](#nowplaying_no_media_track-response) - if media player is not playing media that contains track information.
 
   - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`, `paused`.
+
+  - [`spotify_no_artist_info`](#spotify_no_artist_info-response) - if Spotify artist bio information was not found for the artist.
 
 _end of intent topic_
 
@@ -2162,6 +1560,45 @@ The following responses are shared among all intent definitions.
 
 These definitions can be found in the `spotifyplus_common_<lang>.yaml` file, where `<lang>` is the language code (e.g. `en` for English, etc).
 
+### General Error Messages.
+Messages that relate to general errors that can occur.
+
+- ### `error_failed_to_handle` Response
+  Returned when the intent could not be handled.
+
+- ### `error_unhandled` Response
+  Returned when the intent could not be handled due to an unexpected exception.
+
+- ### `error_media_type_invalid` Response
+  Returned when the `{spotifyplus_media_type}` does not contain one of the values defined in the [spotifyplus media type slot list](#spotifyplus_media_type-slot-list).
+
+### Favorites Management Related Messages.
+Messages that relate to favorites management.
+
+- ### `favorite_operation_invalid` Response
+  Returned when the `{favorite_operator}` does not contain one of the values defined in the [favorite operator slot list](#favorite_operator-slot-list).
+
+- ### `favorite_add_remove_album_ok` Response
+  Returned when an album context favorite operation was successfully completed.
+
+- ### `favorite_add_remove_artist_ok` Response
+  Returned when an artist context favorite operation was successfully completed.
+
+- ### `favorite_add_remove_audiobook_ok` Response
+  Returned when an audiobook context favorite operation was successfully completed.
+
+- ### `favorite_add_remove_playlist_ok` Response
+  Returned when a playlist context favorite operation was successfully completed.
+
+- ### `favorite_add_remove_podcast_ok` Response
+  Returned when a podcast context favorite operation was successfully completed.
+
+- ### `favorite_add_remove_podcast_episode_ok` Response
+  Returned when a podcast episode context favorite operation was successfully completed.
+
+- ### `favorite_add_remove_track_ok` Response
+  Returned when a track context favorite operation was successfully completed.
+
 ### Get Information Request Related Messages
 Messages that relate to media player information queries.  
 Use slot keys of the calling intent to convey details in the response (see the common YAML file for an example).
@@ -2234,11 +1671,20 @@ Use slot keys of the calling intent to convey details in the response (see the c
 Messages that relate to media player now-playing information.  
 Use slot keys of the calling intent to convey details in the response (see the common YAML file for an example).
 
+- ### `nowplaying_info_album` Response
+  Returned when now-playing album information was retrieved successfully.  
+
 - ### `nowplaying_info_audiobook` Response
   Returned when now-playing audiobook information was retrieved successfully.  
 
+- ### `nowplaying_info_playlist` Response
+  Returned when now-playing playlist information was retrieved successfully.  
+
 - ### `nowplaying_info_podcast` Response
   Returned when now-playing podcast information was retrieved successfully.  
+
+- ### `nowplaying_info_podcast_episode` Response
+  Returned when now-playing podcast episode information was retrieved successfully.  
 
 - ### `nowplaying_info_track` Response
   Returned when now-playing track information was retrieved successfully.  
@@ -2252,14 +1698,14 @@ Use slot keys of the calling intent to convey details in the response (see the c
 - ### `nowplaying_no_media_audiobook` Response
   Returned when the resolved media player is currently not playing media that contains Audiobook information.
 
-- ### `nowplaying_no_media_episode` Response
-  Returned when the resolved media player is currently not playing media that contains Episode information.
-
 - ### `nowplaying_no_media_playlist` Response
   Returned when the resolved media player is currently not playing media that contains Playlist information.
 
 - ### `nowplaying_no_media_podcast` Response
   Returned when the resolved media player is currently not playing media that contains Podcast information.
+
+- ### `nowplaying_no_media_podcast_episode` Response
+  Returned when the resolved media player is currently not playing media that contains Episode information.
 
 - ### `nowplaying_no_media_track` Response
   Returned when the resolved media player is currently not playing media that contains Track information.
@@ -2371,6 +1817,18 @@ The following slot lists are shared among all intent definitions.
         out: "off"
   ```
 
+- ### `favorite_operator` Slot List
+  Contains the allowed favorite operation types.  
+  Out value must be one of the following: `add`, `remove`.
+  ```
+  favorite_operator:
+    values:
+      - in: "add"
+        out: "add"
+      - in: "remove"
+        out: "remove"
+  ```
+
 - ### `player_shuffle_mode` Slot List
   Contains the allowed media player shuffle modes.  
   Out value must be one of the following: `on`, `off`.
@@ -2413,6 +1871,28 @@ The following slot lists are shared among all intent definitions.
       type: "percentage"
       from: 1
       to: 100
+  ```
+
+- ### `spotifyplus_media_type` Slot List
+  Contains the allowed favorite context types.  
+  Out value must be one of the following: `album`, `artist`, `audiobook`, `playlist`, `podcast`,  `episode`, `track`.
+  ```
+  spotifyplus_media_type:
+    values:
+      - in: "(album|lp)"
+        out: "album"
+      - in: "artist"
+        out: "artist"
+      - in: "(audiobook|audio book|book)"
+        out: "audiobook"
+      - in: "(playlist|play list)"
+        out: "playlist"
+      - in: "(podcast|pod cast|show) episode"
+        out: "episode"
+      - in: "(podcast|pod cast|show)"
+        out: "podcast"
+      - in: "(track|song)"
+        out: "track"
   ```
 
 - ### `spotifyplus_album_names` Slot List
