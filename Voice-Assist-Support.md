@@ -17,15 +17,11 @@ The following voice assist intents are provided by this integration.
 * [SpotifyPlusFavoriteAddRemove](#spotifyplusfavoriteaddremove)
 * [SpotifyPlusGetInfoArtistBio](#spotifyplusgetinfoartistbio)
 * [SpotifyPlusGetNowPlayingInfo](#spotifyplusgetnowplayinginfo)
-* [SpotifyPlusPlayerMediaPause](#spotifyplusplayermediapause)
-* [SpotifyPlusPlayerMediaResume](#spotifyplusplayermediaresume)
-* [SpotifyPlusPlayerMediaSkipNext](#spotifyplusplayermediaskipnext)
-* [SpotifyPlusPlayerMediaSkipPrevious](#spotifyplusplayermediaskipprevious)
-* [SpotifyPlusPlayerMediaSkipStart](#spotifyplusplayermediaskipstart)
+* [SpotifyPlusPlayerDeckControl](#spotifyplusplayerdeckcontrol)
 * [SpotifyPlusPlayerSetRepeatMode](#spotifyplusplayersetrepeatmode)
 * [SpotifyPlusPlayerSetShuffleMode](#spotifyplusplayersetshufflemode)
-* [SpotifyPlusPlayerSetVolumeLevel](#spotifyplusplayersetvolumelevel)
 * [SpotifyPlusPlayerTransferPlayback](#spotifyplusplayertransferplayback)
+* [SpotifyPlusPlayerVolumeControl](#spotifyplusplayervolumecontrol)
 * [SpotifyPlusPlayFavoriteTracks](#spotifyplusplayfavoritetracks)
 * [SpotifyPlusPlaylistCreate](#spotifyplusplaylistcreate)
 * [SpotifyPlusSearchPlayArtistAlbum](#spotifyplussearchplayartistalbum)
@@ -35,11 +31,6 @@ The following voice assist intents are provided by this integration.
 * [SpotifyPlusSearchPlayPodcast](#spotifyplussearchplaypodcast)
 * [SpotifyPlusSearchPlayPodcastEpisode](#spotifyplussearchplaypodcastepisode)
 * [SpotifyPlusSearchPlayTrack](#spotifyplussearchplaytrack)
-* [SpotifyPlusVolumeDown](#spotifyplusvolumedown)
-* [SpotifyPlusVolumeMuteOff](#spotifyplusvolumemuteoff)
-* [SpotifyPlusVolumeMuteOn](#spotifyplusvolumemuteon)
-* [SpotifyPlusVolumeSetStep](#spotifyplusvolumesetstep)
-* [SpotifyPlusVolumeUp](#spotifyplusvolumeup)
 
 _end of intents index_
 
@@ -48,9 +39,25 @@ _end of intents index_
 Add / Remove the currently playing context type to / from Spotify user favorites.
 
 __How it Works__  
+This intent calls the following integration services to manage Spotify user favorites:
+- [Save Album Favorites](./Services-Provided#save-album-favorites)
+- [Remove Album Favorites](./Services-Provided#remove-album-favorites)
+- [Follow Artists](./Services-Provided#follow-artists)
+- [UnFollow Artists](./Services-Provided#unfollow-artists)
+- [Save Audiobook Favorites](./Services-Provided#save-audiobook-favorites)
+- [Remove Audiobook Favorites](./Services-Provided#remove-audiobook-favorites)
+- [Save Episode Favorites](./Services-Provided#save-episode-favorites)
+- [Remove Episode Favorites](./Services-Provided#remove-episode-favorites)
+- [Follow Playlist](./Services-Provided#follow-playlist)
+- [UnFollow Playlist](./Services-Provided#unfollow-playlist)
+- [Save Show Favorites](./Services-Provided#save-show-favorites)
+- [Remove Show Favorites](./Services-Provided#remove-show-favorites)
+- [Save Track Favorites](./Services-Provided#save-track-favorites)
+- [Remove Track Favorites](./Services-Provided#remove-track-favorites)
+
 This intent will call the appropriate add / remove favorite service for the currently playing content.  For example, the [Save Album Favorites](./Services-Provided#save-album-favorites) service is called to add the currently playing track album to the users' Spotify album favorites.
 
-The response slot keys returned are dependent on the type of favorite that is being administered.  For example, the `album_title` key will not be returned if you administer an audiobook or podcast favorite since there is no album context.
+The response slot keys returned are dependent on the type of favorite that is being managed.  For example, the `album_title` key will not be returned if you manage an audiobook or podcast favorite since there is no album context.
 
 For Playlist favorites: if the currently playing playlist contains Spotify generated content (e.g. "Daily Mix 01", artist radio, or other "Made For You" variants), then the `playlist_name` response slot will show as "`Spotify Algorithmic Playlist`".  This is due to the fact that the Spotify Web Services API does not allow the playlist information to be queried.  
 
@@ -78,11 +85,12 @@ __Example Phrases__
 
 __Input Slot Parameters__  
 
-  - `favorite_operator` - Favorite administration operator; the [favorite operator slot list](#favorite_operator-slot-list) contains the allowed phrases.  
+  - `favorite_operator` - Favorite management operator; the [favorite operator slot list](#favorite_operator-slot-list) contains the allowed phrases.  
 
-  - `spotifyplus_media_type` - Media type to administer; the [media type slot list](#spotifyplus_media_type-slot-list) contains the allowed phrases.  
+  - `spotifyplus_media_type` - Media type to manage; the [media type slot list](#spotifyplus_media_type-slot-list) contains the allowed phrases.  
 
-  - `public` - True if playlist favorite will be included in user's public playlists, false to remain private.  
+  - `is_public` - If true, the playlist will be public; if false, it will be private.  
+  This argument is not part of the sentence phrase; it must be overridden in the intent definition to use a default value.
 
   - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
 
@@ -140,37 +148,35 @@ __Response Slot Parameters__
 
 __Responses__
 
-  - [`favorite_add_remove_album_ok`](#favorite_add_remove_album_ok-response) - if intent was successful for a favorite album operation.
+  - [`favorite_add_remove_album_ok`](#favorite_add_remove_album_ok-response)
 
-  - [`favorite_add_remove_artist_ok`](#favorite_add_remove_artist_ok-response) - if intent was successful for a favorite artist operation.
+  - [`favorite_add_remove_artist_ok`](#favorite_add_remove_artist_ok-response)
 
-  - [`favorite_add_remove_audiobook_ok`](#favorite_add_remove_audiobook_ok-response) - if intent was successful for a favorite audiobook operation.
+  - [`favorite_add_remove_audiobook_ok`](#favorite_add_remove_audiobook_ok-response)
 
-  - [`favorite_add_remove_playlist_ok`](#favorite_add_remove_playlist_ok-response) - if intent was successful for a favorite playlist operation.
+  - [`favorite_add_remove_playlist_ok`](#favorite_add_remove_playlist_ok-response)
 
-  - [`favorite_add_remove_podcast_ok`](#favorite_add_remove_podcast_ok-response) - if intent was successful for a favorite podcast operation.
+  - [`favorite_add_remove_podcast_ok`](#favorite_add_remove_podcast_ok-response)
 
-  - [`favorite_add_remove_podcast_episode_ok`](#favorite_add_remove_podcast_episode_ok-response) - if intent was successful for a favorite podcast episode operation.
+  - [`favorite_add_remove_podcast_episode_ok`](#favorite_add_remove_podcast_episode_ok-response)
 
-  - [`favorite_add_remove_track_ok`](#favorite_add_remove_track_ok-response) - if intent was successful for a favorite track operation.
+  - [`favorite_add_remove_track_ok`](#favorite_add_remove_track_ok-response)
 
-  - [`nowplaying_no_media_album`](#nowplaying_no_media_album-response) - if media player is not playing media that contains track album information.
+  - [`nowplaying_no_media_album`](#nowplaying_no_media_album-response)
 
-  - [`nowplaying_no_media_artist`](#nowplaying_no_media_artist-response) - if media player is not playing media that contains artist information.
+  - [`nowplaying_no_media_artist`](#nowplaying_no_media_artist-response)
 
-  - [`nowplaying_no_media_audiobook`](#nowplaying_no_media_audiobook-response) - if media player is not playing media that contains audiobook information.
+  - [`nowplaying_no_media_audiobook`](#nowplaying_no_media_audiobook-response)
 
-  - [`nowplaying_no_media_playlist`](#nowplaying_no_media_playlist-response) - if media player is not playing media that contains playlist information.
+  - [`nowplaying_no_media_playlist`](#nowplaying_no_media_playlist-response)
 
-  - [`nowplaying_no_media_podcast`](#nowplaying_no_media_podcast-response) - if media player is not playing media that contains podcast information.
+  - [`nowplaying_no_media_podcast`](#nowplaying_no_media_podcast-response)
 
-  - [`nowplaying_no_media_podcast_episode`](#nowplaying_no_media_podcast_episode-response) - if media player is not playing media that contains podcast episode information.
+  - [`nowplaying_no_media_podcast_episode`](#nowplaying_no_media_podcast_episode-response)
 
-  - [`nowplaying_no_media_track`](#nowplaying_no_media_track-response) - if media player is not playing media that contains track information.
+  - [`nowplaying_no_media_track`](#nowplaying_no_media_track-response)
 
-  - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`, `paused`.
-
-_end of intent topic_
+  - [`player_not_playing_media`](#player_not_playing_media-response)
 
 
 ## SpotifyPlusGetInfoArtistBio
@@ -219,11 +225,11 @@ __Response Slot Parameters__
 
 __Responses__
 
-  - [`get_info_artist_bio`](#get_info_artist_bio-response) - if intent was successful.  
+  - [`get_info_artist_bio`](#get_info_artist_bio-response)
 
-  - [`nowplaying_no_media_artist`](#spotify_no_artist_info-response) - if media player is not playing media that contains Artist information.
+  - [`nowplaying_no_media_artist`](#spotify_no_artist_info-response)
 
-  - [`spotify_no_artist_info`](#spotify_no_artist_info-response) - if Spotify artist bio information was not found for the artist.
+  - [`spotify_no_artist_info`](#spotify_no_artist_info-response)
 
 _end of intent topic_
 
@@ -334,61 +340,79 @@ __Response Slot Parameters__
 
 __Responses__
 
-  - [`get_info_artist_bio`](#get_info_artist_bio-response) - if intent was successful.  
+  - [`get_info_artist_bio`](#get_info_artist_bio-response)
 
-  - [`nowplaying_info_album`](#nowplaying_info_album-response) - if intent was successful.  
+  - [`nowplaying_info_album`](#nowplaying_info_album-response)
   
-  - [`nowplaying_info_audiobook`](#nowplaying_info_audiobook-response) - if intent was successful.  
+  - [`nowplaying_info_audiobook`](#nowplaying_info_audiobook-response)
   
-  - [`nowplaying_info_playlist`](#nowplaying_info_playlist-response) - if intent was successful.  
+  - [`nowplaying_info_playlist`](#nowplaying_info_playlist-response)
   
-  - [`nowplaying_info_podcast`](#nowplaying_info_podcast-response) - if intent was successful.  
+  - [`nowplaying_info_podcast`](#nowplaying_info_podcast-response)
   
-  - [`nowplaying_info_podcast_episode`](#nowplaying_info_podcast_episode-response) - if intent was successful.  
+  - [`nowplaying_info_podcast_episode`](#nowplaying_info_podcast_episode-response)
   
-  - [`nowplaying_info_track`](#nowplaying_info_track-response) - if intent was successful.  
+  - [`nowplaying_info_track`](#nowplaying_info_track-response)
   
-  - [`nowplaying_info_album`](#nowplaying_info_album-response) - if intent was successful.  
+  - [`nowplaying_info_album`](#nowplaying_info_album-response)
 
-  - [`nowplaying_no_media_album`](#nowplaying_no_media_album-response) - if media player is not playing media that contains album information.
+  - [`nowplaying_no_media_album`](#nowplaying_no_media_album-response)
 
-  - [`nowplaying_no_media_artist`](#spotify_no_artist_info-response) - if media player is not playing media that contains artist information.
+  - [`nowplaying_no_media_artist`](#nowplaying_no_media_artist-response)
 
-  - [`nowplaying_no_media_audiobook`](#nowplaying_no_media_audiobook-response) - if media player is not playing media that contains audiobook information.
+  - [`nowplaying_no_media_audiobook`](#nowplaying_no_media_audiobook-response)
 
-  - [`nowplaying_no_media_playlist`](#nowplaying_no_media_playlist-response) - if media player is not playing media that contains playlist information.
+  - [`nowplaying_no_media_playlist`](#nowplaying_no_media_playlist-response)
 
-  - [`nowplaying_no_media_podcast`](#nowplaying_no_media_podcast-response) - if media player is not playing media that contains podcast information.
+  - [`nowplaying_no_media_podcast`](#nowplaying_no_media_podcast-response)
 
-  - [`nowplaying_no_media_podcast_episode`](#nowplaying_no_media_podcast_episode-response) - if media player is not playing media that contains podcast episode information.
+  - [`nowplaying_no_media_podcast_episode`](#nowplaying_no_media_podcast_episode-response)
 
-  - [`nowplaying_no_media_track`](#nowplaying_no_media_track-response) - if media player is not playing media that contains track information.
+  - [`nowplaying_no_media_track`](#nowplaying_no_media_track-response)
 
-  - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`, `paused`.
+  - [`player_not_playing_media`](#player_not_playing_media-response)
 
-  - [`spotify_no_artist_info`](#spotify_no_artist_info-response) - if Spotify artist bio information was not found for the artist.
+  - [`spotify_no_artist_info`](#spotify_no_artist_info-response)
 
 _end of intent topic_
 
 
-## SpotifyPlusPlayerMediaPause
-Pause media play for the specified SpotifyPlus media player.
+## SpotifyPlusPlayerDeckControl
+Controls the media player transport functions (e.g. pause, resume, skip next, skip previous, restart track, etc) for the specified SpotifyPlus media player.
 
 __How it Works__  
-This intent calls the [Player Media Pause](./Services-Provided#player-media-pause) service.
+This intent calls the following integration services to control media playback:
+- [Player Media Pause](./Services-Provided#player-media-pause)
+- [Player Media Resume](./Services-Provided#player-media-resume)
+- [Player Media Skip Next](./Services-Provided#player-media-skip-next)
+- [Player Media Skip Previous](./Services-Provided#player-media-skip-previous)
+- [Player Media Seek](./Services-Provided#player-media-seek)
 
 __Example Phrases__  
 
   - "spotify pause"
   - "spotify pause track"
-  - "spotify pause the track"
-  - "spotify pause song"
-  - "spotify pause the song"
   - "spotify stop"
   - "spotify stop track"
-  - "spotify stop the track"
-  - "spotify stop song"
-  - "spotify stop the song"
+  - "spotify resume"
+  - "spotify resume play"
+  - "spotify resume player"
+  - "spotify resume track"
+  - "spotify start"
+  - "spotify start track"
+  - "spotify start player"
+  - "spotify start play"
+  - "spotify next track"
+  - "spotify play next track"
+  - "spotify play the next track"
+  - "spotify skip to next track"
+  - "spotify skip track"
+  - "spotify previous track"
+  - "spotify play previous track"
+  - "spotify play the previous track"
+  - "spotify skip to previous track"
+  - "spotify restart track"
+  - "spotify skip to start of track"
   - "spotify pause track on player spotify premium"
   - "spotify pause track on spotify premium player"
   - "spotify pause track in the Office area"
@@ -396,54 +420,7 @@ __Example Phrases__
 
 __Input Slot Parameters__  
 
-  - `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
-
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
-
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
-
-__Response Slot Parameters__  
-
-  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
-    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
-
-__Responses__
-
-  - `default_no_player` - if intent was successful for the default media player.
-  
-  - `default_by_name` - if intent was successful for the named media player.
-  
-  - `default_by_area` - if intent was successful for the area media player.
-
-  - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`.
-
-_end of intent topic_
-
-
-## SpotifyPlusPlayerMediaResume
-Resume media play for the specified SpotifyPlus media player.
-
-__How it Works__  
-This intent calls the [Player Media Resume](./Services-Provided#player-media-resume) service.
-
-__Example Phrases__  
-
-  - "spotify resume"
-  - "spotify resume play"
-  - "spotify resume player"
-  - "spotify resume track"
-  - "spotify resume song"
-  - "spotify start"
-  - "spotify start track"
-  - "spotify start song"
-  - "spotify start player"
-  - "spotify start play"
-  - "spotify resume song on player spotify premium"
-  - "spotify resume play on spotify premium player"
-  - "spotify resume track in the Office area"
-  - "spotify resume track in the Office"
-
-__Input Slot Parameters__  
+  - `spotifyplus_player_deck_control` - Media player deck control command to process; the [media player deck control slot list](#spotifyplus_player_deck_control-slot-list) contains the allowed phrases.  
 
   - `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
 
@@ -458,154 +435,21 @@ __Response Slot Parameters__
 
 __Responses__
 
-  - `default_no_player` - if intent was successful for the default media player.
-  
-  - `default_by_name` - if intent was successful for the named media player.
-  
-  - `default_by_area` - if intent was successful for the area media player.
+  - [`player_deck_control_pause`](#player_deck_control_pause-response)
 
-  - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `paused`, `off`, `on`, `idle`, `unknown`.
+  - [`player_deck_control_resume`](#player_deck_control_resume-response)
 
-_end of intent topic_
+  - [`player_deck_control_seek_start`](#player_deck_control_seek_start-response)
 
+  - [`player_deck_control_skip_next`](#player_deck_control_skip_next-response)
 
-## SpotifyPlusPlayerMediaSkipNext
-Skips to next track in the user's queue for the specified SpotifyPlus media player.
+  - [`player_deck_control_skip_previous`](#player_deck_control_skip_previous-response)
 
-__How it Works__  
-This intent calls the [Player Media Skip Next](./Services-Provided#player-media-skip-next) service.
+  - [`player_already_playing_media`](#player_already_playing_media-response)
 
-__Example Phrases__  
+  - [`error_player_deck_control_invalid`](#error_player_deck_control_invalid-response)
 
-  - "spotify next track"
-  - "spotify next song"
-  - "spotify play next track"
-  - "spotify play next song"
-  - "spotify play the next track"
-  - "spotify play the next song"
-  - "spotify skip to next track"
-  - "spotify skip to next song"
-  - "spotify skip to the next song"
-  - "spotify skip track"
-  - "spotify skip song"
-  - "spotify next track on player spotify premium"
-  - "spotify next track on spotify premium player"
-  - "spotify next track in the Office area"
-  - "spotify next track in the Office"
-
-__Input Slot Parameters__  
-
-  - `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
-
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
-
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
-
-__Response Slot Parameters__  
-
-  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
-    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
-
-__Responses__
-
-  - `default_no_player` - if intent was successful for the default media player.
-  
-  - `default_by_name` - if intent was successful for the named media player.
-  
-  - `default_by_area` - if intent was successful for the area media player.
-
-  - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`, `paused`.
-
-_end of intent topic_
-
-
-## SpotifyPlusPlayerMediaSkipPrevious
-Skips to previous track in the user's queue for the specified SpotifyPlus media player.
-
-__How it Works__  
-This intent calls the [Player Media Skip Previous](./Services-Provided#player-media-skip-previous) service.
-
-__Example Phrases__  
-
-  - "spotify previous track"
-  - "spotify previous song"
-  - "spotify play previous track"
-  - "spotify play previous song"
-  - "spotify play the previous track"
-  - "spotify play the previous song"
-  - "spotify skip to previous track"
-  - "spotify skip to previous song"
-  - "spotify skip to the previous song"
-  - "spotify previous track on player spotify premium"
-  - "spotify previous track on spotify premium player"
-  - "spotify previous track in the Office area"
-  - "spotify previous track in the Office"
-
-__Input Slot Parameters__  
-
-  - `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
-
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
-
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
-
-__Response Slot Parameters__  
-
-  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
-    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
-
-__Responses__
-
-  - `default_no_player` - if intent was successful for the default media player.
-  
-  - `default_by_name` - if intent was successful for the named media player.
-  
-  - `default_by_area` - if intent was successful for the area media player.
-
-  - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`, `paused`.
-
-_end of intent topic_
-
-
-## SpotifyPlusPlayerMediaSkipStart
-Restarts the currently playing track for the specified SpotifyPlus media player.
-
-__How it Works__  
-This intent calls the [Player Media Seek](./Services-Provided#player-media-seek) service with a position value of zero to restart the track.
-
-__Example Phrases__  
-
-  - "spotify restart track"
-  - "spotify restart song"
-  - "spotify skip to start of track"
-  - "spotify skip to the start of the song"
-  - "spotify restart track on player spotify premium"
-  - "spotify restart track on spotify premium player"
-  - "spotify restart track in the Office area"
-  - "spotify restart track in the Office"
-
-__Input Slot Parameters__  
-
-  - `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
-
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
-
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
-
-__Response Slot Parameters__  
-
-  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
-    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
-
-__Responses__
-
-  - `default_no_player` - if intent was successful for the default media player.
-  
-  - `default_by_name` - if intent was successful for the named media player.
-  
-  - `default_by_area` - if intent was successful for the area media player.
-
-  - [`player_not_playing_media`](#player_not_playing_media-response) - if media player state is not one of the following: `playing`, `paused`.
+  - [`player_not_playing_media`](#player_not_playing_media-response)
 
 _end of intent topic_
 
@@ -708,52 +552,6 @@ __Responses__
 _end of intent topic_
 
 
-## SpotifyPlusPlayerSetVolumeLevel
-Set volume level for the specified SpotifyPlus media player.
-
-__How it Works__  
-This intent calls the [Player Set Volume Level](./Services-Provided#player-set-volume-level) service.
-
-__Example Phrases__  
-
-  - "spotify volume level to 10 percent"
-  - "spotify volume level to 10 %"
-  - "spotify volume level 10 percent"
-  - "spotify volume 10 percent"
-  - "set spotify volume 10"
-  - "set spotify volume 10 percent for player spotify premium"
-  - "set spotify volume 10 percent for spotify premium player"
-  - "set spotify volume 10 percent in the Office area"
-  - "set spotify volume 10 percent in the Office"
-
-__Input Slot Parameters__  
-
-  - `player_volume_level_pct` - The volume level percentage to set.  The [player volume level pct slot list](#player_volume_level_pct-slot-list) contains the allowed range.  
-    Example: `{value=6, text=6}`
-
-  - `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
-    Example: `{value=0.5, text=0.5}`
-
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
-
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
-
-__Response Slot Parameters__  
-
-  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
-    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
-
-__Responses__
-
-  - `default_no_player` - if intent was successful for the default media player.
-  
-  - `default_by_name` - if intent was successful for the named media player.
-  
-  - `default_by_area` - if intent was successful for the area media player.
-
-_end of intent topic_
-
-
 ## SpotifyPlusPlayerTransferPlayback
 Transfer playback to another Spotify Connect device name.
 
@@ -790,6 +588,86 @@ __Responses__
   - `default_by_name` - if intent was successful for the named media player.
   
   - `default_by_area` - if intent was successful for the area media player.
+
+_end of intent topic_
+
+
+## SpotifyPlusPlayerVolumeControl
+Controls the media player volume functions (e.g. set level, set step level, up, down, mute, unmute, etc) for the specified SpotifyPlus media player.
+
+__How it Works__  
+This intent calls the following integration services to control media player volume:
+- [Player Set Volume Level](./Services-Provided#player-set-volume-level)
+- [Volume Down](https://www.home-assistant.io/integrations/media_player/#media-control-actions)
+- [Volume Mute](https://www.home-assistant.io/integrations/media_player/#media-control-actions)
+- [Volume Set Step Level](./Media-Player-Service-Enhancements#volume-set-step-level)
+- [Volume Up](https://www.home-assistant.io/integrations/media_player/#media-control-actions)
+
+__Example Phrases__  
+
+  - "spotify player volume level down"
+  - "spotify player volume level down"
+  - "spotify player volume level decrease"
+  - "spotify volume level decrease"
+  - "spotify volume decrease"
+  - "spotify volume down"
+  - "spotify player volume level up"
+  - "spotify player volume level increase"
+  - "spotify volume level increase"
+  - "spotify volume increase"
+  - "spotify volume up"
+  - "spotify player volume mute"
+  - "spotify player volume off"
+  - "spotify volume mute"
+  - "spotify volume off"
+  - "spotify player volume unmute"
+  - "spotify player volume on"
+  - "spotify player volume restore"
+  - "spotify volume unmute"
+  - "spotify volume on"
+  - "spotify volume restore"
+  - "spotify volume step level to 5 percent"
+  - "spotify volume step 5 percent"
+  - "spotify volume step 5"
+  - "set spotify volume step level to 5 percent"
+  - "spotify volume level 5 percent"
+  - "spotify volume level 5"
+  - "spotify volume 5"
+  - "set spotify volume level to 5 percent"
+  - "set spotify volume level 5"
+  - "set spotify volume 5"
+  - "set spotify player volume level to 5 percent"
+
+__Input Slot Parameters__  
+
+  - `player_volume_level_pct` - The volume level percentage to set.  The [player volume level pct slot list](#player_volume_level_pct-slot-list) contains the allowed range.  
+
+  - `player_volume_step_pct` - The allowed percentage range of the volume step value (1-100).  The [player volume step pct slot list](#player_volume_step_pct-slot-list) contains the allowed ranges.  
+
+  - `delay` - Time delay (in seconds) to wait AFTER issuing a service call to a SpotifyPlus media player service. This delay will give the spotify web api time to process the change before another service command is issued.  Default is 0.50; value range is 0 - 10.  
+
+  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
+
+  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
+
+__Response Slot Parameters__  
+
+  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
+    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
+
+__Responses__
+
+  - [player_volume_control_down`](#player_volume_control_down-response)
+
+  - [`player_volume_control_mute`](#player_volume_control_mute-response)
+
+  - [`player_volume_control_set_level`](#player_volume_control_set_level-response)
+
+  - [`player_volume_control_set_step_level`](#player_volume_control_set_step_level-response)
+
+  - [`player_volume_control_unmute`](#player_volume_control_unmute-response)
+
+  - [`player_volume_control_up`](#player_volume_control_up-response)
 
 _end of intent topic_
 
@@ -848,9 +726,9 @@ __Response Slot Parameters__
 
 __Responses__
 
-  - [`play_favorite_tracks`](#play_favorite_tracks-response) - if intent was successful.
+  - [`play_favorite_tracks`](#play_favorite_tracks-response)
 
-  - [`play_favorite_tracks_for_artist`](#play_favorite_tracks_for_artist-response) - if intent was successful, and artist name criteria was specified.
+  - [`play_favorite_tracks_for_artist`](#play_favorite_tracks_for_artist-response)
 
 _end of intent topic_
 
@@ -880,16 +758,16 @@ __Input Slot Parameters__
 
 
   - `description` - A description that describes the contents of the playlist.  
-  This is argument is not part of the sentence phrase; it must be overridden in the intent definition to use a default value.
+  This argument is not part of the sentence phrase; it must be overridden in the intent definition to use a default value.
 
   - `is_collaborative` - If true, the playlist will be collaborative (other users can modify it).  To create a collaborative playlist you must also set the public argument to false.  
-  This is argument is not part of the sentence phrase; it must be overridden in the intent definition to use a default value.
+  This argument is not part of the sentence phrase; it must be overridden in the intent definition to use a default value.
 
   - `is_public` - If true, the playlist will be public; if false, it will be private.  
-  This is argument is not part of the sentence phrase; it must be overridden in the intent definition to use a default value.
+  This argument is not part of the sentence phrase; it must be overridden in the intent definition to use a default value.
 
   - `image_path` - The fully-qualified path of the image to be uploaded (e.g. `www/spotifyplus/spotify_playlist_default_image.png`).  The image must be in PNG or JPEG format, and cannot exceed 256KB in Base64 encoded size.  Omit this parameter if you do not wish to add a playlist image.  
-  This is argument is not part of the sentence phrase; it must be overridden in the intent definition to use a default value.
+  This argument is not part of the sentence phrase; it must be overridden in the intent definition to use a default value.
 
   - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
 
@@ -908,7 +786,7 @@ __Response Slot Parameters__
 
 __Responses__
 
-  - [`playlist_created`](#playlist_created-response) - if intent was successful.
+  - [`playlist_created`](#playlist_created-response)
 
 _end of intent topic_
 
@@ -967,9 +845,9 @@ __Response Slot Parameters__
 
 __Responses__
 
-  - [`play_album_with_artist`](#play_album_with_artist_media-response) - if intent was successful.
+  - [`play_album_with_artist`](#play_album_with_artist_media-response)
 
-  - [`spotify_search_no_items_album`](#spotify_search_no_items_album-response) - if the Spotify catalog search yielded no matches.
+  - [`spotify_search_no_items_album`](#spotify_search_no_items_album-response)
 
 _end of intent topic_
 
@@ -1028,9 +906,9 @@ __Response Slot Parameters__
 
 __Responses__
 
-  - [`play_track_with_artist`](#play_track_with_artist-response) - if intent was successful.
+  - [`play_track_with_artist`](#play_track_with_artist-response)
 
-  - [`spotify_search_no_items_track`](#spotify_search_no_items_track-response) - if the Spotify catalog search yielded no matches.
+  - [`spotify_search_no_items_track`](#spotify_search_no_items_track-response)
 
 _end of intent topic_
 
@@ -1088,11 +966,11 @@ __Response Slot Parameters__
 
 __Responses__
 
-  - [`play_audiobook_with_author`](#play_audiobook_with_author-response) - if intent was successful.
+  - [`play_audiobook_with_author`](#play_audiobook_with_author-response)
 
   - [`play_audiobook`](#play_audiobook-response) - if intent was successful, and the `audiobook_name` was resolved from a [audiobook names slot list](#spotifyplus_audiobook_names-slot-list) entry.
 
-  - [`spotify_search_no_items_album`](#spotify_search_no_items_album-response) - if the Spotify catalog search yielded no matches.
+  - [`spotify_search_no_items_album`](#spotify_search_no_items_album-response)
 
 _end of intent topic_
 
@@ -1146,9 +1024,9 @@ __Response Slot Parameters__
 
 __Responses__
 
-  - [`play_playlist`](#play_playlist-response) - if intent was successful.
+  - [`play_playlist`](#play_playlist-response)
 
-  - [`spotify_search_no_items_playlist`](#spotify_search_no_items_playlist-response) - if the Spotify catalog search yielded no matches.
+  - [`spotify_search_no_items_playlist`](#spotify_search_no_items_playlist-response)
 
 _end of intent topic_
 
@@ -1214,7 +1092,7 @@ __Responses__
 
   - [`play_podcast_episode`](#play_podcast_episode-response) - if intent was successful, and play was resumed for an existing episode.
 
-  - [`spotify_search_no_items_podcast`](#spotify_search_no_items_podcast-response) - if the Spotify catalog search yielded no matches.
+  - [`spotify_search_no_items_podcast`](#spotify_search_no_items_podcast-response)
 
 _end of intent topic_
 
@@ -1273,9 +1151,9 @@ __Response Slot Parameters__
 
 __Responses__
 
-  - [`play_podcast_episode`](#play_podcast_episode-response) - if intent was successful.
+  - [`play_podcast_episode`](#play_podcast_episode-response)
 
-  - [`spotify_search_no_items_podcast_episode`](#spotify_search_no_items_podcast_episode-response) - if the Spotify catalog search yielded no matches.
+  - [`spotify_search_no_items_podcast_episode`](#spotify_search_no_items_podcast_episode-response)
 
 _end of intent topic_
 
@@ -1333,224 +1211,9 @@ __Response Slot Parameters__
 
 __Responses__
 
-  - [`play_track`](#play_track-response) - if intent was successful.
+  - [`play_track`](#play_track-response)
 
-  - [`spotify_search_no_items_track`](#spotify_search_no_items_track-response) - if the Spotify catalog search yielded no matches.
-
-_end of intent topic_
-
-
-## SpotifyPlusVolumeDown
-Decrease volume by the specified volume step level amount for the specified SpotifyPlus media player.
-
-__How it Works__  
-This intent calls the HA media_player [Volume Down](https://www.home-assistant.io/integrations/media_player/#media-control-actions) service.
-
-__Example Phrases__  
-
-  - "spotify player volume level down"
-  - "spotify player volume level decrease"
-  - "spotify volume level decrease"
-  - "spotify volume decrease"
-  - "spotify volume down"
-  - "decrease spotify player volume level"
-  - "decrease spotify player volume"
-  - "decrease spotify volume"
-  - "lower spotify volume"
-  - "spotify volume decrease for player spotify premium"
-  - "spotify volume decrease for spotify premium player"
-  - "spotify volume decrease in the Office area"
-  - "spotify volume decrease in the Office"
-
-__Input Slot Parameters__  
-
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
-
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
-
-__Response Slot Parameters__  
-
-  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
-    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
-
-__Responses__
-
-  - `default_no_player` - if intent was successful for the default media player.
-  
-  - `default_by_name` - if intent was successful for the named media player.
-  
-  - `default_by_area` - if intent was successful for the area media player.
-
-_end of intent topic_
-
-
-## SpotifyPlusVolumeMuteOff
-Unmute (restore) volume for the specified SpotifyPlus media player.
-
-__How it Works__  
-This intent calls the HA media_player [Volume Mute](https://www.home-assistant.io/integrations/media_player/#action-media_playervolume_mute) service with `is_volume_muted` set to False.
-
-__Example Phrases__  
-
-  - "spotify unmute player volume level"
-  - "spotify unmute player volume"
-  - "spotify unmute player"
-  - "spotify unmute"
-  - "unmute spotify player volume level"
-  - "unmute spotify player volume"
-  - "unmute spotify player"
-  - "unmute spotify"
-  - "spotify unmute for player spotify premium"
-  - "spotify unmute for spotify premium player"
-  - "spotify unmute in the Office area"
-  - "spotify unmute in the Office"
-
-__Input Slot Parameters__  
-
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
-
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
-
-__Response Slot Parameters__  
-
-  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
-    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
-
-__Responses__
-
-  - `default_no_player` - if intent was successful for the default media player.
-  
-  - `default_by_name` - if intent was successful for the named media player.
-  
-  - `default_by_area` - if intent was successful for the area media player.
-
-_end of intent topic_
-
-
-## SpotifyPlusVolumeMuteOn
-Mute volume for the specified SpotifyPlus media player.
-
-__How it Works__  
-This intent calls the HA media_player [Volume Mute](https://www.home-assistant.io/integrations/media_player/#action-media_playervolume_mute) service with `is_volume_muted` set to True.
-
-__Example Phrases__  
-
-  - "spotify mute player volume level"
-  - "spotify mute player volume"
-  - "spotify mute player"
-  - "spotify mute"
-  - "mute spotify player volume level"
-  - "mute spotify player volume"
-  - "mute spotify player"
-  - "mute spotify"
-  - "spotify mute volume for player spotify premium"
-  - "spotify mute volume for spotify premium player"
-  - "spotify mute volume in the Office area"
-  - "spotify mute volume in the Office"
-
-__Input Slot Parameters__  
-
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
-
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
-
-__Response Slot Parameters__  
-
-  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
-    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
-
-__Responses__
-
-  - `default_no_player` - if intent was successful for the default media player.
-  
-  - `default_by_name` - if intent was successful for the named media player.
-  
-  - `default_by_area` - if intent was successful for the area media player.
-
-_end of intent topic_
-
-
-## SpotifyPlusVolumeSetStep
-Set level used for volume step services for the specified SpotifyPlus media player.
-
-__How it Works__  
-This intent calls the [Volume Set Step Level](./Media-Player-Service-Enhancements#volume-set-step-level) service.
-
-__Example Phrases__  
-
-  - "spotify volume step level to 10 percent"
-  - "spotify volume step level to 10 %"
-  - "spotify volume step level 10 percent"
-  - "spotify volume step 10 percent"
-  - "spotify volume step level to 10 percent for player spotify premium"
-  - "spotify volume step level to 10 percent for spotify premium player"
-  - "spotify volume step level to 10 percent in the Office area"
-  - "spotify volume step level to 10 percent in the Office"
-
-__Input Slot Parameters__  
-
-  - `player_volume_step_pct` - The allowed percentage range of the volume step value (1-100).  The [player volume step pct slot list](#player_volume_step_pct-slot-list) contains the allowed ranges.  
-
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
-
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
-
-__Response Slot Parameters__  
-
-  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
-    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
-
-__Responses__
-
-  - `default_no_player` - if intent was successful for the default media player.
-  
-  - `default_by_name` - if intent was successful for the named media player.
-  
-  - `default_by_area` - if intent was successful for the area media player.
-
-_end of intent topic_
-
-
-## SpotifyPlusVolumeUp
-Increase volume by the specified volume step level amount for the specified SpotifyPlus media player.
-
-__How it Works__  
-This intent calls the HA media_player [Volume Up](https://www.home-assistant.io/integrations/media_player/#media-control-actions) service.
-
-__Example Phrases__  
-
-  - "spotify player volume level up"
-  - "spotify player volume level increase"
-  - "spotify volume level increase"
-  - "spotify volume increase"
-  - "spotify volume up"
-  - "increase spotify player volume level"
-  - "increase spotify player volume"
-  - "increase spotify volume"
-  - "raise spotify volume"
-  - "spotify volume down for player spotify premium"
-  - "spotify volume down for spotify premium player"
-  - "spotify volume down in the Office area"
-  - "spotify volume down in the Office"
-
-__Input Slot Parameters__  
-
-  - `name` - Media player name (or alias) of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player name expansion rule](#on_spotifyplus_player_name-expansion-rule) was inferred, or if a default player name was implied.  
-
-  - `area` - Area name of the SpotifyPlus media player entity that will process the request.  This slot is optional, and is only used if the [player area expansion rule](#in_spotifyplus_player_area-expansion-rule) was inferred.  
-
-__Response Slot Parameters__  
-
-  - `target_player` - The media player that was resolved from the specified name / area / default player value.  
-    Example: `{text=Spotify Premium, value=media_player.spotifyplus_todd_l}`
-
-__Responses__
-
-  - `default_no_player` - if intent was successful for the default media player.
-  
-  - `default_by_name` - if intent was successful for the named media player.
-  
-  - `default_by_area` - if intent was successful for the area media player.
+  - [`spotify_search_no_items_track`](#spotify_search_no_items_track-response)
 
 _end of intent topic_
 
@@ -1571,6 +1234,12 @@ Messages that relate to general errors that can occur.
 
 - ### `error_media_type_invalid` Response
   Returned when the `{spotifyplus_media_type}` does not contain one of the values defined in the [spotifyplus media type slot list](#spotifyplus_media_type-slot-list).
+
+- ### `error_player_deck_control_invalid` Response
+  Returned when the `{spotifyplus_player_deck_control}` does not contain one of the values defined in the [spotifyplus player deck control slot list](#spotifyplus_player_deck_control-slot-list).
+
+- ### `error_player_volume_control_invalid` Response
+  Returned when the `{spotifyplus_player_volume_control}` does not contain one of the values defined in the [spotifyplus player volume control slot list](#spotifyplus_player_volume_control-slot-list).
 
 ### Favorites Management Related Messages.
 Messages that relate to favorites management.
@@ -1643,6 +1312,24 @@ Use slot keys of the calling intent to convey details in the response (see the c
 - ### `play_track` Response
   Returned when a track name was resolved and started playing on the specified media player.  
 
+- ### `player_already_playing_media` Response
+  Returned when a function was requested to play media, but media is already playing.
+
+- ### `player_deck_control_pause` Response
+  Returned when the media player was successfully paused.
+
+- ### `player_deck_control_resume` Response
+  Returned when the media player was successfully resumed.
+  
+- ### `player_deck_control_skip_next` Response
+  Returned when the media player successfully skipped to the next track.
+  
+- ### `player_deck_control_skip_previous` Response
+  Returned when the media player successfully skipped to the previous track.
+  
+- ### `player_deck_control_skip_start` Response
+  Returned when the media player successfully restarted the currently playing track.
+  
 - ### `player_features_not_supported` Response
   Returned when the resolved media player does not support the feature the intent is requesting.  
   For example, Spotify Free account is not allowed to request player transport functions; this message will be returned in that case, since the Free account cannot control the player.
@@ -1664,6 +1351,24 @@ Use slot keys of the calling intent to convey details in the response (see the c
 - ### `player_not_spotifyplus` Response
   Returned when the resolved media player is not a SpotifyPlus media player.  A SpotifyPlus media player instance is required in order to call the underlying service that processes the intended function.
 
+- ### `player_volume_control_down` Response
+  Returned when the media player volume was successfully decreased.
+  
+- ### `player_volume_control_mute` Response
+  Returned when the media player volume was successfully muted.  
+
+- ### `player_volume_control_set_level` Response
+  Returned when the media player volume level was successfully set.  
+  
+- ### `player_volume_control_set_step_level` Response
+  Returned when the media player volume step level was successfully set.  
+  
+- ### `player_volume_control_unmute` Response
+  Returned when the media player volume was successfully unmuted.  
+  
+- ### `player_volume_control_up` Response
+  Returned when the media player volume was successfully increased.
+  
 - ### `playlist_created` Response
   Returned when a new playlist has been created.
 
@@ -1893,6 +1598,40 @@ The following slot lists are shared among all intent definitions.
         out: "podcast"
       - in: "(track|song)"
         out: "track"
+  ```
+
+- ### `spotifyplus_player_deck_control` Slot List
+  Contains the allowed player deck control commands and phrases.  
+  Out value must be one of the following: `pause`, `resume`, `seek_start`, `skip_previous`, `skip_next`.
+  ```
+  spotifyplus_player_deck_control:
+    values:
+      - in: "(pause|stop) [[<the>] (play[er]|track|song)]"
+        out: "pause"
+      - in: "(resume|start) [[<the>] (play[er]|track|song)]"
+        out: "resume"
+      - in: "(restart|skip (to|2) [<the>] start of [<the>]) (track|song)"
+        out: "seek_start"
+      - in: "([play] [<the>] next|skip|skip (to|2) [<the>] next) (track|song)"
+        out: "skip_next"
+      - in: "([play] [<the>] previous|skip|skip (to|2) [<the>] previous) (track|song)"
+        out: "skip_previous"
+  ```
+
+- ### `spotifyplus_player_volume_control` Slot List
+  Contains the allowed player volume control commands and phrases.  
+  Out value must be one of the following: `mute`, `unmute`, `step_down`, `step_up`.
+  ```
+  spotifyplus_player_volume_control:
+    values:
+      - in: "[level] (mute|off)"
+        out: "mute"
+      - in: "[level] (unmute|un mute|restore|on)"
+        out: "unmute"
+      - in: "[level] (decrease[d]|down|lower)"
+        out: "step_down"
+      - in: "[level] (increase[d]|up|higher|raise)"
+        out: "step_up"
   ```
 
 - ### `spotifyplus_album_names` Slot List
