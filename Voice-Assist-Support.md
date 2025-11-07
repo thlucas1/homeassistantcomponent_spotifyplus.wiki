@@ -606,7 +606,6 @@ This intent calls the following integration services to control media player vol
 __Example Phrases__  
 
   - "spotify player volume level down"
-  - "spotify player volume level down"
   - "spotify player volume level decrease"
   - "spotify volume level decrease"
   - "spotify volume decrease"
