@@ -3006,8 +3006,8 @@ All parameters are required unless otherwise noted.
 - `device_id` - The name (e.g. `Office Speaker`) or id (e.g. `f87342b3ad455375317d5af8aabde64a28bd49d0`) of the Spotify Connect Player device this command is targeting.  If not supplied, the user's currently active device is the target.  If no device is active (or an "*" is specified), then the SpotifyPlus default device is activated.
 - `delay` (optional) - Time delay (in seconds) to wait AFTER issuing the command to the player.  This delay will give the spotify web api time to process the change before another command is issued.  Default is 0.50; value range is 0 - 10.  
 - `resolve_device_id` (DEPRECATED) - no longer used, but left here to maintain compatibility.  
-- `shuffle` (optional) - True to enable player shuffle mode; False to disable player shuffle mode; 
-None to use current player shuffle mode.  Default is None.  
+- `shuffle` (optional) - True to enable player shuffle mode; False to disable player shuffle mode; None to use current player shuffle mode.  Default is None.  
+- `play_show_latest_episode` (optional) - True to play the most current episode of a podcast show, starting at the beginning; otherwise, False to resume playing of the podcast episode that was previously played. Default is False. This argument is only considered for 'show' contexts.
   
 #### Example YAML
 Play the specified album, starting at the first track (zero offset) on the SpotifyPlus default device. 
