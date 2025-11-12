@@ -140,16 +140,21 @@ _Figure 2a - Spotify Developer Dashboard_
 
 Click on the `Create App` button to start the application create process (see Figure 2b). 
 
-Use the following details for the input fields on the form.
+Use the following details for the input fields on the form.  
+Avoid using any special characters in the App Name and Description fields (e.g. `+ % & #` etc).
 
-NOTE - it is VERY IMPORTANT that you get the `Redirect URI` correct, as it is case-sensitive and must match exactly what is specified below!  I would also avoid any special characters in the App Name and Description fields (e.g. `+ % & #` etc).
+__Spotify Developer App details__
 
-- App name: `Home Assistant Spotify Plus Integration`
+- App name: `Home Assistant SpotifyPlus Integration`
 - App description: `Home Assistant integration that allows Spotify content to be played for a Premium user account.`
 - Website: `https://www.home-assistant.io/`
 - Redirect URI: `https://my.home-assistant.io/redirect/oauth`
 - API/SDKs used: `Web API`
 - Accept the terms and conditions by checking the box.
+
+> [!NOTE]
+> It is VERY IMPORTANT that you get the `Redirect URI` value correct, as it is case-sensitive and must match exactly what is specified below!  If you are using an external provider (Coudfare, DuckDNS, etc) to access your HA instance, then you will need to add an additional `Redirect URI` value that contains your external address.  For example, if you access your instance with `https://haprod.mydomain.com`, you will need to add a `Redirect URI` value of `https://haprod.mydomain.com/auth/external/callback` to the Spotify Developer App definition.  That’s the callback Spotify (or your external provider) must use during OAuth authorization.  I would also suggest keeping the `https://my.home-assistant.io/redirect/oauth` entry, in case you need to use the default `http://homeassistant.local:8123` address.
+
 - Click the `Save` button to save the application.
 
 _Figure 2b - Spotify Developer Create App_  
@@ -301,10 +306,11 @@ _Figure 4d - Spotify Authorization Access Form_
 Click on `Link Account` (see Figure 4e) to allow Home Assistant to link the OAuth2 Application Credential to Spotify.  
 
 > [!IMPORTANT]
-> Note the hi-lited URL prefix value in the Figure 4e example (top of the page in the URL); this should match the Redirect URI value (e.g. `https://my.home-assistant.io/redirect/oauth`) that you entered for the Spotify Developer Application in [Step 2b - Create Application](#step-2b---create-application).  If it does NOT match, then you will need to modify the Spotify Developer Application settings and add it as an allowed Redirect URI value.  Note that you can specify more than one Redirect URI value in the Spotify Developer Application settings.  You can adjust the Spotify Developer Application settings after this step is complete if need be.
+> Note the hi-lited URL prefix value in the Figure 4e example (top of the page in the URL); this should match (one of) the Redirect URI value(s) (e.g. `https://my.home-assistant.io/redirect/oauth`) that you entered for the Spotify Developer Application in [Step 2b - Create Application](#step-2b---create-application).  If it does NOT match, then you will need to modify the Spotify Developer Application settings and add it as an allowed Redirect URI value.  Note that you can specify more than one Redirect URI value in the Spotify Developer Application settings.  You can adjust the Spotify Developer Application settings after this step is complete if need be.
 
 > [!IMPORTANT]
-> Note the `Your Instance URL` value in the Figure 4e example (toward the bottom); this should match the url that you use to access Home Assistant.  You may need to adjust the `http://` to `https://` if you access your instance of Home Assistant via Secure Sockets Layer (SSL), or if you access two different instances (e.g. Test and Prod) of Home Assistant UI from the same browser.  
+> Note the `Your Instance URL` value in the Figure 4e example (toward the bottom); this must exactly match how you access your HA instance from the internet.  The value should only contain the base url value (no trailing slash, no `/auth/...`, etc).  For example, the value would be `http://homeassistant.local:8123` if accessing from your local network; the value would be `https://haprod.mydomain.com` if accessing from an external provider (e.g. Cloudfare, etc).  You may also need to adjust the `http://` to `https://` if you access your HA instance via Secure Sockets Layer (SSL), or if you access two different HA instances (e.g. Test and Prod) from the same browser.  
+
 Click the pencil icon to the right of the `Your Instance URL` value to adjust the entry if necessary.
 
 _Figure 4e - Home Assistant Link Account Form_  
