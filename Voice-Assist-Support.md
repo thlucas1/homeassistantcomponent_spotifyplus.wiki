@@ -765,6 +765,8 @@ __Example Phrases__
   - "play spotify podcast Test Podcast List Entry"
   - "spotify play podcast Armchair Expert with Dax Shepard"
   - "play spotify podcast Armchair Expert with Dax Shepard"
+  - "spotify play podcast Armchair Expert with Dax Shepard latest episode"
+  - "play spotify podcast Armchair Expert with Dax Shepard latest episode"
   - "spotify play track Test Track List Entry"
   - "play spotify track Test Track List Entry"
   - "spotify play track More Of You"
@@ -784,7 +786,7 @@ __Input Slot Parameters__
 
   - `device_name` - The name (or id) of the Spotify Connect Player device this command is targeting.  If an empty string is supplied, the user's currently active device is the target.  If no device is active (or an '*' is specified), then the SpotifyPlus default device is activated.  
 
-  - `latest_episode` - Determines if the latest episode in a podcast is played from the start (`on`), or if the last played podcast is to resume from where it was previously paused (`off`).  Default is `on`.  This slot is only used for the `play podcast` request.  
+  - `latest_episode` - Determines if the latest episode in a podcast is played from the start (`on`), or if the last played podcast is to resume from where it was previously paused (`off`).  Default is `off`.  This slot is only used for podcast (show) play requests.  
 
   - `limit_total` - The maximum number of items to retrieve from favorites.  Default is 200.  This slot is only used for the `play favorite tracks` request.  
 
