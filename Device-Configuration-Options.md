@@ -153,7 +153,7 @@ __Spotify Developer App details__
 - Accept the terms and conditions by checking the box.
 
 > [!NOTE]
-> It is VERY IMPORTANT that you get the `Redirect URI` value correct, as it is case-sensitive and must match exactly what is specified below!  If you are using an external provider (Coudfare, DuckDNS, etc) to access your HA instance, then you will need to add an additional `Redirect URI` value that contains your external address.  For example, if you access your instance with `https://haprod.mydomain.com`, you will need to add a `Redirect URI` value of `https://haprod.mydomain.com/auth/external/callback` to the Spotify Developer App definition.  That’s the callback Spotify (or your external provider) must use during OAuth authorization.  I would also suggest keeping the `https://my.home-assistant.io/redirect/oauth` entry, in case you need to use the default `http://homeassistant.local:8123` address.
+> It is VERY IMPORTANT that you get the `Redirect URI` value correct, as it is case-sensitive and must match exactly!  If you are using an external provider (Coudfare, DuckDNS, etc) to access your HA instance, then you will need to add an additional `Redirect URI` value that contains your external address.  For example, if you access your HA instance with `https://haprod.mydomain.com`, you will need to add a `Redirect URI` value of `https://haprod.mydomain.com/auth/external/callback`.  That’s the callback Spotify (or your external provider) must use during OAuth authorization.  I would also suggest keeping the `https://my.home-assistant.io/redirect/oauth` entry, in case you need to access your HA instance using the default `http://homeassistant.local:8123` address.
 
 - Click the `Save` button to save the application.
 
