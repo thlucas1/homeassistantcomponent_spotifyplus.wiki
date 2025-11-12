@@ -3051,13 +3051,22 @@ data:
   context_uri: spotify:playlist:6M8n0Sp9895BXEE0MbGPde
   position_ms: 50000
 ```
-Play the specified show (aka. podcast) on the SpotifyPlus default device.
+Play the specified show (aka. podcast) on the SpotifyPlus default device, resuming play of a previously playing episode.
 ```
 service: spotifyplus.player_media_play_context
 data:
   entity_id: media_player.spotifyplus_john_s
   context_uri: spotify:show:3IM0lmZxpFAY7CwMuv9H4g
   device_id: "*"
+```
+Play the specified show (aka. podcast) on the SpotifyPlus default device, starting play at the beginning of the most current episode.
+```
+service: spotifyplus.player_media_play_context
+data:
+  entity_id: media_player.spotifyplus_john_s
+  context_uri: spotify:show:3IM0lmZxpFAY7CwMuv9H4g
+  device_id: "*"
+  play_show_latest_episode: true
 ```
 
 
