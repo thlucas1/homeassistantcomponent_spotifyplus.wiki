@@ -1006,6 +1006,9 @@ Prior to downloading the python script, ensure you have followed the instruction
 
 1) Download the [SpotifyPlus OAuth2 Authorization Token Updater for Spotify](https://github.com/thlucas1/SpotifyWebApiPython/blob/master/docs/include/samplecode/ZeroconfConnect/AuthTokenGenerator.py) Python script to your temporary directory.  Ensure that you do not rename the script to a common Python class name or reserved word (e.g. "token.py"), as it will cause issues when running the script.  It's best to leave the name as `AuthTokenGenerator.py`.
 
+> [!NOTE]
+> Steps 2 thru 5 are optional, and should only be used if instructed to do so by the integration author.  Proceed to step 6 by default.
+
 2) Open the script in your editor of choice (e.g. Notepad, etc).
 
 3) Modify the `tokenProfileId` variable; change the `YourSpotifyLoginId` value to your Spotify Login ID value (in canonical format).  This value can be found by using the [Get Current Users Profile](https://developer.spotify.com/documentation/web-api/reference/get-current-users-profile) Spotify Developer web-site page to retrieve the `id` value via the "Try It" functionality.  This value should look something like `smedjan` or `3758dfdsfjk435hjk6k79lm0n3c4`.
