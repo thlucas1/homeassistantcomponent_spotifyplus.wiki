@@ -27,6 +27,8 @@ This page is fairly lengthy, so use the following index to get to where you want
   * [transferSuccess Response](#chromecast-message-response---transfersuccess)
   * [transferError Response](#chromecast-message-response---transfererror)
 
+* [Amazon Spotify Connect Registration](#amazon-spotify-connect-registration)
+
 * [Spotify Connect Device Tracing](#spotify-connect-device-tracing)
   * [Capture Login Flow](#capture-login-flow)
   * [Diagnose Trace Results](#diagnose-trace-results)
@@ -397,6 +399,12 @@ you could also specify the direct IP address of the device, if it's a static (or
   'publicKey': 'zd0izOw8jx ...'
 }
 ```
+
+
+# Amazon Spotify Connect Registration
+Amazon devices are not registered to Spotify Connect via your local network, and therefore will not show up in any local Spotify Connect Zeroconf queries.  
+
+I believe the devices communicate with Amazon Cloud services to register themselves as Spotify Connect capable devices.  In other words, the backend Cloud service is doing the registration (versus the device registering itself locally).  The only way to determine that they are registered correctly is that they show up in the [Spotify Web API Device list](https://developer.spotify.com/documentation/web-api/reference/get-a-users-available-devices).
 
 
 # Chromecast Zeroconf Spotify Application
