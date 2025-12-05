@@ -8,6 +8,7 @@ Use the following index to get you where you want to be.
 - [Common Intent Expansion Rules](#common-intent-expansion-rules)
 - [Installing Sentence Templates](#installing-sentence-templates)
   - [User Slot List Customizations](#user-slot-list-customizations)
+- [Using Voice Assist via Automations](#using-voice-assist-via-automations)
 - [Exposing SpotifyPlus Media Player Entities](#exposing-spotifyplus-media-player-entities)
 
 
@@ -1711,6 +1712,39 @@ lists:
       - in: "Test Track List Entry"
         out: "spotify:track:6zd8T1PBe9JFHmuVnurdRp" # Seventh Day Slumber, I Need You
 ```
+
+# Using Voice Assist via Automations
+You can also utilize voice support via automations if you like, if you don't want to use the built-in intents.  This will enable HA Voice Assist support for the specified SpotifyPlus media player entity.  You can clone the example automation script for as many SpotifyPlus media players that you have defined.
+
+### Voice Assist Automation - configuration.yaml changes
+If you have not done so, I recommend adding a subfolder structure under your HA `<config>` path that contains an `automations` folder which can store multiple automation YAML files.  The following is a suggested directory structure:
+```
+<config>
+.. myconfigs
+.... automations
+...... voice_assist_spotifyplus_todd_l.yaml
+...... voice_assist_spotifyplus_todd_l_free.yaml
+...... your_other_yaml_file.yaml
+```
+
+You can then add the following lines to your configuration.yaml file to load all automation *.yaml files in that folder into your HA configuration (refer to the HA [Splitting up the Configuration docs](https://www.home-assistant.io/docs/configuration/splitting_configuration/#advanced-usage) for more information):
+```
+automation ui: !include automations.yaml                           # Automations created by the UI.
+automation manual: !include_dir_merge_list myconfigs/automations/  # Automations created outside of the UI.
+```
+
+### Voice Assist Automation - script configuration
+Use the following to add SpotifyPlus Voice Assist Automation support to your HA environment.
+- Download the [`voice_assist_spotifyplus.yaml`](https://github.com/thlucas1/homeassistantcomponent_spotifyplus/blob/master/custom_components/spotifyplus/automations/voice_assist_spotifyplus.yaml) file and save to your HA `<config>/myconfigs/automations` folder.  
+  The file should be named as `voice_assist_SPOTIFYPLUS_ENTITY.yaml`, where "SPOTIFYPLUS_ENTITY" is YOUR SpotifyPlus media player entity id suffix.  
+  For example, mine would be `voice_assist_spotifyplus_todd_l.yaml` since my SpotifyPlus media player entity_id suffix is `spotifyplus_todd_l`.
+- Open the file copy that you just made in your YAML editor of choice.
+- Change all references of `spotifyplus_todd_l` to YOUR SpotifyPlus entity id suffix.
+- Save your changes.
+- Go to `Developer Tools \ YAML` and click on the "Automations" button under 
+  the `YAML Configuration Reloading` to reload all automation scripts.
+- Issue a Voice Assist Command to test:  
+  Say `Play Spotify Favorite Tracks` and wait for the magic to happen.
 
 
 # Exposing SpotifyPlus Media Player Entities
