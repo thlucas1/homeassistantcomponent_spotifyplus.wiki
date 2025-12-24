@@ -17,6 +17,9 @@ This page is fairly lengthy, so use the following index to get to where you want
   * [Home Assistant Link Account](#step-4e---home-assistant-link-account)
   * [Verify Results](#step-4f---verify-results)
   * [Resolving OAuth-related Errors](#resolving-oauth-related-errors)
+    * [INVALID_CLIENT: Invalid client](#oauth-error---invalid_client-invalid-client)
+    * [No application_credentials platform for spotifyplus](#oauth-error---no-application_credentials-platform-for-spotifyplus)
+    * [NGINX Considerations, 500 Internal Server Error](#oauth-error---nginx-considerations-500-internal-server-error)
 * [Integration Remove](#integration-remove)
   * [Remove Integration](#step-5a---remove-integration)
   * [Remove Application Credential](#step-5b---remove-application-credential)
@@ -384,6 +387,96 @@ Save your configuration changes, reboot Home Assistant, then try the same steps 
 Note that this will generate a LOT of data to the log, so you don't want to leave it on for very long.  Enable it, run through the steps to create the error message, download the system logs (10,000 lines option), disable it (comment out logger `debug:` line), and reboot HA.
 
 I would also suggest using the [Manual Integration Removal](#remove-integration-manually) instructions to completely remove the integration, then try re-installing starting with the [HACS Installation Instructions](./Installation-Instructions/#hacs-installation-instructions).
+
+#### OAuth Error - NGINX Considerations, 500 Internal Server Error
+
+This is a known and very specific Home Assistant + reverse-proxy failure mode, and it shows up exactly as the following when creating Application Credentials (OAuth) behind an NGINX SSL proxy.
+```
+Config flow could not be loaded: 500 Internal Server Error Server got itself in trouble
+```
+
+__What is actually failing__  
+Application Credentials flows require HA to:
+- Generate an external callback URL
+- Match it against one of the following:
+  - external_url
+  - internal_url
+  - forwarded proxy headers
+- Serve a config flow websocket + redirect
+
+If HA thinks it is running on HTTP, but the browser is on HTTPS, the config flow crashes with the 500 error code.
+
+__Root causes (one or more usually apply)__  
+1) external_url / internal_url not set (most common).  
+   Without these, HA guesses — and guesses wrong behind a proxy.
+
+2) Missing or incorrect proxy headers, especially:
+  - `X-Forwarded-Proto`
+  - `X-Forwarded-For`
+  - `Host`
+
+3) `use_x_forwarded_for` / `trusted_proxies` not configured.  
+  HA rejects or misinterprets the proxy request.
+
+4) WebSocket upgrade not forwarded.  
+  OAuth flows rely on the frontend websocket.
+
+__REQUIRED Home Assistant configuration__  
+The following needs to be set in `configuration.yaml` (restart HA required after this change):
+```
+homeassistant:
+  external_url: "https://ha.example.com"
+  internal_url: "http://192.168.1.10:8123"
+http:
+use_x_forwarded_for: true
+trusted_proxies:
+- 127.0.0.1
+- ::1
+- 192.168.1.0/24   # adjust for your LAN
+```
+
+__REQUIRED NGINX proxy configuration__  
+This is the minimum correct block for HA + OAuth:  
+```
+location / {
+    proxy_pass http://127.0.0.1:8123;
+
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto https;
+
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+}
+```
+
+`X-Forwarded-Proto https` is critical!  
+WebSocket headers are mandatory
+
+__If you are using NGINX Proxy Manager__  
+Ensure:
+- Websockets: ON
+- Block Common Exploits: OFF (temporarily for testing)
+- Forward Host Header: ON
+- SSL set to Full, not Flexible
+
+__How to confirm this is the issue__  
+Check `Settings \ System \ Logs`, you’ll usually see one of these:
+- Invalid callback URL
+- URL scheme mismatch
+- Expected https but got http
+- Config flow failed to load
+- aiohttp.client_exceptions.ClientConnectorError
+If yes, then proxy config is the cause.
+
+__Fast workaround (to unblock setup)__  
+If you need to create credentials immediately:
+- Temporarily access HA directly using `http://192.168.1.10:8123`
+- Create the Application Credential
+- Switch back to HTTPS proxy
+OAuth credentials persist once created.
 
 
 ## Integration Remove
