@@ -160,6 +160,11 @@ __Spotify Developer App details__
 
 - Click the `Save` button to save the application.
 
+  If you plan on using Google Cast or Sonos devices, then you will also need to add the following redirect uri to the list.  Note that this can only be done AFTER you save your initial settings, since you can only enter 1 redirect uri value in the initial settings.
+  ```
+  http://127.0.0.1:8080/
+  ```
+
 _Figure 2b - Spotify Developer Create App_  
 <img src="images/DeviceConfig/SpotifyApp_02CreateApplication.png?v01_20240225">
 
