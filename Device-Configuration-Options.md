@@ -160,11 +160,8 @@ __Spotify Developer App details__
 
 - Click the `Save` button to save the application.
 
-  If you plan on using Google Cast or Sonos devices, then you will also need to add the following redirect uri to the list.  Note that this can only be done AFTER you save your initial settings, since you can only enter 1 redirect uri value in the initial settings.
-  ```
-  http://127.0.0.1:8080/
-  ```
-
+  If you plan on using Google Cast or Sonos devices, then you will need to add an additional `Redirect URI` value of `http://127.0.0.1:8080/`.  Note that this can only be done AFTER you save your initial settings, since you can only enter 1 redirect uri value in the initial settings.
+  
 _Figure 2b - Spotify Developer Create App_  
 <img src="images/DeviceConfig/SpotifyApp_02CreateApplication.png?v01_20240225">
 
@@ -1058,6 +1055,7 @@ The following behavior will occur if the authentication configuration is not com
 - ensure you have the Spotify Connect Device [Username](./Device-Configuration-Options#spotify-connect-device-username), [Password](./Device-Configuration-Options#spotify-connect-device-password), and [LoginId](./Device-Configuration-Options#spotify-connect-device-loginid) values set.
 - Python version 3.11 or greater installed.
 - Knowledge of how to run a Python script.
+- [Spotify Developer App](https://developer.spotify.com/dashboard) needs to contain the `http://127.0.0.1:8080/` redirect uri value.
 
 #### Python Environment Setup Instructions
 Use any of the following operating-specific instructions to create a new virtual environment for Python on your machine.  This assumes that you already have Python 3.11 (or greater) installed and configured correctly.  Note that the script requires Python 3.11 or greater.  
