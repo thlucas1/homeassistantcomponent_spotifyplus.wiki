@@ -64,6 +64,10 @@ It's recommended that you utilize the local HA instance URL (e.g. `http://homeas
 - Restart Home Assistant to apply the changes.  
   I would also suggest clearing your browser cache prior to restart.
 
+- Review the following topics below if using Google Chromecast or Sonos devices:
+  - [Extra Steps for Google Chromecast Users](#extra-steps-for-google-chromecast-users)
+  - [Extra Steps for Sonos Users](#extra-steps-for-sonos-users)
+
 - Proceed to the [Pre-Installation Requirements](./Device-Configuration-Options#pre-installation-requirements) wiki page for steps on how to install the integration.
 
 
@@ -75,6 +79,9 @@ It's recommended that you utilize the local HA instance URL (e.g. `http://homeas
 - Download _all_ of the files from the `custom_components/spotifyplus/` directory (folder) in this repository.
 - Place the files you downloaded in the new directory (folder) you created.
 - Restart Home Assistant; I would also suggest clearing your browser cache prior to restart.
+- Review the following topics below if using Google Chromecast or Sonos devices:
+  - [Extra Steps for Google Chromecast Users](#extra-steps-for-google-chromecast-users)
+  - [Extra Steps for Sonos Users](#extra-steps-for-sonos-users)
 - Proceed to the [Pre-Installation Requirements](./Device-Configuration-Options#pre-installation-requirements) wiki page for steps on how to install the integration.
 
 
@@ -85,6 +92,8 @@ Most configuration of the integration is done in the UI, but not ALL of it; chec
 
 ## Extra Steps for Sonos Users
 There are a couple of extra SpotifyPlus configuration steps for Sonos environments.  Sonos devices are considered "restricted" by Spotify Connect, so they require a more powerful authorization token to transfer playback to the device.
+
+Ensure you have installed the Spotify Service via the Sonos App.  This will enable Spotify Connect for your Sonos account.
 
 Check out the following wiki docs for more information:
 - [Spotify Desktop Player Authentication Configuration](./Device-Configuration-Options#spotify-desktop-player-authentication-configuration)
