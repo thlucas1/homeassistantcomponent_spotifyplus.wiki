@@ -120,7 +120,7 @@ Artist Albums: {{"\n"}}
 
 
 ## OAuth Redirect Errors - INVALID_CLIENT: Invalid client
-Topic content moved to the [Resolving OAuth-related Errors](./Device-Configuration-Options/#oauth-error---invalid_client-invalid-client) wiki page.  
+Topic content moved to the [Resolving OAuth-related Errors](./Device-Configuration-Options#oauth-error---invalid_client-invalid-client) wiki page.  
 FAQ topic was left here for backward link compatibility.
 
 
@@ -139,7 +139,7 @@ There are a few reasons why the integration supports the `turn_on` / `turn_off` 
 
 - Executes the [Turn Off Script](Device-Configuration-Options#turn-off-script) option (if specified) when the player is turned off.  This option allows you to specify a script that will be executed when a `turn_off` service request is made to power off the integration.  The script can be used to shut down the audio output device(s) (e.g. speaker, AV receiver, etc) after playing Spotify Connect Player content. 
 
-If you prefer "always on" functionality, you can disable the turn on / off features using the [Always On](./Device-Configuration-Options/#always-on) configuration option.
+If you prefer "always on" functionality, you can disable the turn on / off features using the [Always On](./Device-Configuration-Options#always-on) configuration option.
 
 
 ## SAM1010E Deprecated Error Messages

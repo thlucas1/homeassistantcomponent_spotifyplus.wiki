@@ -388,7 +388,7 @@ Save your configuration changes, reboot Home Assistant, then try the same steps 
 
 Note that this will generate a LOT of data to the log, so you don't want to leave it on for very long.  Enable it, run through the steps to create the error message, download the system logs (10,000 lines option), disable it (comment out logger `debug:` line), and reboot HA.
 
-I would also suggest using the [Manual Integration Removal](#remove-integration-manually) instructions to completely remove the integration, then try re-installing starting with the [HACS Installation Instructions](./Installation-Instructions/#hacs-installation-instructions).
+I would also suggest using the [Manual Integration Removal](#remove-integration-manually) instructions to completely remove the integration, then try re-installing starting with the [HACS Installation Instructions](./Installation-Instructions#hacs-installation-instructions).
 
 #### OAuth Error - NGINX Considerations, 500 Internal Server Error
 
