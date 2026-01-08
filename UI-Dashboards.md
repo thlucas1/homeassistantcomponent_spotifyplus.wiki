@@ -254,7 +254,7 @@ entities:
 ## Standard Media Player
 Configuration using the [Standard HA Media Player](https://www.home-assistant.io/integrations/media_player).
 
-Check out the [Configuration Variables](https://www.home-assistant.io/integrations/media_player/#configuration-variables) section for details on how to modify the look and feel of the player UI.
+Check out the [Configuration Variables](https://www.home-assistant.io/integrations/media_playerconfiguration-variables) section for details on how to modify the look and feel of the player UI.
 
 ### How it Looks
 <img src="images/UIDashboards/StandardMediaPlayer.png?v01_20240317">   

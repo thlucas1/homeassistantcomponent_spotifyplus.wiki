@@ -515,7 +515,7 @@ This section will walk you through how to manually remove the SpotifyPlus integr
 > It should only be attempted by experienced users that are confident in manually making changes to HA configuration files and folders.  TO BE CLEAR ... It should not be attempted by novice users or beginners!
 
 > [!WARNING]
-> Be careful when editing HA internal storage files and configurations if asked to do so!!! Most of these files are JSON file format, meaning commas and bracket placement are important!  One comma or curly-bracket out of place or missing could cause your system to fail on reboot!  If you have not done so, I highly recommend taking a [backup of your HA system](https://www.home-assistant.io/common-tasks/general/#backups) BEFORE performing ANY of the following steps!
+> Be careful when editing HA internal storage files and configurations if asked to do so!!! Most of these files are JSON file format, meaning commas and bracket placement are important!  One comma or curly-bracket out of place or missing could cause your system to fail on reboot!  If you have not done so, I highly recommend taking a [backup of your HA system](https://www.home-assistant.io/common-tasks/general#backups) BEFORE performing ANY of the following steps!
 
 Be sure to turn off word wrap if using an editor that supports word wrapping.  Lines can be quite long, but each configuration entry SHOULD be on its own line in most of the files below.  Also watch out for entries that are the last line in a block of curly brackets (e.g. `{` `}`) - if the line you are deleting does not end with a comma, then remove the comma on the line above it after deleting the found entry (JSON formatting).
 
@@ -1144,7 +1144,7 @@ Prior to downloading the python script, ensure you have followed the instruction
 
 9) Once the access token(s) have been created, copy the Token Cache File (e.g. `spotifyplus_tokens.json`) from the script current directory to your Home Assistant server configuration directory that contains persistent storage data.  
 
-    Use the [How to find the HA configuration directory](https://www.home-assistant.io/docs/configuration/#to-find-the-configuration-directory) instructions for how to locate the Home Assistant configuration directory, then the `.storage` directory will be located beneath it.  Here are a few examples of where that may be located on your installation of HA:
+    Use the [How to find the HA configuration directory](https://www.home-assistant.io/docs/configuration#to-find-the-configuration-directory) instructions for how to locate the Home Assistant configuration directory, then the `.storage` directory will be located beneath it.  Here are a few examples of where that may be located on your installation of HA:
     - Home Assistant Operating System (config directory of the installation)  
       `/config/.storage/`
     - Home Assistant Container (config directory that you mounted in your container)  
@@ -1243,7 +1243,7 @@ If you have more than 1 Spotify account that will be using the integration, then
 #### Credentials File Location
 The SpotifyPlus librespot Credentials File is located in the Home Assistant configuration directory's persistent storage data sub-directory (e.g. `<configuration directory>\.storage`).  
 
-Use the [How to find the HA configuration directory](https://www.home-assistant.io/docs/configuration/#to-find-the-configuration-directory) instructions for how to locate the Home Assistant configuration directory, then the `.storage` directory will be located beneath it.  Here are a few examples of where that may be located on your installation of HA:
+Use the [How to find the HA configuration directory](https://www.home-assistant.io/docs/configuration#to-find-the-configuration-directory) instructions for how to locate the Home Assistant configuration directory, then the `.storage` directory will be located beneath it.  Here are a few examples of where that may be located on your installation of HA:
 - Home Assistant Operating System (config directory of the installation)  
   `/config/.storage/`
 - Home Assistant Container (config directory that you mounted in your container)  

@@ -592,10 +592,10 @@ Controls the media player volume functions (e.g. set level, set step level, up, 
 __How it Works__  
 This intent calls the following integration services to control media player volume:
 - [Player Set Volume Level](./Services-Provided#player-set-volume-level)
-- [Volume Down](https://www.home-assistant.io/integrations/media_player/#media-control-actions)
-- [Volume Mute](https://www.home-assistant.io/integrations/media_player/#media-control-actions)
+- [Volume Down](https://www.home-assistant.io/integrations/media_player#media-control-actions)
+- [Volume Mute](https://www.home-assistant.io/integrations/media_player#media-control-actions)
 - [Volume Set Step Level](./Media-Player-Service-Enhancements#volume-set-step-level)
-- [Volume Up](https://www.home-assistant.io/integrations/media_player/#media-control-actions)
+- [Volume Up](https://www.home-assistant.io/integrations/media_player#media-control-actions)
 
 __Example Phrases__  
 
@@ -1727,7 +1727,7 @@ If you have not done so, I recommend adding a subfolder structure under your HA 
 ...... your_other_yaml_file.yaml
 ```
 
-You can then add the following lines to your configuration.yaml file to load all automation *.yaml files in that folder into your HA configuration (refer to the HA [Splitting up the Configuration docs](https://www.home-assistant.io/docs/configuration/splitting_configuration/#advanced-usage) for more information):
+You can then add the following lines to your configuration.yaml file to load all automation *.yaml files in that folder into your HA configuration (refer to the HA [Splitting up the Configuration docs](https://www.home-assistant.io/docs/configuration/splitting_configuration#advanced-usage) for more information):
 ```
 automation ui: !include automations.yaml                           # Automations created by the UI.
 automation manual: !include_dir_merge_list myconfigs/automations/  # Automations created outside of the UI.
