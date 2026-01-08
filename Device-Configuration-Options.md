@@ -1089,7 +1089,7 @@ Assumes `pyenv` is installed.
 4) execute the following commands to create a new Python virtual environment.  This allows us to install temporary packages, so that they are not installed to your permanent Python environment.  
   -> `pyenv install 3.11`       (optional - installs python 3.11 if not present)  
   -> `pyenv local 3.11`         (switch local context to python version 3.11)  
-  -> `python3 -m venv ./env`    (creates `env` virtual environment)  
+  -> `python -m venv ./env`     (creates `env` virtual environment)  
 5) execute the following command to switch to the virtual environment.  
   -> `source env/bin/activate`  
 6) execute the following to install script requirements to the virtual environment.  
