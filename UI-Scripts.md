@@ -269,7 +269,7 @@ __Requirements__
   - `sensor.YOUR_PHONE_ZONE_DISTANCE` - distance between your current location and your home zone.
 
 __How It Works__  
-The trigger detects when your phone location reaches home based on the HA Companion App [location data](https://companion.home-assistant.io/docs/core/location/#location-tracking-in-home-assistant-zones); the action starts the Spotify playlist.
+The trigger detects when your phone location reaches home based on the HA Companion App [location data](https://companion.home-assistant.io/docs/core/location#location-tracking-in-home-assistant-zones); the action starts the Spotify playlist.
 
 One could also easily modify the action to call the [Player Transfer Playback](https://github.com/thlucas1/homeassistantcomponent_spotifyplus/wiki/Services-Provided#player-transfer-playback) service instead, so if something is playing in your car it would automatically transfer play to the home device upon arrival at home.
 

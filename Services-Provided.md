@@ -1137,7 +1137,7 @@ result:
 Get a list of Spotify playlists tagged with a particular category.
 
 > [!NOTE]
-> As of 2024/11/27, this service was deprecated by Spotify and is no longer supported by the Spotify Web API for unauthorized Spotify Developer Applications; a `SAM1010E` exception will be raised.  More information about the exception and the deprecated functionality can be found on the [FAQ wiki page](Frequently-Asked-Questions/#sam1010e-deprecated-error-messages).
+> As of 2024/11/27, this service was deprecated by Spotify and is no longer supported by the Spotify Web API for unauthorized Spotify Developer Applications; a `SAM1010E` exception will be raised.  More information about the exception and the deprecated functionality can be found on the [FAQ wiki page](Frequently-Asked-Questions#sam1010e-deprecated-error-messages).
 
 This service will return service response data.
 
@@ -1324,7 +1324,7 @@ result:
 Get a list of Spotify featured playlists.
 
 > [!NOTE]
-> As of 2024/11/27, this service was deprecated by Spotify and is no longer supported by the Spotify Web API for unauthorized Spotify Developer Applications; a `SAM1010E` exception will be raised.  More information about the exception and the deprecated functionality can be found on the [FAQ wiki page](Frequently-Asked-Questions/#sam1010e-deprecated-error-messages).
+> As of 2024/11/27, this service was deprecated by Spotify and is no longer supported by the Spotify Web API for unauthorized Spotify Developer Applications; a `SAM1010E` exception will be raised.  More information about the exception and the deprecated functionality can be found on the [FAQ wiki page](Frequently-Asked-Questions#sam1010e-deprecated-error-messages).
 
 This service will return service response data.
 
@@ -1975,7 +1975,7 @@ result:
 Get a playlist owned by a Spotify user.
 
 > [!NOTE]
-> As of 2024/11/27, some data returned by this service was deprecated by Spotify and is no longer supported by the Spotify Web API for unauthorized Spotify Developer Applications.  More information about the deprecated functionality can be found on the [FAQ wiki page](Frequently-Asked-Questions/#sam1010e-deprecated-error-messages).  An exception of `404 Resource Not Found` will be raised if accessing Spotify Algorithmic playlists (e.g. “Daily Mix 1”, “Discover Weekly”, and other “Made For You” playlists); 
+> As of 2024/11/27, some data returned by this service was deprecated by Spotify and is no longer supported by the Spotify Web API for unauthorized Spotify Developer Applications.  More information about the deprecated functionality can be found on the [FAQ wiki page](Frequently-Asked-Questions#sam1010e-deprecated-error-messages).  An exception of `404 Resource Not Found` will be raised if accessing Spotify Algorithmic playlists (e.g. “Daily Mix 1”, “Discover Weekly”, and other “Made For You” playlists); 
 
 This service will return service response data.
 
@@ -2059,7 +2059,7 @@ result:
 Get a list of the playlists owned or followed by the current Spotify user.
 
 > [!NOTE]
-> As of 2024/11/27, some data returned by this service was deprecated by Spotify and is no longer supported by the Spotify Web API for unauthorized Spotify Developer Applications.  More information about the deprecated functionality can be found on the [FAQ wiki page](Frequently-Asked-Questions/#sam1010e-deprecated-error-messages).  Spotify Algorithmic playlists will no longer be returned (e.g. “Daily Mix 1-5”, “Discover Weekly”, and other “Made For You” playlists); 
+> As of 2024/11/27, some data returned by this service was deprecated by Spotify and is no longer supported by the Spotify Web API for unauthorized Spotify Developer Applications.  More information about the deprecated functionality can be found on the [FAQ wiki page](Frequently-Asked-Questions#sam1010e-deprecated-error-messages).  Spotify Algorithmic playlists will no longer be returned (e.g. “Daily Mix 1-5”, “Discover Weekly”, and other “Made For You” playlists); 
 
 Spotify Playlist folders cannot be listed, as they are not part of the Spotify Web API specification.
 
@@ -2103,7 +2103,7 @@ result:
 Get full details of the items of a playlist owned by a Spotify user.
 
 > [!NOTE]
-> As of 2024/11/27, some data returned by this service was deprecated by Spotify and is no longer supported by the Spotify Web API for unauthorized Spotify Developer Applications.  More information about the deprecated functionality can be found on the [FAQ wiki page](Frequently-Asked-Questions/#sam1010e-deprecated-error-messages).  Spotify Algorithmic playlists will no longer be returned (e.g. “Daily Mix 1”, “Discover Weekly”, and other “Made For You” playlists); 
+> As of 2024/11/27, some data returned by this service was deprecated by Spotify and is no longer supported by the Spotify Web API for unauthorized Spotify Developer Applications.  More information about the deprecated functionality can be found on the [FAQ wiki page](Frequently-Asked-Questions#sam1010e-deprecated-error-messages).  Spotify Algorithmic playlists will no longer be returned (e.g. “Daily Mix 1”, “Discover Weekly”, and other “Made For You” playlists); 
 
 This service will return service response data.
 
@@ -2587,7 +2587,7 @@ result:
 Get audio feature information for a single track identified by its unique Spotify ID.
 
 > [!NOTE]
-> As of 2024/11/27, this service was deprecated by Spotify and is no longer supported by the Spotify Web API for unauthorized Spotify Developer Applications; a `SAM1010E` exception will be raised.  More information about the exception and the deprecated functionality can be found on the [FAQ wiki page](Frequently-Asked-Questions/#sam1010e-deprecated-error-messages).
+> As of 2024/11/27, this service was deprecated by Spotify and is no longer supported by the Spotify Web API for unauthorized Spotify Developer Applications; a `SAM1010E` exception will be raised.  More information about the exception and the deprecated functionality can be found on the [FAQ wiki page](Frequently-Asked-Questions#sam1010e-deprecated-error-messages).
 
 This service will return service response data.
 
@@ -2685,7 +2685,7 @@ result:
 Get track recommendations for specified criteria.
 
 > [!NOTE]
-> As of 2024/11/27, this service was deprecated by Spotify and is no longer supported by the Spotify Web API for unauthorized Spotify Developer Applications; a `SAM1010E` exception will be raised.  More information about the exception and the deprecated functionality can be found on the [FAQ wiki page](Frequently-Asked-Questions/#sam1010e-deprecated-error-messages).
+> As of 2024/11/27, this service was deprecated by Spotify and is no longer supported by the Spotify Web API for unauthorized Spotify Developer Applications; a `SAM1010E` exception will be raised.  More information about the exception and the deprecated functionality can be found on the [FAQ wiki page](Frequently-Asked-Questions#sam1010e-deprecated-error-messages).
 
 This service will return service response data.
 
@@ -2789,7 +2789,7 @@ result:
 Get audio features for multiple tracks based on their Spotify IDs.
 
 > [!NOTE]
-> As of 2024/11/27, this service was deprecated by Spotify and is no longer supported by the Spotify Web API for unauthorized Spotify Developer Applications; a `SAM1010E` exception will be raised.  More information about the exception and the deprecated functionality can be found on the [FAQ wiki page](Frequently-Asked-Questions/#sam1010e-deprecated-error-messages).
+> As of 2024/11/27, this service was deprecated by Spotify and is no longer supported by the Spotify Web API for unauthorized Spotify Developer Applications; a `SAM1010E` exception will be raised.  More information about the exception and the deprecated functionality can be found on the [FAQ wiki page](Frequently-Asked-Questions#sam1010e-deprecated-error-messages).
 
 This service will return service response data.
 
