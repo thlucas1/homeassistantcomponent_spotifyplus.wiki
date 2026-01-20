@@ -15,6 +15,14 @@ The following requirements must be met prior to installing the SpotifyPlus Integ
 ## HACS Installation Instructions
 It's recommended that you utilize the local HA instance URL (e.g. `http://homeassistant.local:8123`) when installing via HACS, as some public URL access providers (Cloudfare, etc) block access to the GitHub repository site by default unless properly configured.  It is also recommended that you use a desktop browser (not a mobile / tablet device) for the install process.
 
+Use the following link to open the custom repository in HACS:  
+
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=thlucas1&repository=homeassistantcomponent_spotifyplus&category=Integration)
+
+You can then jump to the [Download Repository](#download-repository) steps to install the integration.
+
+If the above does not work for you, then use the following steps to add the custom repository manually.
+
 - Starting at your Home Assistant main dashboard, click on the `HACS` main menu item to display the current list of HACS Repositories.  I would suggest filtering the list of entries by entering `SpotifyPlus` in the `Search` textbox field.  Note that in the screen capture below, I have the [SpotifyPlus Card](https://github.com/thlucas1/spotifyplus_card/wiki/Card-Features#player-section) repository installed, but not the SpotfyPlus Integration repository.
 
    <img src="images/DeviceConfig/install_hacs_repository_list_not_installed.png?v01_20251007">   
@@ -40,13 +48,14 @@ It's recommended that you utilize the local HA instance URL (e.g. `http://homeas
 
    <img src="images/DeviceConfig/install_hacs_repository_list_new.png?v01_20251007">   
 
-  Note at this point you have only added the `SpotifyPlus` repository to the HACS Repository List.  
-  Now it's time to actually download the contents of the `SpotifyPlus` repository itself.
-
 - Click on the `SpotifyPlus` repository entry to display the repository details.  
-  This will also display a `Download` button (lower right corner) that can be used to download the repository contents.  
 
    <img src="images/DeviceConfig/install_hacs_repository_info.png?v01_20251007">   
+
+### Download Repository
+Note at this point you have only added the `SpotifyPlus` repository to the HACS Repository List.  Now it's time to actually download the contents of the `SpotifyPlus` repository itself.
+
+You should now be displaying the repository details, which will also display a `Download` button (lower right corner) that can be used to download the repository contents.  
 
 - Click on the `Download` button to start the repository download process.   
   This will display the download Confirmation dialog, which displays the repository version that will be downloaded as well as where it will be stored on the file system.  You should download the latest repository version by default (unless you are asked by the developer to download a specific repository version for testing purposes).  
