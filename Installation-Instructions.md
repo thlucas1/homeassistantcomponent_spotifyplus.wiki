@@ -53,9 +53,7 @@ If the above does not work for you, then use the following steps to add the cust
    <img src="images/DeviceConfig/install_hacs_repository_info.png?v01_20251007">   
 
 ### Download Repository
-Note at this point you have only added the `SpotifyPlus` repository to the HACS Repository List.  Now it's time to actually download the contents of the `SpotifyPlus` repository itself.
-
-You should now be displaying the repository details, which will also display a `Download` button (lower right corner) that can be used to download the repository contents.  
+Note at this point you have only added the repository to the HACS Repository List.  Now it's time to actually download the contents of the repository itself.  You should now be displaying the repository details, which will also display a `Download` button (lower right corner) that can be used to download the repository contents.  
 
 - Click on the `Download` button to start the repository download process.   
   This will display the download Confirmation dialog, which displays the repository version that will be downloaded as well as where it will be stored on the file system.  You should download the latest repository version by default (unless you are asked by the developer to download a specific repository version for testing purposes).  
