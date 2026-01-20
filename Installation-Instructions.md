@@ -15,7 +15,7 @@ The following requirements must be met prior to installing the SpotifyPlus Integ
 ## HACS Installation Instructions
 It's recommended that you utilize the local HA instance URL (e.g. `http://homeassistant.local:8123`) when installing via HACS, as some public URL access providers (Cloudfare, etc) block access to the GitHub repository site by default unless properly configured.  It is also recommended that you use a desktop browser (not a mobile / tablet device) for the install process.
 
-Use the following link to open the custom repository in HACS:  
+Use the following link to open (and add) the custom repository in HACS:  
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=thlucas1&repository=homeassistantcomponent_spotifyplus&category=Integration)
 
