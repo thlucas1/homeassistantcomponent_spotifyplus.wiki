@@ -24,7 +24,7 @@ Thanks for checking out the wiki - make it a great day!
 ## Limitations
 The following limitations are imposed if you choose to install the SpotifyPlus Integration.
 
-* As of 2026/02/11, a Spotify Premium level membership is required in order to access the Spotify Web API.  
+* As of 2026/02/11, a Spotify Premium level membership is required in order to access the Spotify Web API [due to Spotify Developer Access changes](https://developer.spotify.com/blog/2026-02-06-update-on-developer-access-and-platform-security).  
 
 * A Spotify Free level membership no longer works with the Spotify Web API after the 2026/02/11 date.
 
