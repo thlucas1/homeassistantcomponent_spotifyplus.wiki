@@ -8,7 +8,7 @@ Both installation types are covered below.
 ## Requirements
 The following requirements must be met prior to installing the SpotifyPlus Integration.
 
-* A Spotify Premium account is recommended, but not required; Free accounts will work, but are extremely limited (see [limitations](./Home#limitations) for more details).
+* A Spotify Premium account is required; Free accounts will no longer work as of 2026/02/11 due to Spotify Web API authorization changes.
 * Home Assistant 2024.10+ release. 
 
 

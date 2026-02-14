@@ -109,11 +109,11 @@ An active Spotify account is required (Premium account recommended).
 > [!TIP]
 > If you already have a Spotify account, then proceed to [Step 2 - Create Spotify Developer Application(s)](#step-2---create-spotify-developer-applications)
 
-If you don't have a Spotify user account, then browse to the Spotify web-site and [create an account](https://www.spotify.com/us/signup?forward_url=https%3A%2F%2Fopen.spotify.com%2F).
+If you don't have a Spotify user account, then browse to the Spotify web-site and [create / signup for a Premium account](https://www.spotify.com/us/signup?forward_url=https%3A%2F%2Fopen.spotify.com%2F).
 
-A premium-level account is recommended, as Spotify limits playback operations (e.g. play, pause, adjust volume, skip to the next track, etc) to premium-level accounts.  You will need a premium-level membership if you want to control the Spotify Connect player from Home Assistant.  Note that the premium-level membership does require a monthly service fee.
+As of 2026/02/11, a premium-level account is required in order to use the Spotify Web API [due to Spotify Developer Access changes](https://developer.spotify.com/blog/2026-02-06-update-on-developer-access-and-platform-security).  The premium-level membership does require a monthly service fee.
 
-A free-level membership will also work, but you will only be able to browse media and retrieve player playback status with it (no player control, no playing of media content from Home Assistant).
+A free-level membership no longer works after the 2026/02/11 date.
 
 ### Step 2 - Create Spotify Developer Application(s)
 
@@ -126,7 +126,7 @@ In order for our integration to access Spotify user resources, you must define a
 > You cannot use the same Spotify Developer Application for the SpotifyPlus integration that you use for the HA Spotify integration.  You have to create a new Spotify Developer Application (client id and secret) for SpotifyPlus, as well as new HA OAuth Application Credentials.  The HA Spotify integration and the SpotifyPlus integration require separate authorization tokens to access the Spotify Web API.  This allows you to use both Spotify and SpotifyPlus integrations at the same time for comparison if you like.
 
 __If using multiple Spotify user accounts__   
-You will need to create a separate Spotify Developer Application for each Spotify user account that you wish to access from HA, regardless of membership level (premium or free); each account needs its own client id / secret values.  This allows you to access the Spotify Web API for each account separately.
+You will need to create a separate Spotify Developer Application for each Spotify user account that you wish to access from HA; each account needs its own client id / secret values.  This allows you to access the Spotify Web API for each account separately.
 
 You may proceed to [Step 3 - Home Assistant Application Credential(s)](#step-3---home-assistant-application-credentials) if you have already created a Spotify Developer Application(s), and have your client id / secret values. 
 
