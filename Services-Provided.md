@@ -328,7 +328,7 @@ This service will return service response data.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
-- `playlist_id` - The Spotify ID of the playlist (e.g. `3cEYpjA9oz9GiPac4AsH4n`).
+- `playlist_id` (optional) - A comma-separated list of Spotify playlist id's (e.g. 3cEYpjA9oz9GiPac4AsH4n). A maximum of 40 id's may be specified. If omitted, the currently playing playlist uri id value is used.
 - `user_ids` (optional, __Deprecated__) - must contain the current user's Spotify Username; Maximum of 1 id.  Omit to default to current user name.
   
 #### Example YAML
@@ -507,7 +507,7 @@ This service will return service response data.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
-- `ids` - A comma-separated list of Spotify user ID's to check (e.g. `smedjan, smedjan123`).  A maximum of 40 ID's can be specified.
+- `ids` - A comma-separated list of Spotify user ID's to check (e.g. `smedjan, smedjan123`).  A maximum of 40 id's may be specified.
   
 #### Example YAML
 Check if specified albums are in current user favorites.
@@ -569,7 +569,7 @@ Add the current user as a follower of a playlist.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
-- `playlist_id` (optional) - The Spotify ID of the playlist (e.g. `3cEYpjA9oz9GiPac4AsH4n`).  If omitted, the currently playing playlist uri id value is used.
+- `playlist_id` (optional) - A comma-separated list of Spotify playlist id's (e.g. 3cEYpjA9oz9GiPac4AsH4n). A maximum of 40 id's may be specified. If omitted, the currently playing playlist uri id value is used.
 - `public` (optional) - DEPRECATED - no longer used, but left here to maintain compatibility.
   
 #### Example YAML
@@ -597,7 +597,7 @@ Add the current user as a follower of one or more users.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
-- `ids` - A comma-separated list of the Spotify user IDs (e.g. `smedjan,3758dfdsfjk435hjk6k79lm0n3c4`).  A maximum of 40 ID's can be specified.
+- `ids` - A comma-separated list of the Spotify user IDs (e.g. `smedjan,3758dfdsfjk435hjk6k79lm0n3c4`).  A maximum of 40 id's may be specified.
   
 #### Example YAML
 Follow the specified users.
@@ -4530,7 +4530,7 @@ Remove the current user as a follower of one or more users.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
-- `ids` - A comma-separated list of Spotify user IDs (e.g. `smedjan,3758dfdsfjk435hjk6k79lm0n3c4`).  A maximum of 40 ID's can be specified.
+- `ids` - A comma-separated list of Spotify user IDs (e.g. `smedjan,3758dfdsfjk435hjk6k79lm0n3c4`).  A maximum of 40 id's may be specified.
   
 #### Example YAML
 Unfollow the specified users.
