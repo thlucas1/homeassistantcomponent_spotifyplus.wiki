@@ -8,6 +8,7 @@ The following custom services are provided by this integration.
 * [Check Playlist Followers](#check-playlist-followers)
 * [Check Show Favorites](#check-show-favorites)
 * [Check Track Favorites](#check-track-favorites)
+* [Check User Favorites](#check-user-favorites)
 * [Check Users Following](#check-users-following)
 * [Follow Artists](#follow-artists)
 * [Follow Playlist](#follow-playlist)
@@ -143,7 +144,7 @@ This service will return service response data.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
-- `ids` (optional) - A comma-separated list of Spotify album id's (e.g. `6vc9OTcyd3hyzabCmsdnwE,382ObEPsp2rxGrnsizN5TX`).  A maximum of 50 id's may be specified.  If omitted, the currently playing track album uri id value is used.
+- `ids` (optional) - A comma-separated list of Spotify album id's (e.g. `6vc9OTcyd3hyzabCmsdnwE,382ObEPsp2rxGrnsizN5TX`).  A maximum of 40 id's may be specified.  If omitted, the currently playing track album uri id value is used.
   
 #### Example YAML
 Check if specified albums are in current user favorites.
@@ -176,8 +177,8 @@ user_profile:
   type: user
   uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
 result:
-  6vc9OTcyd3hyzabCmsdnwE: true
-  382ObEPsp2rxGrnsizN5TX: false
+  spotify:album:6vc9OTcyd3hyzabCmsdnwE: true
+  spotify:album:382ObEPsp2rxGrnsizN5TX: false
 ```
 
 
@@ -189,7 +190,7 @@ This service will return service response data.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
-- `ids` (optional) - A comma-separated list of Spotify album id's (e.g. `2CIMQHirSU0MQqyYHq0eOx,1IQ2e1buppatiN1bxUVkrk`).  A maximum of 50 id's may be specified.  If omitted, the currently playing artist uri id value is used.
+- `ids` (optional) - A comma-separated list of Spotify album id's (e.g. `2CIMQHirSU0MQqyYHq0eOx,1IQ2e1buppatiN1bxUVkrk`).  A maximum of 40 id's may be specified.  If omitted, the currently playing artist uri id value is used.
   
 #### Example YAML
 Check if specified albums are in current user favorites.
@@ -222,8 +223,8 @@ user_profile:
   type: user
   uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
 result:
-  2CIMQHirSU0MQqyYHq0eOx: true
-  1IQ2e1buppatiN1bxUVkrk: true
+  spotify:artist:2CIMQHirSU0MQqyYHq0eOx: true
+  spotify:artist:1IQ2e1buppatiN1bxUVkrk: true
 ```
 
 
@@ -235,7 +236,7 @@ This service will return service response data.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
-- `ids` (optional) - A comma-separated list of Spotify audiobook id's (e.g. `3PFyizE2tGCSRLusl2Qizf,7iHfbu1YPACw6oZPAFJtqe`).  A maximum of 50 id's may be specified.  If omitted, the currently playing audiobook uri id value is used.
+- `ids` (optional) - A comma-separated list of Spotify audiobook id's (e.g. `3PFyizE2tGCSRLusl2Qizf,7iHfbu1YPACw6oZPAFJtqe`).  A maximum of 40 id's may be specified.  If omitted, the currently playing audiobook uri id value is used.
   
 #### Example YAML
 Check if specified audiobooks are in current user favorites.
@@ -268,8 +269,8 @@ user_profile:
   type: user
   uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
 result:
-  3PFyizE2tGCSRLusl2Qizf: true
-  7iHfbu1YPACw6oZPAFJtqe: true
+  spotify:show:3PFyizE2tGCSRLusl2Qizf: true
+  spotify:show:7iHfbu1YPACw6oZPAFJtqe: true
 ```
 
 
@@ -281,7 +282,7 @@ This service will return service response data.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
-- `ids` (optional) - A comma-separated list of Spotify episode id's (e.g. `3PFyizE2tGCSRLusl2Qizf,7iHfbu1YPACw6oZPAFJtqe`).  A maximum of 50 id's may be specified.  If omitted, the currently playing episode uri id value is used.
+- `ids` (optional) - A comma-separated list of Spotify episode id's (e.g. `3PFyizE2tGCSRLusl2Qizf,7iHfbu1YPACw6oZPAFJtqe`).  A maximum of 40 id's may be specified.  If omitted, the currently playing episode uri id value is used.
   
 #### Example YAML
 Check if specified episodes are in current user favorites.
@@ -314,8 +315,8 @@ user_profile:
   type: user
   uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
 result:
-  3PFyizE2tGCSRLusl2Qizf: false
-  7iHfbu1YPACw6oZPAFJtqe: false
+  spotify:episode:3PFyizE2tGCSRLusl2Qizf: false
+  spotify:episode:7iHfbu1YPACw6oZPAFJtqe: false
 ```
 
 
@@ -355,7 +356,7 @@ user_profile:
   type: user
   uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
 result:
-  3758dfdsfjk435hjk6k79lm0n3c4: false
+  spotify:playlist:3758dfdsfjk435hjk6k79lm0n3c4: false
 ```
 
 
@@ -367,7 +368,7 @@ This service will return service response data.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
-- `ids` (optional) - A comma-separated list of Spotify show id's (e.g. `6kAsbP8pxwaU2kPibKTuHE,4rOoJ6Egrf8K2IrywzwOMk`).  A maximum of 50 id's may be specified.  If omitted, the currently playing show uri id value is used.
+- `ids` (optional) - A comma-separated list of Spotify show id's (e.g. `6kAsbP8pxwaU2kPibKTuHE,4rOoJ6Egrf8K2IrywzwOMk`).  A maximum of 40 id's may be specified.  If omitted, the currently playing show uri id value is used.
   
 #### Example YAML
 Check if specified shows are in current user favorites.
@@ -400,8 +401,8 @@ user_profile:
   type: user
   uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
 result:
-  6kAsbP8pxwaU2kPibKTuHE: true
-  4rOoJ6Egrf8K2IrywzwOMk: true
+  spotify:show:6kAsbP8pxwaU2kPibKTuHE: true
+  spotify:show:4rOoJ6Egrf8K2IrywzwOMk: true
 ```
 
 
@@ -413,7 +414,7 @@ This service will return service response data.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
-- `ids` (optional) - A comma-separated list of Spotify track id's (e.g. `1kWUud3vY5ij5r62zxpTRy,4eoYKv2kDwJS7gRGh5q6SK`).  A maximum of 50 id's may be specified.  If omitted, the currently playing track uri id value is used.
+- `ids` (optional) - A comma-separated list of Spotify track id's (e.g. `1kWUud3vY5ij5r62zxpTRy,4eoYKv2kDwJS7gRGh5q6SK`).  A maximum of 40 id's may be specified.  If omitted, the currently playing track uri id value is used.
   
 #### Example YAML
 Check if specified tracks are in current user favorites.
@@ -446,8 +447,55 @@ user_profile:
   type: user
   uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
 result:
-  1kWUud3vY5ij5r62zxpTRy: true
-  4eoYKv2kDwJS7gRGh5q6SK: false
+  spotify:track:1kWUud3vY5ij5r62zxpTRy: true
+  spotify:track:4eoYKv2kDwJS7gRGh5q6SK: false
+```
+
+
+# Check User Favorites
+Check if one or more items (or the currently playing item) exists in the current user's 'Your Library' favorites.
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `uris` (optional) - A comma-separated list of Spotify track uri's (e.g. `spotify:artist:6APm8EjxOHSYM5B4i3vT3q,spotify:album:6vc9OTcyd3hyzabCmsdnwE,spotify:track:1kWUud3vY5ij5r62zxpTRy`).  A maximum of 40 id's may be specified.  If omitted, the currently playing item uri value is used.
+  
+#### Example YAML
+Check if specified items are in current user favorites.
+```
+service: spotifyplus.check_user_favorites
+data:
+  entity_id: media_player.spotifyplus_john_s
+  uris: spotify:artist:6APm8EjxOHSYM5B4i3vT3q,spotify:album:6vc9OTcyd3hyzabCmsdnwE,spotify:track:1kWUud3vY5ij5r62zxpTRy
+```
+Check if nowplaying playing item is in current user favorites.
+```
+service: spotifyplus.check_user_favorites
+data:
+  entity_id: media_player.spotifyplus_john_s
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A dictionary of the ids, along with a boolean status for each that indicates 
+if the album is saved (True) in the users 'Your Library' or not (False).
+
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result:
+  spotify:artist:6APm8EjxOHSYM5B4i3vT3q: true
+  spotify:album:6vc9OTcyd3hyzabCmsdnwE: true
+  spotify:track:1kWUud3vY5ij5r62zxpTRy: true
 ```
 
 
@@ -459,7 +507,7 @@ This service will return service response data.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
-- `ids` - A comma-separated list of Spotify user ID's to check (e.g. `smedjan, smedjan123`).  A maximum of 50 ID's can be specified.
+- `ids` - A comma-separated list of Spotify user ID's to check (e.g. `smedjan, smedjan123`).  A maximum of 40 ID's can be specified.
   
 #### Example YAML
 Check if specified albums are in current user favorites.
@@ -486,8 +534,8 @@ user_profile:
   type: user
   uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
 result:
-  smedjan: true
-  7piUznRWxNyKpaPvmOSdiZ: true
+  spotify:user:smedjan: true
+  spotify:user:7piUznRWxNyKpaPvmOSdiZ: true
 ```
 
 
@@ -497,7 +545,7 @@ Add the current user as a follower of one or more artists.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
-- `ids` (optional) - A comma-separated list of Spotify artist id's (e.g. `2CIMQHirSU0MQqyYHq0eOx,1IQ2e1buppatiN1bxUVkrk`).  A maximum of 50 id's may be specified.  If omitted, the currently playing track artist uri id value is used.
+- `ids` (optional) - A comma-separated list of Spotify artist id's (e.g. `2CIMQHirSU0MQqyYHq0eOx,1IQ2e1buppatiN1bxUVkrk`).  A maximum of 40 id's may be specified.  If omitted, the currently playing track artist uri id value is used.
   
 #### Example YAML
 Follow the specified artists.
@@ -521,8 +569,8 @@ Add the current user as a follower of a playlist.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
-- `playlist_id` (optional) - The Spotify ID of the playlist (e.g. `37i9dQZF1E39vTG3GurFPW`).  If omitted, the currently playing playlist uri id value is used.
-- `public` (optional) - If true the playlist will be included in user's public playlists, if false it will remain private.  Default is `True`.
+- `playlist_id` (optional) - The Spotify ID of the playlist (e.g. `3cEYpjA9oz9GiPac4AsH4n`).  If omitted, the currently playing playlist uri id value is used.
+- `public` (optional) - DEPRECATED - no longer used, but left here to maintain compatibility.
   
 #### Example YAML
 Follow the specified playlist (public).
@@ -549,7 +597,7 @@ Add the current user as a follower of one or more users.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
-- `ids` - A comma-separated list of the Spotify user IDs (e.g. `smedjan,3758dfdsfjk435hjk6k79lm0n3c4`).  A maximum of 50 IDs can be sent in one request.
+- `ids` - A comma-separated list of the Spotify user IDs (e.g. `smedjan,3758dfdsfjk435hjk6k79lm0n3c4`).  A maximum of 40 ID's can be specified.
   
 #### Example YAML
 Follow the specified users.
@@ -644,6 +692,9 @@ result:
 # Get Album New Releases
 Get a list of new album releases featured in Spotify.
 
+> [!NOTE]
+> As of 2026/02/11, this service was deprecated by Spotify and is no longer supported by the Spotify Web API for unauthorized Spotify Developer Applications; however, this service IS still supported for authorized Spotify Developer Applications.  
+
 This service will return service response data.
 
 #### Parameters
@@ -721,6 +772,9 @@ result:
 
 # Get Artist Albums
 Get Spotify catalog information about an artist's albums.
+
+> [!NOTE]
+> As of 2026/02/11, this service was deprecated by Spotify and is no longer supported by the Spotify Web API for unauthorized Spotify Developer Applications; however, this service IS still supported for authorized Spotify Developer Applications.  
 
 This service will return service response data.
 
@@ -1097,6 +1151,9 @@ result:
 
 # Get Browse Categories
 Get a sorted list of ALL categories used to tag items in Spotify.
+
+> [!NOTE]
+> As of 2026/02/11, this service was deprecated by Spotify and is no longer supported by the Spotify Web API for unauthorized Spotify Developer Applications; however, this service IS still supported for authorized Spotify Developer Applications.  
 
 This service will return service response data.
 
@@ -2156,6 +2213,9 @@ result:
 
 # Get Playlists For User
 Get a list of the playlists owned or followed by a Spotify user.
+
+> [!NOTE]
+> As of 2026/02/11, this service was deprecated by Spotify and is no longer supported by the Spotify Web API for unauthorized Spotify Developer Applications; however, this service IS still supported for authorized Spotify Developer Applications.  
 
 This service will return service response data.
 
@@ -3762,7 +3822,7 @@ Remove one or more albums from the current user's 'Your Library'.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
-- `ids` (optional) - A comma-separated list of Spotify album id's (e.g. `6vc9OTcyd3hyzabCmsdnwE,382ObEPsp2rxGrnsizN5TX`).  A maximum of 50 id's may be specified.  If omitted, the currently playing track album uri id value is used.
+- `ids` (optional) - A comma-separated list of Spotify album id's (e.g. `6vc9OTcyd3hyzabCmsdnwE,382ObEPsp2rxGrnsizN5TX`).  A maximum of 40 id's may be specified.  If omitted, the currently playing track album uri id value is used.
   
 #### Example YAML
 Remove specified albums to current user favorites.
@@ -3786,7 +3846,7 @@ Remove one or more audiobooks from the current user's 'Your Library'.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
-- `ids` (optional) - A comma-separated list of Spotify audiobook id's (e.g. `3PFyizE2tGCSRLusl2Qizf,7iHfbu1YPACw6oZPAFJtqe`).  A maximum of 50 id's may be specified.  If omitted, the currently playing audiobook uri id value is used.
+- `ids` (optional) - A comma-separated list of Spotify audiobook id's (e.g. `3PFyizE2tGCSRLusl2Qizf,7iHfbu1YPACw6oZPAFJtqe`).  A maximum of 40 id's may be specified.  If omitted, the currently playing audiobook uri id value is used.
   
 #### Example YAML
 Remove specified audiobooks to current user favorites.
@@ -3810,7 +3870,7 @@ Remove one or more episodes from the current user's 'Your Library'.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
-- `ids` (optional) - A comma-separated list of Spotify episode id's (e.g. `3F97boSWlXi8OzuhWClZHQ,1hPX5WJY6ja6yopgVPBqm4`).  A maximum of 50 id's may be specified.  If omitted, the currently playing episode uri id value is used.
+- `ids` (optional) - A comma-separated list of Spotify episode id's (e.g. `3F97boSWlXi8OzuhWClZHQ,1hPX5WJY6ja6yopgVPBqm4`).  A maximum of 40 id's may be specified.  If omitted, the currently playing episode uri id value is used.
   
 #### Example YAML
 Remove specified episodes to current user favorites.
@@ -3834,7 +3894,7 @@ Remove one or more shows from the current user's 'Your Library'.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
-- `ids` (optional) - A comma-separated list of Spotify show id's (e.g. `6kAsbP8pxwaU2kPibKTuHE,4rOoJ6Egrf8K2IrywzwOMk`).  A maximum of 50 id's may be specified.  If omitted, the currently playing show uri id value is used.
+- `ids` (optional) - A comma-separated list of Spotify show id's (e.g. `6kAsbP8pxwaU2kPibKTuHE,4rOoJ6Egrf8K2IrywzwOMk`).  A maximum of 40 id's may be specified.  If omitted, the currently playing show uri id value is used.
   
 #### Example YAML
 Remove specified shows to current user favorites.
@@ -3858,7 +3918,7 @@ Remove one or more tracks from the current user's 'Your Library'.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
-- `ids` (optional) - A comma-separated list of Spotify track id's (e.g. `1kWUud3vY5ij5r62zxpTRy,4eoYKv2kDwJS7gRGh5q6SK`).  A maximum of 50 id's may be specified.  If omitted, the currently playing context uri id value is used.
+- `ids` (optional) - A comma-separated list of Spotify track id's (e.g. `1kWUud3vY5ij5r62zxpTRy,4eoYKv2kDwJS7gRGh5q6SK`).  A maximum of 40 id's may be specified.  If omitted, the currently playing context uri id value is used.
   
 #### Example YAML
 Remove specified tracks from current user favorites.
@@ -3924,7 +3984,7 @@ Save one or more albums to the current user's 'Your Library'.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
-- `ids` (optional) - A comma-separated list of Spotify album id's (e.g. `6vc9OTcyd3hyzabCmsdnwE,382ObEPsp2rxGrnsizN5TX`).  A maximum of 50 id's may be specified.  If omitted, the currently playing track album uri id value is used.
+- `ids` (optional) - A comma-separated list of Spotify album id's (e.g. `6vc9OTcyd3hyzabCmsdnwE,382ObEPsp2rxGrnsizN5TX`).  A maximum of 40 id's may be specified.  If omitted, the currently playing track album uri id value is used.
   
 #### Example YAML
 Save specified albums to current user favorites.
@@ -3948,7 +4008,7 @@ Save one or more audiobooks to the current user's 'Your Library'.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
-- `ids` (optional) - A comma-separated list of Spotify audiobook id's (e.g. `3PFyizE2tGCSRLusl2Qizf,7iHfbu1YPACw6oZPAFJtqe`).  A maximum of 50 id's may be specified.  If omitted, the currently playing audiobook uri id value is used.
+- `ids` (optional) - A comma-separated list of Spotify audiobook id's (e.g. `3PFyizE2tGCSRLusl2Qizf,7iHfbu1YPACw6oZPAFJtqe`).  A maximum of 40 id's may be specified.  If omitted, the currently playing audiobook uri id value is used.
   
 #### Example YAML
 Save specified audiobooks to current user favorites.
@@ -3972,7 +4032,7 @@ Save one or more episodes to the current user's 'Your Library'.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
-- `ids` (optional) - A comma-separated list of Spotify episode id's (e.g. `3F97boSWlXi8OzuhWClZHQ,1hPX5WJY6ja6yopgVPBqm4`).  A maximum of 50 id's may be specified.  If omitted, the currently playing episode uri id value is used.
+- `ids` (optional) - A comma-separated list of Spotify episode id's (e.g. `3F97boSWlXi8OzuhWClZHQ,1hPX5WJY6ja6yopgVPBqm4`).  A maximum of 40 id's may be specified.  If omitted, the currently playing episode uri id value is used.
   
 #### Example YAML
 Save specified episodes to current user favorites.
@@ -3996,7 +4056,7 @@ Save one or more shows to the current user's 'Your Library'.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
-- `ids` (optional) - A comma-separated list of Spotify show id's (e.g. `6kAsbP8pxwaU2kPibKTuHE,4rOoJ6Egrf8K2IrywzwOMk`).  A maximum of 50 id's may be specified.  If omitted, the currently playing show uri id value is used.
+- `ids` (optional) - A comma-separated list of Spotify show id's (e.g. `6kAsbP8pxwaU2kPibKTuHE,4rOoJ6Egrf8K2IrywzwOMk`).  A maximum of 40 id's may be specified.  If omitted, the currently playing show uri id value is used.
   
 #### Example YAML
 Save specified shows to current user favorites.
@@ -4020,7 +4080,7 @@ Save one or more tracks to the current user's 'Your Library'.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
-- `ids` (optional) - A comma-separated list of Spotify track id's (e.g. `1kWUud3vY5ij5r62zxpTRy,4eoYKv2kDwJS7gRGh5q6SK`).  A maximum of 50 id's may be specified.  If omitted, the currently playing context uri id value is used.
+- `ids` (optional) - A comma-separated list of Spotify track id's (e.g. `1kWUud3vY5ij5r62zxpTRy,4eoYKv2kDwJS7gRGh5q6SK`).  A maximum of 40 id's may be specified.  If omitted, the currently playing context uri id value is used.
   
 #### Example YAML
 Save specified tracks to current user favorites.
@@ -4112,7 +4172,7 @@ This service will return service response data.
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
 - `criteria` - The criteria to search for (e.g. "Daily Mix"). Example: "Daily Mix"
-- `limit` (optional) - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
+- `limit` (optional) - The maximum number of items to return in a page of items.  Default is 5, Range is 1 to 10.
 - `offset` (optional) - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
 - `market` (optional) - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
 - `include_external` (optional) - If 'audio' is specified it signals that the client can play externally hosted audio content, and marks the content as playable in the response. By default externally hosted audio content is marked as unplayable in the response.  Allowed values are 'audio'.  Example: "audio"
@@ -4155,7 +4215,7 @@ This service will return service response data.
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
 - `criteria` - The criteria to search for (e.g. "Daily Mix"). Example: "Daily Mix"
-- `limit` (optional) - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
+- `limit` (optional) - The maximum number of items to return in a page of items.  Default is 5, Range is 1 to 10.
 - `offset` (optional) - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
 - `market` (optional) - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
 - `include_external` (optional) - If 'audio' is specified it signals that the client can play externally hosted audio content, and marks the content as playable in the response. By default externally hosted audio content is marked as unplayable in the response.  Allowed values are 'audio'.  Example: "audio"
@@ -4198,7 +4258,7 @@ This service will return service response data.
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
 - `criteria` - The criteria to search for (e.g. "Daily Mix"). Example: "Daily Mix"
-- `limit` (optional) - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
+- `limit` (optional) - The maximum number of items to return in a page of items.  Default is 5, Range is 1 to 10.
 - `offset` (optional) - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
 - `market` (optional) - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
 - `include_external` (optional) - If 'audio' is specified it signals that the client can play externally hosted audio content, and marks the content as playable in the response. By default externally hosted audio content is marked as unplayable in the response.  Allowed values are 'audio'.  Example: "audio"
@@ -4241,7 +4301,7 @@ This service will return service response data.
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
 - `criteria` - The criteria to search for (e.g. "Daily Mix"). Example: "Daily Mix"
-- `limit` (optional) - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
+- `limit` (optional) - The maximum number of items to return in a page of items.  Default is 5, Range is 1 to 10.
 - `offset` (optional) - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
 - `market` (optional) - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
 - `include_external` (optional) - If 'audio' is specified it signals that the client can play externally hosted audio content, and marks the content as playable in the response. By default externally hosted audio content is marked as unplayable in the response.  Allowed values are 'audio'.  Example: "audio"
@@ -4284,7 +4344,7 @@ This service will return service response data.
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
 - `criteria` - The criteria to search for (e.g. "Daily Mix"). Example: "Daily Mix"
-- `limit` (optional) - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
+- `limit` (optional) - The maximum number of items to return in a page of items.  Default is 5, Range is 1 to 10.
 - `offset` (optional) - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
 - `market` (optional) - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
 - `include_external` (optional) - If 'audio' is specified it signals that the client can play externally hosted audio content, and marks the content as playable in the response. By default externally hosted audio content is marked as unplayable in the response.  Allowed values are 'audio'.  Example: "audio"
@@ -4326,7 +4386,7 @@ This service will return service response data.
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
 - `criteria` - The criteria to search for (e.g. "Daily Mix"). Example: "Daily Mix"
-- `limit` (optional) - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
+- `limit` (optional) - The maximum number of items to return in a page of items.  Default is 5, Range is 1 to 10.
 - `offset` (optional) - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
 - `market` (optional) - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
 - `include_external` (optional) - If 'audio' is specified it signals that the client can play externally hosted audio content, and marks the content as playable in the response. By default externally hosted audio content is marked as unplayable in the response.  Allowed values are 'audio'.  Example: "audio"
@@ -4369,7 +4429,7 @@ This service will return service response data.
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
 - `criteria` - The criteria to search for (e.g. "Daily Mix"). Example: "Daily Mix"
-- `limit` (optional) - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
+- `limit` (optional) - The maximum number of items to return in a page of items.  Default is 5, Range is 1 to 10.
 - `offset` (optional) - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
 - `market` (optional) - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
 - `include_external` (optional) - If 'audio' is specified it signals that the client can play externally hosted audio content, and marks the content as playable in the response. By default externally hosted audio content is marked as unplayable in the response.  Allowed values are 'audio'.  Example: "audio"
@@ -4426,7 +4486,7 @@ Remove the current user as a follower of one or more artists.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
-- `ids` (optional) - A comma-separated list of Spotify artist id's (e.g. `2CIMQHirSU0MQqyYHq0eOx,1IQ2e1buppatiN1bxUVkrk`).  A maximum of 50 id's may be specified.  If omitted, the currently playing track artist uri id value is used.
+- `ids` (optional) - A comma-separated list of Spotify artist id's (e.g. `2CIMQHirSU0MQqyYHq0eOx,1IQ2e1buppatiN1bxUVkrk`).  A maximum of 40 id's may be specified.  If omitted, the currently playing track artist uri id value is used.
   
 #### Example YAML
 Unfollow the specified artists.
@@ -4450,6 +4510,8 @@ Remove the current user as a follower of a playlist.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
+- `playlist_id` (optional) - A comma-separated list of Spotify playlist id's (e.g. `37i9dQZF1E39vTG3GurFPW`).  A maximum of 40 id's may be specified.  If omitted, the currently playing playlist uri id value is used.
+
 - `playlist_id` (optional) - The Spotify ID of the playlist (e.g. `37i9dQZF1E39vTG3GurFPW`).  If omitted, the currently playing playlist uri id value is used.  
   
 #### Example YAML
@@ -4468,7 +4530,7 @@ Remove the current user as a follower of one or more users.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
-- `ids` - A comma-separated list of Spotify user IDs (e.g. `smedjan,3758dfdsfjk435hjk6k79lm0n3c4`).  A maximum of 50 IDs can be sent in one request.
+- `ids` - A comma-separated list of Spotify user IDs (e.g. `smedjan,3758dfdsfjk435hjk6k79lm0n3c4`).  A maximum of 40 ID's can be specified.
   
 #### Example YAML
 Unfollow the specified users.
