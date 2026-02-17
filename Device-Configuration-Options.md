@@ -125,7 +125,7 @@ In order for our integration to access Spotify user resources, you must define a
 > [!WARNING]
 > You can use the same Spotify Developer Application client id and secret for the SpotifyPlus integration that you use for the HA Spotify integration.  You just have to create a new HA OAuth Application Credential for SpotifyPlus.  The HA Spotify integration and the SpotifyPlus integration require separate authorization tokens to access the Spotify Web API.  This allows you to use both Spotify and SpotifyPlus integrations at the same time for comparison if you like.
 
-__If using multiple Spotify user / family accounts__   
+__If using multiple Spotify user (or family) accounts__   
 You will need to create a separate Spotify Developer Application for each Spotify user account that you wish to access from HA, as each account needs its own client id / secret values.  This allows you to access the Spotify Web API for each account separately.  This allows you to play content on each account at the same time (different devices of course), and also allows you to keep track of user favorites separately for each account (not shared).
 
 You may proceed to [Step 3 - Home Assistant Application Credential(s)](#step-3---home-assistant-application-credentials) if you have already created a Spotify Developer Application(s), and have your client id / secret values. 
