@@ -28,6 +28,7 @@ The following custom services are provided by this integration.
 * [Get Category Playlists](#get-category-playlists)
 * [Get Chapter](#get-chapter)
 * [Get Cover Image File](#get-cover-image-file)
+* [Get Device Playback State](#get-device-playback-state)
 * [Get Episode](#get-episode)
 * [Get Episode Favorites](#get-episode-favorites)
 * [Get Featured Playlists](#get-featured-playlists)
@@ -1298,6 +1299,45 @@ data:
   entity_id: media_player.spotifyplus_john_s
   image_url: "https://i.scdn.co/image/ab67616d0000b27316c019c87a927829804caf0b"
   output_path: /config/www/images/my_playlist_cover_image.jpg
+```
+
+
+# Get Device Playback State
+Get information about the current playback state, including track or episode, and progress. If the Spotify Web API reports nothing as playing, then the device-specific playback state is returned (if one exists). 
+
+This service is similar to the [Get Player Playback State](#get-player-playback-state) service, but also handles restricted devices (e.g. Sonos).
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
+- `device_id` (optional) - The id or name of the Spotify Connect Player device this command is targeting.  This could be an id (e.g. `86fa626a64b7e4a3be078c77f7e5b9241e91ed8e`), name (e.g. `Sonos 01`), a default device indicator (e.g. "*"), or not specified to utilize the active player device.
+
+#### Example YAML
+```
+service: spotifyplus.get_device_playback_state
+data:
+  entity_id: media_player.spotifyplus_john_s
+  device_id: Sonos 01
+```
+
+#### Example Response
+A dictionary that contains the following keys:
+- `user_profile`: A (partial) user profile that retrieved the result.
+- `result`: A `PlayerPlayState` object that contains the player playback state details.
+```
+user_profile:
+  country: US
+  display_name: John Smith
+  email: jsmith@maildomain.com
+  id: 3758dfdsfjk435hjk6k79lm0n3c4
+  product: premium
+  type: user
+  uri: spotify:user:3758dfdsfjk435hjk6k79lm0n3c4
+result:
+  ... <data truncated for brevity - same results as Spotify Web API returns>
+  device_music_source: SPOTIFY_CONNECT
 ```
 
 
