@@ -1,5 +1,7 @@
 Welcome to the SpotifyPlus Integration custom component for Home Assistant wiki.
 
+The SpotifyPlus Integration can do everything that the HA Spotify integration can do, supports Spotify Connect enabled devices (Bose, Sonos, Google Chromecast, Amazon Alexa, Denon, JBL, WiiM, and more), and provides 95+ [custom services](./Services-Provided) that can be used in HA automations and scripts.  It also has 10 [voice assistant intents](./Voice-Assist-Support) that allow you to control the player, play content, manage favorites, etc - all with your voice.
+
 Here are a few helpful links to get you started:
 * [Installation Instructions](./Installation-Instructions)
 * [Device Configuration Options](./Device-Configuration-Options)
@@ -15,8 +17,7 @@ Here are a few helpful links to get you started:
 * [Advanced Logging using SmartInspect](./SmartInspect-Logging-Configuration)
 * [Donate to the Project](#donate-to-the-project)
 
-Also, check out the SpotifyPlus Card for an enhanced Spotify UI experience to your HA dashboards:
-* [SpotifyPlus Card](https://github.com/thlucas1/spotifyplus_card/wiki)
+There is also a [SpotifyPlus Card UI](https://github.com/thlucas1/spotifyplus_card/wiki/Card-Features) that allows you to control the player, manage your Spotify favorites, as well as search the Spotify catalog.  You have to install the SpotifyPlus integration first though, and get it configured before you can use the SpotifyPlus Card.
 
 Thanks for checking out the wiki - make it a great day!
 
