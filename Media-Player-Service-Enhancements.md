@@ -300,8 +300,15 @@ All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
 - `search_query` - Criteria used to search the Spotify catalog.
 - `media_content_type` (optional) - not used.
-- `media_content_id` (optional)- not used.
-- `media_filter_classes` - A dictionary of HA media classes to search for.  note that Spotify only contains seven major media types that are searchable.  The following HA `MediaClass` types are recognized by the integration (all others are ignored):
+- `media_content_id` (optional) - a comma-delimited string of HA media types to search for; if `media_filter_classes` is specified, then this parameter is ignored.  Note that Spotify only contains seven major media types that are searchable.  The following HA `MediaType` types are recognized by the integration (all others are ignored):
+  - album - Spotify Album content.
+  - artist - Spotify Artist content.
+  - app - Spotify Audiobook content.
+  - episode - Spotify Episode content.
+  - playlist - Spotify Playlist content.
+  - podcast - Spotify Show content.
+  - track - Spotify Track content.
+- `media_filter_classes` (optional) - A dictionary of HA media classes to search for.  Note that Spotify only contains seven major media types that are searchable.  The following HA `MediaClass` types are recognized by the integration (all others are ignored):
   - album - Spotify Album content.
   - artist - Spotify Artist content.
   - directory - Spotify Audiobook content.
@@ -327,6 +334,16 @@ data:
     - playlist
     - podcast
     - track
+```
+
+#### Search All Media Types (By Content Type)
+Search the Spotify catalog for all Albums, Artists, Audiobooks, Episodes, Playlists, Shows, and Tracks that contain the word "Love" in the title.
+```
+action: media_player.search_media
+data:
+  entity_id: media_player.spotifyplus_john_s
+  search_query: Love
+  media_content_type: album, artist, app, episode, playlist, podcast, track
 ```
 
 #### Search Tracks by Artist
