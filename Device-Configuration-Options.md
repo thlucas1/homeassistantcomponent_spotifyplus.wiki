@@ -530,6 +530,7 @@ Use the following steps to manually remove the integration.
 2) Verify there are no SpotifyPlus entries in the HA Application Credentials configuration file.  This file contains OAuth2 Application Credentials that have been defined via the UI.  If there are any entries in this file for `"domain": "spotifyplus"` then remove them.  
    
     Location: `<config>/.storage/application_credentials`  
+    Note that the `.storage` directory could be hidden from view.
 
     In this example, I have 2 application credentials stored; one for the HA Spotify integration (e.g. `"domain": "spotify"`) and one for the SpotifyPlus integration (e.g. `"domain": "spotifyplus"`).  
 
@@ -1142,7 +1143,7 @@ Prior to downloading the python script, ensure you have followed the instruction
 
    If you have other Spotify accounts to add, then repeat steps 2-7 for each Spotify Login ID that will be used with SpotifyPlus.  The Token Cache file will contain the access tokens for ALL Spotify accounts that are to be used with SpotifyPlus once you have completed the steps for each account.
 
-9) Once the access token(s) have been created, copy the Token Cache File (e.g. `spotifyplus_tokens.json`) from the script current directory to your Home Assistant server configuration directory that contains persistent storage data.  
+9) Once the access token(s) have been created, copy the Token Cache File (e.g. `spotifyplus_tokens.json`) from the script current directory to your Home Assistant server configuration directory that contains persistent storage data (e.g. `.storage`).  Note that the storage directory could be hidden from view.
 
     Use the [How to find the HA configuration directory](https://www.home-assistant.io/docs/configuration#to-find-the-configuration-directory) instructions for how to locate the Home Assistant configuration directory, then the `.storage` directory will be located beneath it.  Here are a few examples of where that may be located on your installation of HA:
     - Home Assistant Operating System (config directory of the installation)  
@@ -1241,7 +1242,7 @@ If you only have 1 Spotify account that will be using the integration, then you 
 If you have more than 1 Spotify account that will be using the integration, then you will want to utilize the [multiple user credential format](#multiple-user-credential-format) for the spotifywebapiPython librespot credentials file.
 
 #### Credentials File Location
-The SpotifyPlus librespot Credentials File is located in the Home Assistant configuration directory's persistent storage data sub-directory (e.g. `<configuration directory>\.storage`).  
+The SpotifyPlus librespot Credentials File is located in the Home Assistant configuration directory's persistent storage data sub-directory (e.g. `<configuration directory>\.storage`).  Note that the storage directory could be hidden from view.
 
 Use the [How to find the HA configuration directory](https://www.home-assistant.io/docs/configuration#to-find-the-configuration-directory) instructions for how to locate the Home Assistant configuration directory, then the `.storage` directory will be located beneath it.  Here are a few examples of where that may be located on your installation of HA:
 - Home Assistant Operating System (config directory of the installation)  
