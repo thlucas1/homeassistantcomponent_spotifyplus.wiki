@@ -3094,14 +3094,14 @@ For Sonos devices that have shuffle enabled, the first item of the first context
 
 A `Player command failed: Restriction violated` error will occur if the `offset_position` value exceeds the number of items in the context.  For example, if there are 500 entries in the playlist context and you specify 501 for the `offset_position` value.  
 
-A `Can't have offset for context type: ARTIST` error will occur if the `offsetPosition` or `offsetUri` argument is specified for an artist context.  
+Note that a `Can't have offset for context type: ARTIST` error will occur if the `offsetPosition` or `offsetUri` argument is specified for an artist context when calling the Spotify Web API.  To combat this, the `offsetPosition` and `offsetUri` arguments are ignored if an artist `context_uri` is specified.
 
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
 - `context_uri` - Spotify URI (or URL) of the context to play.  Valid contexts are albums, artists & playlists.  Example: "spotify:album:6vc9OTcyd3hyzabCmsdnwE", "https://open.spotify.com/playlist/4ufyQwaLq1MR49KvGRCNAo".
-- `offset_uri` - Indicates from what Uri in the context playback should start.  Only available when contextUri corresponds to an artist, album or playlist.  The offsetPosition parameter will be used if this value is null.  This value is ignored if the `shuffle` argument is True.  Example: "spotify:track:1301WleyT98MSxVHPZCA6M"  
-- `offset_position` - Indicates from what position in the context playback should start.  The value is zero-based, and can't be negative.  Only available when contextUri corresponds to an album or playlist.  This value is ignored if the `shuffle` argument is True.  Max allowed value is 11000, which is the maximum number of items allowed in a Spotify playlist.  Example: 3
+- `offset_uri` - Indicates from what Uri in the context playback should start.  Only available when contextUri corresponds to an artist, album or playlist.  The offsetPosition parameter will be used if this value is null.  This value is ignored if the `shuffle` argument is True.  This value is ignored if an artist `context_uri` is specified.  Example: "spotify:track:1301WleyT98MSxVHPZCA6M"  
+- `offset_position` - Indicates from what position in the context playback should start.  The value is zero-based, and can't be negative.  Only available when contextUri corresponds to an album or playlist.  This value is ignored if the `shuffle` argument is True.  This value is ignored if an artist `context_uri` is specified.  Max allowed value is 11000, which is the maximum number of items allowed in a Spotify playlist.  Example: 3
 - `position_ms` - The position (in milliseconds) to seek to; must be a positive number.  Passing in a position that is greater than the length of the track will cause the player to start playing the next track.  Example: 0
 - `device_id` - The name (e.g. `Office Speaker`) or id (e.g. `f87342b3ad455375317d5af8aabde64a28bd49d0`) of the Spotify Connect Player device this command is targeting.  If not supplied, the user's currently active device is the target.  If no device is active (or an "*" is specified), then the SpotifyPlus default device is activated.
 - `delay` (optional) - Time delay (in seconds) to wait AFTER issuing the command to the player.  This delay will give the spotify web api time to process the change before another command is issued.  Default is 0.50; value range is 0 - 10.  
