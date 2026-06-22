@@ -338,4 +338,4 @@ If all else fails ...
 ## Why do I have to reauthenticate to Spotify every six months?
 In June of 2026, Spotify introduced a change to their underlying Spotify Web-Services API that requires authentication refresh tokens to automatically expire after 6 months of use.  More information can be found on the Spotify Developer Forum [Refresh Token Expiration](https://developer.spotify.com/blog/2026-06-18-refresh-token-expiration) page.
 
-When this happens, Home Assistant will display a "Reauthenticate" notice in the `Devices and Services` dialog that will allow you to re-authorize the HA Application Credentials with your Spotify account.
+When this happens, Home Assistant will display a "Reauthenticate" notice in the `Devices and Services` dialog that will allow you to re-authorize the HA Application Credentials with your Spotify account.  Please refer to the [Integration Install](./Device-Configuration-Options#integration-install) wiki documentation for more information.
