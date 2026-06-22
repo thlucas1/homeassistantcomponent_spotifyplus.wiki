@@ -10,6 +10,7 @@ Use the following index to quickly find what you are looking for.
 * [OAuth Redirect Errors - INVALID_CLIENT: Invalid client](#oauth-redirect-errors---invalid_client-invalid-client)
 * [No application_credentials platform for spotifyplus](#no-application_credentials-platform-for-spotifyplus)
 * [How do I display special characters in Spotify Connect Device Names?](#how-do-i-display-special-characters-in-spotify-connect-device-names)
+* [Why do I have to reauthenticate to Spotify every six months?](#why-do-i-have-to-reauthenticate-to-spotify-every-six-months)
 
 
 ## How do I access dictionary items from a Service Response
@@ -332,3 +333,9 @@ If all else fails ...
     - Restart Home Assistant.  After HA is restarted, force a browser refresh to clear any system cache entries.  You might also clear the browser cache as well, to be on the safe side.
     - Re-install SpotifyPlus via HACS using [SpotifyPlus Installation Instructions](https://github.com/thlucas1/homeassistantcomponent_spotifyplus/wiki/Installation-Instructions) wiki document. 
     - Re-add / configure SpotifyPlus integration using [Home Assistant Application Credentials - Step 3](https://github.com/thlucas1/homeassistantcomponent_spotifyplus/wiki/Device-Configuration-Options#step-3---home-assistant-application-credentials) in the [Device Configuration Options](https://github.com/thlucas1/homeassistantcomponent_spotifyplus/wiki/Device-Configuration-Options) wiki document.
+
+
+## Why do I have to reauthenticate to Spotify every six months?
+In June of 2026, Spotify introduced a change to their underlying Spotify Web-Services API that requires authentication refresh tokens to automatically expire after 6 months of use.  More information can be found on the Spotify Developer Forum [Refresh Token Expiration](https://developer.spotify.com/blog/2026-06-18-refresh-token-expiration) page.
+
+When this happens, Home Assistant will display a "Reauthenticate" notice in the `Devices and Services` dialog that will allow you to re-authorize the HA Application Credentials with your Spotify account.
