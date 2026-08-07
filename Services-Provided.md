@@ -661,7 +661,9 @@ All parameters are required unless otherwise noted.
 - `market` (optional) - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
 - `limit_total` (optional) - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
 - `sort_result` (optional) - True to sort the items by name; otherwise, False to leave the items in the same order they were returned in by the Spotify Web API.  Default is True.
+- `filter_criteria` (optional) - Filter returned entries by an album name or uri value.  Value can be the full name of the album (e.g. "Carried Me"), or a partial name (e.g. "Carried").
 
+Filter criteria is applied after data (up to the limit) has been retrieved.  This is important, in that if you set the limit too low it will not find any matching entries because it could not retrieve them all.  If filtering, ensure that you set higher a limit value so that ALL data is considered by the filter.
 
 #### Example YAML
 ```
@@ -706,6 +708,9 @@ All parameters are required unless otherwise noted.
 - `country` (optional) - An ISO 3166-1 alpha-2 country code. If a country code is specified, only content that is available in that market will be returned.  The country associated with the user account will take priority over this parameter.  example: `US`
 - `limit_total` (optional) - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
 - `sort_result` (optional) - True to sort the items by name; otherwise, False to leave the items in the same order they were returned in by the Spotify Web API.  Default is True.
+- `filter_criteria` (optional) - Filter returned entries by an album name or uri value.  Value can be the full name of the album (e.g. "Carried Me"), or a partial name (e.g. "Carried").
+
+Filter criteria is applied after data (up to the limit) has been retrieved.  This is important, in that if you set the limit too low it will not find any matching entries because it could not retrieve them all.  If filtering, ensure that you set higher a limit value so that ALL data is considered by the filter.
 
 #### Example YAML
 ```
@@ -1002,6 +1007,9 @@ All parameters are required unless otherwise noted.
 - `limit` (optional) - The maximum number of items to return in a page of items.  Default is 20, Range is 1 to 50.
 - `limit_total` (optional) - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
 - `sort_result` (optional) - True to sort the items by name; otherwise, False to leave the items in the same order they were returned in by the Spotify Web API.  Default is True.
+- `filter_criteria` (optional) - Filter returned entries by an artist name or uri value.  Value can be the full name of the artist (e.g. "Jeremy Camp"), or a partial name (e.g. "Camp").
+
+Filter criteria is applied after data (up to the limit) has been retrieved.  This is important, in that if you set the limit too low it will not find any matching entries because it could not retrieve them all.  If filtering, ensure that you set higher a limit value so that ALL data is considered by the filter.
 
 #### Example YAML
 ```
@@ -1123,6 +1131,9 @@ All parameters are required unless otherwise noted.
 - `offset` (optional) - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
 - `limit_total` (optional) - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
 - `sort_result` (optional) - True to sort the items by name; otherwise, False to leave the items in the same order they were returned in by the Spotify Web API.  Default is True.
+- `filter_criteria` (optional) - Filter returned entries by an audiobook name or uri value.  Value can be the full name of the artist (e.g. "My AudioBook Name"), or a partial name (e.g. "My").
+
+Filter criteria is applied after data (up to the limit) has been retrieved.  This is important, in that if you set the limit too low it will not find any matching entries because it could not retrieve them all.  If filtering, ensure that you set higher a limit value so that ALL data is considered by the filter.
 
 #### Example YAML
 ```
@@ -1390,6 +1401,9 @@ All parameters are required unless otherwise noted.
 - `offset` (optional) - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
 - `limit_total` (optional) - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
 - `sort_result` (optional) - True to sort the items by name; otherwise, False to leave the items in the same order they were returned in by the Spotify Web API.  Default is True.
+- `filter_criteria` (optional) - Filter returned entries by an episode name or uri value.  Value can be the full name of the episode (e.g. "My Episode Name"), or a partial name (e.g. "My").
+
+Filter criteria is applied after data (up to the limit) has been retrieved.  This is important, in that if you set the limit too low it will not find any matching entries because it could not retrieve them all.  If filtering, ensure that you set higher a limit value so that ALL data is considered by the filter.
 
 #### Example YAML
 ```
@@ -2040,6 +2054,9 @@ All parameters are required unless otherwise noted.
 - `after` - Returns all items after (but not including) this cursor position, which is a Unix timestamp in milliseconds.  If `after` is specified, `before` must not be specified.  Use with limit to get the next set of items.  Default is `0` (the first item).  Example: 1706218456821
 - `before` - Returns all items before (but not including) this cursor position, which is a Unix timestamp in milliseconds.  If `before` is specified, `after` must not be specified.  Use with limit to get the next set of items.  Default is `0` (the first item).  Example: 1706218467821
 - `limit_total` - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and after / before parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
+- `filter_criteria` (optional) - Filter returned entries by a track name or uri value.  Value can be the full name of the track (e.g. "Beautiful One"), or a partial name (e.g. "Beautiful").
+
+Filter criteria is applied after data (up to the limit) has been retrieved.  This is important, in that if you set the limit too low it will not find any matching entries because it could not retrieve them all.  If filtering, ensure that you set higher a limit value so that ALL data is considered by the filter.
 
 #### Example YAML
 ```
@@ -2169,6 +2186,9 @@ All parameters are required unless otherwise noted.
 - `offset` (optional) - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
 - `limit_total` (optional) - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
 - `sort_result` (optional) - True to sort the items by name; otherwise, False to leave the items in the same order they were returned in by the Spotify Web API.  Default is True.
+- `filter_criteria` (optional) - Filter returned entries by a playlist name or uri value.  Value can be the full name of the playlist (e.g. "My Playlist Name"), or a partial name (e.g. "My").
+
+Filter criteria is applied after data (up to the limit) has been retrieved.  This is important, in that if you set the limit too low it will not find any matching entries because it could not retrieve them all.  If filtering, ensure that you set higher a limit value so that ALL data is considered by the filter.
 
 #### Example YAML
 ```
@@ -2385,6 +2405,9 @@ All parameters are required unless otherwise noted.
 - `offset` (optional) - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
 - `limit_total` (optional) - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
 - `sort_result` (optional) - True to sort the items by name; otherwise, False to leave the items in the same order they were returned in by the Spotify Web API.  Default is True.
+- `filter_criteria` (optional) - Filter returned entries by a show name or uri value.  Value can be the full name of the show (e.g. "My Podcast Name"), or a partial name (e.g. "Podcast").
+
+Filter criteria is applied after data (up to the limit) has been retrieved.  This is important, in that if you set the limit too low it will not find any matching entries because it could not retrieve them all.  If filtering, ensure that you set higher a limit value so that ALL data is considered by the filter.
 
 #### Example YAML
 ```
@@ -2754,6 +2777,9 @@ All parameters are required unless otherwise noted.
 - `sort_result` (optional) - True to sort the items by name; otherwise, False to leave the items in the same order they were returned in by the Spotify Web API.  Default is True.
 - `filter_artist` (optional) - Filter returned entries by an artist name or uri value.  Value can be the full name of the artist (e.g. "Jeremy Camp"), or a partial name (e.g. "Camp"), or a Spotify uri value (e.g. "spotify:artist:5wpEBloInversG3zp3CVAk").
 - `filter_album` (optional) - Filter returned entries by an album name or uri value.  Value can be the full name of the album (e.g. "Carried Me"), or a partial name (e.g. "Carried"), or a Spotify uri value (e.g. "spotify:album:5fUe1JDzKfuCClrQnOWr5H").
+- `filter_criteria` (optional) - Filter returned entries by a track name or uri value.  Value can be the full name of the track (e.g. "Beautiful One"), or a partial name (e.g. "Beautiful").
+
+Filter criteria is applied after data (up to the limit) has been retrieved.  This is important, in that if you set the limit too low it will not find any matching entries because it could not retrieve them all.  If filtering, ensure that you set higher a limit value so that ALL data is considered by the filter.
 
 #### Example YAML
 ```
@@ -2955,6 +2981,9 @@ All parameters are required unless otherwise noted.
 - `offset` (optional) - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
 - `limit_total` (optional) - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
 - `sort_result` (optional) - True to sort the items by name; otherwise, False to leave the items in the same order they were returned in by the Spotify Web API.  Default is True.
+- `filter_criteria` (optional) - Filter returned entries by an artist name or uri value.  Value can be the full name of the artist (e.g. "Jeremy Camp"), or a partial name (e.g. "Camp").
+
+Filter criteria is applied after data (up to the limit) has been retrieved.  This is important, in that if you set the limit too low it will not find any matching entries because it could not retrieve them all.  If filtering, ensure that you set higher a limit value so that ALL data is considered by the filter.
 
 #### Example YAML
 ```
@@ -2996,6 +3025,11 @@ All parameters are required unless otherwise noted.
 - `offset` (optional) - The page index offset of the first item to return.  Use with limit to get the next set of items.  Default is 0 (the first item).  
 - `limit_total` (optional) - The maximum number of items to return for the request.  If specified, this parameter overrides the limit and offset parameter values and paging is automatically used to retrieve all available items up to the specified limit total.
 - `sort_result` (optional) - True to sort the items by name; otherwise, False to leave the items in the same order they were returned in by the Spotify Web API.  Default is True.
+- `filter_artist` (optional) - Filter returned entries by an artist name or uri value.  Value can be the full name of the artist (e.g. "Jeremy Camp"), or a partial name (e.g. "Camp").
+- `filter_album` (optional) - Filter returned entries by an album name or uri value.  Value can be the full name of the album (e.g. "Carried Me"), or a partial name (e.g. "Carried").
+- `filter_criteria` (optional) - Filter returned entries by a track name or uri value.  Value can be a full name (e.g. "My Track Name"), or a partial name (e.g. "My").
+
+Filter criteria is applied after data (up to the limit) has been retrieved.  This is important, in that if you set the limit too low it will not find any matching entries because it could not retrieve them all.  If filtering, ensure that you set higher a limit value so that ALL data is considered by the filter.
 
 #### Example YAML
 ```
