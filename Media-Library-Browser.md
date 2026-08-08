@@ -1,5 +1,7 @@
 Media Library Browsing support was enabled with the 1.0.1 release version of the integration.  It includes various types of Spotify media content, as well as recently played items.
 
+Media Library Search support (added with the HA 2026.08.0 release) was enabled with the 1.0.213 release version of the integration.  The functionality is pretty limited due to the generic nature of the HA Media Browser UI (no support for paging, limited # of search results, etc), but it does give you the ability to search the Spotify catalog directly for different types of media.  The different favorites / recently played / new releases / etc are also searchable, so you can filter those lists down if you're looking for something specific in your favorites.  I would still suggest the [SpotifyPlus Card Dashboard](https://github.com/thlucas1/spotifyplus_card/wiki) for a more premium experience.
+
 The following library index node content is supported:
 
 - [Playlists](#playlists)
