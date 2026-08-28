@@ -1048,6 +1048,7 @@ To be clear, this is an inconvenient work-around for this issue; but after much 
 The following behavior will occur if the authentication configuration is not completed:  
 - For Sonos devices, the Sonos Local Queue will be used for playing content; the content playing on the local queue will not be reflected in the Spotify Web API since it's considered a restricted device.
 - SpotifyPlus will not be able to activate Google Chromecast devices.
+- SpotifyPlus will not be able to activate Spotify Connect devices that were previously activated with a Spotify username and password credentials.
 
 #### Requirements
 - [SpotifyPlus integration (>= 1.0.65) is installed](Device-Configuration-Options#pre-installation-requirements) and properly configured.  
