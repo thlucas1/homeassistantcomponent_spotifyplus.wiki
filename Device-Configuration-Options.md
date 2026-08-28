@@ -1052,7 +1052,7 @@ The following behavior will occur if the authentication configuration is not com
 
 #### Requirements
 - [SpotifyPlus integration (>= 1.0.65) is installed](Device-Configuration-Options#pre-installation-requirements) and properly configured.  
-- the device in question natively supports the Spotify Connect ZeroConf API and utilizes the `authorization_code` token type.
+- the device in question natively supports the Spotify Connect ZeroConf API and utilizes the `authorization_code` or `accesstoken` token types.
 - It is recommended that you assign static ip addresses (via router DHCP reservation) to each of your Spotify Connect devices if you have not done so already.
 - ensure you have the Spotify Connect Device [Username](./Device-Configuration-Options#spotify-connect-device-username), [Password](./Device-Configuration-Options#spotify-connect-device-password), and [LoginId](./Device-Configuration-Options#spotify-connect-device-loginid) values set.
 - Python version 3.11 or greater installed.
