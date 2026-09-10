@@ -381,6 +381,8 @@ This intent calls the following integration services to control media playback:
 - [Player Media Skip Next](./Services-Provided#player-media-skip-next)
 - [Player Media Skip Previous](./Services-Provided#player-media-skip-previous)
 - [Player Media Seek](./Services-Provided#player-media-seek)
+- [Turn Off](https://www.home-assistant.io/actions/media_player.turn_off/)
+- [Turn On](https://www.home-assistant.io/actions/media_player.turn_on/)
 
 __Example Phrases__  
 
@@ -407,10 +409,12 @@ __Example Phrases__
   - "spotify skip to previous track"
   - "spotify restart track"
   - "spotify skip to start of track"
+  - "spotify power on"
   - "spotify pause track on player spotify premium"
   - "spotify pause track on spotify premium player"
   - "spotify pause track in the Office area"
   - "spotify pause track in the Office"
+  - "spotify power off in the Office"
 
 __Input Slot Parameters__  
 
@@ -444,6 +448,10 @@ __Responses__
   - [`error_player_deck_control_invalid`](#error_player_deck_control_invalid-response)
 
   - [`player_not_playing_media`](#player_not_playing_media-response)
+
+  - [`player_power_turn_off`](#player_power_turn_off-response)
+
+  - [`player_power_turn_on`](#player_power_turn_on-response)
 
 _end of intent topic_
 
@@ -1061,6 +1069,12 @@ Use slot keys of the calling intent to convey details in the response (see the c
 - ### `player_not_spotifyplus` Response
   Returned when the resolved media player is not a SpotifyPlus media player.  A SpotifyPlus media player instance is required in order to call the underlying service that processes the intended function.
 
+- ### `player_power_turn_off` Response
+  Returned when the media player power is successfully turned off.
+  
+- ### `player_power_turn_on` Response
+  Returned when the media player power is successfully turned on.
+  
 - ### `player_volume_control_down` Response
   Returned when the media player volume was successfully decreased.
   
@@ -1329,6 +1343,10 @@ The following slot lists are shared among all intent definitions.
         out: "skip_next"
       - in: "([play] [<the>] previous|skip|skip (to|2) [<the>] previous) (track|song)"
         out: "skip_previous"
+      - in: "[player] (power|turn) (off)"
+        out: "power_turn_off"
+      - in: "[player] (power|turn) (on)"
+        out: "power_turn_on"
   ```
 
 - ### `spotifyplus_player_volume_control` Slot List
