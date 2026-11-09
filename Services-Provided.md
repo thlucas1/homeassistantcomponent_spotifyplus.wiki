@@ -3124,6 +3124,8 @@ You can also use the `spotify:user:YOUR_LOGIN_ID:collection` syntax to play trac
 #### Limitations
 For Sonos devices, the tracks (up to 200 max) are loaded to a local queue on the Sonos device and played from there.  This can be a lengthy operation, depending on the number of tracks in the playlist.  It takes about 1 second to load 5 tracks, give or take based upon the speed of your network.  Note that Sonos local queue content that is currently playing will be different than what the Spotify Web API is currently reporting as playing.  
 
+For Sonos devices, podcast episodes must be encoded correctly.  I am not sure what specific encodeing formats are required by Sonos, but do know issues have been reported while trying to play certain content.  The bottom line is that the SpotifyPlus integration should be able to play episodes that can play in the Sonos App.  If you are having issues with certain episodes, please be sure that they play correctly in the Sonos App before reporting an issue.
+
 For Sonos devices that have shuffle enabled, the first item of the first context uri will always be played first; subsequent items will be played in shuffled order.  This is due to the way the Sonos local queue is used to play the context uri items.
 
 A `Player command failed: Restriction violated` error will occur if the `offset_position` value exceeds the number of items in the context.  For example, if there are 500 entries in the playlist context and you specify 501 for the `offset_position` value.  
@@ -3247,6 +3249,8 @@ This service will auto-power on the player if it is currently turned off.
 #### Limitations
 For Sonos devices, the tracks (up to 200 max) are loaded to a local queue on the Sonos device and played from there.  This can be a lengthy operation, depending on the number of tracks that you specify.  It takes about 1 second to load 5 tracks, give or take based upon the speed of your network.  Note that Sonos local queue content that is currently playing will be different than what the Spotify Web API is currently reporting as playing.  
 
+For Sonos devices, podcast episodes must be encoded correctly.  I am not sure what specific encodeing formats are required by Sonos, but do know issues have been reported while trying to play certain content.  The bottom line is that the SpotifyPlus integration should be able to play episodes that can play in the Sonos App.  If you are having issues with certain episodes, please be sure that they play correctly in the Sonos App before reporting an issue.
+
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
@@ -3274,7 +3278,14 @@ data:
   uris: spotify:track:6zd8T1PBe9JFHmuVnurdRp,spotify:track:1kWUud3vY5ij5r62zxpTRy
   position_ms: 50000
 ```
-
+Play the specified episode on a Sonos device.
+```
+service: spotifyplus.player_media_play_tracks
+data:
+  entity_id: media_player.spotifyplus_john_s
+  uris: spotify:episode:7d3NdDcjg1jQ7QBIt5gdpC
+  device_id: "Sonos 01"
+```
 
 # Player Media Resume
 Resume media play for the specified Spotify Connect device.
