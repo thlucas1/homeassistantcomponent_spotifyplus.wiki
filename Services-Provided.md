@@ -1300,7 +1300,7 @@ The output path supports the replacement of the following keyword parameters:
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
 - `image_url` - The cover image url whose contents are to be retrieved.  
-- `output_path` - Fully-qualified path to store the downloaded image to.  
+- `output_path` - Fully-qualified path to store the downloaded image to.  If supplied, the service will verify the value to ensure it has the required access to write the file.  This access is controlled via the HA [`allowlist_external_dirs`](https://www.home-assistant.io/integrations/homeassistant/#allowlist_external_dirs) core configuration settings.
   
 #### Example YAML
 Get my playlist cover image from a url.
@@ -1520,7 +1520,8 @@ This service will return service response data.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
-- `image_source` (optional) - The image source to extract color palette information from.  If the prefix of the value is `http:` or `https:`, then the image is downloaded from the url.  This can also point to a filename on the local file system.  If null, the currently playing Spotify track image url is used.  Example = `http://mydomain/image1.jpg`, `c:/image1.jpg`.
+- `image_source` (optional) - The image source to extract color palette information from.  If the prefix of the value is `http:` or `https:`, then the image is downloaded from the url.  This can also point to a filename on the local file system.  If null, the currently playing Spotify track image url is used.  Example = `http://mydomain/image1.jpg`, `c:/image1.jpg`.  
+If a local file system path is supplied, the service will verify the value to ensure it has the required access to read the file.  This access is controlled via the HA [`allowlist_external_dirs`](https://www.home-assistant.io/integrations/homeassistant/#allowlist_external_dirs) core configuration settings.
 - `color_count` (optional) - The size of the palette (max number of colors).  Default is 10.  Range is 1 to 256.  
 - `color_quality` (optional) - Controls the processing time and quality of the palette generation.  A lower value (e.g. 1) results in higher quality but takes more processing time, while a higher value (e.g. 5) is faster but may result in a lower-quality palette.  Default is 5; Range is 1 to 10.
 - `brightness_filter_low` (optional) - Removes colors that are too dark based on their brightness value.  Range is 0 to 765.  Default is None.  
@@ -1599,7 +1600,8 @@ This service will return service response data.
 #### Parameters
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.
-- `image_source` (optional) - The image source to extract color palette information from.  If the prefix of the value is `http:` or `https:`, then the image is downloaded from the url.  This can also point to a filename on the local file system.  If null, the currently playing Spotify track image url is used.  Example = `http://mydomain/image1.jpg`, `c:/image1.jpg`.
+- `image_source` (optional) - The image source to extract color palette information from.  If the prefix of the value is `http:` or `https:`, then the image is downloaded from the url.  This can also point to a filename on the local file system.  If null, the currently playing Spotify track image url is used.  Example = `http://mydomain/image1.jpg`, `c:/image1.jpg`.  
+If a local file system path is supplied, the service will verify the value to ensure it has the required access to read the file.  This access is controlled via the HA [`allowlist_external_dirs`](https://www.home-assistant.io/integrations/homeassistant/#allowlist_external_dirs) core configuration settings.
 - `color_count` (optional) - The number of colors in the initial palette from which swatches will be generated.  Default is 64; Range is 1 to 256.
 - `color_quality` (optional) - Controls the processing time and quality of the palette generation.  A lower value (e.g. 1) results in higher quality but takes more processing time, while a higher value (e.g. 5) is faster but may result in a lower-quality palette.  Default is 5; Range is 1 to 10.
 
@@ -3065,6 +3067,8 @@ Note - This service is not part of the Spotify Web API specification; it is a he
 
 This service will return service response data.
 
+HA Administrator access is required in order to execute this service.
+
 #### Parameters
 All parameters are required unless otherwise noted.
 - `filter_domain` (optional) - Limit entries displayed to the specified domain name (e.g. 'spotifyplus', 'spotify', etc).
@@ -3527,8 +3531,8 @@ All parameters are required unless otherwise noted.
 - `description` - The playlist description, as displayed in Spotify Clients and in the Web API.
 - `public` - If true, the playlist will be public; if false, it will be private.
 - `collaborative` - If true, the playlist will be collaborative (other users can modify it).  To create a collaborative playlist you must also set the `public` parameter to false.
-- `image_path` (optional) - The fully-qualified path of the image to be uploaded (e.g. `www/images/spotify_playlist_default_image.png`).  The image must be in PNG or JPEG format, and cannot exceed 256KB in Base64 encoded size.  Omit this parameter if you do not wish to update the existing playlist image.
-  
+- `image_path` (optional) - The fully-qualified path of the image to be uploaded (e.g. `www/images/spotify_playlist_default_image.png`).  The image must be in PNG or JPEG format, and cannot exceed 256KB in Base64 encoded size.  Omit this parameter if you do not wish to update the existing playlist image.  If supplied, the service will verify the value to ensure it has the required access to read the file.  This access is controlled via the HA [`allowlist_external_dirs`](https://www.home-assistant.io/integrations/homeassistant/#allowlist_external_dirs) core configuration settings.
+
 #### Example YAML
 ```
 service: spotifyplus.playlist_change
@@ -3550,7 +3554,7 @@ Replace the image used to represent a specific playlist.
 All parameters are required unless otherwise noted.
 - `entity_id` - Entity ID of the SpotifyPlus service that will make the request to the Spotify Web API.  
 - `playlist_id` - The Spotify ID of the playlist (e.g. 2hFfHs68giBGT4eMVnqVPt).
-- `image_path` - The fully-qualified path of the image to be uploaded (e.g. `www/images/spotify_playlist_default_image.png`).  The image must be in PNG or JPEG format, and cannot exceed 256KB in Base64 encoded size.
+- `image_path` - The fully-qualified path of the image to be uploaded (e.g. `www/images/spotify_playlist_default_image.png`).  The image must be in PNG or JPEG format, and cannot exceed 256KB in Base64 encoded size.  If supplied, the service will verify the value to ensure it has the required access to read the file.  This access is controlled via the HA [`allowlist_external_dirs`](https://www.home-assistant.io/integrations/homeassistant/#allowlist_external_dirs) core configuration settings.
   
 #### Example YAML
 ```
@@ -3575,7 +3579,7 @@ All parameters are required unless otherwise noted.
 - `description` - The playlist description, as displayed in Spotify Clients and in the Web API.
 - `public` - If true, the playlist will be public; if false, it will be private.
 - `collaborative` - If true, the playlist will be collaborative (other users can modify it).  To create a collaborative playlist you must also set the `public` parameter to false.
-- `image_path` (optional) - The fully-qualified path of the image to be uploaded (e.g. `www/images/spotify_playlist_default_image.png`).  The image must be in PNG or JPEG format, and cannot exceed 256KB in Base64 encoded size.  Omit this parameter if you do not wish to add a playlist image.
+- `image_path` (optional) - The fully-qualified path of the image to be uploaded (e.g. `www/images/spotify_playlist_default_image.png`).  The image must be in PNG or JPEG format, and cannot exceed 256KB in Base64 encoded size.  Omit this parameter if you do not wish to add a playlist image.  If supplied, the service will verify the value to ensure it has the required access to read the file.  This access is controlled via the HA [`allowlist_external_dirs`](https://www.home-assistant.io/integrations/homeassistant/#allowlist_external_dirs) core configuration settings.
   
 #### Example YAML
 ```
