@@ -573,7 +573,7 @@ This should re-discover any Spotify Connect devices on the network, as well as l
 5) Stop the network trace, and save the results.
 
 ## Diagnose Trace Results
-The trace file should contain requests made to the Spotify Zeroconf API endpoints.  These requests are sent from the Spotify Desktop Player to the device.  
+The trace file should contain requests made to the Spotify Zeroconf API endpoints.  These requests are sent from the Spotify Desktop Player Application to the device.  
 
 ### Action `addUser` Requests
 The `addUser` request and response will look something like this.  
