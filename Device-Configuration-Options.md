@@ -1763,7 +1763,7 @@ Use the following steps to execute the program.  It should be ran from the same 
     You should see the following console message:  
     `Open Spotify and select output device: Librespot-Auth`
 
-2) Open the Spotify Desktop client from a machine on the same network as you ran this, ensuring no proxy is in use that may interfere with zeroconf.  Note that the Spotify Mobile client does not find devices immediately like the Spotify Desktop client does.  It is suggested that you use the Spotify Desktop client for this process.
+2) Open the Spotify Desktop Player application from a machine on the same network as you ran this, ensuring no proxy is in use that may interfere with zeroconf.  Note that the Spotify Mobile Player application does not find devices immediately like the Spotify Desktop Player application does.  It is suggested that you use the Spotify Desktop Player application for this process.
 
 3) Use the Spotify client "Connect to a Device" menu to select the `Librespot-Auth` device name that you specified on the command-line in step 1 (or whatever you chose as the device name using the `--name` command-line option).
 
