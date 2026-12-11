@@ -546,7 +546,7 @@ The following walks you through how to trace Spotify Connect activity that takes
 
 ## Requirements
 The following are required in order to capture Spotify Connect device activity:
-- Spotify desktop application installed, and logged on to your Spotify Premium account.
+- Spotify Desktop Application installed, and logged on to your Spotify Premium account.
 - Spotify Connect enabled device, that shows up in the Spotify desktop device list.
 - Spotify Connect device endpoint URI - see the [Spotify Connect Zeroconf Troubleshooting guide](https://github.com/thlucas1/homeassistantcomponent_spotifyplus/wiki/Spotify-Connect-Zeroconf-Troubleshooting#zeroconf-api-service-endpoint-url) for more information on how to obtain the endpoint URI for a Spotify Connect device.
 - Network tracing tool (Wireshark, etc).
@@ -554,9 +554,9 @@ The following are required in order to capture Spotify Connect device activity:
 ## Capture Login Flow
 Use the following steps to capture the Spotify Connect logon flow.  
 
-1) Ensure that the Spotify desktop application is shut down; once we start it back up, it should re-discover any Spotify Connect devices on the network as well as log them in.
+1) Ensure that the Spotify Desktop Application is shut down; once we start it back up, it should re-discover any Spotify Connect devices on the network as well as log them in.
 
-2) Start the network trace, using your tool of choice (e.g. WireShark, etc).  You can limit the trace to the IP addresses of the Spotify Connect device and the Spotify Desktop application, or capture everything and filter the results later.
+2) Start the network trace, using your tool of choice (e.g. WireShark, etc).  You can limit the trace to the IP addresses of the Spotify Connect device and the Spotify Desktop Application, or capture everything and filter the results later.
 
 3) Issue a disconnect request to the device.  
 This will cause the device to logout from Spotify, and remove the device from the Spotify player's active device list.  You can use the `curl` command-line tool to do this, using the Spotify Connect device endpoint URI and `action=resetUsers` parameter as a POST request.
@@ -567,7 +567,7 @@ This will cause the device to logout from Spotify, and remove the device from th
     {"status":101,"statusString":"OK","spotifyError":0}
     ```
 
-4) Start the Spotify desktop application.  
+4) Start the Spotify Desktop Application.  
 This should re-discover any Spotify Connect devices on the network, as well as log them in.
 
 5) Stop the network trace, and save the results.

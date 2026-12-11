@@ -85,7 +85,7 @@ If you find yourself in the situation where the Sonos device cannot be controlle
 - select a Spotify playlist and click on `Play Now`; this should start play on the Sonos device.
 - click the `Clear Queue` button to clear the Sonos queue; this should stop play on the Sonos device and clear the play queue.
 - shut down the Sonos desktop application.
-- start the Spotify desktop application (mobile application would probably work too).
+- start the Spotify Desktop Application (mobile application would probably work too).
 - select a Spotify playlist and click on `Play`; this should start play on the Sonos device.
 - from a desktop browser, browse to the Home Assistant page that is displaying the SpotifyPlus integration UI.
 - power on the SpotifyPlus media player.
