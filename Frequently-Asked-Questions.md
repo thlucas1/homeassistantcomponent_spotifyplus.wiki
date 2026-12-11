@@ -126,7 +126,7 @@ FAQ topic was left here for backward link compatibility.
 
 
 ## How can I play music on my Chromecast Devices?
-Follow the [SpotifyPlus Device Configuration - Google Chromecast Device Support](Device-Configuration-Options#google-chromecast-device-support) instructions to setup your Spotify Desktop Player Credentials token.
+Follow the [SpotifyPlus Device Configuration - Google Chromecast Device Support](Device-Configuration-Options#google-chromecast-device-support) instructions to setup your Spotify Desktop Player authentication token.
 
 Then just select the Chromecast device as your source in your favorite media player and it should play.
 
