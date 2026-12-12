@@ -557,7 +557,7 @@ The following custom state variables have been added (see [_Figure 1_](#state-en
   Display name for the active Spotify user account (e.g. "Todd L").
 - `sp_user_email`: User EMail Address  
   Email address for the active Spotify user account (e.g. "youremail@gmail.com").
-- `sp_user_has_desktop_player_credentials`: User Has Spotify Desktop Player Credentials Indicator  
+- `sp_user_has_desktop_player_auth_token`: User Has Spotify Desktop Player Auth Token Indicator  
   True if user has Spotify Desktop Player authentication token configured for their Spotify user account; otherwise, false.
 - `sp_user_id`: User ID  
   User-id for the active Spotify user account (e.g. "31l77y75hfnhk79f7gk6jkk878mg").
