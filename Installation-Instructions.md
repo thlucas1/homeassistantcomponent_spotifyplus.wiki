@@ -99,7 +99,7 @@ Most configuration of the integration is done in the UI, but not ALL of it; chec
 
 
 ## Extra Steps for Sonos Users
-There are a couple of extra SpotifyPlus configuration steps for Sonos environments.  Sonos devices are considered "restricted" by Spotify Connect, so they require a more powerful authorization token to transfer playback to the device.
+There are a couple of extra SpotifyPlus configuration steps required to support Sonos devices.  Sonos devices are considered "restricted" by Spotify Connect, so they require a more powerful authorization token to transfer playback to the device.
 
 Ensure you have installed the Spotify Service via the Sonos App.  This will enable Spotify Connect for your Sonos account.
 
@@ -107,11 +107,20 @@ Check out the following wiki docs for more information:
 - [Spotify Desktop Player Authentication Configuration](./Device-Configuration-Options#spotify-desktop-player-authentication-configuration)
 
 #### Limitations
+As of 2026/12/12, the Spotify Connect session will be established to the Sonos device via the Spotify Connect State API, which uses the Spotify Desktop Player Authentication token.  This allows the Sonos device to be controlled via the Spotify Web API, as well as the official Spotify Apps.  It also loads tracks to the Spotify queue when playing context items.  The Sonos Local Queue is no longer used to play content.
+
 For Sonos devices, all content is played on the device using the local queue when the play context / tracks services are called.  The local queue content that is currently playing will be different than what the Spotify Web API is currently reporting as playing.  Unfortunately, Spotify developers disabled the ability to play context / tracks under Spotify control for Sonos devices!  Note that the official Spotify Apps (Desktop / Web / Mobile) utilize the Spotify Embedded Client to control the device, which does not have these limitations like the Spotify Web API does.
 
 
 ## Extra Steps for Google Chromecast Users
-There is an extra SpotifyPlus configuration step for Google Chromecast environments, which enables HA to transfer playback to idle Chromecast devices as well as support multiple Spotify user accounts.  
+There is an extra SpotifyPlus configuration step required for Google Chromecast devices.  This will enable HA to transfer playback to idle Chromecast devices, as well as support multiple Spotify user accounts.  
+
+Check out the following wiki docs for more information:
+- [Google Chromecast Device Support](./Device-Configuration-Options#google-chromecast-device-support)
+
+
+## Extra Steps for Amazon Users
+There is an extra SpotifyPlus configuration step required for Amazon devices.  This will enable HA to transfer playback to idle Amazon devices, as well as support multiple Spotify user accounts.  The multiple user account functionality has not been tested, but it should work.
 
 Check out the following wiki docs for more information:
 - [Google Chromecast Device Support](./Device-Configuration-Options#google-chromecast-device-support)
