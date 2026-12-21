@@ -44,6 +44,7 @@ This page is fairly lengthy, so use the following index to get to where you want
   * [Integration Debugging - Disable](#integration-debugging---disable)
 * [Integration Log Filtering](#integration-log-filtering)  
 * [Google Chromecast Device Support](#google-chromecast-device-support)
+* [Spotify Soloist Device Support](#spotify-soloist-device-support)
 * [Spotify Desktop Player Authentication Configuration](#spotify-desktop-player-authentication-configuration)
   * [Python Environment Setup Instructions](#python-environment-setup-instructions)
   * [Token Creation Instructions](#token-creation-instructions)
@@ -1026,6 +1027,16 @@ logger:
 You can ignore this section if you don't utilize Google Chromecast devices.
 
 As of v1.0.86, the integration supports Spotify Connect devices that are hosted by Google Chromecast devices.  This includes transferring playback to idle Chromecast devices, media control (pause, resume, volume changes, etc), as well as supporting multiple Spotify user accounts.  
+
+Note that the device must still be discoverable via Zeroconf / MDNS advertisement in order to be detected (even if it's idle).  If the device is physically powered off, it will NOT be detected.
+
+Use the [Spotify Desktop Player Authentication Configuration](#spotify-desktop-player-authentication-configuration) instructions to enable this functionality.
+
+
+## Spotify Soloist Device Support
+You can ignore this section if you don't utilize Spotify Soloist devices.
+
+As of v1.0.306, the integration supports Spotify Connect devices that are hosted by Google Chromecast devices.  This includes transferring playback to idle / unpaired Soloist devices, media control (pause, resume, volume changes, etc), as well as supporting multiple Spotify user accounts.  
 
 Note that the device must still be discoverable via Zeroconf / MDNS advertisement in order to be detected (even if it's idle).  If the device is physically powered off, it will NOT be detected.
 

@@ -124,3 +124,10 @@ There is an extra SpotifyPlus configuration step required for Amazon devices.  T
 
 Check out the following wiki docs for more information:
 - [Google Chromecast Device Support](./Device-Configuration-Options#google-chromecast-device-support)
+
+
+## Extra Steps for Spotify Soloist Users
+There is an extra SpotifyPlus configuration step required for Spotify Soloist devices.  This will enable HA to transfer playback to Soloist devices that have not been initially paired by an official Spotify App, as well as support multiple Spotify user accounts.  The multiple user account functionality has not been tested, but it should work.
+
+Check out the following wiki docs for more information:
+- [Spotify Soloist Device Support](./Device-Configuration-Options#spotify-soloist-device-support)
