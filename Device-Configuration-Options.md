@@ -1044,7 +1044,7 @@ Use the [Spotify Desktop Player Authentication Configuration](#spotify-desktop-p
 
 
 ## Spotify Desktop Player Authentication Configuration
-The SpotifyPlus integration uses OAuth2 secure token processing for Spotify Connect devices that require it.  There are more and more devices using this type of token processing, especially after Spotify developers made their July 2026 changes.  Prior to that, only Sonos and Google Chromecast devices utilized this type of token authorization for Spotify Connect authentication.  
+The SpotifyPlus integration uses OAuth2 secure token processing for Spotify Connect devices that require it.  There are more and more devices using this type of token processing, especially after Spotify developers made their July 2026 changes.  Prior to that, only Sonos,Google Chromecast, and Soloist devices utilized this type of token authorization for Spotify Connect authentication.  
 
 In order to accommodate this authentication type, you need to authorize the Spotify Desktop Application for access to your Spotify account via the Spotify Authorization URL.  This will create an OAuth2 authorization access token, which can then be used by SpotifyPlus to authenticate to the device.  This process only needs to be performed once (or when you change your Spotify password), as it will automatically refresh the access token when it expires.
 
